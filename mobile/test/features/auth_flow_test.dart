@@ -63,8 +63,7 @@ void main() {
       await submit(tester);
 
       expect(auth.calls, ['signIn asha@example.com']);
-      expect(find.text('Asha Rao'), findsOneWidget);
-      expect(find.byKey(const Key('logout')), findsOneWidget);
+      expect(find.byKey(const Key('profile-menu')), findsOneWidget);
     });
 
     testWidgets('validates before calling the server, and shows server errors', (tester) async {
@@ -98,7 +97,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(auth.calls.last, 'verifySignInCode 123456');
-      expect(find.byKey(const Key('logout')), findsOneWidget);
+      expect(find.byKey(const Key('profile-menu')), findsOneWidget);
     });
 
     testWidgets('log out returns to the guest view', (tester) async {
@@ -106,7 +105,11 @@ void main() {
       await tester.tap(find.byIcon(Icons.person_outline_rounded));
       await tester.pumpAndSettle();
 
+      await tester.tap(find.byKey(const Key('profile-menu')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('logout')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('logout-confirm')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('account-login')), findsOneWidget);
     });

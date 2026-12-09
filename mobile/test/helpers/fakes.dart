@@ -174,6 +174,26 @@ class FakePostRepository implements PostRepository {
   }
 
   @override
+  Future<Post> create(Map<String, dynamic> body) async {
+    _check();
+    final post = testPost(posts.length + 1);
+    posts = [post, ...posts];
+    return post;
+  }
+
+  @override
+  Future<Post> update(String id, Map<String, dynamic> fields) async {
+    _check();
+    return posts.firstWhere((p) => p.id == id);
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    _check();
+    posts = posts.where((p) => p.id != id).toList();
+  }
+
+  @override
   Future<PostPage> list({int limit = 24, int offset = 0, String? category, String? userId}) async {
     calls.add('list offset=$offset${category == null ? '' : ' category=$category'}');
     _check();

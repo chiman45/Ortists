@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+
+import '../../../app/router.dart';
+import '../../create/screens/edit_post_screen.dart';
+import '../../gallery/widgets/buy_block.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/config/env.dart';
@@ -80,8 +85,22 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
   Widget build(BuildContext context) {
     final c = context.colors;
     final detail = ref.watch(postDetailProvider(widget.postId));
+    final mine = detail.value != null && detail.value!.post.userId == ref.watch(viewerIdProvider);
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        actions: [
+          if (mine)
+            IconButton(
+              tooltip: 'Edit post',
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () async {
+                final result = await context.push<EditPostResult>(Routes.editPost(widget.postId));
+                // The post is gone: leave its page too
+                if (result == EditPostResult.deleted && context.mounted) context.pop();
+              },
+            ),
+        ],
+      ),
       body: detail.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -163,26 +182,35 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                     const SizedBox(height: Insets.lg),
                     Row(
                       children: [
-                        Avatar(url: post.authorAvatar, size: 40),
+                        // Tapping the artist opens their profile
+                        InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: () => context.push(Routes.user(post.userId)),
+                          child: Avatar(url: post.authorAvatar, size: 40),
+                        ),
                         const SizedBox(width: Insets.md),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                post.authorName,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontWeight: FontWeight.w600),
-                              ),
-                              if (post.authorUsername.isNotEmpty)
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => context.push(Routes.user(post.userId)),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
                                 Text(
-                                  '@${post.authorUsername.replaceFirst('@', '')}',
+                                  post.authorName,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(color: c.text4, fontSize: 12),
+                                  style: const TextStyle(fontWeight: FontWeight.w600),
                                 ),
-                            ],
+                                if (post.authorUsername.isNotEmpty)
+                                  Text(
+                                    '@${post.authorUsername.replaceFirst('@', '')}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(color: c.text4, fontSize: 12),
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                         FollowChip(userId: post.userId),
@@ -203,21 +231,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                     ],
                     if (post.price != null) ...[
                       const SizedBox(height: Insets.lg),
-                      GlassCard(
-                        child: Row(
-                          children: [
-                            Text(
-                              post.price!,
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-                            ),
-                            const Spacer(),
-                            Text(
-                              'Buying in the app is coming soon',
-                              style: TextStyle(color: c.text4, fontSize: 12),
-                            ),
-                          ],
-                        ),
-                      ),
+                      BuyBlock(post: post), // buyer price, Add to Cart, Buy Now
                     ],
                     const SizedBox(height: Insets.xl),
                     if (post.allowComments)

@@ -33,7 +33,31 @@ abstract class Post with _$Post {
     @Default(<String>[]) List<String> galleryUrls,
   }) = _Post;
 
-  factory Post.fromJson(Map<String, dynamic> json) => _$PostFromJson(json);
+  factory Post.fromJson(Map<String, dynamic> json) => _$PostFromJson(_unwrapImages(json));
+
+  /// `image_url` is either a plain URL or a JSON array string
+  /// (`'["url1","url2"]'`, see the website's `src/lib/imageUrl.ts`). The first
+  /// becomes the cover; the rest are added to `gallery_urls`.
+  static Map<String, dynamic> _unwrapImages(Map<String, dynamic> json) {
+    final raw = json['image_url'];
+    if (raw is! String || !raw.trimLeft().startsWith('[')) return json;
+    try {
+      final list = jsonDecode(raw);
+      if (list is! List) return json;
+      final urls = [
+        for (final u in list)
+          if (u is String && u.isNotEmpty) u,
+      ];
+      final extra = (json['gallery_urls'] as List<dynamic>? ?? const []).whereType<String>();
+      return {
+        ...json,
+        'image_url': urls.isEmpty ? '' : urls.first,
+        'gallery_urls': {...urls.skip(1), ...extra}.toList(),
+      };
+    } on FormatException {
+      return json;
+    }
+  }
 
   /// Gallery (for-sale) posts are stored with a `gallery:` category prefix.
   bool get isForSale => (category ?? '').startsWith('gallery:');

@@ -513,7 +513,7 @@ function Checkout() {
         </div>
 
         {/* ───────── Order summary (always visible) ───────── */}
-        <aside className="rounded-2xl p-6 lg:sticky lg:top-8"
+        <aside className="rounded-2xl p-5 sm:p-6 lg:sticky lg:top-8"
           style={{ background: "var(--bg-card)", border: "1px solid var(--border-card)", boxShadow: "0 4px 24px var(--shadow)" }}>
           <h2 className={`${LABEL} mb-5`} style={{ color: "var(--text-4)" }}>
             Your order{summaryItems.length > 1 ? ` · ${summaryItems.length} artworks` : ""}
@@ -601,11 +601,11 @@ function Heading({ title, note }: { title: string; note?: string }) {
 function Steps({ step }: { step: 1 | 2 | 3 }) {
   const labels = ["Address", "Summary", "Payment"];
   return (
-    <ol aria-label="Checkout steps" className="flex items-center gap-3 md:gap-4 text-sm">
+    <ol aria-label="Checkout steps" className="flex items-center gap-2 sm:gap-3 md:gap-4 text-[13px] sm:text-sm">
       {labels.map((l, i) => {
         const n = i + 1, isDone = n < step, active = n === step;
         return (
-          <li key={l} aria-current={active ? "step" : undefined} className="flex items-center gap-3 md:gap-4">
+          <li key={l} aria-current={active ? "step" : undefined} className="flex items-center gap-2 sm:gap-3 md:gap-4">
             <span className="flex items-center gap-2 pb-1.5"
               style={{ borderBottom: `2px solid ${active ? "var(--buy-bg)" : "transparent"}`, color: active ? "var(--text-1)" : isDone ? "var(--text-3)" : "var(--text-5)", fontWeight: active ? 700 : 500 }}>
               {isDone
@@ -613,7 +613,7 @@ function Steps({ step }: { step: 1 | 2 | 3 }) {
                 : <span className="text-xs tabular-nums" style={{ color: active ? "#9B7CF5" : "var(--text-6)" }}>0{n}</span>}
               {l}
             </span>
-            {i < 2 && <span aria-hidden className="w-5 md:w-8 h-px mb-1.5" style={{ background: "var(--border-card)" }} />}
+            {i < 2 && <span aria-hidden className="w-3 sm:w-5 md:w-8 h-px mb-1.5" style={{ background: "var(--border-card)" }} />}
           </li>
         );
       })}

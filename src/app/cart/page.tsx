@@ -145,7 +145,7 @@ export default function CartPage() {
                 </h1>
               </div>
               <Link href="/gallery" className="flex items-center gap-1.5 text-sm font-semibold shrink-0 pb-1 transition-opacity hover:opacity-75" style={{ color: "#9B7CF5" }}>
-                <Plus size={15} /> Add more artworks
+                <Plus size={15} /> Add more<span className="hidden sm:inline"> artworks</span>
               </Link>
             </div>
 
@@ -182,7 +182,7 @@ export default function CartPage() {
               <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-8 lg:gap-12 items-start">
                 <ul className="flex flex-col">
                   {items.map(i => (
-                    <li key={i.post_id} className="flex gap-4 md:gap-6 py-6" style={{ borderBottom: "1px solid var(--border)", opacity: i.unavailable ? 0.55 : 1 }}>
+                    <li key={i.post_id} className="flex gap-3.5 md:gap-6 py-5 md:py-6" style={{ borderBottom: "1px solid var(--border)", opacity: i.unavailable ? 0.55 : 1 }}>
                       <Link href={`/feed/${i.post_id}`} className="shrink-0 block overflow-hidden rounded-lg"
                         style={{ background: "var(--bg-subtle)", boxShadow: "0 8px 28px var(--shadow)" }}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -190,9 +190,9 @@ export default function CartPage() {
                       </Link>
 
                       <div className="flex-1 min-w-0 flex flex-col">
-                        <div className="flex items-start justify-between gap-3">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-3">
                           <div className="min-w-0">
-                            <Link href={`/feed/${i.post_id}`} className={`${playfair.className} block text-lg md:text-xl font-semibold capitalize truncate transition-opacity hover:opacity-80`}
+                            <Link href={`/feed/${i.post_id}`} className={`${playfair.className} block text-lg md:text-xl font-semibold capitalize line-clamp-2 sm:line-clamp-1 break-words transition-opacity hover:opacity-80`}
                               style={{ color: "var(--text-1)" }}>
                               {i.title}
                             </Link>
@@ -229,7 +229,7 @@ export default function CartPage() {
                 </ul>
 
                 {/* Summary */}
-                <aside className="rounded-2xl p-6 lg:sticky lg:top-24 mt-2 lg:mt-6"
+                <aside className="rounded-2xl p-5 sm:p-6 lg:sticky lg:top-24 mt-2 lg:mt-6"
                   style={{ background: "var(--bg-card)", border: "1px solid var(--border-card)", boxShadow: "0 4px 24px var(--shadow)" }}>
                   <h2 className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-5" style={{ color: "var(--text-4)" }}>Order summary</h2>
 

@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../gallery/utils/money.dart';
+
 import '../../../core/theme/tokens.dart';
 import '../../../data/models/post.dart';
 
@@ -48,7 +50,8 @@ class PostCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(Radii.pill),
                         ),
                         child: Text(
-                          post.price!,
+                          // Buyers see the price with the platform fee, as on the website
+                          buyerPriceLabel(post.price) ?? post.price!,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 11,

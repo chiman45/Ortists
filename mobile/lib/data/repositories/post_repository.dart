@@ -111,6 +111,34 @@ class PostRepository {
         : _dio.delete<void>('/follows', data: {'followingId': userId}),
   );
 
+  /// Publishes a post as the signed-in user. [body] uses the website's field
+  /// names; the server keeps only its `POST_FIELDS` whitelist (author_*, title,
+  /// description, image_url, category, tags, medium, style, location,
+  /// visibility, allow_comments, allow_downloads, post_type, gallery_urls).
+  Future<Post> create(Map<String, dynamic> body) => guard(() async {
+    final res = await _dio.post<Map<String, dynamic>>('/posts', data: body);
+    final post = res.data?['post'];
+    if (post is! Map<String, dynamic>) {
+      throw DioException(requestOptions: res.requestOptions, response: res);
+    }
+    return Post.fromJson(post);
+  });
+
+  /// Owner-only edit. The server reads only `title`, `description` and
+  /// `category` from [fields]; a key that is left out stays unchanged, and
+  /// `null` clears it.
+  Future<Post> update(String id, Map<String, dynamic> fields) => guard(() async {
+    final res = await _dio.patch<Map<String, dynamic>>('/posts/$id', data: fields);
+    final post = res.data?['post'];
+    if (post is! Map<String, dynamic>) {
+      throw DioException(requestOptions: res.requestOptions, response: res);
+    }
+    return Post.fromJson(post);
+  });
+
+  /// Owner-only. Also removes the post's likes, saves and comments.
+  Future<void> delete(String id) => guard(() => _dio.delete<void>('/posts/$id'));
+
   Future<SearchResults> search(String query) => guard(() async {
     final res = await _dio.get<Map<String, dynamic>>('/search', queryParameters: {'q': query, 'type': 'all'});
     return (

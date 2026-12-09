@@ -53,7 +53,12 @@ ThemeData buildAppTheme({bool googleFonts = true}) {
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: c.bg,
-      indicatorColor: c.accent.withValues(alpha: 0.18),
+      // No pill behind the icons (it showed behind the "+" button and hid the
+      // selected icon): the selected tab is white, the others are dimmed.
+      indicatorColor: Colors.transparent,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(size: 26, color: states.contains(WidgetState.selected) ? c.text1 : c.text4),
+      ),
       labelTextStyle: WidgetStatePropertyAll(text.labelSmall),
     ),
     snackBarTheme: SnackBarThemeData(

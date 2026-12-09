@@ -334,8 +334,8 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                 >
                   {/* Image side */}
                   <div
-                    className="relative shrink-0"
-                    style={{ width: "100%", maxWidth: 480, borderRadius: "24px 0 0 24px", overflow: "hidden", background: "var(--bg)", alignSelf: "center" }}
+                    className="relative shrink-0 w-full lg:max-w-[480px] lg:rounded-l-3xl"
+                    style={{ overflow: "hidden", background: "var(--bg)", alignSelf: "center" }}
                   >
                     {isVideo ? (
                       <video src={img} controls className="w-full block" style={{ background: "#000", minHeight: 340 }} />
@@ -349,7 +349,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                         <img
                           src={img} alt={title}
                           className="w-full block"
-                          style={{ objectFit: "contain", maxHeight: "90vh" }}
+                          style={{ objectFit: "contain", maxHeight: "min(90vh, 720px)" }}
                           draggable={false}
                         />
                       </div>
@@ -357,10 +357,10 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                   </div>
 
                   {/* Details side */}
-                  <div className="flex flex-col flex-1 min-w-0" style={{ minWidth: 340, maxWidth: 440 }}>
+                  <div className="flex flex-col flex-1 min-w-0 w-full lg:min-w-[340px] lg:max-w-[440px]">
 
                     {/* Top action bar */}
-                    <div className="flex items-center gap-2 px-5 pt-4 pb-3" style={{ borderBottom: "1px solid var(--border)" }}>
+                    <div className="flex items-center gap-2 px-4 sm:px-5 pt-4 pb-3" style={{ borderBottom: "1px solid var(--border)" }}>
                       {isUUID ? (
                         <ReactionButton
                           postId={id}
@@ -419,14 +419,14 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                     </div>
 
                     {/* Scrollable content */}
-                    <div className="flex flex-col gap-5 px-5 md:px-6 py-5 overflow-y-auto flex-1" style={{ maxHeight: "80vh" }}>
+                    <div className="flex flex-col gap-5 px-4 sm:px-5 md:px-6 py-5 flex-1 lg:overflow-y-auto lg:max-h-[80vh]">
 
                       {/* Title block */}
                       <div>
                         <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-2" style={{ color: "#9B7CF5" }}>
                           {[cat || "Art", typeLabel].filter(Boolean).join("  ·  ")}
                         </p>
-                        <h1 className={`${playfair.className} text-3xl md:text-[34px] font-semibold leading-tight capitalize break-words`}
+                        <h1 className={`${playfair.className} text-[26px] sm:text-3xl md:text-[34px] font-semibold leading-tight capitalize break-words`}
                           style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>
                           {title}
                         </h1>
@@ -436,7 +436,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                       </div>
 
                       {/* Artist */}
-                      <div className="flex items-center gap-3.5 py-4" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+                      <div className="flex items-center gap-3 sm:gap-3.5 py-4" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
                         <Link href={profileHref} className="shrink-0 rounded-full p-[2px]" style={{ background: "linear-gradient(135deg,#7C5BF5,#FF7EA0)" }}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={avatar} alt={udisp} className="w-12 h-12 rounded-full object-cover block" style={{ border: "2px solid var(--bg)" }} />
@@ -449,7 +449,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                         {user?.id !== post?.user_id && (
                           <button
                             onClick={handleFollow}
-                            className="text-sm font-bold px-5 py-2 rounded-full shrink-0 transition-all hover:opacity-85"
+                            className="text-sm font-bold px-4 sm:px-5 py-2 rounded-full shrink-0 transition-all hover:opacity-85"
                             style={followStyle(following)}
                           >
                             {following ? "Following" : "Follow"}
@@ -494,7 +494,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                       {/* Price & Buy */}
                       {descPrice && (
                         <div className="flex flex-col gap-3 rounded-2xl p-4" style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)" }}>
-                          <div className="flex items-end justify-between gap-3">
+                          <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
                             <div>
                               <p className="text-[10px] font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--text-5)" }}>Price</p>
                               <p className={`${playfair.className} text-3xl font-semibold leading-none mt-1.5`} style={{ color: "var(--text-1)" }}>

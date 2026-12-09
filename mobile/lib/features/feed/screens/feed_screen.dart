@@ -8,6 +8,8 @@ import '../../../core/api/api_exception.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/post.dart';
+import '../../gallery/providers/cart_providers.dart';
+import '../../notifications/providers/notification_providers.dart';
 import '../providers/feed_providers.dart';
 import '../widgets/post_card.dart';
 
@@ -54,6 +56,24 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             tooltip: 'Search',
             icon: const Icon(Icons.search_rounded),
             onPressed: () => context.push(Routes.search),
+          ),
+          IconButton(
+            tooltip: 'Cart',
+            icon: Badge.count(
+              count: ref.watch(cartCountProvider),
+              isLabelVisible: ref.watch(cartCountProvider) > 0,
+              child: const Icon(Icons.shopping_bag_outlined),
+            ),
+            onPressed: () => context.push(Routes.cart),
+          ),
+          IconButton(
+            tooltip: 'Notifications',
+            icon: Badge.count(
+              count: ref.watch(unreadNotificationsProvider),
+              isLabelVisible: ref.watch(unreadNotificationsProvider) > 0,
+              child: const Icon(Icons.notifications_none_rounded),
+            ),
+            onPressed: () => context.push(Routes.notifications),
           ),
         ],
       ),

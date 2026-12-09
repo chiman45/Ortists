@@ -250,7 +250,7 @@ void main() {
       );
       await openPost(tester, 'Artwork 1');
       expect(find.byKey(const Key('follow-button')), findsNothing);
-      expect(find.text('₹12000'), findsWidgets);
+      expect(find.text('₹15,600'), findsWidgets);
       expect(find.text('Oil'), findsOneWidget);
     });
 

@@ -63,6 +63,8 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       order_id: order.id,
+      // Public key id (not the secret): the mobile app needs it to open Razorpay
+      key:      process.env.RAZORPAY_KEY_ID,
       amount:   quote.total_paise,
       currency: "INR",
       name:     a.name,

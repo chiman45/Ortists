@@ -431,11 +431,13 @@ function UploadPreview({ file, onSend, onCancel }: { file: File; onSend: () => P
 
 // ── Left FILES sidebar ────────────────────────────────────────
 
-function FilesSidebar({ messages, onUpload, convId, userId }: {
+function FilesSidebar({ messages, onUpload, convId, userId, asTab = false }: {
   messages: Message[];
   onUpload: (f: File) => Promise<void>;
   convId: string;
   userId: string;
+  /** Full-width list shown as the "Files" tab on phones and tablets */
+  asTab?: boolean;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<File | null>(null);
@@ -449,19 +451,23 @@ function FilesSidebar({ messages, onUpload, convId, userId }: {
 
   return (
     <aside
-      className="hidden lg:flex flex-col shrink-0"
-      style={{ width: 164, borderRight: "1px solid var(--border)", background: "var(--bg)" }}
+      className={asTab ? "flex flex-col flex-1 min-h-0 w-full" : "hidden lg:flex flex-col shrink-0"}
+      style={asTab ? { background: "var(--bg)" } : { width: 164, borderRight: "1px solid var(--border)", background: "var(--bg)" }}
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3" style={{ borderBottom: "1px solid var(--border)" }}>
-        <p className="text-[10px] font-bold tracking-widest" style={{ color: "var(--text-5)" }}>FILES</p>
-        <button
-          onClick={() => fileRef.current?.click()}
-          className="w-6 h-6 rounded-lg flex items-center justify-center transition-opacity hover:opacity-70"
-          style={{ background: "var(--bg-subtle)", color: "var(--text-4)" }}
-        >
-          <Upload size={12} />
-        </button>
+        <p className="text-[10px] font-bold tracking-widest" style={{ color: "var(--text-5)" }}>
+          FILES{asTab && fileMessages.length > 0 ? ` · ${fileMessages.length}` : ""}
+        </p>
+        {!asTab && (
+          <button
+            onClick={() => fileRef.current?.click()}
+            className="w-6 h-6 rounded-lg flex items-center justify-center transition-opacity hover:opacity-70"
+            style={{ background: "var(--bg-subtle)", color: "var(--text-4)" }}
+          >
+            <Upload size={12} />
+          </button>
+        )}
       </div>
 
       {/* File list */}
@@ -469,14 +475,16 @@ function FilesSidebar({ messages, onUpload, convId, userId }: {
         {fileMessages.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-2 py-8 px-3 text-center">
             <Paperclip size={20} style={{ color: "var(--text-6)" }} />
-            <p className="text-[10px]" style={{ color: "var(--text-6)" }}>No files yet</p>
+            <p className={asTab ? "text-sm" : "text-[10px]"} style={{ color: asTab ? "var(--text-4)" : "var(--text-6)" }}>
+              {asTab ? "No files yet. Files sent in the conversation appear here." : "No files yet"}
+            </p>
           </div>
         ) : fileMessages.map(m => {
           const f = parseFile(m.text!);
           if (!f) return null;
           const ext   = fileExt(f.name);
           const color = fileIconColor(f.type, f.name);
-          const shortName = f.name.length > 10 ? f.name.slice(0, 9) + "_" : f.name;
+          const shortName = asTab ? f.name : f.name.length > 10 ? f.name.slice(0, 9) + "_" : f.name;
           return (
             <button
               type="button"
@@ -484,7 +492,7 @@ function FilesSidebar({ messages, onUpload, convId, userId }: {
               onClick={() => downloadFile(f, convId, userId)}
               title={`Download ${f.name}`}
               aria-label={`Download ${f.name}`}
-              className="mx-2 flex items-center gap-2 px-2 py-2 rounded-xl cursor-pointer text-left transition-all hover:opacity-80"
+              className={`${asTab ? "mx-4 gap-3 px-3 py-3" : "mx-2 gap-2 px-2 py-2"} flex items-center rounded-xl cursor-pointer text-left transition-all hover:opacity-80`}
               style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
             >
               <div
@@ -493,11 +501,11 @@ function FilesSidebar({ messages, onUpload, convId, userId }: {
               >
                 {ext.slice(0, 3)}
               </div>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold truncate" style={{ color: "var(--text-2)" }}>{shortName}</p>
-                <p className="text-[9px]" style={{ color: "var(--text-6)" }}>{fmtBytes(f.size)}</p>
+              <div className="min-w-0 flex-1">
+                <p className={`${asTab ? "text-sm" : "text-[11px]"} font-semibold truncate`} style={{ color: "var(--text-2)" }}>{shortName}</p>
+                <p className={asTab ? "text-xs" : "text-[9px]"} style={{ color: "var(--text-6)" }}>{fmtBytes(f.size)}</p>
               </div>
-              <Download size={12} className="shrink-0 ml-auto" style={{ color: "var(--text-5)" }} />
+              <Download size={asTab ? 16 : 12} className="shrink-0 ml-auto" style={{ color: "var(--text-5)" }} />
             </button>
           );
         })}
@@ -771,7 +779,7 @@ function ConversationPanel({
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-5 py-4 flex flex-col gap-4" style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(255,255,255,0.08) transparent", minHeight: 0 }}>
+      <div className="flex-1 overflow-y-auto px-3 sm:px-5 py-4 flex flex-col gap-4" style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(255,255,255,0.08) transparent", minHeight: 0 }}>
         {messages.length === 0 && (
           <div className="flex flex-col items-center justify-center h-full text-center py-10">
             <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3" style={{ background: "var(--bg-subtle)" }}>
@@ -804,7 +812,7 @@ function ConversationPanel({
                 const approval   = approvals[m.id];
 
                 return (
-                  <div key={m.id} className={`flex items-start gap-3 ${isMe ? "flex-row-reverse" : ""}`}>
+                  <div key={m.id} className={`flex items-start gap-2 sm:gap-3 ${isMe ? "flex-row-reverse" : ""}`}>
                     {/* Avatar */}
                     <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden mt-0.5"
                       style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
@@ -814,7 +822,7 @@ function ConversationPanel({
                         : (m.sender_name?.[0] ?? "?")}
                     </div>
 
-                    <div className={`flex flex-col gap-1.5 max-w-[65%] ${isMe ? "items-end" : ""}`}>
+                    <div className={`flex flex-col gap-1.5 min-w-0 max-w-[82%] sm:max-w-[65%] ${isMe ? "items-end" : ""}`}>
                       {/* Name + time */}
                       <div className="flex items-center gap-2">
                         {!isMe && <span className="text-[11px] font-semibold" style={{ color: "#9B7CF5" }}>{m.sender_name ?? "Artist"}</span>}
@@ -829,7 +837,7 @@ function ConversationPanel({
                         ? <FileBubble text={m.text!} isMe={isMe} convId={project.conversation_id!} userId={userId} />
                         : (
                           <div
-                            className="px-4 py-2.5 rounded-2xl text-sm leading-relaxed"
+                            className="px-4 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap break-words max-w-full"
                             style={{
                               background: isMe ? "#7C5BF5" : "var(--bg-card)",
                               color: isMe ? "#fff" : "var(--text-2)",
@@ -850,7 +858,7 @@ function ConversationPanel({
 
                       {/* Approve / Request Revision — client only, on image messages from artist */}
                       {isImageMsg && !isMe && !isArtist && (
-                        <div className="flex items-center gap-2 mt-1">
+                        <div className="flex flex-wrap items-center gap-2 mt-1">
                           {!approval ? (
                             <>
                               <button
@@ -915,15 +923,16 @@ function ConversationPanel({
       </div>
 
       {/* Input bar */}
-      <div className="shrink-0 px-4 py-3" style={{ borderTop: "1px solid var(--border)" }}>
+      <div className="shrink-0 px-3 sm:px-4 py-3" style={{ borderTop: "1px solid var(--border)" }}>
         {canChat ? (
           <div
-            className="flex items-center gap-3 px-4 py-2.5 rounded-2xl"
+            className="flex items-center gap-2 sm:gap-3 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl"
             style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
           >
             <button
               onClick={() => fileRef.current?.click()}
-              className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-all hover:opacity-70"
+              aria-label="Attach a file"
+              className="w-9 h-9 sm:w-7 sm:h-7 rounded-lg flex items-center justify-center shrink-0 transition-all hover:opacity-70"
               style={{ background: showPlus ? "rgba(124,91,245,0.15)" : "var(--bg-subtle)", color: "var(--text-4)", border: "1px solid var(--border)" }}
             >
               <Plus size={14} />
@@ -935,13 +944,14 @@ function ConversationPanel({
               onKeyDown={handleKeyDown}
               placeholder="Message or drop a file..."
               rows={1}
-              className="flex-1 bg-transparent text-sm outline-none resize-none leading-relaxed"
+              className="flex-1 min-w-0 bg-transparent text-base md:text-sm outline-none resize-none leading-relaxed"
               style={{ color: "var(--text-1)", maxHeight: 100, scrollbarWidth: "none" }}
             />
             <button
               onClick={sendMessage}
               disabled={!text.trim() || sending}
-              className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-all hover:opacity-85 disabled:opacity-30"
+              aria-label="Send message"
+              className="w-9 h-9 sm:w-7 sm:h-7 rounded-xl flex items-center justify-center shrink-0 transition-all hover:opacity-85 disabled:opacity-30"
               style={{ background: text.trim() ? "#7C5BF5" : "var(--bg-subtle)", color: text.trim() ? "#fff" : "var(--text-5)" }}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -1033,8 +1043,8 @@ function ReferencesTab({ messages, description }: { messages: Message[]; descrip
 
   if (loading && brief.images.length === 0) {
     return (
-      <div className="flex-1 flex flex-col gap-4 px-6 py-5">
-        <div className="grid grid-cols-2 gap-4">
+      <div className="flex-1 flex flex-col gap-4 px-4 sm:px-6 py-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[1, 2, 3, 4].map(i => (
             <div key={i} className="rounded-2xl overflow-hidden animate-pulse" style={{ height: 200, background: "var(--bg-card)", border: "1px solid var(--border)" }} />
           ))}
@@ -1061,8 +1071,8 @@ function ReferencesTab({ messages, description }: { messages: Message[]; descrip
   }
 
   return (
-    <div className="flex-1 overflow-y-auto px-6 py-5" style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(255,255,255,0.08) transparent" }}>
-      <div className="grid grid-cols-2 gap-4">
+    <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-5" style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(255,255,255,0.08) transparent" }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
         {/* Images the client attached when sending the request */}
         {brief.images.map((src, i) => (
           <a
@@ -1073,7 +1083,7 @@ function ReferencesTab({ messages, description }: { messages: Message[]; descrip
             className="group block rounded-2xl overflow-hidden no-underline transition-all hover:scale-[1.01] hover:opacity-90"
             style={{ background: "var(--bg-card)", border: "1px solid var(--border)", textDecoration: "none" }}
           >
-            <div className="relative overflow-hidden" style={{ height: 160 }}>
+            <div className="relative overflow-hidden h-52 sm:h-40">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={`Reference image ${i + 1}`} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
             </div>
@@ -1195,13 +1205,13 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
   ] as (Spec | null)[]).filter((s): s is Spec => !!s);
 
   return (
-    <div className="flex-1 overflow-y-auto px-5 md:px-8 py-6 md:py-8" style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(255,255,255,0.08) transparent" }}>
-      <div className="max-w-2xl mx-auto flex flex-col gap-10">
+    <div className="flex-1 overflow-y-auto px-4 md:px-8 py-6 md:py-8" style={{ scrollbarWidth: "thin", scrollbarColor: "rgba(255,255,255,0.08) transparent" }}>
+      <div className="max-w-2xl mx-auto flex flex-col gap-8 sm:gap-10">
 
         {/* ── What the client asked for ── */}
         <section aria-labelledby="del-asked">
           <p className={`${LABEL} mb-1.5`} style={{ color: "#9B7CF5" }}>From the request</p>
-          <h2 id="del-asked" className="text-2xl font-bold pb-4" style={{ color: "var(--text-1)", letterSpacing: "-0.01em", borderBottom: "1px solid var(--border)" }}>
+          <h2 id="del-asked" className="text-xl sm:text-2xl font-bold pb-4" style={{ color: "var(--text-1)", letterSpacing: "-0.01em", borderBottom: "1px solid var(--border)" }}>
             {isArtist ? "What the client asked for" : "What you asked for"}
           </h2>
 
@@ -1210,7 +1220,7 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
               {asked.map((item, i) => (
                 <li key={i} className="flex items-start gap-4 py-4" style={{ borderBottom: "1px solid var(--border)" }}>
                   <span className="text-xs font-semibold tabular-nums pt-1 w-6 shrink-0" style={{ color: "var(--text-6)" }}>{String(i + 1).padStart(2, "0")}</span>
-                  <span className="text-[17px] font-semibold break-words" style={{ color: "var(--text-1)" }}>{item}</span>
+                  <span className="text-base sm:text-[17px] font-semibold break-words min-w-0" style={{ color: "var(--text-1)" }}>{item}</span>
                 </li>
               ))}
             </ul>
@@ -1263,7 +1273,7 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
               {sent.map(({ m, f }) => {
                 const color = fileIconColor(f.type, f.name);
                 return (
-                  <li key={m.id} className="flex items-center gap-4 py-3.5" style={{ borderBottom: "1px solid var(--border)" }}>
+                  <li key={m.id} className="flex items-center gap-3 sm:gap-4 py-3.5" style={{ borderBottom: "1px solid var(--border)" }}>
                     <span className="w-11 h-11 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0" style={{ background: `${color}22`, color }}>
                       {fileExt(f.name).slice(0, 4)}
                     </span>
@@ -1274,9 +1284,10 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
                       </p>
                     </div>
                     <button onClick={() => downloadFile(f, project.conversation_id ?? "", userId)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold shrink-0 px-4 py-2 rounded-full transition-opacity hover:opacity-80"
+                      aria-label={`Download ${f.name}`}
+                      className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold shrink-0 w-10 h-10 sm:w-auto sm:h-auto sm:px-4 sm:py-2 rounded-full transition-opacity hover:opacity-80"
                       style={{ color: "var(--text-1)", border: "1px solid var(--border-card)" }}>
-                      <Download size={14} /> Download
+                      <Download size={14} /> <span className="hidden sm:inline">Download</span>
                     </button>
                   </li>
                 );
@@ -1325,7 +1336,7 @@ export default function ProjectDetailPage() {
   const [project, setProject]     = useState<HireRequest | null>(null);
   const [loading, setLoading]     = useState(true);
   const [notFound, setNotFound]   = useState(false);
-  const [activeTab, setActiveTab] = useState<"brief" | "conversation" | "deliverables" | "references">("brief");
+  const [activeTab, setActiveTab] = useState<"brief" | "conversation" | "deliverables" | "references" | "files">("brief");
   const [deciding, setDeciding]   = useState<"accepted" | "declined" | null>(null);
 
   // Artist's answer to a pending request, given after reading the brief
@@ -1444,7 +1455,7 @@ export default function ProjectDetailPage() {
 
         {/* ── Header ── */}
         <header
-          className="sticky top-0 z-30 shrink-0 flex items-center gap-0 px-4 md:px-6"
+          className="sticky top-0 z-30 shrink-0 flex items-center gap-2 px-3 sm:px-4 md:px-6"
           style={{
             height: 52,
             background: "var(--bg-header)",
@@ -1458,7 +1469,7 @@ export default function ProjectDetailPage() {
             <button
               onClick={() => router.push("/hiring?tab=projects")}
               aria-label="Back to commissions"
-              className="flex items-center gap-1.5 shrink-0 h-9 pl-2 pr-3 -ml-2 rounded-full text-sm font-semibold transition-opacity hover:opacity-75"
+              className="flex items-center gap-1.5 shrink-0 h-9 px-2.5 sm:pl-2 sm:pr-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-75"
               style={{ color: "var(--text-2)", background: "var(--bg-subtle)" }}
             >
               <ArrowLeft size={16} />
@@ -1472,8 +1483,8 @@ export default function ProjectDetailPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/login-image/ortists-badge.png" alt="Ortists" style={{ height: 22, objectFit: "contain" }} />
             </button>
-            <ChevronRight size={14} style={{ color: "var(--text-6)", flexShrink: 0 }} />
-            <p className="text-sm font-semibold truncate" style={{ color: "var(--text-2)" }}>{project.project_title}</p>
+            <ChevronRight size={14} className="hidden sm:block" style={{ color: "var(--text-6)", flexShrink: 0 }} />
+            <p className="text-sm font-semibold truncate min-w-0" style={{ color: "var(--text-2)" }}>{project.project_title}</p>
           </div>
 
           {/* Right actions */}
@@ -1482,17 +1493,17 @@ export default function ProjectDetailPage() {
               <button
                 onClick={completeProject}
                 disabled={completing}
-                className="px-4 py-1.5 rounded-full text-xs font-bold text-white transition-all hover:opacity-85 disabled:opacity-50"
+                className="px-3.5 sm:px-4 py-2 sm:py-1.5 rounded-full text-xs font-bold text-white whitespace-nowrap transition-all hover:opacity-85 disabled:opacity-50"
                 style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", boxShadow: "0 2px 12px rgba(124,91,245,0.4)" }}
               >
-                {completing ? "Completing…" : "Complete Project"}
+                {completing ? "Completing…" : <>Complete<span className="hidden sm:inline"> Project</span></>}
               </button>
             )}
-            <button className="w-8 h-8 rounded-full flex items-center justify-center transition-opacity hover:opacity-70"
+            <button className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center transition-opacity hover:opacity-70"
               style={{ color: "var(--text-4)" }}>
               <Bell size={16} />
             </button>
-            <button className="w-8 h-8 rounded-full flex items-center justify-center transition-opacity hover:opacity-70"
+            <button className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center transition-opacity hover:opacity-70"
               style={{ color: "var(--text-4)" }}>
               <Settings size={16} />
             </button>
@@ -1513,12 +1524,13 @@ export default function ProjectDetailPage() {
           {/* Center: tabs + content */}
           <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
             {/* Tabs */}
-            <div className="shrink-0 flex items-center gap-1 px-5 py-2" style={{ borderBottom: "1px solid var(--border)" }}>
-              {(["brief", "conversation", "deliverables", "references"] as const).map(t => (
+            {/* Scrolls sideways on phones; "Files" is a tab there because the side column is hidden */}
+            <div className="shrink-0 flex items-center gap-1 px-3 sm:px-5 py-2 overflow-x-auto" style={{ borderBottom: "1px solid var(--border)", scrollbarWidth: "none" }}>
+              {(["brief", "conversation", "deliverables", "references", "files"] as const).map(t => (
                 <button
                   key={t}
                   onClick={() => setActiveTab(t)}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold capitalize transition-all"
+                  className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 sm:py-1.5 rounded-full text-sm font-semibold capitalize transition-all ${t === "files" ? "lg:hidden" : ""}`}
                   style={{
                     background: activeTab === t ? "linear-gradient(135deg,#361E7B,#7C5BF5)" : "transparent",
                     color: activeTab === t ? "#fff" : "var(--text-4)",
@@ -1533,7 +1545,7 @@ export default function ProjectDetailPage() {
             {/* Tab content */}
             <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
               {activeTab === "brief" && (
-                <div className="flex-1 overflow-y-auto px-5 md:px-8 py-6 md:py-8">
+                <div className="flex-1 overflow-y-auto px-4 md:px-8 py-6 md:py-8">
                   <div className="max-w-2xl mx-auto flex flex-col gap-8">
                     {/* Who sent it, when, and where it stands */}
                     {(() => {
@@ -1547,12 +1559,12 @@ export default function ProjectDetailPage() {
                       } as Record<string, { label: string; color: string; bg: string }>)[project.status]
                         ?? { label: project.status, color: "var(--text-3)", bg: "var(--bg-subtle)" };
                       return (
-                        <div className="flex items-center gap-4 pb-6" style={{ borderBottom: "1px solid var(--border)" }}>
+                        <div className="flex items-center gap-3 sm:gap-4 pb-6" style={{ borderBottom: "1px solid var(--border)" }}>
                           {avatar ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={avatar} alt="" className="w-14 h-14 rounded-full object-cover shrink-0" style={{ border: "2px solid rgba(124,91,245,0.5)" }} />
+                            <img src={avatar} alt="" className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shrink-0" style={{ border: "2px solid rgba(124,91,245,0.5)" }} />
                           ) : (
-                            <span aria-hidden className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center text-xl font-bold"
+                            <span aria-hidden className="w-12 h-12 sm:w-14 sm:h-14 rounded-full shrink-0 flex items-center justify-center text-xl font-bold"
                               style={{ background: "rgba(124,91,245,0.18)", color: "#9B7CF5" }}>
                               {(who.trim()[0] ?? "?").toUpperCase()}
                             </span>
@@ -1563,8 +1575,12 @@ export default function ProjectDetailPage() {
                             </p>
                             <h2 className="text-2xl md:text-[28px] font-bold truncate leading-tight mt-0.5" style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>{who}</h2>
                             <p className="text-xs mt-1" style={{ color: "var(--text-5)" }}>Sent {fmtDateFull(project.created_at)}</p>
+                            {/* On phones the status sits under the name so the name keeps its room */}
+                            <span className="sm:hidden inline-block text-xs font-semibold px-3 py-1 rounded-full mt-2" style={{ background: pill.bg, color: pill.color }}>
+                              {pill.label}
+                            </span>
                           </div>
-                          <span className="text-xs font-semibold px-3 py-1.5 rounded-full shrink-0 self-start" style={{ background: pill.bg, color: pill.color }}>
+                          <span className="hidden sm:inline-block text-xs font-semibold px-3 py-1.5 rounded-full shrink-0 self-start" style={{ background: pill.bg, color: pill.color }}>
                             {pill.label}
                           </span>
                         </div>
@@ -1613,6 +1629,9 @@ export default function ProjectDetailPage() {
               )}
               {activeTab === "references" && (
                 <ReferencesTab messages={messages} description={project.project_description} />
+              )}
+              {activeTab === "files" && (
+                <FilesSidebar asTab messages={messages} onUpload={async () => {}} convId={convId ?? ""} userId={myId} />
               )}
             </div>
           </div>

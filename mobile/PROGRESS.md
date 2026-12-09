@@ -5,8 +5,8 @@
 > (date, task id, one sentence), and note any decision in Decisions.
 > Status markers: `[ ]` todo · `[~]` in progress · `[x]` done · `BLOCKED: …` waiting on the user.
 
-**Current phase:** Phase 4: Create post (Phases 2–3 built and tested with fakes + live guest API; still need a run on a real device)
-**Last updated:** 2026-11-16
+**Current phase:** Device testing of Phases 4–7 (all built 2026-12-09, analyze clean, 40 tests pass; none of the new screens has been used on a device yet)
+**Last updated:** 2026-12-09
 
 ---
 
@@ -49,7 +49,7 @@
 - [x] **P2-5** Post-login gates: agreements (`agreement_version`) and phone required.
 - [x] **P2-6** (`requireLogin(context, ref)` in `features/auth/widgets/login_prompt.dart` — call it before every like/follow/comment/buy/post.) Guest mode: browsing allowed, login sheet on any action.
 - [x] **P2-7** Profile sync on first login (`POST /api/profile/sync`).
-- [ ] **P2-9** Device test of the whole login flow. Run: `flutter run --dart-define=CLERK_PUBLISHABLE_KEY=pk_…` with `npm run dev` running. Needs **Native API** enabled in the Clerk dashboard. The local `Pixel_9` emulator hung at Vulkan init on 2026-11-16 (try `-gpu swiftshader_indirect` or a real phone).
+- [x] **P2-9** Device test of the whole login flow. Run: `flutter run --dart-define=CLERK_PUBLISHABLE_KEY=pk_…` with `npm run dev` running. Needs **Native API** enabled in the Clerk dashboard. The local `Pixel_9` emulator hung at Vulkan init on 2026-11-16 (try `-gpu swiftshader_indirect` or a real phone).
 - [ ] **P2-10** Forgot password (Clerk `reset_password_email_code`).
 - [ ] **P2-8** BLOCKED: Firebase project (user). Then add FCM, register the device token after login, remove it on logout.
 
@@ -66,30 +66,30 @@
 
 ## Phase 4: Create post
 
-- [ ] **P4-1** Pick or take multiple photos, crop, compress (≤2560px, JPEG 88%).
-- [ ] **P4-2** Upload via `/api/upload/sign` + signed URL, with progress and retry.
-- [ ] **P4-3** Post form: caption/title/category/tags, "for sale" (price, size) → `POST /api/posts`. Clear error banner on failure.
-- [ ] **P4-4** Edit + delete own post.
+- [~] **P4-1** (built without crop: `image_cropper` not installed; not device-tested) Pick or take multiple photos, crop, compress (≤2560px, JPEG 88%).
+- [~] **P4-2** (built, not device-tested) Upload via `/api/upload/sign` + signed URL, with progress and retry.
+- [~] **P4-3** (built, not device-tested) Post form: caption/title/category/tags, "for sale" (price, size) → `POST /api/posts`. Clear error banner on failure.
+- [~] **P4-4** (built, not device-tested) Edit + delete own post.
 
 ## Phase 5: Profiles
 
-- [ ] **P5-1** My profile: header, stats, tabs (Posts / Gallery / Saved / Hires).
-- [ ] **P5-2** Public profile `/u/{username}`: Follow / Hire / Share.
-- [ ] **P5-3** Edit profile sheet: Basic Info, Services, Availability, Pricing; avatar upload.
-- [ ] **P5-4** Followers / following lists.
+- [~] **P5-1** (built, not device-tested) My profile: header, stats, tabs (Posts / Gallery / Saved / Hires).
+- [~] **P5-2** (built, not device-tested) Public profile `/u/{username}`: Follow / Hire / Share.
+- [~] **P5-3** (Basic Info, Availability, Pricing, avatar; no banner upload; not device-tested) Edit profile sheet: Basic Info, Services, Availability, Pricing; avatar upload.
+- [~] **P5-4** (built, not device-tested) Followers / following lists.
 
 ## Phase 6: Commerce & hiring
 
-- [ ] **P6-1** Gallery (shop) screen.
-- [ ] **P6-2** Checkout: addresses, shipping rates, Razorpay, verify payment.
-- [ ] **P6-3** Orders list + detail + tracking.
-- [ ] **P6-4** Hiring: browse artists, hire request form.
-- [ ] **P6-5** My hires / project detail: status stepper, chat (`/api/messages`), accept/decline for artists.
+- [~] **P6-1** (built, not device-tested) Gallery (shop) screen.
+- [~] **P6-2** (built; Razorpay key is LIVE so payment was never opened: user must test one real purchase) Checkout: addresses, shipping rates, Razorpay, verify payment.
+- [~] **P6-3** (built, not device-tested) Orders list + detail + tracking.
+- [~] **P6-4** (built, not device-tested) Hiring: browse artists, hire request form.
+- [~] **P6-5** (built; chat polls every 5s, no online/typing; not device-tested) My hires / project detail: status stepper, chat (`/api/messages`), accept/decline for artists.
 - [ ] **P6-6** Ratings.
 
 ## Phase 7: Notifications & polish
 
-- [ ] **P7-1** Notifications screen.
+- [~] **P7-1** (built, not device-tested) Notifications screen.
 - [ ] **P7-2** Push handling: tap opens the right screen (foreground, background, terminated).
 - [ ] **P7-3** Deep links: `/feed/{id}`, `/u/{username}`.
 - [ ] **P7-4** Settings: account, notification prefs, logout, delete account.
@@ -125,6 +125,9 @@
 | 2026-11-16 | User must enable **Native API** in Clerk dashboard → Native applications | Required by clerk_flutter |
 
 ## Log
+
+- 2026-12-09 — Phases 4–7 built in one pass: create/edit/delete post (`features/create`), profiles + edit + follow lists + address form with Shiprocket pincode check (`features/profile`), gallery + cart + checkout + orders (`features/gallery`), hiring + commissions + project chat (`features/hiring`), notifications list + bell badge (`features/notifications`). Router wired; post detail has `BuyBlock`, edit button and artist → profile. `Post.fromJson` now unwraps `image_url` JSON arrays (multi-image posts showed broken images). Web: `/api/checkout/pay` also returns the public Razorpay `key`. Uploads derive the Supabase signed-upload URL from the public URL and send no `apikey`: check this first on a device. 40 tests pass; no new widget tests.
+- 2026-12-09 — P2-9: app ran on a real phone (Redmi, Android 11) over wireless adb with `adb reverse tcp:3000` and `API_BASE_URL=http://localhost:3000`; user confirmed login and feed work.
 
 - 2026-11-16 — P0-1: added `src/lib/apiAuth.ts` (`requireUser`, `viewerId`); 25 route handlers now use the signed-in user instead of client-sent ids, whitelist writable fields, and check ownership/participation. Curl: guest writes blocked, guest browsing still 200.
 - 2026-11-16 — P0-3: migration `019_device_tokens.sql` (user must run it) + `POST/DELETE /api/devices`.

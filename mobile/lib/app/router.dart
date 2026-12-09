@@ -9,9 +9,19 @@ import '../features/auth/screens/welcome_screen.dart';
 import '../features/feed/screens/feed_screen.dart';
 import '../features/feed/screens/post_detail_screen.dart';
 import '../features/search/screens/search_screen.dart';
-import '../features/profile/screens/account_screen.dart';
+import '../features/create/screens/create_post_screen.dart';
+import '../features/create/screens/edit_post_screen.dart';
+import '../features/gallery/screens/cart_screen.dart';
+import '../features/gallery/screens/checkout_screen.dart';
+import '../features/gallery/screens/gallery_screen.dart';
+import '../features/gallery/screens/order_detail_screen.dart';
+import '../features/gallery/screens/orders_screen.dart';
+import '../features/hiring/screens/hiring_screen.dart';
+import '../features/hiring/screens/project_screen.dart';
+import '../features/notifications/screens/notifications_screen.dart';
+import '../features/profile/screens/address_screen.dart';
+import '../features/profile/screens/profile_screen.dart';
 import '../features/shell/app_shell.dart';
-import '../features/shell/placeholder_screen.dart';
 
 /// Route paths mirror the website where one exists, so shared links
 /// (`ortist.art/feed/{id}`, `ortist.art/u/{username}`) map 1:1 later (P7-3).
@@ -23,6 +33,16 @@ abstract final class Routes {
   static const profile = '/profile';
 
   static const search = '/search';
+  static const notifications = '/notifications';
+  static const cart = '/cart';
+  static const checkout = '/checkout';
+  static const orders = '/orders';
+  static const address = '/profile/address';
+
+  /// A public profile, by username or Clerk id (same path as the website).
+  static String user(String idOrUsername) => '/u/$idOrUsername';
+  static String editPost(String id) => '/feed/$id/edit';
+  static String project(String id) => '/hiring/projects/$id';
 
   /// One artwork — same path as the website, so shared links map 1:1.
   static String post(String id) => '/feed/$id';
@@ -64,16 +84,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
           _branch(Routes.feed, (_, _) => const FeedScreen()),
-          _branch(
-            Routes.gallery,
-            (_, _) => const PlaceholderScreen(title: 'Gallery', icon: Icons.storefront_rounded),
-          ),
-          _branch(Routes.create, (_, _) => const PlaceholderScreen(title: 'Create', icon: Icons.add_rounded)),
+          _branch(Routes.gallery, (_, _) => const GalleryScreen()),
+          _branch(Routes.create, (_, _) => const CreatePostScreen()),
           _branch(
             Routes.hiring,
-            (_, _) => const PlaceholderScreen(title: 'Hiring', icon: Icons.work_rounded),
+            (_, state) => HiringScreen(
+              // A new key per deep link so "?hire=<artist>" opens the form each time
+              key: ValueKey(state.uri.query),
+              hireArtistId: state.uri.queryParameters['hire'],
+              tab: state.uri.queryParameters['tab'],
+            ),
           ),
-          _branch(Routes.profile, (_, _) => const AccountScreen()),
+          _branch(Routes.profile, (_, _) => const ProfileScreen()),
         ],
       ),
       // Full-screen pages (no bottom tabs)
@@ -81,6 +103,30 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/feed/:id',
         builder: (_, state) => PostDetailScreen(postId: state.pathParameters['id']!),
       ),
+      GoRoute(
+        path: '/feed/:id/edit',
+        builder: (_, state) => EditPostScreen(postId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/u/:username',
+        builder: (_, state) => ProfileScreen(username: state.pathParameters['username']),
+      ),
+      GoRoute(path: Routes.address, builder: (_, _) => const AddressScreen()),
+      GoRoute(path: Routes.cart, builder: (_, _) => const CartScreen()),
+      GoRoute(
+        path: Routes.checkout,
+        builder: (_, state) => CheckoutScreen(buyPostId: state.uri.queryParameters['buy']),
+      ),
+      GoRoute(path: Routes.orders, builder: (_, _) => const OrdersScreen()),
+      GoRoute(
+        path: '/orders/:id',
+        builder: (_, state) => OrderDetailScreen(orderId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/hiring/projects/:id',
+        builder: (_, state) => ProjectScreen(projectId: state.pathParameters['id']!),
+      ),
+      GoRoute(path: Routes.notifications, builder: (_, _) => const NotificationsScreen()),
       GoRoute(path: Routes.search, builder: (_, _) => const SearchScreen()),
       GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
       GoRoute(path: Routes.signUp, builder: (_, _) => const LoginScreen(startWithSignUp: true)),

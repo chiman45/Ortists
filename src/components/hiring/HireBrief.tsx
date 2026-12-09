@@ -108,13 +108,15 @@ export default function HireBrief({ description, budget, deadline }: {
               <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "rgba(124,91,245,0.12)" }}>
                 <f.icon size={15} style={{ color: "#9B7CF5" }} />
               </span>
-              <dt className="w-28 shrink-0 text-sm pt-1.5" style={{ color: "var(--text-4)" }}>{f.label}</dt>
-              <dd className="flex-1 min-w-0 text-[15px] font-semibold pt-1 break-words" style={{ color: "var(--text-1)" }}>
-                {f.value}
-                {f.note && (
-                  <span className="block text-xs font-medium mt-0.5" style={{ color: f.urgent ? "#F87171" : "var(--text-5)" }}>{f.note}</span>
-                )}
-              </dd>
+              <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:gap-3.5">
+                <dt className="sm:w-28 shrink-0 text-xs sm:text-sm sm:pt-1.5" style={{ color: "var(--text-4)" }}>{f.label}</dt>
+                <dd className="flex-1 min-w-0 text-[15px] font-semibold sm:pt-1 break-words" style={{ color: "var(--text-1)" }}>
+                  {f.value}
+                  {f.note && (
+                    <span className="block text-xs font-medium mt-0.5" style={{ color: f.urgent ? "#F87171" : "var(--text-5)" }}>{f.note}</span>
+                  )}
+                </dd>
+              </div>
             </div>
           ))}
         </dl>
@@ -128,7 +130,7 @@ export default function HireBrief({ description, budget, deadline }: {
           </p>
 
           {b.images.length > 0 && (
-            <div className={b.images.length === 1 ? "" : "grid grid-cols-2 gap-3"}>
+            <div className={b.images.length === 1 ? "" : "grid grid-cols-1 sm:grid-cols-2 gap-3"}>
               {b.images.map((src, i) => (
                 <a key={src} href={src} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
                   className="group relative block overflow-hidden rounded-2xl"
@@ -136,7 +138,7 @@ export default function HireBrief({ description, budget, deadline }: {
                   aria-label={`Open reference image ${i + 1} at full size`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt={`Reference ${i + 1}`} loading="lazy"
-                    className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${b.images.length === 1 ? "max-h-[420px]" : "h-44 md:h-52"}`} />
+                    className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${b.images.length === 1 ? "max-h-[420px]" : "h-52"}`} />
                   <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold text-white"
                     style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(8px)" }}>
                     <Maximize2 size={11} /> View full size
