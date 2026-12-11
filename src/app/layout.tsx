@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Archivo, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import ProfileSync from "@/components/layout/ProfileSync";
@@ -7,7 +7,11 @@ import PhoneGate from "@/components/layout/PhoneGate";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "sonner";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+// Archivo: one grotesk for everything. Its width axis gives the expanded
+// museum-label caps (font-stretch) without loading a second family.
+const archivo = Archivo({ subsets: ["latin"], display: "swap", axes: ["wdth"], variable: "--font-sans" });
+// Instrument Serif: italic only, one phrase per display headline at most.
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["italic"], display: "swap", preload: false, variable: "--font-serif" });
 
 export const metadata: Metadata = {
   title: "Ortists — Art & Artists Community",
@@ -26,8 +30,8 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en" className="h-full antialiased">
-        <body className={`${inter.className} min-h-full`}>
+      <html lang="en" className={`h-full antialiased ${archivo.variable} ${serif.variable}`}>
+        <body className={`${archivo.className} min-h-full`}>
           <ThemeProvider>
             <ProfileSync />
             <PhoneGate />

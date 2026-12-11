@@ -39,6 +39,11 @@
   --ring-bg:     #161513;
   --danger:      #E5484D;
   --positive:    #4CC38A;
+  /* Gilt: the one accent. It marks acquiring art (buy, hire, price) and the
+     frames on the landing wall. Nothing else takes it. */
+  --accent:      #C8A15F;
+  --accent-ink:  #161513;
+  --accent-soft: rgba(200,161,95,0.14);
 }
 
 /* ── Light — warm paper ── */
@@ -68,6 +73,9 @@ html.light {
   --ring-bg:     #F7F4EE;
   --danger:      #DC2626;
   --positive:    #16A34A;
+  --accent:      #7E5E26;
+  --accent-ink:  #F7F4EE;
+  --accent-soft: rgba(126,94,38,0.10);
 }
 
 /* ── Midnight — ink blue, faint ── */
@@ -321,4 +329,46 @@ select option,
 select optgroup {
   background-color: var(--bg);
   color: var(--text-1);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Ortists type + layout system (see DESIGN.md)
+   One grotesk (Archivo) for everything. Instrument Serif appears only as
+   italic, only inside display headlines, at most one phrase each.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-y: clamp(96px, 14vh, 176px);
+  --max: 1440px;
+  --radius-art: 2px;   /* artwork, frames, image tiles */
+  --radius-ui: 10px;   /* buttons, inputs, menus */
+}
+
+.t-display { font-size: clamp(44px, 7.4vw, 124px); line-height: 0.95; letter-spacing: -0.035em; font-weight: 400; }
+.t-h1      { font-size: clamp(34px, 4.6vw, 64px);  line-height: 1.02; letter-spacing: -0.03em;  font-weight: 400; }
+.t-h2      { font-size: clamp(26px, 3vw, 40px);    line-height: 1.08; letter-spacing: -0.02em;  font-weight: 450; }
+.t-h3      { font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 500; }
+.t-lead    { font-size: clamp(17px, 1.4vw, 19px);  line-height: 1.55; }
+.t-body    { font-size: 15px; line-height: 1.6; }
+.t-small   { font-size: 13px; line-height: 1.5; }
+/* Museum label: expanded caps, used for section indices and wall labels only */
+.t-label   { font-size: 11px; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; font-stretch: 115%; font-weight: 500; }
+.t-serif   { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Landing wall: the frames drift left to right; hover or focus holds them */
+@keyframes wall-drift { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
+.wall-track { animation: wall-drift var(--wall-speed, 110s) linear infinite; will-change: transform; }
+.wall:hover .wall-track, .wall:focus-within .wall-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-track { animation: none; transform: translate3d(-25%,0,0); }
+}
+
+/* Landing feature tiles: scatter less on small screens, not at all if motion is reduced */
+.assemble { --spread: 1; }
+@media (max-width: 1023px) { .assemble { --spread: 0.3; } }
+@media (prefers-reduced-motion: reduce) {
+  .assemble { --p: 1 !important; }
 }

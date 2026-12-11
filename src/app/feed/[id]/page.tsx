@@ -22,11 +22,6 @@ import { buyerPriceLabel } from "@/lib/pricing";
 import { firstImage } from "@/lib/imageUrl";
 import { followStyle } from "@/lib/followStyle";
 
-// Stable reference: MasonryGrid resets itself whenever its `posts` prop changes
-// identity, so an inline `[]` wiped and reloaded the grid on every keystroke
-// in the comment box.
-const NO_POSTS: Post[] = [];
-
 /** "just now", "5 min ago", "3 days ago", then the date. */
 function timeAgo(ts: string): string {
   const mins = Math.floor((Date.now() - new Date(ts).getTime()) / 60000);
@@ -303,61 +298,52 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
             <ArrowLeft size={16} /> Back
           </button>
         </MainHeader>
-        <main className="flex-1 pb-24 lg:pb-8">
+        <main className="flex-1 pb-24 lg:pb-12">
 
           {loading && isUUID && <PostDetailSkeleton />}
 
           <div className={loading && isUUID ? "hidden" : undefined}>
 
-            {/* ── Pinterest layout: back row + pin card + related grid ── */}
-            <div className="px-4 md:px-6 pt-4 pb-10">
+            {/* Museum layout: the work on a wall at left (it stays put while you
+                read), its label and the ways to buy at right, then more work. */}
+            <div className="px-4 md:px-8 pt-4 lg:pt-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-14 max-w-[1440px] mx-auto">
 
-              {/* ── Row: pin card + related pins side by side ── */}
-              <div className="flex items-start gap-6">
+                {/* ── The work ── */}
+                <section className="lg:col-span-7 xl:col-span-8">
+                  <div className="lg:sticky lg:top-20">
+                    <div
+                      className="flex items-center justify-center p-4 sm:p-8 xl:p-12"
+                      style={{
+                        background: "var(--bg-raised)",
+                        border: "1px solid var(--border)",
+                        borderRadius: "var(--radius-art)",
+                        minHeight: "min(70svh, 720px)",
+                      }}
+                    >
+                      {isVideo ? (
+                        <video src={img} controls className="block max-w-full" style={{ background: "#000", maxHeight: "calc(100svh - 220px)" }} />
+                      ) : (
+                        <button
+                          type="button"
+                          className="cursor-zoom-in block"
+                          onClick={() => setViewerOpen(true)}
+                          onContextMenu={e => e.preventDefault()}
+                          aria-label="View full size"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={img} alt={title}
+                            className="block max-w-full h-auto"
+                            style={{ maxHeight: "calc(100svh - 220px)", objectFit: "contain", boxShadow: "0 24px 40px -24px rgba(0,0,0,0.55)" }}
+                            draggable={false}
+                          />
+                        </button>
+                      )}
+                    </div>
 
-                {/* ── Left column: pin card + fill below with more posts ── */}
-                <div className="flex flex-col gap-4 shrink-0 w-full lg:w-auto" style={{ maxWidth: 920 }}>
-
-                {/* ── Pin card (image + details) ── */}
-                <div
-                  className="flex flex-col lg:flex-row overflow-hidden w-full"
-                  style={{
-                    borderRadius: 24,
-                    background: "var(--bg-card)",
-                    border: "1px solid var(--border)",
-                    boxShadow: "0 8px 40px rgba(0,0,0,0.35)",
-                    maxWidth: 920,
-                  }}
-                >
-                  {/* Image side */}
-                  <div
-                    className="relative shrink-0"
-                    style={{ width: "100%", maxWidth: 480, borderRadius: "24px 0 0 24px", overflow: "hidden", background: "var(--bg)", alignSelf: "center" }}
-                  >
-                    {isVideo ? (
-                      <video src={img} controls className="w-full block" style={{ background: "#000", minHeight: 340 }} />
-                    ) : (
-                      <div
-                        className="cursor-zoom-in"
-                        onClick={() => setViewerOpen(true)}
-                        onContextMenu={e => e.preventDefault()}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={img} alt={title}
-                          className="w-full block"
-                          style={{ objectFit: "contain", maxHeight: "90vh" }}
-                          draggable={false}
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Details side */}
-                  <div className="flex flex-col flex-1 min-w-0" style={{ minWidth: 340, maxWidth: 440 }}>
-
-                    {/* Top action bar */}
-                    <div className="flex items-center gap-2 px-5 pt-4 pb-3" style={{ borderBottom: "1px solid var(--border)" }}>
+                    {/* Actions belong to the work, so they sit under it */}
+                    <div className="flex items-center gap-2 mt-3">
                       {isUUID ? (
                         <ReactionButton
                           postId={id}
@@ -367,273 +353,236 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                         />
                       ) : (
                         <button
-                        onClick={handleLike}
-                        className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-full transition hover:opacity-80"
-                        style={{
-                          background: liked ? "rgba(244,63,94,0.12)" : "var(--bg-subtle)",
-                          color: liked ? "#f43f5e" : "var(--text-3)",
-                          border: `1px solid ${liked ? "rgba(244,63,94,0.3)" : "var(--border)"}`,
-                        }}
-                      >
-                        <Heart size={15} fill={liked ? "#f43f5e" : "none"} stroke={liked ? "#f43f5e" : "currentColor"} />
-                        {likeCount}
-                      </button>
+                          onClick={handleLike}
+                          className="flex items-center gap-1.5 text-sm font-medium h-9 px-3 rounded-[var(--radius-ui)] transition hover:opacity-80"
+                          style={{ background: "var(--bg-subtle)", color: liked ? "var(--text-1)" : "var(--text-3)" }}
+                        >
+                          <Heart size={15} fill={liked ? "currentColor" : "none"} />
+                          {likeCount}
+                        </button>
                       )}
                       <button
                         onClick={() => {
                           commentInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
                           commentInputRef.current?.focus({ preventScroll: true });
                         }}
-                        aria-label="Comment" title="Comment"
-                        className="w-9 h-9 rounded-full flex items-center justify-center transition hover:opacity-70"
-                        style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-3)" }}>
-                        <MessageCircle size={15} />
+                        className="flex items-center gap-1.5 text-sm h-9 px-3 rounded-[var(--radius-ui)] transition hover:opacity-80"
+                        style={{ background: "var(--bg-subtle)", color: "var(--text-3)" }}>
+                        <MessageCircle size={15} /> {comments.length || "Comment"}
                       </button>
                       <button
                         onClick={handleShare}
-                        aria-label="Share" title={shared ? "Link copied!" : "Share"}
-                        className="w-9 h-9 rounded-full flex items-center justify-center transition hover:opacity-70"
-                        style={{
-                          background: shared ? "rgba(16,185,129,0.12)" : "var(--bg-subtle)",
-                          border: `1px solid ${shared ? "rgba(16,185,129,0.3)" : "var(--border)"}`,
-                          color: shared ? "var(--positive)" : "var(--text-3)",
-                        }}>
-                        {shared ? <Check size={15} /> : <Share2 size={15} />}
+                        className="flex items-center gap-1.5 text-sm h-9 px-3 rounded-[var(--radius-ui)] transition hover:opacity-80"
+                        style={{ background: "var(--bg-subtle)", color: shared ? "var(--positive)" : "var(--text-3)" }}>
+                        {shared ? <Check size={15} /> : <Share2 size={15} />} {shared ? "Link copied" : "Share"}
                       </button>
                       <div className="flex-1" />
-                      {/* Save */}
                       <button
                         onClick={handleSave}
-                        className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition hover:opacity-85"
-                        style={{
-                          background: saved ? "var(--bg-muted)" : "var(--buy-bg)",
-                          color: "var(--buy-text)",
-                        }}
+                        aria-pressed={saved}
+                        className="flex items-center gap-1.5 text-sm font-medium h-9 px-3.5 rounded-[var(--radius-ui)] transition hover:opacity-80"
+                        style={{ border: "1px solid var(--border-card)", color: "var(--text-1)" }}
                       >
-                        <Bookmark size={14} fill={saved ? "#fff" : "none"} stroke="var(--buy-text)" />
+                        <Bookmark size={15} fill={saved ? "currentColor" : "none"} />
                         {saved ? "Saved" : "Save"}
                       </button>
                     </div>
-
-                    {/* Scrollable content */}
-                    <div className="flex flex-col gap-5 px-5 md:px-6 py-5 overflow-y-auto flex-1" style={{ maxHeight: "80vh" }}>
-
-                      {/* Title block */}
-                      <div>
-                        <p className="text-[11px] font-medium mb-2" style={{ color: "var(--text-1)" }}>
-                          {[cat || "Art", typeLabel].filter(Boolean).join("  ·  ")}
-                        </p>
-                        <h1 className={`text-3xl md:text-[34px] font-medium leading-tight capitalize break-words`}
-                          style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>
-                          {title}
-                        </h1>
-                        {descText && (
-                          <p className="text-[15px] leading-relaxed mt-3 whitespace-pre-wrap break-words" style={{ color: "var(--text-3)" }}>{descText}</p>
-                        )}
-                      </div>
-
-                      {/* Artist */}
-                      <div className="flex items-center gap-3.5 py-4" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-                        <Link href={profileHref} className="shrink-0 rounded-full p-[2px]" style={{ background: "var(--buy-bg)" }}>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={avatar} alt={udisp} className="w-12 h-12 rounded-full object-cover block" style={{ border: "2px solid var(--bg)" }} />
-                        </Link>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-[10px] font-medium" style={{ color: "var(--text-5)" }}>Artist</p>
-                          <Link href={profileHref} className="block text-base font-semibold truncate hover:underline" style={{ color: "var(--text-1)" }}>{udisp}</Link>
-                          <p className="text-xs truncate" style={{ color: "var(--text-5)" }}>@{uname}</p>
-                        </div>
-                        {user?.id !== post?.user_id && (
-                          <button
-                            onClick={handleFollow}
-                            className="text-sm font-semibold px-5 py-2 rounded-full shrink-0 transition hover:opacity-85"
-                            style={followStyle(following)}
-                          >
-                            {following ? "Following" : "Follow"}
-                          </button>
-                        )}
-                      </div>
-
-                      {/* Details: only what the artist actually entered */}
-                      {(() => {
-                        const rows = [
-                          { label: "Medium", value: post?.medium ?? null },
-                          { label: "Style",  value: post?.style ?? null },
-                          { label: "Size",   value: descDimensions },
-                          { label: "Posted", value: post?.created_at ? new Date(post.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : null },
-                        ].filter(r => !!r.value);
-                        const tags = (post?.tags ?? []).filter(t => t && t !== cat);
-                        if (!rows.length && !tags.length) return null;
-                        return (
-                          <div>
-                            <dl>
-                              {rows.map(r => (
-                                <div key={r.label} className="flex items-baseline justify-between gap-4 py-2">
-                                  <dt className="text-sm shrink-0" style={{ color: "var(--text-5)" }}>{r.label}</dt>
-                                  <dd className="text-sm font-medium text-right capitalize break-words min-w-0" style={{ color: "var(--text-2)" }}>{r.value}</dd>
-                                </div>
-                              ))}
-                            </dl>
-                            {tags.length > 0 && (
-                              <div className="flex flex-wrap gap-1.5 mt-3">
-                                {tags.map(t => (
-                                  <span key={t} className="px-3 py-1 rounded-full text-xs font-medium"
-                                    style={{ background: "var(--bg-subtle)", color: "var(--text-4)", border: "1px solid var(--border)" }}>
-                                    {t}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })()}
-
-                      {/* Price & Buy */}
-                      {descPrice && (
-                        <div className="flex flex-col gap-3 rounded-2xl p-4" style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)" }}>
-                          <div className="flex items-end justify-between gap-3">
-                            <div>
-                              <p className="text-[10px] font-medium" style={{ color: "var(--text-5)" }}>Price</p>
-                              <p className={`text-3xl font-medium leading-none mt-1.5`} style={{ color: "var(--text-1)" }}>
-                                {buyerPriceLabel(descPrice) ?? descPrice}
-                              </p>
-                            </div>
-                            <p className="text-xs text-right" style={{ color: "var(--text-5)" }}>
-                              Original artwork<br />Delivery added at checkout
-                            </p>
-                          </div>
-                          {/* See it on a wall — drawn to scale from the listed size */}
-                          {!isVideo && <WallPreview imageUrl={img} dimensions={descDimensions} />}
-                          {post?.user_id === user?.id ? (
-                            <p className="text-xs px-3 py-2.5 rounded-xl text-center" style={{ background: "var(--bg-subtle)", color: "var(--text-4)", border: "1px solid var(--border)" }}>
-                              This is your own listing. Buyers see Add to Cart and Buy Now here.
-                            </p>
-                          ) : !/^\s*(₹|rs\.?|inr)?\s*\d/i.test(descPrice) ? (
-                            <p className="text-xs px-3 py-2.5 rounded-xl text-center" style={{ background: "var(--bg-subtle)", color: "var(--text-4)", border: "1px solid var(--border)" }}>
-                              Online payment is available only for artworks priced in ₹.
-                            </p>
-                          ) : (
-                            <>
-                              <div className="flex flex-col sm:flex-row gap-2">
-                                <button
-                                  onClick={handleAddToCart}
-                                  disabled={cartBusy}
-                                  className="flex-1 py-3 rounded-xl font-semibold text-sm transition-opacity hover:opacity-85 disabled:opacity-60 flex items-center justify-center gap-2"
-                                  style={{ background: "transparent", color: "var(--buy-bg)", border: "1px solid var(--buy-bg)" }}
-                                >
-                                  {cartBusy ? <Loader2 size={14} className="animate-spin" /> : inCart ? <Check size={14} /> : <ShoppingCart size={14} />}
-                                  {inCart ? "Go to Cart" : "Add to Cart"}
-                                </button>
-                                <button
-                                  onClick={handleBuyNow}
-                                  className="flex-1 py-3 rounded-xl font-semibold text-sm transition-opacity hover:opacity-85 flex items-center justify-center gap-2"
-                                  style={{ background: "var(--buy-bg)", color: "var(--buy-text)", border: "1px solid var(--buy-bg)" }}
-                                >
-                                  <ShoppingBag size={14} />
-                                  Buy Now
-                                </button>
-                              </div>
-                              {cartError && (
-                                <p role="alert" className="text-xs text-center px-3 py-2 rounded-xl"
-                                  style={{ background: "rgba(239,68,68,0.1)", color: "var(--danger)", border: "1px solid rgba(239,68,68,0.2)" }}>
-                                  {cartError}
-                                </p>
-                              )}
-                            </>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Comments */}
-                      <div className="flex flex-col gap-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
-                        <h2 className="flex items-baseline gap-2 text-base font-semibold" style={{ color: "var(--text-1)" }}>
-                          Comments
-                          {comments.length > 0 && <span className="text-sm font-medium" style={{ color: "var(--text-5)" }}>{comments.length}</span>}
-                        </h2>
-
-                        {/* Comment input */}
-                        <form onSubmit={e => { e.preventDefault(); submitComment(); }} className="flex items-center gap-2.5">
-                          {user && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={user.imageUrl} alt="" className="w-9 h-9 rounded-full object-cover shrink-0" />
-                          )}
-                          <label htmlFor="post-comment" className="sr-only">Write a comment</label>
-                          <input
-                            id="post-comment"
-                            ref={commentInputRef}
-                            value={commentText}
-                            onChange={e => setCommentText(e.target.value)}
-                            placeholder={comments.length ? "Add a comment…" : "Be the first to comment…"}
-                            autoComplete="off"
-                            className="flex-1 min-w-0 px-4 py-2.5 rounded-full text-base md:text-sm outline-none"
-                            style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)", color: "var(--text-1)" }}
-                          />
-                          <button type="submit" disabled={!commentText.trim()} aria-label="Post comment"
-                            className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-[var(--buy-text)] transition-opacity hover:opacity-85 disabled:opacity-35"
-                            style={{ background: "var(--buy-bg)" }}>
-                            <Send size={15} />
-                          </button>
-                        </form>
-
-                        {/* Comment list */}
-                        {comments.length > 0 && (
-                          <ul className="flex flex-col gap-4">
-                            {comments.map(c => (
-                              <li key={c.id} className="flex gap-3">
-                                {c.author_avatar ? (
-                                  // eslint-disable-next-line @next/next/no-img-element
-                                  <img src={c.author_avatar} alt="" className="w-9 h-9 rounded-full object-cover shrink-0" />
-                                ) : (
-                                  <span aria-hidden className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-sm font-semibold"
-                                    style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
-                                    {(c.author_name?.trim()[0] ?? "?").toUpperCase()}
-                                  </span>
-                                )}
-                                <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md px-3.5 py-2.5" style={{ background: "var(--bg-subtle)" }}>
-                                  <p className="flex items-baseline gap-2">
-                                    <span className="text-sm font-medium truncate" style={{ color: "var(--text-1)" }}>{c.author_name}</span>
-                                    <span className="text-[11px] shrink-0" style={{ color: "var(--text-5)" }}>{timeAgo(c.created_at)}</span>
-                                  </p>
-                                  <p className="text-sm leading-relaxed break-words mt-0.5" style={{ color: "var(--text-2)" }}>{c.text}</p>
-                                </div>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-
-                    </div>{/* end scrollable */}
-                  </div>{/* end details */}
-                </div>{/* end pin card */}
-
-                {/* ── Below pin card: fill left column with more posts (desktop only) ── */}
-                <div className="hidden lg:block mt-2">
-                  <MasonryGrid posts={NO_POSTS} loadFromDb={true} columns="columns-2" />
-                </div>
-
-                </div>{/* end left column */}
-
-                {/* ── Right-side grid — fills space beside pin card & keeps loading ── */}
-                <div className="hidden lg:flex flex-col flex-1 min-w-0">
-                  <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-base font-semibold" style={{ color: "var(--text-1)" }}>More like this</h2>
-                    <Link href="/feed" className="text-sm font-medium transition-opacity hover:opacity-70" style={{ color: "var(--text-1)" }}>Browse all →</Link>
                   </div>
-                  <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2" />
-                </div>
+                </section>
 
-              </div>{/* end row */}
+                {/* ── The label ── */}
+                <aside className="lg:col-span-5 xl:col-span-4 flex flex-col gap-8 min-w-0">
 
-              {/* ── Mobile-only: full-width grid below pin card ── */}
-              <div className="lg:hidden mt-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-base font-semibold" style={{ color: "var(--text-1)" }}>More like this</h2>
-                  <Link href="/feed" className="text-sm font-medium transition-opacity hover:opacity-70" style={{ color: "var(--text-1)" }}>Browse all →</Link>
-                </div>
-                <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2 sm:columns-3" />
+                  <header>
+                    <p className="t-label" style={{ color: "var(--text-4)" }}>
+                      {[cat || "Art", typeLabel].filter(Boolean).join("  ·  ")}
+                    </p>
+                    <h1 className="mt-3 break-words" style={{ color: "var(--text-1)", fontSize: "clamp(30px, 3vw, 44px)", lineHeight: 1.05, letterSpacing: "-0.025em", fontWeight: 400 }}>
+                      {title}
+                    </h1>
+
+                    {/* Artist */}
+                    <div className="flex items-center gap-3 mt-5">
+                      <Link href={profileHref} className="shrink-0">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={avatar} alt="" className="w-10 h-10 rounded-full object-cover block" style={{ background: "var(--bg-muted)" }} />
+                      </Link>
+                      <div className="flex-1 min-w-0">
+                        <Link href={profileHref} className="block text-[15px] font-medium truncate hover:underline" style={{ color: "var(--text-1)" }}>{udisp}</Link>
+                        <p className="text-[13px] truncate" style={{ color: "var(--text-5)" }}>@{uname}</p>
+                      </div>
+                      {user?.id !== post?.user_id && (
+                        <button
+                          onClick={handleFollow}
+                          className="text-sm font-medium h-9 px-4 rounded-[var(--radius-ui)] shrink-0 transition hover:opacity-85"
+                          style={followStyle(following)}
+                        >
+                          {following ? "Following" : "Follow"}
+                        </button>
+                      )}
+                    </div>
+                  </header>
+
+                  {/* Price and buying: the one place the accent appears */}
+                  {descPrice && (
+                    <section className="flex flex-col gap-4 py-6" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
+                      <div className="flex items-end justify-between gap-3">
+                        <p className="tabular-nums" style={{ color: "var(--text-1)", fontSize: 32, lineHeight: 1, letterSpacing: "-0.02em" }}>
+                          {buyerPriceLabel(descPrice) ?? descPrice}
+                        </p>
+                        <p className="text-[13px] text-right" style={{ color: "var(--text-5)" }}>
+                          Original artwork<br />Delivery added at checkout
+                        </p>
+                      </div>
+                      {post?.user_id === user?.id ? (
+                        <p className="text-[13px] px-3 py-2.5 rounded-[var(--radius-ui)]" style={{ background: "var(--bg-subtle)", color: "var(--text-4)" }}>
+                          This is your own listing. Buyers see Buy now and Add to cart here.
+                        </p>
+                      ) : !/^\s*(₹|rs\.?|inr)?\s*\d/i.test(descPrice) ? (
+                        <p className="text-[13px] px-3 py-2.5 rounded-[var(--radius-ui)]" style={{ background: "var(--bg-subtle)", color: "var(--text-4)" }}>
+                          Online payment is available only for artworks priced in ₹.
+                        </p>
+                      ) : (
+                        <>
+                          <div className="flex flex-col sm:flex-row gap-2">
+                            <button
+                              onClick={handleBuyNow}
+                              className="w-full sm:w-auto sm:flex-1 h-12 shrink-0 rounded-[var(--radius-ui)] font-medium text-[15px] transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+                              style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
+                            >
+                              <ShoppingBag size={16} />
+                              Buy now
+                            </button>
+                            <button
+                              onClick={handleAddToCart}
+                              disabled={cartBusy}
+                              className="w-full sm:w-auto sm:flex-1 h-12 shrink-0 rounded-[var(--radius-ui)] font-medium text-[15px] transition-opacity hover:opacity-85 disabled:opacity-60 flex items-center justify-center gap-2"
+                              style={{ color: "var(--text-1)", border: "1px solid var(--border-card)" }}
+                            >
+                              {cartBusy ? <Loader2 size={15} className="animate-spin" /> : inCart ? <Check size={15} /> : <ShoppingCart size={15} />}
+                              {inCart ? "Go to cart" : "Add to cart"}
+                            </button>
+                          </div>
+                          {cartError && (
+                            <p role="alert" className="text-[13px] px-3 py-2 rounded-[var(--radius-ui)]"
+                              style={{ background: "rgba(239,68,68,0.1)", color: "var(--danger)" }}>
+                              {cartError}
+                            </p>
+                          )}
+                        </>
+                      )}
+                      {/* See it on a wall, drawn to scale from the listed size */}
+                      {!isVideo && <WallPreview imageUrl={img} dimensions={descDimensions} />}
+                    </section>
+                  )}
+
+                  {descText && (
+                    <p className="text-[15px] leading-relaxed whitespace-pre-wrap break-words" style={{ color: "var(--text-2)" }}>{descText}</p>
+                  )}
+
+                  {/* Details: only what the artist actually entered */}
+                  {(() => {
+                    const rows = [
+                      { label: "Medium", value: post?.medium ?? null },
+                      { label: "Style",  value: post?.style ?? null },
+                      { label: "Size",   value: descDimensions },
+                      { label: "Posted", value: post?.created_at ? new Date(post.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : null },
+                    ].filter(r => !!r.value);
+                    const tags = (post?.tags ?? []).filter(t => t && t !== cat);
+                    if (!rows.length && !tags.length) return null;
+                    return (
+                      <section>
+                        <dl>
+                          {rows.map(r => (
+                            <div key={r.label} className="flex items-baseline justify-between gap-4 py-2.5" style={{ borderBottom: "1px solid var(--border)" }}>
+                              <dt className="text-[13px] shrink-0" style={{ color: "var(--text-5)" }}>{r.label}</dt>
+                              <dd className="text-[14px] text-right capitalize break-words min-w-0" style={{ color: "var(--text-2)" }}>{r.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                        {tags.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-4">
+                            {tags.map(t => (
+                              <span key={t} className="px-2.5 py-1 rounded-md text-[12px]"
+                                style={{ background: "var(--bg-subtle)", color: "var(--text-4)" }}>
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </section>
+                    );
+                  })()}
+
+                  {/* Comments */}
+                  <section className="flex flex-col gap-4">
+                    <h2 className="flex items-baseline gap-2 text-[15px] font-medium" style={{ color: "var(--text-1)" }}>
+                      Comments
+                      {comments.length > 0 && <span className="text-[13px]" style={{ color: "var(--text-5)" }}>{comments.length}</span>}
+                    </h2>
+
+                    <form onSubmit={e => { e.preventDefault(); submitComment(); }} className="flex items-center gap-2.5">
+                      {user && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={user.imageUrl} alt="" className="w-8 h-8 rounded-full object-cover shrink-0" />
+                      )}
+                      <label htmlFor="post-comment" className="sr-only">Write a comment</label>
+                      <input
+                        id="post-comment"
+                        ref={commentInputRef}
+                        value={commentText}
+                        onChange={e => setCommentText(e.target.value)}
+                        placeholder={comments.length ? "Add a comment" : "Be the first to comment"}
+                        autoComplete="off"
+                        className="flex-1 min-w-0 h-10 px-3.5 rounded-[var(--radius-ui)] text-base md:text-sm outline-none"
+                        style={{ background: "var(--bg-input)", border: "1px solid var(--border-card)", color: "var(--text-1)" }}
+                      />
+                      <button type="submit" disabled={!commentText.trim()} aria-label="Post comment"
+                        className="w-10 h-10 rounded-[var(--radius-ui)] flex items-center justify-center shrink-0 transition-opacity hover:opacity-85 disabled:opacity-35"
+                        style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
+                        <Send size={15} />
+                      </button>
+                    </form>
+
+                    {comments.length > 0 && (
+                      <ul className="flex flex-col gap-5">
+                        {comments.map(c => (
+                          <li key={c.id} className="flex gap-3">
+                            {c.author_avatar ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={c.author_avatar} alt="" className="w-8 h-8 rounded-full object-cover shrink-0" />
+                            ) : (
+                              <span aria-hidden className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-[13px] font-medium"
+                                style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
+                                {(c.author_name?.trim()[0] ?? "?").toUpperCase()}
+                              </span>
+                            )}
+                            <div className="min-w-0 flex-1">
+                              <p className="flex items-baseline gap-2">
+                                <span className="text-[13px] font-medium truncate" style={{ color: "var(--text-1)" }}>{c.author_name}</span>
+                                <span className="text-[12px] shrink-0" style={{ color: "var(--text-5)" }}>{timeAgo(c.created_at)}</span>
+                              </p>
+                              <p className="text-[14px] leading-relaxed break-words mt-0.5" style={{ color: "var(--text-2)" }}>{c.text}</p>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                </aside>
               </div>
 
-            </div>{/* end px wrapper */}
+              {/* ── More work: one grid, full width ── */}
+              <section className="max-w-[1440px] mx-auto mt-16 lg:mt-24 pt-10" style={{ borderTop: "1px solid var(--border)" }}>
+                <div className="flex items-baseline justify-between mb-6">
+                  <h2 style={{ color: "var(--text-1)", fontSize: "clamp(22px, 2vw, 28px)", letterSpacing: "-0.02em", fontWeight: 450 }}>
+                    More {cat ? <>in <span className="capitalize">{cat}</span></> : "like this"}
+                  </h2>
+                  <Link href="/feed" className="text-sm underline underline-offset-4 transition-opacity hover:opacity-70" style={{ color: "var(--text-3)", textDecorationColor: "var(--border-card)" }}>Browse all</Link>
+                </div>
+                <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2 sm:columns-3 lg:columns-4 xl:columns-5" />
+              </section>
+            </div>
           </div>
         </main>
       </div>

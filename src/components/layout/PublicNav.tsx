@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const ACCENT = "#EFE9DE";
-const GOLD   = "#FFB800";
+const GOLD   = "#C8A15F"; // gilt, the one accent
 const MUTED  = "#8A847A";
 
 const HIRE_CATEGORIES = [

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import PublicNav from "@/components/layout/PublicNav";
 
 const ACCENT = "#EFE9DE";
-const GOLD   = "#FFB800";
+const GOLD   = "#C8A15F"; // gilt, the one accent
 const BG     = "#050505";
 const SURF   = "#0B0B0F";
 const MUTED  = "#8A847A";
