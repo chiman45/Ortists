@@ -86,8 +86,10 @@ export default function LandingPage() {
   const router = useRouter();
   const { isLoaded, isSignedIn } = useUser();
 
-  // Already signed in: straight to the app
+  // Already signed in: straight to the app. Skipped on localhost (npm run dev)
+  // so the landing page can be worked on while signed in; the live site is unchanged.
   useEffect(() => {
+    if (process.env.NODE_ENV === "development") return;
     if (isLoaded && isSignedIn) router.replace("/feed");
   }, [isLoaded, isSignedIn, router]);
 
