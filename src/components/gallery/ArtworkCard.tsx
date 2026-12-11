@@ -12,7 +12,7 @@ export default function ArtworkCard({ item }: { item: GalleryListing }) {
   return (
     <Link href={`/gallery/${item.id}`} className="block group">
       <div
-        className="rounded-2xl overflow-hidden transition-all duration-200 hover:scale-[1.02] cursor-pointer"
+        className="rounded-2xl overflow-hidden transition duration-200 cursor-pointer"
         style={{
           background: "var(--bg-card)",
           border: "1px solid var(--border)",
@@ -28,7 +28,7 @@ export default function ArtworkCard({ item }: { item: GalleryListing }) {
             style={{ width: "100%", display: "block", objectFit: "cover" }}
           />
           {/* Overlay actions */}
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-200" />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition duration-200" />
           <div className="absolute top-2 right-2 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
             <button
               onClick={e => { e.preventDefault(); setLiked(v => !v); }}
@@ -42,13 +42,13 @@ export default function ArtworkCard({ item }: { item: GalleryListing }) {
               className="w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm"
               style={{ background: "rgba(0,0,0,0.5)" }}
             >
-              <Bookmark size={14} fill={saved ? "#9B7CF5" : "none"} stroke={saved ? "#9B7CF5" : "#fff"} />
+              <Bookmark size={14} fill={saved ? "var(--text-1)" : "none"} stroke={saved ? "var(--text-1)" : "#fff"} />
             </button>
           </div>
           {/* Physical badge */}
           {item.physical && (
             <span
-              className="absolute top-2 left-2 text-[10px] font-semibold px-2 py-0.5 rounded-full"
+              className="absolute top-2 left-2 text-[10px] font-medium px-2 py-0.5 rounded-full"
               style={{ background: "rgba(0,0,0,0.65)", color: "#fff", backdropFilter: "blur(8px)" }}
             >
               Physical
@@ -63,9 +63,9 @@ export default function ArtworkCard({ item }: { item: GalleryListing }) {
             <img src={item.avatar} alt={item.artistName} className="w-5 h-5 rounded-full object-cover" />
             <span className="text-xs" style={{ color: "var(--text-4)" }}>{item.artistName}</span>
           </div>
-          <p className="text-sm font-semibold mb-1 truncate" style={{ color: "var(--text-1)" }}>{item.title}</p>
+          <p className="text-sm font-medium mb-1 truncate" style={{ color: "var(--text-1)" }}>{item.title}</p>
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold" style={{ color: "#9B7CF5" }}>₹{item.price}</span>
+            <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>₹{item.price}</span>
             <span className="text-[10px]" style={{ color: "var(--text-5)" }}>{item.medium}</span>
           </div>
         </div>

@@ -8,7 +8,7 @@ import PostModal from "@/components/ui/PostModal";
 import { type Post as DbPost } from "@/lib/db/posts";
 import { type Profile } from "@/lib/db/profiles";
 import { useUser } from "@clerk/nextjs";
-import { ArrowLeft, Bookmark, Briefcase, Heart, Check, MapPin, Share2, Star, Tag, Users, UserPlus, TrendingUp, X } from "lucide-react";
+import { ArrowLeft, Bookmark, Briefcase, Check, Heart, MapPin, Palette, Share2, Star, Tag, TrendingUp, UserPlus, Users, X } from "lucide-react";
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import AuthPromptModal from "@/components/ui/AuthPromptModal";
@@ -146,7 +146,7 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
           <MainHeader />
           <div className="flex-1 flex items-center justify-center">
             <div className="w-8 h-8 rounded-full border-2 animate-spin"
-              style={{ borderColor: "var(--bg-subtle)", borderTopColor: "#7C5BF5" }} />
+              style={{ borderColor: "var(--bg-subtle)", borderTopColor: "var(--text-3)" }} />
           </div>
         </div>
       </div>
@@ -160,10 +160,10 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
         <div className="flex-1 flex flex-col lg:ml-17 min-h-screen min-w-0">
           <MainHeader />
           <div className="flex-1 flex flex-col items-center justify-center gap-3">
-            <p className="text-4xl">🎨</p>
-            <p className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>Artist not found</p>
+            <Palette size={32} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
+            <p className="text-sm font-medium" style={{ color: "var(--text-2)" }}>Artist not found</p>
             <p className="text-[11px] font-mono px-2 py-1 rounded" style={{ color: "var(--text-5)", background: "var(--bg-subtle)" }}>{username}</p>
-            <Link href="/feed" className="text-xs transition-opacity hover:opacity-70" style={{ color: "#9B7CF5" }}>
+            <Link href="/feed" className="text-xs transition-opacity hover:opacity-70" style={{ color: "var(--text-1)" }}>
               Back to feed
             </Link>
           </div>
@@ -187,15 +187,15 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
             <div className="rounded-2xl overflow-hidden mb-5"
               style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               {/* Cover — back arrow floats here */}
-              <div className="relative h-28 sm:h-40 w-full" style={{ background: "linear-gradient(135deg,#1a0a3a,#2d1b69)" }}>
+              <div className="relative h-28 sm:h-40 w-full" style={{ background: "var(--buy-bg)" }}>
                 {profile.banner_url && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={profile.banner_url} alt="" className="absolute inset-0 w-full h-full object-cover" draggable={false} />
                 )}
                 <Link href="/feed"
-                  className="absolute top-3 left-3 w-9 h-9 flex items-center justify-center rounded-full transition-all hover:opacity-80 z-10"
+                  className="absolute top-3 left-3 w-9 h-9 flex items-center justify-center rounded-full transition hover:opacity-80 z-10"
                   style={{ background: "rgba(0,0,0,0.45)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.15)" }}>
-                  <ArrowLeft size={16} color="#fff" />
+                  <ArrowLeft size={16} color="var(--buy-text)" />
                 </Link>
               </div>
 
@@ -213,12 +213,12 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                 {/* Profile info */}
                 <div className="mb-3">
                   <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                    <h1 className="text-xl font-bold" style={{ color: "var(--text-1)" }}>
+                    <h1 className="text-xl font-semibold" style={{ color: "var(--text-1)" }}>
                       {profile.display_name ?? profile.username}
                     </h1>
                     {profile.available && (
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-                        style={{ background: "rgba(16,185,129,0.15)", color: "#10B981", border: "1px solid rgba(16,185,129,0.3)" }}>
+                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full"
+                        style={{ background: "rgba(16,185,129,0.15)", color: "var(--positive)", border: "1px solid rgba(16,185,129,0.3)" }}>
                         Available
                       </span>
                     )}
@@ -227,14 +227,14 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                   {/* @username row + inline buttons at ≥446px */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <p className="text-sm truncate" style={{ color: "#9B7CF5" }}>@{profile.username}</p>
+                      <p className="text-sm truncate" style={{ color: "var(--text-1)" }}>@{profile.username}</p>
                       <button onClick={handleShareProfile}
                         aria-label="Share profile" title={shared ? "Link copied!" : "Share profile"}
                         className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-opacity hover:opacity-70"
                         style={{
                           background: shared ? "rgba(16,185,129,0.12)" : "var(--bg-subtle)",
                           border: `1px solid ${shared ? "rgba(16,185,129,0.3)" : "var(--border)"}`,
-                          color: shared ? "#10B981" : "var(--text-3)",
+                          color: shared ? "var(--positive)" : "var(--text-3)",
                         }}>
                         {shared ? <Check size={13} /> : <Share2 size={13} />}
                       </button>
@@ -244,14 +244,14 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                     {!isOwnProfile && (
                       <div className="profile-btn-inline">
                         <button onClick={handleFollow} disabled={followPending}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all hover:opacity-85 disabled:opacity-60"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition hover:opacity-85 disabled:opacity-60"
                           style={followStyle(following)}>
                           <UserPlus size={12} />
                           {followPending ? "…" : following ? "Following" : "Follow"}
                         </button>
                         <button onClick={handleHire}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white transition-all hover:opacity-85"
-                          style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[var(--buy-text)] transition hover:opacity-85"
+                          style={{ background: "var(--buy-bg)" }}>
                           <Briefcase size={12} /> Hire
                         </button>
                       </div>
@@ -259,8 +259,8 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                     {isOwnProfile && (
                       <div className="profile-btn-inline">
                         <Link href="/profile"
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all hover:opacity-85"
-                          style={{ background: "#7C5BF5", color: "#fff" }}>
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition hover:opacity-85"
+                          style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
                           Edit Profile
                         </Link>
                       </div>
@@ -271,8 +271,8 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                     <div className="flex items-center gap-1.5 mt-1 mb-1">
                       <MapPin size={12} style={{ color: "var(--text-5)" }} />
                       <span className="text-xs" style={{ color: "var(--text-5)" }}>{profile.location}</span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full ml-1"
-                        style={{ background: "rgba(124,91,245,0.15)", color: "#9B7CF5", border: "1px solid rgba(124,91,245,0.3)" }}>
+                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full ml-1"
+                        style={{ background: "var(--bg-muted)", color: "var(--text-1)", border: "1px solid var(--border-card)" }}>
                         {profile.tag}
                       </span>
                     </div>
@@ -287,22 +287,22 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                   {!isOwnProfile && (
                     <>
                       <button onClick={handleFollow} disabled={followPending}
-                        className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:opacity-85 disabled:opacity-60"
+                        className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-medium transition hover:opacity-85 disabled:opacity-60"
                         style={followStyle(following)}>
                         <UserPlus size={14} />
                         {followPending ? "…" : following ? "Following" : "Follow"}
                       </button>
                       <button onClick={handleHire}
-                        className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-85"
-                        style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                        className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-medium text-[var(--buy-text)] transition hover:opacity-85"
+                        style={{ background: "var(--buy-bg)" }}>
                         <Briefcase size={14} /> Hire
                       </button>
                     </>
                   )}
                   {isOwnProfile && (
                     <Link href="/profile"
-                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:opacity-85"
-                      style={{ background: "#7C5BF5", color: "#fff" }}>
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-sm font-medium transition hover:opacity-85"
+                      style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
                       Edit Profile
                     </Link>
                   )}
@@ -311,38 +311,38 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                 {/* Stats */}
                 <div className="flex gap-6 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
                   <button onClick={() => openFollowList("followers")} className="flex items-center gap-2 hover:opacity-70 transition-opacity">
-                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "rgba(124,91,245,0.12)" }}>
-                      <Users size={13} style={{ color: "#9B7CF5" }} />
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+                      <Users size={13} style={{ color: "var(--text-1)" }} />
                     </div>
                     <div className="text-left">
-                      <p className="text-sm font-bold leading-none" style={{ color: "var(--text-1)" }}>{profile.followers_count.toLocaleString()}</p>
+                      <p className="text-sm font-semibold leading-none" style={{ color: "var(--text-1)" }}>{profile.followers_count.toLocaleString()}</p>
                       <p className="text-[10px]" style={{ color: "var(--text-5)" }}>Followers</p>
                     </div>
                   </button>
                   <button onClick={() => openFollowList("following")} className="flex items-center gap-2 hover:opacity-70 transition-opacity">
-                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "rgba(124,91,245,0.12)" }}>
-                      <Users size={13} style={{ color: "#9B7CF5" }} />
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+                      <Users size={13} style={{ color: "var(--text-1)" }} />
                     </div>
                     <div className="text-left">
-                      <p className="text-sm font-bold leading-none" style={{ color: "var(--text-1)" }}>{profile.following_count.toLocaleString()}</p>
+                      <p className="text-sm font-semibold leading-none" style={{ color: "var(--text-1)" }}>{profile.following_count.toLocaleString()}</p>
                       <p className="text-[10px]" style={{ color: "var(--text-5)" }}>Following</p>
                     </div>
                   </button>
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "rgba(124,91,245,0.12)" }}>
-                      <Heart size={13} style={{ color: "#9B7CF5" }} />
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+                      <Heart size={13} style={{ color: "var(--text-1)" }} />
                     </div>
                     <div>
-                      <p className="text-sm font-bold leading-none" style={{ color: "var(--text-1)" }}>{profile.total_likes.toLocaleString()}</p>
+                      <p className="text-sm font-semibold leading-none" style={{ color: "var(--text-1)" }}>{profile.total_likes.toLocaleString()}</p>
                       <p className="text-[10px]" style={{ color: "var(--text-5)" }}>Likes</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "rgba(124,91,245,0.12)" }}>
-                      <Star size={13} style={{ color: "#9B7CF5" }} />
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+                      <Star size={13} style={{ color: "var(--text-1)" }} />
                     </div>
                     <div>
-                      <p className="text-sm font-bold leading-none" style={{ color: "var(--text-1)" }}>{profile.rating || "—"}</p>
+                      <p className="text-sm font-semibold leading-none" style={{ color: "var(--text-1)" }}>{profile.rating || "—"}</p>
                       <p className="text-[10px]" style={{ color: "var(--text-5)" }}>Rating</p>
                     </div>
                   </div>
@@ -354,16 +354,16 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
             <div className="flex gap-1 mb-5">
               {(["Portfolio", "About"] as const).map(tab => (
                 <button key={tab} onClick={() => setActiveTab(tab)}
-                  className="px-4 py-2 rounded-xl text-sm font-medium transition-all"
+                  className="px-4 py-2 rounded-xl text-sm font-medium transition"
                   style={{
-                    background: activeTab === tab ? "rgba(124,91,245,0.15)" : "transparent",
-                    color: activeTab === tab ? "#9B7CF5" : "var(--text-4)",
-                    border: activeTab === tab ? "1px solid rgba(124,91,245,0.3)" : "1px solid transparent",
+                    background: activeTab === tab ? "var(--bg-muted)" : "transparent",
+                    color: activeTab === tab ? "var(--text-1)" : "var(--text-4)",
+                    border: activeTab === tab ? "1px solid var(--border-card)" : "1px solid transparent",
                   }}>
                   {tab}
                   {tab === "Portfolio" && posts.length > 0 && (
-                    <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full font-semibold"
-                      style={{ background: "rgba(124,91,245,0.2)", color: "#9B7CF5" }}>
+                    <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full font-medium"
+                      style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
                       {posts.length}
                     </span>
                   )}
@@ -395,22 +395,22 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                         ) : (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={src} alt={p.title}
-                            className="w-full h-auto transition-transform duration-300 group-hover:scale-[1.04]" />
+                            className="w-full h-auto transition-transform duration-300" />
                         )}
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-200 flex flex-col items-start justify-end p-2.5">
-                          <p className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold text-white truncate w-full mb-1">{p.title}</p>
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition duration-200 flex flex-col items-start justify-end p-2.5">
+                          <p className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-medium text-white truncate w-full mb-1">{p.title}</p>
                           <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2">
                             <span className="flex items-center gap-1 text-[11px] text-white"><Heart size={11} /> {p.likes_count}</span>
                             <span className="flex items-center gap-1 text-[11px] text-white"><Bookmark size={11} /> {p.saves_count}</span>
                           </div>
                         </div>
                         {isVid && (
-                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold text-white"
+                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white"
                             style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}>▶</span>
                         )}
                         {priceTag && (
-                          <span className="absolute top-2 right-2 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold text-white"
-                            style={{ background: "rgba(124,91,245,0.9)", backdropFilter: "blur(6px)" }}>
+                          <span className="absolute top-2 right-2 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white"
+                            style={{ background: "var(--bg-muted)", backdropFilter: "blur(6px)" }}>
                             <Tag size={9} /> {priceTag}
                           </span>
                         )}
@@ -420,7 +420,7 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                 </div>
               ) : (
                 <div className="flex flex-col items-center py-16 gap-3">
-                  <p className="text-3xl">🎨</p>
+                  <Palette size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
                   <p className="text-sm" style={{ color: "var(--text-5)" }}>No posts yet</p>
                 </div>
               )
@@ -431,14 +431,14 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                 style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                 {profile.bio && (
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--text-5)" }}>Bio</p>
+                    <p className="text-xs font-medium mb-2" style={{ color: "var(--text-5)" }}>Bio</p>
                     <p className="text-sm leading-relaxed" style={{ color: "var(--text-3)" }}>{profile.bio}</p>
                   </div>
                 )}
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: "var(--text-5)" }}>Availability</p>
-                  <p className="text-sm font-medium" style={{ color: profile.available ? "#10B981" : "var(--text-4)" }}>
-                    {profile.available ? "✓ Available for new projects" : "Currently busy"}
+                  <p className="text-xs font-medium mb-2" style={{ color: "var(--text-5)" }}>Availability</p>
+                  <p className="text-sm font-medium" style={{ color: profile.available ? "var(--positive)" : "var(--text-4)" }}>
+                    {profile.available ? "Available for new projects" : "Currently busy"}
                   </p>
                   {profile.response_time && (
                     <p className="text-xs mt-1" style={{ color: "var(--text-5)" }}>
@@ -455,8 +455,8 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
             style={{ borderLeft: "1px solid var(--border)" }}>
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 rounded-full" style={{ background: profile.available ? "#10B981" : "#9CA3AF" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>
+                <span className="w-2 h-2 rounded-full" style={{ background: profile.available ? "var(--positive)" : "#9CA3AF" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>
                   {profile.available ? "Available for projects" : "Currently busy"}
                 </p>
               </div>
@@ -466,35 +466,35 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
               ].map(({ label, value }) => (
                 <div key={label} className="flex justify-between text-xs mb-1.5">
                   <span style={{ color: "var(--text-5)" }}>{label}</span>
-                  <span className="font-semibold" style={{ color: "var(--text-2)" }}>{value}</span>
+                  <span className="font-medium" style={{ color: "var(--text-2)" }}>{value}</span>
                 </div>
               ))}
             </div>
 
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <TrendingUp size={14} style={{ color: "#9B7CF5" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Artist Stats</p>
+                <TrendingUp size={14} style={{ color: "var(--text-1)" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Artist Stats</p>
               </div>
               {[
                 { label: "Followers", value: profile.followers_count.toLocaleString() },
                 { label: "Posts",     value: posts.length.toString() },
-                { label: "Rating",    value: profile.rating ? `⭐ ${profile.rating}` : "No ratings yet" },
+                { label: "Rating",    value: profile.rating ? `${profile.rating} ★` : "No ratings yet" },
               ].map(({ label, value }) => (
                 <div key={label} className="flex justify-between text-xs py-1.5"
                   style={{ borderBottom: "1px solid var(--border)" }}>
                   <span style={{ color: "var(--text-5)" }}>{label}</span>
-                  <span className="font-semibold" style={{ color: "var(--text-2)" }}>{value}</span>
+                  <span className="font-medium" style={{ color: "var(--text-2)" }}>{value}</span>
                 </div>
               ))}
             </div>
 
             <button onClick={handleShareProfile}
-              className="w-full mb-2 py-3 rounded-2xl text-sm font-bold transition-opacity hover:opacity-85 flex items-center justify-center gap-2"
+              className="w-full mb-2 py-3 rounded-2xl text-sm font-semibold transition-opacity hover:opacity-85 flex items-center justify-center gap-2"
               style={{
                 background: shared ? "rgba(16,185,129,0.12)" : "var(--bg-subtle)",
                 border: `1px solid ${shared ? "rgba(16,185,129,0.3)" : "var(--border)"}`,
-                color: shared ? "#10B981" : "var(--text-2)",
+                color: shared ? "var(--positive)" : "var(--text-2)",
               }}>
               {shared ? <><Check size={15} /> Link copied</> : <><Share2 size={15} /> Share profile</>}
             </button>
@@ -502,14 +502,14 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
               <div className="flex flex-col gap-2">
                 <button onClick={handleFollow}
                   disabled={followPending}
-                  className="w-full py-3 rounded-2xl text-sm font-bold transition-opacity hover:opacity-85 disabled:opacity-60"
+                  className="w-full py-3 rounded-2xl text-sm font-semibold transition-opacity hover:opacity-85 disabled:opacity-60"
                   style={followStyle(following)}>
                   <UserPlus size={15} className="inline mr-2" />
                   {followPending ? "…" : following ? "Following" : "Follow"}
                 </button>
                 <button onClick={handleHire}
-                  className="w-full py-3 rounded-2xl text-sm font-bold text-white transition-opacity hover:opacity-85"
-                  style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                  className="w-full py-3 rounded-2xl text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-85"
+                  style={{ background: "var(--buy-bg)" }}>
                   <Briefcase size={15} className="inline mr-2" />
                   Hire Artist
                 </button>
@@ -533,7 +533,7 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
           needs its own full-screen layer or it lands in the page's flex row and
           squashes the header over itself. */}
       {hireOpen && profile && (
-        <div className="fixed inset-0 z-50 flex" style={{ height: "100dvh", background: "#06030f" }}>
+        <div className="fixed inset-0 z-50 flex" style={{ height: "100dvh", background: "var(--bg-raised)" }}>
           <HireModal
             artist={{
               id: 0,
@@ -562,7 +562,7 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
           <div className="w-full max-w-sm rounded-2xl overflow-hidden"
             style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "0 8px 40px rgba(0,0,0,0.5)" }}>
             <div className="flex items-center gap-3 px-5 py-4" style={{ borderBottom: "1px solid var(--border)" }}>
-              <h3 className="text-sm font-bold flex-1 capitalize" style={{ color: "var(--text-1)" }}>
+              <h3 className="text-sm font-semibold flex-1 capitalize" style={{ color: "var(--text-1)" }}>
                 {followModal?.type ?? "Loading…"}
               </h3>
               <button onClick={() => setFollowModal(null)} style={{ color: "var(--text-5)" }}>
@@ -573,7 +573,7 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
               {followLoading && (
                 <div className="flex justify-center py-10">
                   <div className="w-6 h-6 rounded-full border-2 animate-spin"
-                    style={{ borderColor: "var(--bg-subtle)", borderTopColor: "#7C5BF5" }} />
+                    style={{ borderColor: "var(--bg-subtle)", borderTopColor: "var(--text-3)" }} />
                 </div>
               )}
               {!followLoading && followModal?.users.length === 0 && (
@@ -592,14 +592,14 @@ export default function UserProfilePage({ params }: { params: Promise<{ username
                   <img src={u.avatar_url ?? `https://i.pravatar.cc/80?u=${u.clerk_id}`}
                     alt={u.display_name ?? "User"}
                     className="w-10 h-10 rounded-full object-cover shrink-0"
-                    style={{ border: "2px solid rgba(124,91,245,0.3)" }} />
+                    style={{ border: "2px solid var(--border-card)" }} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold truncate" style={{ color: "var(--text-1)" }}>
+                    <p className="text-sm font-medium truncate" style={{ color: "var(--text-1)" }}>
                       {u.display_name ?? u.username}
                     </p>
                     <p className="text-xs" style={{ color: "var(--text-5)" }}>@{u.username} · {u.tag}</p>
                   </div>
-                  <span className="text-xs font-medium shrink-0" style={{ color: "#9B7CF5" }}>View →</span>
+                  <span className="text-xs font-medium shrink-0" style={{ color: "var(--text-1)" }}>View →</span>
                 </Link>
               ))}
             </div>

@@ -1,5 +1,5 @@
 import { type Post } from "@/lib/db/posts";
-import { CalendarDays } from "lucide-react";
+import { Bookmark, CalendarDays, Heart, Palette } from "lucide-react";
 import Link from "next/link";
 
 interface Props {
@@ -25,8 +25,8 @@ export default function RecentPosts({ posts, loading }: Props) {
   return (
     <div className="rounded-2xl p-5" style={GLASS}>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-bold" style={{ color: "var(--text-1)" }}>Recent Posts</h3>
-        <Link href="/profile" className="flex items-center gap-1 text-sm font-semibold text-[#7C5BF5] hover:text-[#9B7CF5] transition-colors">
+        <h3 className="font-semibold" style={{ color: "var(--text-1)" }}>Recent Posts</h3>
+        <Link href="/profile" className="flex items-center gap-1 text-sm font-medium text-[var(--text-1)] hover:text-[var(--text-1)] transition-colors">
           View All →
         </Link>
       </div>
@@ -39,14 +39,14 @@ export default function RecentPosts({ posts, loading }: Props) {
         </div>
       ) : recent.length === 0 ? (
         <div className="flex flex-col items-center py-12 gap-2">
-          <p className="text-3xl">🎨</p>
+          <Palette size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
           <p className="text-sm" style={{ color: "var(--text-5)" }}>No posts yet — publish your first artwork!</p>
         </div>
       ) : (
         <div className="overflow-x-auto -mx-5 px-5">
           <div style={{ minWidth: 460 }}>
             <div
-              className="grid gap-3 text-xs font-semibold px-1 mb-3"
+              className="grid gap-3 text-xs font-medium px-1 mb-3"
               style={{ gridTemplateColumns: "40px 1fr 1fr 1fr 0.8fr 0.8fr", color: "var(--text-6)" }}
             >
               <span>Art</span>
@@ -76,8 +76,8 @@ export default function RecentPosts({ posts, loading }: Props) {
                   <span className="text-sm font-medium truncate" style={{ color: "var(--text-1)" }}>{p.title}</span>
 
                   <span
-                    className="text-xs font-semibold px-2 py-0.5 rounded-full w-fit"
-                    style={{ background: "rgba(124,91,245,0.12)", color: "#9B7CF5" }}
+                    className="text-xs font-medium px-2 py-0.5 rounded-full w-fit"
+                    style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}
                   >
                     {p.category ?? "General"}
                   </span>
@@ -86,12 +86,12 @@ export default function RecentPosts({ posts, loading }: Props) {
                     <CalendarDays size={11} />{formatDate(p.created_at)}
                   </span>
 
-                  <span className="text-sm font-bold" style={{ color: "#f43f5e" }}>
-                    ♥ {p.likes_count ?? 0}
+                  <span className="text-sm font-semibold" style={{ color: "#f43f5e" }}>
+                    <Heart size={12} strokeWidth={1.75} className="inline -mt-0.5" /> {p.likes_count ?? 0}
                   </span>
 
-                  <span className="text-sm font-bold" style={{ color: "#7C5BF5" }}>
-                    🔖 {p.saves_count ?? 0}
+                  <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>
+                    <Bookmark size={12} strokeWidth={1.75} className="inline -mt-0.5" /> {p.saves_count ?? 0}
                   </span>
                 </Link>
               ))}

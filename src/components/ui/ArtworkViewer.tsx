@@ -112,7 +112,7 @@ export default function ArtworkViewer({ src, alt, onClose }: Props) {
         <button
           onClick={() => applyZoom(-0.5)}
           className="w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-70"
-          style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.15)" }}
+          style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}
           title="Zoom out"
         >
           <ZoomOut size={15} color="#fff" />
@@ -120,7 +120,7 @@ export default function ArtworkViewer({ src, alt, onClose }: Props) {
         <button
           onClick={() => applyZoom(0.5)}
           className="w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-70"
-          style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.15)" }}
+          style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}
           title="Zoom in"
         >
           <ZoomIn size={15} color="#fff" />
@@ -128,8 +128,8 @@ export default function ArtworkViewer({ src, alt, onClose }: Props) {
         {scale > 1 && (
           <button
             onClick={() => { setScale(1); setPos({ x: 0, y: 0 }); }}
-            className="h-9 px-3 rounded-full flex items-center justify-center transition-opacity hover:opacity-70 text-xs font-semibold"
-            style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff" }}
+            className="h-9 px-3 rounded-full flex items-center justify-center transition-opacity hover:opacity-70 text-xs font-medium"
+            style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)", color: "var(--text-1)" }}
             title="Reset zoom"
           >
             Reset
@@ -138,7 +138,7 @@ export default function ArtworkViewer({ src, alt, onClose }: Props) {
         <button
           onClick={onClose}
           className="w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-70"
-          style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)" }}
+          style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}
           title="Close (Esc)"
         >
           <X size={16} color="#fff" />
@@ -149,7 +149,7 @@ export default function ArtworkViewer({ src, alt, onClose }: Props) {
       {scale > 1 && (
         <div
           className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium px-3 py-1.5 rounded-full pointer-events-none"
-          style={{ background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.65)", backdropFilter: "blur(8px)" }}
+          style={{ background: "var(--bg-muted)", color: "var(--text-3)", backdropFilter: "blur(8px)" }}
         >
           {Math.round(scale * 100)}%
         </div>
@@ -159,7 +159,7 @@ export default function ArtworkViewer({ src, alt, onClose }: Props) {
       {scale <= 1 && (
         <div
           className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium px-3 py-1.5 rounded-full pointer-events-none"
-          style={{ background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.4)", backdropFilter: "blur(8px)" }}
+          style={{ background: "var(--bg-subtle)", color: "var(--text-4)", backdropFilter: "blur(8px)" }}
         >
           Scroll or pinch to zoom
         </div>

@@ -4,7 +4,8 @@ import { Post } from "@/lib/types";
 import { type Post as DbPost } from "@/lib/db/posts";
 import Avatar from "@/components/ui/Avatar";
 import AuthPromptModal from "@/components/ui/AuthPromptModal";
-import { Briefcase, MessageCircle } from "lucide-react";
+import { HiringIcon } from "@/components/ui/NavIcons";
+import { ChevronLeft, ChevronRight, MessageCircle, Play } from "lucide-react";
 import ReactionButton from "@/components/ui/ReactionButton";
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -26,6 +27,13 @@ function parseGallery(raw: string): string[] | null {
   catch { return null; }
 }
 
+/** Small dark chip that sits on top of artwork */
+const overlayChip = "absolute flex items-center gap-1 h-6 px-2 rounded-md text-[11px] font-medium text-white";
+const overlayBg   = { background: "rgba(0,0,0,0.6)" };
+
+/** Round arrow that appears over a multi-image post on hover */
+const arrowBtn = "absolute top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity";
+
 export default function FeedCard({ post, dbPost, priority = false }: FeedCardProps) {
   const { user } = useUser();
   const router = useRouter();
@@ -44,12 +52,11 @@ export default function FeedCard({ post, dbPost, priority = false }: FeedCardPro
   return (
     <>
     <div
-      className="block break-inside-avoid mb-4 group cursor-pointer"
+      className="block break-inside-avoid mb-6 group cursor-pointer"
       onClick={handleCardClick}
     >
-      {/* Image + delete overlay */}
-      <div className="relative overflow-hidden rounded-2xl transition-all duration-300"
-        style={{ boxShadow: "0 4px 20px var(--shadow)" }}>
+      {/* Artwork */}
+      <div className="relative overflow-hidden rounded-xl" style={{ background: "var(--bg-subtle)" }}>
         {(() => {
           const gallery = parseGallery(post.imageUrl);
           if (gallery) {
@@ -81,39 +88,25 @@ export default function FeedCard({ post, dbPost, priority = false }: FeedCardPro
                   width={post.imageWidth}
                   height={post.imageHeight}
                   priority={priority && idx === 0}
-                  className="w-full object-cover transition-all duration-300 group-hover:brightness-105"
+                  className="w-full object-cover transition-[filter] duration-200 group-hover:brightness-90"
                   sizes="(max-width: 768px) 50vw, 33vw"
                 />
 
-                {/* Counter badge */}
+                {/* Counter */}
                 {total > 1 && (
-                  <span
-                    className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold text-white"
-                    style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
-                  >
+                  <span className={`${overlayChip} top-2 right-2 tabular-nums`} style={overlayBg}>
                     {idx + 1}/{total}
                   </span>
                 )}
 
-                {/* Prev arrow */}
                 {idx > 0 && (
-                  <button
-                    onClick={prev}
-                    className="absolute left-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
-                  >
-                    <span className="text-white text-xs font-bold">‹</span>
+                  <button onClick={prev} aria-label="Previous image" className={`${arrowBtn} left-2`} style={overlayBg}>
+                    <ChevronLeft size={16} strokeWidth={2} />
                   </button>
                 )}
-
-                {/* Next arrow */}
                 {idx < total - 1 && (
-                  <button
-                    onClick={next}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
-                  >
-                    <span className="text-white text-xs font-bold">›</span>
+                  <button onClick={next} aria-label="Next image" className={`${arrowBtn} right-2`} style={overlayBg}>
+                    <ChevronRight size={16} strokeWidth={2} />
                   </button>
                 )}
 
@@ -124,12 +117,9 @@ export default function FeedCard({ post, dbPost, priority = false }: FeedCardPro
                       <button
                         key={i}
                         onClick={e => { e.stopPropagation(); setCarouselIdx(i); }}
-                        className="rounded-full transition-all"
-                        style={{
-                          width: i === idx ? 14 : 5,
-                          height: 5,
-                          background: i === idx ? "#fff" : "rgba(255,255,255,0.45)",
-                        }}
+                        aria-label={`Image ${i + 1}`}
+                        className="w-1.5 h-1.5 rounded-full transition-colors"
+                        style={{ background: i === idx ? "#fff" : "rgba(255,255,255,0.45)" }}
                       />
                     ))}
                   </div>
@@ -148,11 +138,9 @@ export default function FeedCard({ post, dbPost, priority = false }: FeedCardPro
                   onMouseEnter={e => (e.currentTarget as HTMLVideoElement).play()}
                   onMouseLeave={e => { const v = e.currentTarget as HTMLVideoElement; v.pause(); v.currentTime = 0; }}
                 />
-                <span
-                  className="absolute top-2 left-2 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold text-white"
-                  style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
-                >
-                  ▶ Video
+                <span className={`${overlayChip} top-2 left-2`} style={overlayBg}>
+                  <Play size={10} fill="currentColor" strokeWidth={0} />
+                  Video
                 </span>
               </div>
             );
@@ -164,22 +152,21 @@ export default function FeedCard({ post, dbPost, priority = false }: FeedCardPro
               width={post.imageWidth}
               height={post.imageHeight}
               priority={priority}
-              className="w-full object-cover transition-all duration-300 group-hover:scale-[1.03] group-hover:brightness-110"
+              className="w-full object-cover transition-[filter] duration-200 group-hover:brightness-90"
               sizes="(max-width: 768px) 50vw, 33vw"
             />
           );
         })()}
-
       </div>
 
       {/* Meta row */}
-      <div className="flex items-center gap-2 mt-2.5 px-0.5">
-        <Avatar name={post.username} src={post.avatar} size={26} />
-        <span className="text-sm font-medium flex-1 truncate min-w-0" style={{ color: "var(--text-2)" }}>
+      <div className="flex items-center gap-2 mt-2">
+        <Avatar name={post.username} src={post.avatar} size={24} />
+        <span className="text-sm flex-1 truncate min-w-0" style={{ color: "var(--text-2)" }}>
           {post.username}
         </span>
         {/* Like toggle (stops the card from opening) */}
-        <span onClick={e => e.stopPropagation()} className="shrink-0">
+        <span onClick={e => e.stopPropagation()} className="shrink-0 tabular-nums">
           <ReactionButton
             postId={post.id}
             userId={user?.id}
@@ -189,8 +176,8 @@ export default function FeedCard({ post, dbPost, priority = false }: FeedCardPro
             autoLoad={!!user && isUUID(post.id)}
           />
         </span>
-        <div className="flex items-center gap-1 text-xs shrink-0" style={{ color: "var(--text-5)" }}>
-          <MessageCircle size={13} />
+        <div className="flex items-center gap-1 text-xs tabular-nums shrink-0" style={{ color: "var(--text-5)" }}>
+          <MessageCircle size={13} strokeWidth={1.75} />
           <span>{post.comments}</span>
         </div>
         {/* Hire this artist straight from the feed (hidden on your own posts) */}
@@ -202,11 +189,11 @@ export default function FeedCard({ post, dbPost, priority = false }: FeedCardPro
               if (!user) { setPromptOpen(true); return; }
               router.push(`/hiring?hire=${encodeURIComponent(post.userId)}`);
             }}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white shrink-0 transition-all hover:opacity-90 active:scale-95"
-            style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}
+            className="flex items-center gap-1 h-7 px-2 rounded-lg text-xs font-medium shrink-0 transition-[opacity,transform] hover:opacity-90 active:scale-[0.97]"
+            style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}
             title={`Hire ${post.username}`}
           >
-            <Briefcase size={11} />
+            <HiringIcon size={14} />
             Hire
           </button>
         )}

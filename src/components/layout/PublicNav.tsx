@@ -5,9 +5,9 @@ import { ArrowRight, Award, Briefcase, ChevronDown, ChevronRight, Cpu, Feather, 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
-const ACCENT = "#7B4DFF";
+const ACCENT = "#EFE9DE";
 const GOLD   = "#FFB800";
-const MUTED  = "#8B8B95";
+const MUTED  = "#8A847A";
 
 const HIRE_CATEGORIES = [
   {
@@ -44,7 +44,7 @@ const HIRE_CATEGORIES = [
     ],
   },
   {
-    label: "Tribal & Indigenous Arts", Icon: Feather, color: "#10B981",
+    label: "Tribal & Indigenous Arts", Icon: Feather, color: "#4CC38A",
     desc: "Traditional tribal & folk art forms",
     items: [
       { label: "Tribal Painting" },       { label: "Folk Art" },
@@ -79,7 +79,7 @@ const HIRE_CATEGORIES = [
     ],
   },
   {
-    label: "Printmaking", Icon: Paintbrush, color: "#8B5CF6",
+    label: "Printmaking", Icon: Paintbrush, color: "#EFE9DE",
     desc: "Relief, intaglio & screen printing",
     items: [
       { label: "Woodblock Print" },       { label: "Linocut" },
@@ -113,12 +113,12 @@ const HIRE_CATEGORIES = [
 ];
 
 const ARTIST_BROWSE = [
-  { label: "All Artists",      href: "/hiring",                    Icon: Users,      color: "#9B7CF5", desc: "Browse the full directory" },
+  { label: "All Artists",      href: "/hiring",                    Icon: Users,      color: "#EFE9DE", desc: "Browse the full directory" },
   { label: "Trending Now",     href: "/hiring?filter=trending",    Icon: TrendingUp, color: "#F59E0B", desc: "Most popular this week" },
   { label: "New Talent",       href: "/hiring?filter=new",         Icon: Sparkles,   color: "#06B6D4", desc: "Newly joined artists" },
-  { label: "Top Rated",        href: "/hiring?filter=top",         Icon: Star,       color: "#10B981", desc: "Highest community ratings" },
+  { label: "Top Rated",        href: "/hiring?filter=top",         Icon: Star,       color: "#4CC38A", desc: "Highest community ratings" },
   { label: "Commissions Open", href: "/hiring?filter=commissions", Icon: Briefcase,  color: "#F43F5E", desc: "Ready to take your project" },
-  { label: "Featured Artists", href: "/hiring?filter=featured",    Icon: Award,      color: "#8B5CF6", desc: "Curated by Ortists team" },
+  { label: "Featured Artists", href: "/hiring?filter=featured",    Icon: Award,      color: "#EFE9DE", desc: "Curated by Ortists team" },
 ] as const;
 
 const ARTIST_STYLES = [
@@ -144,42 +144,42 @@ function HireMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => vo
       <div
         className="rounded-2xl overflow-hidden flex"
         style={{
-          background: "rgba(9,9,14,0.98)",
-          border: "1px solid rgba(255,255,255,0.08)",
+          background: "#161513",
+          border: "1px solid rgba(239,233,222,0.08)",
           backdropFilter: "blur(32px)",
           boxShadow: "0 32px 80px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.03)",
           maxHeight: "80vh",
         }}
       >
         {/* Left: main categories */}
-        <div className="flex flex-col py-3 shrink-0 overflow-y-auto" style={{ width: 220, borderRight: "1px solid rgba(255,255,255,0.06)", scrollbarWidth: "none" }}>
-          <p className="text-[9px] font-bold tracking-[0.28em] uppercase px-5 pt-2 pb-3" style={{ color: "rgba(255,255,255,0.18)" }}>
-            MAIN CATEGORY
+        <div className="flex flex-col py-3 shrink-0 overflow-y-auto" style={{ width: 220, borderRight: "1px solid rgba(239,233,222,0.08)", scrollbarWidth: "none" }}>
+          <p className="text-[11px] font-medium px-5 pt-2 pb-3" style={{ color: "rgba(239,233,222,0.34)" }}>
+            Main category
           </p>
           {HIRE_CATEGORIES.map(({ label, Icon, color, desc }, i) => (
             <button
               key={label}
               onMouseEnter={() => setActiveCat(i)}
-              className="flex items-center gap-3 px-4 py-2.5 text-left w-full transition-all duration-100"
+              className="flex items-center gap-3 px-4 py-2.5 text-left w-full transition duration-100"
               style={{
-                background: activeCat === i ? "rgba(255,255,255,0.05)" : "transparent",
+                background: activeCat === i ? "rgba(239,233,222,0.04)" : "transparent",
                 borderLeft: activeCat === i ? `2px solid ${color}` : "2px solid transparent",
               }}
             >
               <div
-                className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-all"
-                style={{ background: activeCat === i ? `${color}22` : "rgba(255,255,255,0.05)" }}
+                className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition"
+                style={{ background: activeCat === i ? `${color}22` : "rgba(239,233,222,0.04)" }}
               >
-                <Icon size={13} style={{ color: activeCat === i ? color : "rgba(255,255,255,0.35)" }} />
+                <Icon size={13} style={{ color: activeCat === i ? color : "rgba(239,233,222,0.47)" }} />
               </div>
               <div className="min-w-0">
-                <p className="text-[12px] font-semibold leading-none mb-0.5 truncate"
-                  style={{ color: activeCat === i ? "#fff" : "rgba(255,255,255,0.55)" }}>
+                <p className="text-[12px] font-medium leading-none mb-0.5 truncate"
+                  style={{ color: activeCat === i ? "#EFE9DE" : "rgba(239,233,222,0.62)" }}>
                   {label}
                 </p>
-                <p className="text-[10px] leading-none truncate" style={{ color: "rgba(255,255,255,0.25)" }}>{desc}</p>
+                <p className="text-[10px] leading-none truncate" style={{ color: "rgba(239,233,222,0.34)" }}>{desc}</p>
               </div>
-              {activeCat === i && <ArrowRight size={11} className="ml-auto shrink-0" style={{ color: "rgba(255,255,255,0.3)" }} />}
+              {activeCat === i && <ArrowRight size={11} className="ml-auto shrink-0" style={{ color: "rgba(239,233,222,0.47)" }} />}
             </button>
           ))}
         </div>
@@ -187,13 +187,13 @@ function HireMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => vo
         {/* Right: sub-categories */}
         <div className="flex-1 flex flex-col" style={{ minWidth: 0 }}>
           {/* Header */}
-          <div className="flex items-center gap-2.5 px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+          <div className="flex items-center gap-2.5 px-5 py-4" style={{ borderBottom: "1px solid rgba(239,233,222,0.08)" }}>
             <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0" style={{ background: `${cat.color}20` }}>
               <cat.Icon size={13} style={{ color: cat.color }} />
             </div>
             <div>
-              <p className="text-[11px] font-bold tracking-[0.18em] uppercase" style={{ color: cat.color }}>{cat.label}</p>
-              <p className="text-[10px]" style={{ color: "rgba(255,255,255,0.25)" }}>Sub-Category</p>
+              <p className="text-[11px] font-semibold" style={{ color: cat.color }}>{cat.label}</p>
+              <p className="text-[10px]" style={{ color: "rgba(239,233,222,0.34)" }}>Sub-Category</p>
             </div>
           </div>
 
@@ -204,8 +204,8 @@ function HireMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => vo
                   <Link
                     key={item.label}
                     href={`/hiring?search=${encodeURIComponent(item.label)}`}
-                    className="px-3 py-2 rounded-lg text-[12px] font-medium transition-all duration-100 truncate"
-                    style={{ color: "rgba(255,255,255,0.6)" }}
+                    className="px-3 py-2 rounded-lg text-[12px] font-medium transition duration-100 truncate"
+                    style={{ color: "rgba(239,233,222,0.62)" }}
                     onMouseEnter={e => {
                       (e.currentTarget as HTMLElement).style.background = `${cat.color}15`;
                       (e.currentTarget as HTMLElement).style.color = "#fff";
@@ -222,11 +222,11 @@ function HireMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () => vo
           </div>
 
           {/* Footer */}
-          <div className="px-5 py-3 flex items-center gap-5" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-            <Link href="/hiring" className="text-[12px] font-semibold flex items-center gap-1.5 transition-opacity hover:opacity-70" style={{ color: ACCENT }}>
+          <div className="px-5 py-3 flex items-center gap-5" style={{ borderTop: "1px solid rgba(239,233,222,0.08)" }}>
+            <Link href="/hiring" className="text-[12px] font-medium flex items-center gap-1.5 transition-opacity hover:opacity-70" style={{ color: ACCENT }}>
               Browse all talent <ArrowRight size={11} />
             </Link>
-            <Link href="/login" className="text-[12px] font-medium transition-opacity hover:opacity-70" style={{ color: "rgba(255,255,255,0.35)" }}>
+            <Link href="/login" className="text-[12px] font-medium transition-opacity hover:opacity-70" style={{ color: "rgba(239,233,222,0.47)" }}>
               Post a commission →
             </Link>
           </div>
@@ -247,23 +247,23 @@ function ArtistsMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () =>
       <div
         className="rounded-2xl overflow-hidden"
         style={{
-          background: "rgba(9,9,14,0.98)",
-          border: "1px solid rgba(255,255,255,0.08)",
+          background: "#161513",
+          border: "1px solid rgba(239,233,222,0.08)",
           backdropFilter: "blur(32px)",
           boxShadow: "0 32px 80px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.03)",
         }}
       >
         <div className="p-5">
-          <p className="text-[9px] font-bold tracking-[0.28em] uppercase mb-4" style={{ color: "rgba(255,255,255,0.18)" }}>
-            FIND ARTISTS
+          <p className="text-[11px] font-medium mb-4" style={{ color: "rgba(239,233,222,0.47)" }}>
+            Find artists
           </p>
           <div className="grid grid-cols-2 gap-2">
             {ARTIST_BROWSE.map(({ label, href, Icon, color, desc }) => (
               <Link
                 key={href + label}
                 href={href}
-                className="flex items-center gap-3 p-3 rounded-xl transition-all duration-100"
-                style={{ border: "1px solid rgba(255,255,255,0.05)", background: "rgba(255,255,255,0.02)" }}
+                className="flex items-center gap-3 p-3 rounded-xl transition duration-100"
+                style={{ border: "1px solid rgba(239,233,222,0.08)", background: "rgba(239,233,222,0.04)" }}
                 onMouseEnter={e => {
                   (e.currentTarget as HTMLElement).style.background = `${color}10`;
                   (e.currentTarget as HTMLElement).style.borderColor = `${color}30`;
@@ -277,24 +277,24 @@ function ArtistsMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () =>
                   <Icon size={14} style={{ color }} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[12px] font-semibold leading-none mb-0.5" style={{ color: "rgba(255,255,255,0.85)" }}>{label}</p>
-                  <p className="text-[10px] leading-none truncate" style={{ color: "rgba(255,255,255,0.3)" }}>{desc}</p>
+                  <p className="text-[12px] font-medium leading-none mb-0.5" style={{ color: "rgba(239,233,222,0.76)" }}>{label}</p>
+                  <p className="text-[10px] leading-none truncate" style={{ color: "rgba(239,233,222,0.47)" }}>{desc}</p>
                 </div>
               </Link>
             ))}
           </div>
 
-          <div className="h-px my-4" style={{ background: "rgba(255,255,255,0.06)" }} />
-          <p className="text-[9px] font-bold tracking-[0.28em] uppercase mb-3" style={{ color: "rgba(255,255,255,0.18)" }}>
-            BROWSE BY STYLE
+          <div className="h-px my-4" style={{ background: "rgba(239,233,222,0.06)" }} />
+          <p className="text-[11px] font-medium mb-3" style={{ color: "rgba(239,233,222,0.47)" }}>
+            Browse by style
           </p>
           <div className="flex flex-wrap gap-2">
             {ARTIST_STYLES.map(({ label, href }) => (
               <Link
                 key={href + label}
                 href={href}
-                className="px-3 py-1.5 rounded-full text-[11px] font-medium transition-all duration-100"
-                style={{ background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.5)", border: "1px solid rgba(255,255,255,0.07)" }}
+                className="px-3 py-1.5 rounded-full text-[11px] font-medium transition duration-100"
+                style={{ background: "rgba(239,233,222,0.06)", color: "rgba(239,233,222,0.62)", border: "1px solid rgba(239,233,222,0.08)" }}
                 onMouseEnter={e => {
                   (e.currentTarget as HTMLElement).style.background = `${GOLD}18`;
                   (e.currentTarget as HTMLElement).style.borderColor = `${GOLD}40`;
@@ -311,8 +311,8 @@ function ArtistsMenu({ onEnter, onLeave }: { onEnter: () => void; onLeave: () =>
             ))}
           </div>
 
-          <div className="h-px mt-4 mb-3" style={{ background: "rgba(255,255,255,0.06)" }} />
-          <Link href="/hiring" className="text-[12px] font-semibold flex items-center gap-1.5 transition-opacity hover:opacity-70" style={{ color: GOLD }}>
+          <div className="h-px mt-4 mb-3" style={{ background: "rgba(239,233,222,0.06)" }} />
+          <Link href="/hiring" className="text-[12px] font-medium flex items-center gap-1.5 transition-opacity hover:opacity-70" style={{ color: GOLD }}>
             Explore all artists <ArrowRight size={11} />
           </Link>
         </div>
@@ -353,28 +353,28 @@ export default function PublicNav() {
 
   return (
     <nav
-      className="fixed top-0 inset-x-0 z-50 flex items-center px-6 md:px-10 lg:px-16 py-3.5 transition-all duration-500"
+      className="fixed top-0 inset-x-0 z-50 flex items-center px-6 md:px-10 lg:px-16 py-3.5 transition duration-500"
       style={{
         background:     scrolled ? "rgba(5,5,5,0.88)" : "transparent",
         backdropFilter: scrolled ? "blur(22px)" : "none",
-        borderBottom:   scrolled ? "1px solid rgba(255,255,255,0.05)" : "none",
+        borderBottom:   scrolled ? "1px solid rgba(239,233,222,0.08)" : "none",
       }}
     >
       {/* Left: Logo */}
       <Link href="/" className="flex items-center gap-2 shrink-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/login-image/ortists-badge.png" alt="Ortists" className="w-7 h-7 rounded-md object-cover" />
-        <span className="text-[15px] font-bold tracking-[0.06em] text-white">
+        <span className="text-[15px] font-semibold text-[#EFE9DE]">
           Ortists<sup style={{ fontSize: "0.5em", color: ACCENT }}>™</sup>
         </span>
       </Link>
 
       {/* Center: nav links */}
-      <div className="hidden md:flex items-center gap-7 text-[12px] font-semibold tracking-[0.12em] uppercase absolute left-1/2 -translate-x-1/2">
+      <div className="hidden md:flex items-center gap-7 text-[12px] font-medium absolute left-1/2 -translate-x-1/2">
         <Link
           href="/feed"
-          className="transition-colors duration-200 hover:text-white"
-          style={{ color: isActive("/feed") ? "#fff" : MUTED }}
+          className="transition-colors duration-200 hover:text-[#EFE9DE]"
+          style={{ color: isActive("/feed") ? "#EFE9DE" : MUTED }}
         >
           Feed
         </Link>
@@ -382,8 +382,8 @@ export default function PublicNav() {
         {/* Marketplace (Gallery) */}
         <Link
           href="/gallery"
-          className="transition-colors duration-200 hover:text-white"
-          style={{ color: isActive("/gallery") ? "#fff" : MUTED }}
+          className="transition-colors duration-200 hover:text-[#EFE9DE]"
+          style={{ color: isActive("/gallery") ? "#EFE9DE" : MUTED }}
         >
           Marketplace
         </Link>
@@ -391,8 +391,8 @@ export default function PublicNav() {
         {/* Hire Artists mega-menu */}
         <div className="relative" onMouseEnter={() => open("hire")} onMouseLeave={close}>
           <button
-            className="flex items-center gap-1 transition-colors duration-200 hover:text-white"
-            style={{ color: pathname.startsWith("/hiring") ? "#fff" : MUTED }}
+            className="flex items-center gap-1 transition-colors duration-200 hover:text-[#EFE9DE]"
+            style={{ color: pathname.startsWith("/hiring") ? "#EFE9DE" : MUTED }}
           >
             Hire Artists
             <ChevronDown size={11} style={{ transition: "transform 0.2s", transform: openDropdown === "hire" ? "rotate(180deg)" : "rotate(0deg)" }} />
@@ -402,8 +402,8 @@ export default function PublicNav() {
 
         <Link
           href="/about"
-          className="transition-colors duration-200 hover:text-white"
-          style={{ color: isActive("/about") ? "#fff" : MUTED }}
+          className="transition-colors duration-200 hover:text-[#EFE9DE]"
+          style={{ color: isActive("/about") ? "#EFE9DE" : MUTED }}
         >
           About
         </Link>
@@ -413,25 +413,25 @@ export default function PublicNav() {
       <div className="flex items-center gap-2 ml-auto shrink-0">
         <Link
           href="/login"
-          className="px-4 py-2 rounded-full text-[12px] font-semibold tracking-wide uppercase transition-all duration-200 hover:text-white"
+          className="flex items-center h-9 px-3 rounded-[10px] text-[13px] font-medium transition-colors duration-150 hover:text-[#EFE9DE]"
           style={{ color: MUTED }}
         >
-          Sign In
+          Log in
         </Link>
 
         <Link
           href="/login?mode=signup"
-          className="hidden md:block px-5 py-2 rounded-full text-[12px] font-semibold tracking-wide uppercase text-white transition-all duration-200 hover:opacity-85"
-          style={{ background: ACCENT }}
+          className="hidden md:flex items-center h-9 px-4 rounded-[10px] text-[13px] font-medium transition-opacity duration-150 hover:opacity-90"
+          style={{ background: "#EFE9DE", color: "#161513" }}
         >
-          Sign Up
+          Sign up
         </Link>
 
         {/* Hamburger — mobile only */}
         <button
           onClick={() => setMenuOpen(o => !o)}
-          className="md:hidden flex items-center justify-center w-9 h-9 rounded-full transition-all"
-          style={{ background: "rgba(255,255,255,0.07)", color: "#fff" }}
+          className="md:hidden flex items-center justify-center w-9 h-9 rounded-full transition"
+          style={{ background: "rgba(239,233,222,0.06)", color: "#EFE9DE" }}
           aria-label="Toggle menu"
         >
           {menuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -451,41 +451,41 @@ export default function PublicNav() {
           {/* panel */}
           <div
             className="absolute right-0 top-0 bottom-0 flex flex-col"
-            style={{ width: "min(320px, 85vw)", background: "#0d0d12", borderLeft: "1px solid rgba(255,255,255,0.08)" }}
+            style={{ width: "min(320px, 85vw)", background: "#0d0d12", borderLeft: "1px solid rgba(239,233,222,0.08)" }}
             onClick={e => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+            <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid rgba(239,233,222,0.08)" }}>
               <div className="flex items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/login-image/ortists-badge.png" alt="Ortists" className="w-7 h-7 rounded-md object-cover" />
-                <span className="text-[15px] font-bold text-white">Ortists<sup style={{ fontSize: "0.5em", color: ACCENT }}>™</sup></span>
+                <span className="text-[15px] font-semibold text-[#EFE9DE]">Ortists<sup style={{ fontSize: "0.5em", color: ACCENT }}>™</sup></span>
               </div>
-              <button onClick={() => setMenuOpen(false)} className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,0.07)", color: "#fff" }}>
+              <button onClick={() => setMenuOpen(false)} className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(239,233,222,0.06)", color: "#EFE9DE" }}>
                 <X size={16} />
               </button>
             </div>
 
             {/* Nav links */}
             <nav className="flex flex-col flex-1 overflow-y-auto px-4 py-5 gap-1">
-              <Link href="/feed" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/5"
-                style={{ color: isActive("/feed") ? "#fff" : MUTED }}>
+              <Link href="/feed" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition hover:bg-white/5"
+                style={{ color: isActive("/feed") ? "#EFE9DE" : MUTED }}>
                 Feed
               </Link>
 
-              <Link href="/gallery" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/5"
-                style={{ color: isActive("/gallery") ? "#fff" : MUTED }}>
+              <Link href="/gallery" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition hover:bg-white/5"
+                style={{ color: isActive("/gallery") ? "#EFE9DE" : MUTED }}>
                 Marketplace
               </Link>
 
               {/* Hire Artists accordion */}
               <button
                 onClick={() => setMobileHire(h => !h)}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/5 w-full text-left"
-                style={{ color: pathname.startsWith("/hiring") ? "#fff" : MUTED }}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition hover:bg-white/5 w-full text-left"
+                style={{ color: pathname.startsWith("/hiring") ? "#EFE9DE" : MUTED }}
               >
                 <span className="flex-1">Hire Artists</span>
-                <ChevronRight size={14} style={{ transform: mobileHire ? "rotate(90deg)" : "none", transition: "transform 0.2s", color: "rgba(255,255,255,0.25)" }} />
+                <ChevronRight size={14} style={{ transform: mobileHire ? "rotate(90deg)" : "none", transition: "transform 0.2s", color: "rgba(239,233,222,0.34)" }} />
               </button>
 
               {mobileHire && (
@@ -494,8 +494,8 @@ export default function PublicNav() {
                     <Link
                       key={label}
                       href={`/hiring?category=${encodeURIComponent(label)}`}
-                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[12px] font-medium transition-all hover:bg-white/5"
-                      style={{ color: "rgba(255,255,255,0.55)" }}
+                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[12px] font-medium transition hover:bg-white/5"
+                      style={{ color: "rgba(239,233,222,0.62)" }}
                     >
                       <Icon size={12} style={{ color }} />
                       {label}
@@ -504,23 +504,23 @@ export default function PublicNav() {
                 </div>
               )}
 
-              <Link href="/about" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all hover:bg-white/5"
-                style={{ color: isActive("/about") ? "#fff" : MUTED }}>
+              <Link href="/about" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition hover:bg-white/5"
+                style={{ color: isActive("/about") ? "#EFE9DE" : MUTED }}>
                 About
               </Link>
             </nav>
 
             {/* Footer auth */}
-            <div className="px-4 pb-8 pt-4 flex flex-col gap-2" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+            <div className="px-4 pb-8 pt-4 flex flex-col gap-2" style={{ borderTop: "1px solid rgba(239,233,222,0.08)" }}>
               <Link href="/login" onClick={() => setMenuOpen(false)}
-                className="w-full py-3 rounded-xl text-sm font-semibold text-center transition-all hover:bg-white/5"
-                style={{ color: "#fff", border: "1px solid rgba(255,255,255,0.12)" }}>
-                Sign In
+                className="w-full py-3 rounded-xl text-sm font-medium text-center transition hover:bg-white/5"
+                style={{ color: "#EFE9DE", border: "1px solid rgba(239,233,222,0.11)" }}>
+                Log in
               </Link>
               <Link href="/login?mode=signup" onClick={() => setMenuOpen(false)}
-                className="w-full py-3 rounded-xl text-sm font-bold text-center text-white transition-all hover:opacity-90"
-                style={{ background: ACCENT }}>
-                Sign Up
+                className="w-full py-3 rounded-xl text-sm font-medium text-center transition-opacity hover:opacity-90"
+                style={{ background: "#EFE9DE", color: "#161513" }}>
+                Sign up
               </Link>
             </div>
           </div>

@@ -10,7 +10,6 @@ import { allPosts } from "@/lib/mockData";
 import { useUser } from "@clerk/nextjs";
 import { ArrowLeft, Bookmark, Check, Heart, Loader2, MessageCircle, Send, Share2, ShoppingBag, ShoppingCart, UserPlus } from "lucide-react";
 import Link from "next/link";
-import { Playfair_Display } from "next/font/google";
 import { useRouter } from "next/navigation";
 import AuthPromptModal from "@/components/ui/AuthPromptModal";
 import ReactionButton from "@/components/ui/ReactionButton";
@@ -27,8 +26,6 @@ import { followStyle } from "@/lib/followStyle";
 // identity, so an inline `[]` wiped and reloaded the grid on every keystroke
 // in the comment box.
 const NO_POSTS: Post[] = [];
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], display: "swap" });
 
 /** "just now", "5 min ago", "3 days ago", then the date. */
 function timeAgo(ts: string): string {
@@ -300,7 +297,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
         <MainHeader>
           <button
             onClick={() => router.back()}
-            className="inline-flex items-center gap-2 text-sm font-semibold h-9 pl-2.5 pr-3.5 rounded-xl transition-opacity hover:opacity-70"
+            className="inline-flex items-center gap-2 text-sm font-medium h-9 pl-2.5 pr-3.5 rounded-xl transition-opacity hover:opacity-70"
             style={{ color: "var(--text-2)", background: "var(--bg-subtle)" }}
           >
             <ArrowLeft size={16} /> Back
@@ -371,7 +368,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                       ) : (
                         <button
                         onClick={handleLike}
-                        className="flex items-center gap-1.5 text-sm font-semibold px-3 py-2 rounded-full transition-all hover:opacity-80"
+                        className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-full transition hover:opacity-80"
                         style={{
                           background: liked ? "rgba(244,63,94,0.12)" : "var(--bg-subtle)",
                           color: liked ? "#f43f5e" : "var(--text-3)",
@@ -388,18 +385,18 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                           commentInputRef.current?.focus({ preventScroll: true });
                         }}
                         aria-label="Comment" title="Comment"
-                        className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:opacity-70"
+                        className="w-9 h-9 rounded-full flex items-center justify-center transition hover:opacity-70"
                         style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-3)" }}>
                         <MessageCircle size={15} />
                       </button>
                       <button
                         onClick={handleShare}
                         aria-label="Share" title={shared ? "Link copied!" : "Share"}
-                        className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:opacity-70"
+                        className="w-9 h-9 rounded-full flex items-center justify-center transition hover:opacity-70"
                         style={{
                           background: shared ? "rgba(16,185,129,0.12)" : "var(--bg-subtle)",
                           border: `1px solid ${shared ? "rgba(16,185,129,0.3)" : "var(--border)"}`,
-                          color: shared ? "#10B981" : "var(--text-3)",
+                          color: shared ? "var(--positive)" : "var(--text-3)",
                         }}>
                         {shared ? <Check size={15} /> : <Share2 size={15} />}
                       </button>
@@ -407,13 +404,13 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                       {/* Save */}
                       <button
                         onClick={handleSave}
-                        className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition-all hover:opacity-85"
+                        className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition hover:opacity-85"
                         style={{
-                          background: saved ? "rgba(124,91,245,0.85)" : "#7C5BF5",
-                          color: "#fff",
+                          background: saved ? "var(--bg-muted)" : "var(--buy-bg)",
+                          color: "var(--buy-text)",
                         }}
                       >
-                        <Bookmark size={14} fill={saved ? "#fff" : "none"} stroke="#fff" />
+                        <Bookmark size={14} fill={saved ? "#fff" : "none"} stroke="var(--buy-text)" />
                         {saved ? "Saved" : "Save"}
                       </button>
                     </div>
@@ -423,10 +420,10 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
 
                       {/* Title block */}
                       <div>
-                        <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-2" style={{ color: "#9B7CF5" }}>
+                        <p className="text-[11px] font-medium mb-2" style={{ color: "var(--text-1)" }}>
                           {[cat || "Art", typeLabel].filter(Boolean).join("  ·  ")}
                         </p>
-                        <h1 className={`${playfair.className} text-3xl md:text-[34px] font-semibold leading-tight capitalize break-words`}
+                        <h1 className={`text-3xl md:text-[34px] font-medium leading-tight capitalize break-words`}
                           style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>
                           {title}
                         </h1>
@@ -437,19 +434,19 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
 
                       {/* Artist */}
                       <div className="flex items-center gap-3.5 py-4" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-                        <Link href={profileHref} className="shrink-0 rounded-full p-[2px]" style={{ background: "linear-gradient(135deg,#7C5BF5,#FF7EA0)" }}>
+                        <Link href={profileHref} className="shrink-0 rounded-full p-[2px]" style={{ background: "var(--buy-bg)" }}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={avatar} alt={udisp} className="w-12 h-12 rounded-full object-cover block" style={{ border: "2px solid var(--bg)" }} />
                         </Link>
                         <div className="flex-1 min-w-0">
-                          <p className="text-[10px] font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--text-5)" }}>Artist</p>
-                          <Link href={profileHref} className="block text-base font-bold truncate hover:underline" style={{ color: "var(--text-1)" }}>{udisp}</Link>
+                          <p className="text-[10px] font-medium" style={{ color: "var(--text-5)" }}>Artist</p>
+                          <Link href={profileHref} className="block text-base font-semibold truncate hover:underline" style={{ color: "var(--text-1)" }}>{udisp}</Link>
                           <p className="text-xs truncate" style={{ color: "var(--text-5)" }}>@{uname}</p>
                         </div>
                         {user?.id !== post?.user_id && (
                           <button
                             onClick={handleFollow}
-                            className="text-sm font-bold px-5 py-2 rounded-full shrink-0 transition-all hover:opacity-85"
+                            className="text-sm font-semibold px-5 py-2 rounded-full shrink-0 transition hover:opacity-85"
                             style={followStyle(following)}
                           >
                             {following ? "Following" : "Follow"}
@@ -473,7 +470,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                               {rows.map(r => (
                                 <div key={r.label} className="flex items-baseline justify-between gap-4 py-2">
                                   <dt className="text-sm shrink-0" style={{ color: "var(--text-5)" }}>{r.label}</dt>
-                                  <dd className="text-sm font-semibold text-right capitalize break-words min-w-0" style={{ color: "var(--text-2)" }}>{r.value}</dd>
+                                  <dd className="text-sm font-medium text-right capitalize break-words min-w-0" style={{ color: "var(--text-2)" }}>{r.value}</dd>
                                 </div>
                               ))}
                             </dl>
@@ -496,8 +493,8 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                         <div className="flex flex-col gap-3 rounded-2xl p-4" style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)" }}>
                           <div className="flex items-end justify-between gap-3">
                             <div>
-                              <p className="text-[10px] font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--text-5)" }}>Price</p>
-                              <p className={`${playfair.className} text-3xl font-semibold leading-none mt-1.5`} style={{ color: "var(--text-1)" }}>
+                              <p className="text-[10px] font-medium" style={{ color: "var(--text-5)" }}>Price</p>
+                              <p className={`text-3xl font-medium leading-none mt-1.5`} style={{ color: "var(--text-1)" }}>
                                 {buyerPriceLabel(descPrice) ?? descPrice}
                               </p>
                             </div>
@@ -521,7 +518,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                                 <button
                                   onClick={handleAddToCart}
                                   disabled={cartBusy}
-                                  className="flex-1 py-3 rounded-xl font-bold text-sm transition-opacity hover:opacity-85 disabled:opacity-60 flex items-center justify-center gap-2"
+                                  className="flex-1 py-3 rounded-xl font-semibold text-sm transition-opacity hover:opacity-85 disabled:opacity-60 flex items-center justify-center gap-2"
                                   style={{ background: "transparent", color: "var(--buy-bg)", border: "1px solid var(--buy-bg)" }}
                                 >
                                   {cartBusy ? <Loader2 size={14} className="animate-spin" /> : inCart ? <Check size={14} /> : <ShoppingCart size={14} />}
@@ -529,7 +526,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                                 </button>
                                 <button
                                   onClick={handleBuyNow}
-                                  className="flex-1 py-3 rounded-xl font-bold text-sm transition-opacity hover:opacity-85 flex items-center justify-center gap-2"
+                                  className="flex-1 py-3 rounded-xl font-semibold text-sm transition-opacity hover:opacity-85 flex items-center justify-center gap-2"
                                   style={{ background: "var(--buy-bg)", color: "var(--buy-text)", border: "1px solid var(--buy-bg)" }}
                                 >
                                   <ShoppingBag size={14} />
@@ -538,7 +535,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                               </div>
                               {cartError && (
                                 <p role="alert" className="text-xs text-center px-3 py-2 rounded-xl"
-                                  style={{ background: "rgba(239,68,68,0.1)", color: "#EF4444", border: "1px solid rgba(239,68,68,0.2)" }}>
+                                  style={{ background: "rgba(239,68,68,0.1)", color: "var(--danger)", border: "1px solid rgba(239,68,68,0.2)" }}>
                                   {cartError}
                                 </p>
                               )}
@@ -549,7 +546,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
 
                       {/* Comments */}
                       <div className="flex flex-col gap-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
-                        <h2 className="flex items-baseline gap-2 text-base font-bold" style={{ color: "var(--text-1)" }}>
+                        <h2 className="flex items-baseline gap-2 text-base font-semibold" style={{ color: "var(--text-1)" }}>
                           Comments
                           {comments.length > 0 && <span className="text-sm font-medium" style={{ color: "var(--text-5)" }}>{comments.length}</span>}
                         </h2>
@@ -572,8 +569,8 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                             style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)", color: "var(--text-1)" }}
                           />
                           <button type="submit" disabled={!commentText.trim()} aria-label="Post comment"
-                            className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-white transition-opacity hover:opacity-85 disabled:opacity-35"
-                            style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                            className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-[var(--buy-text)] transition-opacity hover:opacity-85 disabled:opacity-35"
+                            style={{ background: "var(--buy-bg)" }}>
                             <Send size={15} />
                           </button>
                         </form>
@@ -587,14 +584,14 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                                   // eslint-disable-next-line @next/next/no-img-element
                                   <img src={c.author_avatar} alt="" className="w-9 h-9 rounded-full object-cover shrink-0" />
                                 ) : (
-                                  <span aria-hidden className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-sm font-bold"
-                                    style={{ background: "rgba(124,91,245,0.18)", color: "#9B7CF5" }}>
+                                  <span aria-hidden className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-sm font-semibold"
+                                    style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
                                     {(c.author_name?.trim()[0] ?? "?").toUpperCase()}
                                   </span>
                                 )}
                                 <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md px-3.5 py-2.5" style={{ background: "var(--bg-subtle)" }}>
                                   <p className="flex items-baseline gap-2">
-                                    <span className="text-sm font-semibold truncate" style={{ color: "var(--text-1)" }}>{c.author_name}</span>
+                                    <span className="text-sm font-medium truncate" style={{ color: "var(--text-1)" }}>{c.author_name}</span>
                                     <span className="text-[11px] shrink-0" style={{ color: "var(--text-5)" }}>{timeAgo(c.created_at)}</span>
                                   </p>
                                   <p className="text-sm leading-relaxed break-words mt-0.5" style={{ color: "var(--text-2)" }}>{c.text}</p>
@@ -619,8 +616,8 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                 {/* ── Right-side grid — fills space beside pin card & keeps loading ── */}
                 <div className="hidden lg:flex flex-col flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-base font-bold" style={{ color: "var(--text-1)" }}>More like this</h2>
-                    <Link href="/feed" className="text-sm font-semibold transition-opacity hover:opacity-70" style={{ color: "#9B7CF5" }}>Browse all →</Link>
+                    <h2 className="text-base font-semibold" style={{ color: "var(--text-1)" }}>More like this</h2>
+                    <Link href="/feed" className="text-sm font-medium transition-opacity hover:opacity-70" style={{ color: "var(--text-1)" }}>Browse all →</Link>
                   </div>
                   <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2" />
                 </div>
@@ -630,8 +627,8 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
               {/* ── Mobile-only: full-width grid below pin card ── */}
               <div className="lg:hidden mt-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-base font-bold" style={{ color: "var(--text-1)" }}>More like this</h2>
-                  <Link href="/feed" className="text-sm font-semibold transition-opacity hover:opacity-70" style={{ color: "#9B7CF5" }}>Browse all →</Link>
+                  <h2 className="text-base font-semibold" style={{ color: "var(--text-1)" }}>More like this</h2>
+                  <Link href="/feed" className="text-sm font-medium transition-opacity hover:opacity-70" style={{ color: "var(--text-1)" }}>Browse all →</Link>
                 </div>
                 <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2 sm:columns-3" />
               </div>

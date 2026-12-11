@@ -4,15 +4,12 @@ import { useUser } from "@clerk/nextjs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Playfair_Display } from "next/font/google";
 import { ArrowRight, Check, Loader2, Plus, ShieldCheck, Truck } from "lucide-react";
 import BottomNav from "@/components/layout/BottomNav";
 import MainHeader from "@/components/layout/MainHeader";
 import Sidebar from "@/components/layout/Sidebar";
 import { buyerPriceAmount, galleryListing } from "@/lib/pricing";
 import { firstImage } from "@/lib/imageUrl";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], display: "swap" });
 
 interface Item {
   post_id: string; title: string; image: string; artist_name: string; price_paise: number;
@@ -134,8 +131,8 @@ export default function CartPage() {
             {/* Heading */}
             <div className="flex items-end justify-between gap-4 pb-5" style={{ borderBottom: "1px solid var(--border)" }}>
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-1.5" style={{ color: "#9B7CF5" }}>Your selection</p>
-                <h1 className={`${playfair.className} text-3xl md:text-4xl font-semibold`} style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>
+                <p className="text-[11px] font-medium mb-1.5" style={{ color: "var(--text-1)" }}>Your selection</p>
+                <h1 className={`text-3xl md:text-4xl font-medium`} style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>
                   Cart
                   {!!items?.length && (
                     <span className="text-base md:text-lg font-normal ml-3 align-middle" style={{ color: "var(--text-5)", fontFamily: "inherit" }}>
@@ -144,14 +141,14 @@ export default function CartPage() {
                   )}
                 </h1>
               </div>
-              <Link href="/gallery" className="flex items-center gap-1.5 text-sm font-semibold shrink-0 pb-1 transition-opacity hover:opacity-75" style={{ color: "#9B7CF5" }}>
+              <Link href="/gallery" className="flex items-center gap-1.5 text-sm font-medium shrink-0 pb-1 transition-opacity hover:opacity-75" style={{ color: "var(--text-1)" }}>
                 <Plus size={15} /> Add more artworks
               </Link>
             </div>
 
             {error && (
               <p role="alert" className="text-sm rounded-xl px-4 py-3 mt-5"
-                style={{ color: "#EF4444", background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)" }}>
+                style={{ color: "var(--danger)", background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)" }}>
                 {error}
               </p>
             )}
@@ -166,11 +163,11 @@ export default function CartPage() {
             {/* Empty */}
             {empty && (
               <div className="py-16 md:py-20 text-center">
-                <h2 className={`${playfair.className} text-2xl font-semibold mb-2`} style={{ color: "var(--text-1)" }}>Nothing here yet</h2>
+                <h2 className={`text-2xl font-medium mb-2`} style={{ color: "var(--text-1)" }}>Nothing here yet</h2>
                 <p className="text-sm mb-7" style={{ color: "var(--text-4)" }}>
                   Find an original you love and add it. It will wait here until you are ready.
                 </p>
-                <Link href="/gallery" className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-bold transition-opacity hover:opacity-90"
+                <Link href="/gallery" className="inline-flex items-center gap-2 px-7 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-90"
                   style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
                   Browse the gallery <ArrowRight size={15} />
                 </Link>
@@ -186,20 +183,20 @@ export default function CartPage() {
                       <Link href={`/feed/${i.post_id}`} className="shrink-0 block overflow-hidden rounded-lg"
                         style={{ background: "var(--bg-subtle)", boxShadow: "0 8px 28px var(--shadow)" }}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={i.image} alt={i.title} className="block object-cover w-24 h-28 md:w-36 md:h-44 transition-transform duration-500 hover:scale-105" />
+                        <img src={i.image} alt={i.title} className="block object-cover w-24 h-28 md:w-36 md:h-44 transition-transform duration-500" />
                       </Link>
 
                       <div className="flex-1 min-w-0 flex flex-col">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <Link href={`/feed/${i.post_id}`} className={`${playfair.className} block text-lg md:text-xl font-semibold capitalize truncate transition-opacity hover:opacity-80`}
+                            <Link href={`/feed/${i.post_id}`} className={`block text-lg md:text-xl font-medium capitalize truncate transition-opacity hover:opacity-80`}
                               style={{ color: "var(--text-1)" }}>
                               {i.title}
                             </Link>
                             {i.artist_name && <p className="text-sm mt-0.5" style={{ color: "var(--text-4)" }}>{i.artist_name}</p>}
                           </div>
                           {!i.unavailable && (
-                            <p className="text-base md:text-lg font-bold shrink-0" style={{ color: "var(--text-1)" }}>{rupees(i.price_paise)}</p>
+                            <p className="text-base md:text-lg font-semibold shrink-0" style={{ color: "var(--text-1)" }}>{rupees(i.price_paise)}</p>
                           )}
                         </div>
 
@@ -217,7 +214,7 @@ export default function CartPage() {
 
                         <div className="mt-auto pt-3">
                           <button onClick={() => remove(i.post_id)} disabled={removing === i.post_id}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold underline underline-offset-4 py-2 transition-opacity hover:opacity-70 disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium underline underline-offset-4 py-2 transition-opacity hover:opacity-70 disabled:opacity-50"
                             style={{ color: "var(--text-4)" }}>
                             {removing === i.post_id && <Loader2 size={12} className="animate-spin" />}
                             Remove
@@ -231,7 +228,7 @@ export default function CartPage() {
                 {/* Summary */}
                 <aside className="rounded-2xl p-6 lg:sticky lg:top-24 mt-2 lg:mt-6"
                   style={{ background: "var(--bg-card)", border: "1px solid var(--border-card)", boxShadow: "0 4px 24px var(--shadow)" }}>
-                  <h2 className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-5" style={{ color: "var(--text-4)" }}>Order summary</h2>
+                  <h2 className="text-[11px] font-medium mb-5" style={{ color: "var(--text-4)" }}>Order summary</h2>
 
                   <div className="flex justify-between text-sm mb-3">
                     <span style={{ color: "var(--text-3)" }}>{buyable.length} {buyable.length === 1 ? "artwork" : "artworks"}</span>
@@ -242,12 +239,12 @@ export default function CartPage() {
                     <span style={{ color: "var(--text-5)" }}>Added at checkout</span>
                   </div>
                   <div className="flex justify-between items-baseline pt-5 mb-6" style={{ borderTop: "1px solid var(--border)" }}>
-                    <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Subtotal</span>
-                    <span className={`${playfair.className} text-2xl font-semibold`} style={{ color: "var(--text-1)" }}>{rupees(subtotal)}</span>
+                    <span className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Subtotal</span>
+                    <span className={`text-2xl font-medium`} style={{ color: "var(--text-1)" }}>{rupees(subtotal)}</span>
                   </div>
 
                   <button onClick={() => router.push("/checkout")} disabled={!buyable.length}
-                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full text-sm font-bold transition-opacity hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
                     style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
                     Proceed to buy <ArrowRight size={15} />
                   </button>
@@ -264,10 +261,10 @@ export default function CartPage() {
             {items !== null && suggestions.length > 0 && (
               <section className="mt-12 md:mt-16" aria-labelledby="add-more">
                 <div className="flex items-end justify-between gap-4 mb-5">
-                  <h2 id="add-more" className={`${playfair.className} text-xl md:text-2xl font-semibold`} style={{ color: "var(--text-1)" }}>
+                  <h2 id="add-more" className={`text-xl md:text-2xl font-medium`} style={{ color: "var(--text-1)" }}>
                     {empty ? "Available now" : "Add to your collection"}
                   </h2>
-                  <Link href="/gallery" className="text-sm font-semibold shrink-0 transition-opacity hover:opacity-75" style={{ color: "#9B7CF5" }}>
+                  <Link href="/gallery" className="text-sm font-medium shrink-0 transition-opacity hover:opacity-75" style={{ color: "var(--text-1)" }}>
                     View all
                   </Link>
                 </div>
@@ -277,14 +274,14 @@ export default function CartPage() {
                     <div key={s.id} className="flex flex-col min-w-0">
                       <Link href={`/feed/${s.id}`} className="block overflow-hidden rounded-lg" style={{ background: "var(--bg-subtle)", aspectRatio: "4 / 5" }}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={s.image} alt={s.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+                        <img src={s.image} alt={s.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500" />
                       </Link>
-                      <p className="text-sm font-semibold capitalize truncate mt-3" style={{ color: "var(--text-1)" }}>{s.title}</p>
+                      <p className="text-sm font-medium capitalize truncate mt-3" style={{ color: "var(--text-1)" }}>{s.title}</p>
                       <p className="text-xs truncate" style={{ color: "var(--text-5)" }}>{s.artist}</p>
                       <div className="flex items-center justify-between gap-2 mt-2">
-                        <span className="text-sm font-bold" style={{ color: "var(--text-2)" }}>₹{s.rupees.toLocaleString("en-IN")}</span>
+                        <span className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>₹{s.rupees.toLocaleString("en-IN")}</span>
                         <button onClick={() => add(s.id)} disabled={adding !== null} aria-label={`Add ${s.title} to cart`}
-                          className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-xs font-bold transition-opacity hover:opacity-80 disabled:opacity-50"
+                          className="inline-flex items-center gap-1 px-3.5 py-2 rounded-full text-xs font-semibold transition-opacity hover:opacity-80 disabled:opacity-50"
                           style={{ color: "var(--buy-bg)", border: "1px solid var(--buy-bg)" }}>
                           {adding === s.id ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />} Add
                         </button>

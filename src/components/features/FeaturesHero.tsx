@@ -43,11 +43,11 @@ export default function FeaturesHero() {
   return (
     <section
       className="relative z-10 py-28 md:py-40 px-6 md:px-10 overflow-hidden"
-      style={{ borderTop: "1px solid rgba(124,91,245,0.10)" }}
+      style={{ borderTop: "1px solid var(--border-card)" }}
     >
       {/* Dot-grid background */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        backgroundImage: "radial-gradient(rgba(124,91,245,0.18) 1px, transparent 1px)",
+        backgroundImage: "var(--bg-muted)",
         backgroundSize: "30px 30px",
         maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%)",
         WebkitMaskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%)",
@@ -55,32 +55,29 @@ export default function FeaturesHero() {
 
       {/* Glow blob */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        background: "radial-gradient(ellipse 65% 55% at 50% 50%, rgba(54,30,123,0.18) 0%, transparent 70%)",
+        background: "var(--bg-muted)",
       }} />
 
       <div className="relative max-w-4xl mx-auto text-center">
         {/* Badge */}
         <FadeLine delay={0}>
-          <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full text-xs font-semibold" style={{
-            background: "rgba(54,30,123,0.30)",
-            border: "1px solid rgba(124,91,245,0.30)",
-            color: "rgba(255,255,255,0.70)",
+          <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full text-xs font-medium" style={{
+            background: "var(--bg-muted)",
+            border: "1px solid var(--border-card)",
+            color: "var(--text-2)",
           }}>
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "#7C5BF5" }} />
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--buy-bg)" }} />
             Platform Features
           </div>
         </FadeLine>
 
         {/* Heading */}
-        <h2 className="font-black leading-[1.06] mb-6" style={{ fontSize: "clamp(38px, 6vw, 80px)", color: "var(--text-1)" }}>
+        <h2 className="font-semibold leading-[1.06] mb-6" style={{ fontSize: "clamp(38px, 6vw, 80px)", color: "var(--text-1)" }}>
           <span className="block mb-1">
             <WordReveal text="Everything artists" baseDelay={0.1} stagger={0.07} />
           </span>
           <span className="block" style={{
-            background: "linear-gradient(135deg, #9B7CF5 0%, #F59E0B 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}>
+            color: "var(--text-1)" }}>
             <WordReveal text="need to thrive." baseDelay={0.3} stagger={0.08} />
           </span>
         </h2>

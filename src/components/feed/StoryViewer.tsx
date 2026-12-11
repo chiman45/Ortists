@@ -326,11 +326,11 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
         <div className="absolute top-7 inset-x-3 flex items-center gap-3 z-10 pt-1">
           <div className="relative shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={story.avatar} alt={story.displayName} className="w-10 h-10 rounded-full object-cover" style={{ border: "2px solid rgba(255,255,255,0.8)" }} />
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-black" style={{ background: "#10B981" }} />
+            <img src={story.avatar} alt={story.displayName} className="w-10 h-10 rounded-full object-cover" style={{ border: "2px solid var(--text-6)" }} />
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-black" style={{ background: "var(--positive)" }} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-white leading-none mb-0.5">{story.displayName}</p>
+            <p className="text-sm font-semibold text-white leading-none mb-0.5">{story.displayName}</p>
             <p className="text-[11px] text-white/70">{story.role} · {story.time}</p>
           </div>
 
@@ -379,11 +379,11 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
           <div className="absolute bottom-5 inset-x-4 z-10 flex items-center justify-center gap-2.5">
             <button
               onClick={e => { e.stopPropagation(); openViewerSheet(); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all hover:opacity-80"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition hover:opacity-80"
               style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.15)" }}
             >
               <Eye size={13} color="rgba(255,255,255,0.85)" />
-              <span className="text-[11px] font-semibold text-white">
+              <span className="text-[11px] font-medium text-white">
                 {viewerCount === null ? "—" : viewerCount}
               </span>
             </button>
@@ -393,16 +393,16 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
               style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.15)" }}
             >
               <Heart size={13} color="rgba(255,100,130,0.9)" />
-              <span className="text-[11px] font-semibold text-white">{likeCount}</span>
+              <span className="text-[11px] font-medium text-white">{likeCount}</span>
             </div>
 
             <button
               onClick={e => { e.stopPropagation(); openCommentSheet(); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all hover:opacity-80"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full transition hover:opacity-80"
               style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.15)" }}
             >
               <MessageCircle size={13} color="rgba(255,255,255,0.85)" />
-              <span className="text-[11px] font-semibold text-white">
+              <span className="text-[11px] font-medium text-white">
                 {commentCount === null ? "—" : commentCount}
               </span>
             </button>
@@ -428,8 +428,8 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
               />
               {likeCount > 0 && (
                 <span
-                  className="text-xs font-semibold"
-                  style={{ color: liked ? "#FF4081" : "rgba(255,255,255,0.7)" }}
+                  className="text-xs font-medium"
+                  style={{ color: liked ? "#FF4081" : "var(--text-2)" }}
                 >
                   {likeCount}
                 </span>
@@ -440,9 +440,9 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
             <div
               className="flex-1 flex items-center gap-2 rounded-full px-4 py-2"
               style={{
-                background: "rgba(255,255,255,0.12)",
+                background: "var(--bg-muted)",
                 backdropFilter: "blur(12px)",
-                border: "1px solid rgba(255,255,255,0.18)",
+                border: "1px solid var(--border-card)",
               }}
             >
               <input
@@ -462,7 +462,7 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
                   disabled={sendingComment}
                   className="shrink-0 transition-opacity disabled:opacity-50"
                 >
-                  <Send size={16} color="#9B7CF5" />
+                  <Send size={16} color="var(--text-1)" />
                 </button>
               )}
             </div>
@@ -477,7 +477,7 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
           >
             <div
               className="rounded-t-3xl overflow-hidden flex flex-col"
-              style={{ background: "rgba(18,18,18,0.98)", border: "1px solid rgba(255,255,255,0.08)", maxHeight: "60%" }}
+              style={{ background: "var(--bg)", border: "1px solid var(--border)", maxHeight: "60%" }}
               onClick={e => e.stopPropagation()}
             >
               <div className="flex justify-center pt-3 pb-1">
@@ -485,25 +485,25 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
               </div>
               <div className="flex items-center justify-between px-5 py-3">
                 <div className="flex items-center gap-2">
-                  <Eye size={16} color="#9B7CF5" />
-                  <span className="text-white font-semibold text-sm">
+                  <Eye size={16} color="var(--text-1)" />
+                  <span className="text-white font-medium text-sm">
                     {viewersLoading ? "Loading…" : `${viewerCount ?? 0} viewer${(viewerCount ?? 0) !== 1 ? "s" : ""}`}
                   </span>
                 </div>
-                <button onClick={() => setViewerSheet(false)} className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,0.08)" }}>
+                <button onClick={() => setViewerSheet(false)} className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
                   <X size={13} color="rgba(255,255,255,0.6)" />
                 </button>
               </div>
-              <div className="h-px mx-4" style={{ background: "rgba(255,255,255,0.07)" }} />
+              <div className="h-px mx-4" style={{ background: "var(--bg-subtle)" }} />
               <div className="overflow-y-auto flex-1 py-2" style={{ scrollbarWidth: "none" }}>
                 {viewersLoading ? (
                   <div className="flex justify-center py-8">
-                    <Loader2 size={22} className="animate-spin" style={{ color: "#9B7CF5" }} />
+                    <Loader2 size={22} className="animate-spin" style={{ color: "var(--text-1)" }} />
                   </div>
                 ) : viewers.length === 0 ? (
                   <div className="flex flex-col items-center py-8 gap-2">
                     <Eye size={28} color="rgba(255,255,255,0.2)" />
-                    <p className="text-xs" style={{ color: "rgba(255,255,255,0.35)" }}>No one has viewed this yet</p>
+                    <p className="text-xs" style={{ color: "var(--text-5)" }}>No one has viewed this yet</p>
                   </div>
                 ) : (
                   viewers.map((v, i) => {
@@ -513,8 +513,8 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
                     return (
                       <div key={i} className="flex items-center gap-3 px-5 py-2.5">
                         <div
-                          className="w-9 h-9 rounded-full shrink-0 overflow-hidden flex items-center justify-center text-xs font-bold text-white"
-                          style={{ background: avatar ? undefined : "linear-gradient(135deg,#361E7B,#7C5BF5)" }}
+                          className="w-9 h-9 rounded-full shrink-0 overflow-hidden flex items-center justify-center text-xs font-semibold text-[var(--buy-text)]"
+                          style={{ background: avatar ? undefined : "var(--buy-bg)" }}
                         >
                           {avatar
                             // eslint-disable-next-line @next/next/no-img-element
@@ -522,10 +522,10 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
                             : name[0]?.toUpperCase()}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-semibold text-white leading-none mb-0.5 truncate">{name}</p>
-                          {handle && <p className="text-[11px] truncate" style={{ color: "rgba(255,255,255,0.45)" }}>@{handle}</p>}
+                          <p className="text-sm font-medium text-white leading-none mb-0.5 truncate">{name}</p>
+                          {handle && <p className="text-[11px] truncate" style={{ color: "var(--text-4)" }}>@{handle}</p>}
                         </div>
-                        <span className="text-[10px] shrink-0" style={{ color: "rgba(255,255,255,0.35)" }}>
+                        <span className="text-[10px] shrink-0" style={{ color: "var(--text-5)" }}>
                           {timeAgo(v.viewedAt)} ago
                         </span>
                       </div>
@@ -545,7 +545,7 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
           >
             <div
               className="rounded-t-3xl overflow-hidden flex flex-col"
-              style={{ background: "rgba(18,18,18,0.98)", border: "1px solid rgba(255,255,255,0.08)", maxHeight: "60%" }}
+              style={{ background: "var(--bg)", border: "1px solid var(--border)", maxHeight: "60%" }}
               onClick={e => e.stopPropagation()}
             >
               <div className="flex justify-center pt-3 pb-1">
@@ -553,27 +553,27 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
               </div>
               <div className="flex items-center justify-between px-5 py-3">
                 <div className="flex items-center gap-2">
-                  <MessageCircle size={16} color="#9B7CF5" />
-                  <span className="text-white font-semibold text-sm">
+                  <MessageCircle size={16} color="var(--text-1)" />
+                  <span className="text-white font-medium text-sm">
                     {commentsLoading
                       ? "Loading…"
                       : `${commentCount ?? 0} repl${(commentCount ?? 0) !== 1 ? "ies" : "y"}`}
                   </span>
                 </div>
-                <button onClick={() => setCommentSheet(false)} className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,0.08)" }}>
+                <button onClick={() => setCommentSheet(false)} className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
                   <X size={13} color="rgba(255,255,255,0.6)" />
                 </button>
               </div>
-              <div className="h-px mx-4" style={{ background: "rgba(255,255,255,0.07)" }} />
+              <div className="h-px mx-4" style={{ background: "var(--bg-subtle)" }} />
               <div className="overflow-y-auto flex-1 py-2" style={{ scrollbarWidth: "none" }}>
                 {commentsLoading ? (
                   <div className="flex justify-center py-8">
-                    <Loader2 size={22} className="animate-spin" style={{ color: "#9B7CF5" }} />
+                    <Loader2 size={22} className="animate-spin" style={{ color: "var(--text-1)" }} />
                   </div>
                 ) : comments.length === 0 ? (
                   <div className="flex flex-col items-center py-8 gap-2">
                     <MessageCircle size={28} color="rgba(255,255,255,0.2)" />
-                    <p className="text-xs" style={{ color: "rgba(255,255,255,0.35)" }}>No replies yet</p>
+                    <p className="text-xs" style={{ color: "var(--text-5)" }}>No replies yet</p>
                   </div>
                 ) : (
                   comments.map(c => {
@@ -583,8 +583,8 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
                     return (
                       <div key={c.id} className="flex items-start gap-3 px-5 py-2.5">
                         <div
-                          className="w-8 h-8 rounded-full shrink-0 overflow-hidden flex items-center justify-center text-xs font-bold text-white mt-0.5"
-                          style={{ background: avatar ? undefined : "linear-gradient(135deg,#361E7B,#7C5BF5)" }}
+                          className="w-8 h-8 rounded-full shrink-0 overflow-hidden flex items-center justify-center text-xs font-semibold text-[var(--buy-text)] mt-0.5"
+                          style={{ background: avatar ? undefined : "var(--buy-bg)" }}
                         >
                           {avatar
                             // eslint-disable-next-line @next/next/no-img-element
@@ -593,12 +593,12 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-baseline gap-1.5 mb-0.5">
-                            <span className="text-xs font-semibold text-white">{name}</span>
-                            {handle && <span className="text-[10px]" style={{ color: "rgba(255,255,255,0.35)" }}>@{handle}</span>}
+                            <span className="text-xs font-medium text-white">{name}</span>
+                            {handle && <span className="text-[10px]" style={{ color: "var(--text-5)" }}>@{handle}</span>}
                           </div>
-                          <p className="text-xs leading-relaxed" style={{ color: "rgba(255,255,255,0.8)" }}>{c.content}</p>
+                          <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{c.content}</p>
                         </div>
-                        <span className="text-[10px] shrink-0 mt-0.5" style={{ color: "rgba(255,255,255,0.35)" }}>
+                        <span className="text-[10px] shrink-0 mt-0.5" style={{ color: "var(--text-5)" }}>
                           {timeAgo(c.createdAt)}
                         </span>
                       </div>
@@ -619,27 +619,27 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
           >
             <div
               className="mx-3 mb-4 rounded-2xl overflow-hidden"
-              style={{ background: "rgba(22,22,22,0.98)", border: "1px solid rgba(255,255,255,0.08)" }}
+              style={{ background: "rgba(22,22,22,0.98)", border: "1px solid var(--border)" }}
               onClick={e => e.stopPropagation()}
             >
               <div className="px-5 pt-5 pb-3 text-center">
-                <p className="text-white font-semibold text-sm mb-1">Delete this story?</p>
+                <p className="text-white font-medium text-sm mb-1">Delete this story?</p>
                 <p className="text-white/50 text-xs">
                   {total > 1
                     ? `This will remove story ${frameIdx + 1} of ${total}. Your other stories stay.`
                     : "This will remove your story permanently."}
                 </p>
               </div>
-              <div className="h-px mx-4" style={{ background: "rgba(255,255,255,0.08)" }} />
+              <div className="h-px mx-4" style={{ background: "var(--bg-muted)" }} />
               <button
                 onClick={handleDelete}
                 disabled={deleting}
-                className="w-full py-4 text-sm font-semibold transition-opacity disabled:opacity-50"
-                style={{ color: "#ef4444" }}
+                className="w-full py-4 text-sm font-medium transition-opacity disabled:opacity-50"
+                style={{ color: "var(--danger)" }}
               >
                 {deleting ? "Deleting…" : "Delete Story"}
               </button>
-              <div className="h-px mx-4" style={{ background: "rgba(255,255,255,0.08)" }} />
+              <div className="h-px mx-4" style={{ background: "var(--bg-muted)" }} />
               <button onClick={() => setConfirming(false)} className="w-full py-4 text-sm font-medium text-white/60 hover:text-white/80 transition-colors">
                 Cancel
               </button>
@@ -652,7 +652,7 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
       {storyIdx > 0 && (
         <button
           onClick={() => { setStoryIdx(s => s - 1); setFrameIdx(0); setProgress(0); }}
-          className="absolute left-4 lg:left-[calc(50%-260px)] top-1/2 -translate-y-1/2 overflow-hidden transition-transform hover:scale-105"
+          className="absolute left-4 lg:left-[calc(50%-260px)] top-1/2 -translate-y-1/2 overflow-hidden transition-transform"
           style={{ width: 80, height: 130, borderRadius: 12, opacity: 0.5 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -664,7 +664,7 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
       {storyIdx < stories.length - 1 && (
         <button
           onClick={() => { setStoryIdx(s => s + 1); setFrameIdx(0); setProgress(0); }}
-          className="absolute right-4 lg:right-[calc(50%-260px)] top-1/2 -translate-y-1/2 overflow-hidden transition-transform hover:scale-105"
+          className="absolute right-4 lg:right-[calc(50%-260px)] top-1/2 -translate-y-1/2 overflow-hidden transition-transform"
           style={{ width: 80, height: 130, borderRadius: 12, opacity: 0.5 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -15,7 +15,8 @@ function toGridPost(p: DbPost): Post {
     imageWidth:  400,
     imageHeight: 500,
     username:    p.author_username,
-    avatar:      p.author_avatar ?? `https://i.pravatar.cc/80?u=${p.user_id}`,
+    // No photo → Avatar shows the artist's initials instead of a stranger's stock face
+    avatar:      p.author_avatar ?? "",
     likes:       p.likes_count,
     comments:    p.comments_count,
     category:    p.category,
@@ -97,16 +98,18 @@ export default function MasonryGrid({ posts: initial, category, loadFromDb = tru
         ))}
       </div>
 
-      <div ref={endRef} className="flex justify-center py-10">
+      <div ref={endRef} className="flex justify-center py-12">
         {loading && (
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 rounded-full border-2 animate-spin"
-              style={{ borderColor: "var(--bg-subtle)", borderTopColor: "#7C5BF5" }} />
-            <span className="text-sm" style={{ color: "var(--text-6)" }}>Loading more…</span>
+              style={{ borderColor: "var(--bg-muted)", borderTopColor: "var(--text-3)" }} />
+            <span className="text-sm" style={{ color: "var(--text-5)" }}>Loading more work</span>
           </div>
         )}
         {done && visible.length > 0 && (
-          <span className="text-sm" style={{ color: "var(--text-6)" }}>You&apos;ve seen it all ✨</span>
+          <span className="text-sm" style={{ color: "var(--text-5)" }}>
+            That&apos;s all the work for now
+          </span>
         )}
       </div>
     </>

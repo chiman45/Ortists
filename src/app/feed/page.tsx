@@ -8,7 +8,8 @@ import Sidebar from "@/components/layout/Sidebar";
 import FeedGridSkeleton from "@/components/ui/skeletons/FeedCardSkeleton";
 import { type Post } from "@/lib/db/posts";
 import { useUser } from "@clerk/nextjs";
-import { ArrowLeft, MapPin, Search, Users, X } from "lucide-react";
+import Avatar from "@/components/ui/Avatar";
+import { ArrowLeft, ChevronRight, Heart, MapPin, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { firstImage } from "@/lib/imageUrl";
@@ -152,53 +153,49 @@ export default function FeedPage() {
   const showSpinner = searching && !hasResults;
 
   return (
-    <div
-      className="flex min-h-screen"
-      style={{
-        background:
-          "radial-gradient(ellipse 60% 50% at 8% 50%, rgba(54,30,123,0.16) 0%, transparent 55%)," +
-          "radial-gradient(ellipse 50% 40% at 92% 20%, rgba(124,91,245,0.08) 0%, transparent 50%)," +
-          "var(--bg)",
-      }}
-    >
+    <div className="flex min-h-screen" style={{ background: "var(--bg)" }}>
       <Sidebar />
 
-      <div className="flex-1 flex flex-col lg:ml-17 min-h-screen min-w-0">
+      <div className="flex-1 flex flex-col lg:ml-18 min-h-screen min-w-0">
         <MainHeader>
           <div className="flex justify-end">
             <button
               onClick={openSearch}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-2xl text-sm transition-all hover:opacity-80"
-              style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-5)" }}
+              aria-label="Search"
+              className="flex items-center gap-2 h-9 px-3 rounded-[10px] text-sm transition-colors hover:bg-[var(--bg-muted)]"
+              style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-4)" }}
             >
-              <Search size={15} />
-              <span className="hidden sm:inline text-xs">Search…</span>
+              <Search size={16} strokeWidth={1.75} />
+              <span className="hidden sm:inline">Search</span>
             </button>
           </div>
         </MainHeader>
 
-        <main className="flex-1 px-4 md:px-8 py-7 pb-24 lg:pb-7">
+        <main className="flex-1 px-4 md:px-8 pt-8 pb-24 lg:pb-8">
           <StoriesRow />
 
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="text-2xl font-bold" style={{ color: "var(--text-1)" }}>Feed</h2>
-            <div className="flex items-center gap-4">
-              {(["Latest", "Popular"] as const).map(tab => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className="text-sm font-semibold transition-colors relative pb-0.5"
-                  style={{ color: activeTab === tab ? "var(--text-1)" : "var(--text-5)" }}
-                >
-                  {tab}
-                  {activeTab === tab && (
+          <div className="flex items-end justify-between mb-4">
+            <h2 className="text-[22px] font-medium" style={{ color: "var(--text-1)" }}>Feed</h2>
+            <div className="flex items-center gap-4" role="tablist">
+              {(["Latest", "Popular"] as const).map(tab => {
+                const current = activeTab === tab;
+                return (
+                  <button
+                    key={tab}
+                    role="tab"
+                    aria-selected={current}
+                    onClick={() => setActiveTab(tab)}
+                    className="relative h-8 text-sm font-medium transition-colors"
+                    style={{ color: current ? "var(--text-1)" : "var(--text-5)" }}
+                  >
+                    {tab}
                     <span
-                      className="absolute -bottom-0.5 left-0 right-0 h-0.5 rounded-full"
-                      style={{ background: "linear-gradient(90deg, #361E7B, #7C5BF5)" }}
+                      className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full transition-opacity"
+                      style={{ background: "var(--text-1)", opacity: current ? 1 : 0 }}
                     />
-                  )}
-                </button>
-              ))}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -224,27 +221,28 @@ export default function FeedPage() {
         >
           {/* Search header bar */}
           <div
-            className="flex items-center gap-3 px-4 py-3 shrink-0"
+            className="flex items-center gap-2 px-4 py-3 shrink-0"
             style={{ borderBottom: "1px solid var(--border)" }}
           >
             <button
               onClick={closeSearch}
-              className="p-2 rounded-xl transition-opacity hover:opacity-70 shrink-0"
+              aria-label="Close search"
+              className="flex items-center justify-center w-10 h-10 rounded-[10px] transition-colors hover:bg-[var(--bg-hover)] shrink-0"
               style={{ color: "var(--text-2)" }}
             >
-              <ArrowLeft size={18} />
+              <ArrowLeft size={18} strokeWidth={1.75} />
             </button>
 
             <div
-              className="flex-1 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl"
+              className="flex-1 flex items-center gap-2 h-10 px-3 rounded-[10px]"
               style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)" }}
             >
-              <Search size={15} style={{ color: "var(--text-5)", shrink: 0 } as React.CSSProperties} />
+              <Search size={16} strokeWidth={1.75} className="shrink-0" style={{ color: "var(--text-5)" }} />
               <input
                 ref={inputRef}
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder="Search posts, artists, tags…"
+                placeholder="Search artists and work"
                 maxLength={100}
                 className="flex-1 bg-transparent text-sm outline-none"
                 style={{ color: "var(--text-1)" }}
@@ -252,10 +250,11 @@ export default function FeedPage() {
               {search && (
                 <button
                   onClick={() => { setSearch(""); setQuery(""); }}
-                  className="transition-opacity hover:opacity-70 shrink-0"
+                  aria-label="Clear search"
+                  className="flex items-center justify-center w-6 h-6 rounded-md transition-colors hover:bg-[var(--bg-hover)] shrink-0"
                   style={{ color: "var(--text-5)" }}
                 >
-                  <X size={14} />
+                  <X size={14} strokeWidth={1.75} />
                 </button>
               )}
             </div>
@@ -264,7 +263,8 @@ export default function FeedPage() {
           {/* Result-type tabs — only when there's a query */}
           {query && hasResults && (
             <div
-              className="flex gap-1 px-4 py-2.5 shrink-0 overflow-x-auto"
+              className="flex gap-1 px-4 py-2 shrink-0 overflow-x-auto"
+              role="tablist"
               style={{ borderBottom: "1px solid var(--border)", scrollbarWidth: "none" }}
             >
               {(["All", "Accounts", "Posts"] as ResultTab[]).map(tab => {
@@ -276,23 +276,18 @@ export default function FeedPage() {
                 return (
                   <button
                     key={tab}
+                    role="tab"
+                    aria-selected={active}
                     onClick={() => setResultTab(tab)}
-                    className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold shrink-0 transition-all"
+                    className={`flex items-center gap-2 h-8 px-3 rounded-lg text-sm font-medium shrink-0 transition-colors ${active ? "" : "hover:bg-[var(--bg-hover)]"}`}
                     style={{
-                      background: active ? "#7C5BF5" : "var(--bg-subtle)",
-                      color: active ? "#fff" : "var(--text-4)",
-                      border: active ? "1px solid #7C5BF5" : "1px solid var(--border)",
+                      background: active ? "var(--bg-muted)" : undefined,
+                      color: active ? "var(--text-1)" : "var(--text-4)",
                     }}
                   >
                     {tab}
                     {count > 0 && (
-                      <span
-                        className="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
-                        style={{
-                          background: active ? "rgba(255,255,255,0.25)" : "rgba(124,91,245,0.15)",
-                          color: active ? "#fff" : "#9B7CF5",
-                        }}
-                      >
+                      <span className="text-xs tabular-nums" style={{ color: "var(--text-5)" }}>
                         {count}
                       </span>
                     )}
@@ -308,53 +303,45 @@ export default function FeedPage() {
             {/* Loading spinner */}
             {showSpinner && (
               <div className="flex items-center justify-center gap-3 py-20">
-                <div className="w-5 h-5 rounded-full border-2 animate-spin"
-                  style={{ borderColor: "var(--bg-subtle)", borderTopColor: "#7C5BF5" }} />
-                <span className="text-sm" style={{ color: "var(--text-5)" }}>Searching…</span>
+                <div className="w-4 h-4 rounded-full border-2 animate-spin"
+                  style={{ borderColor: "var(--bg-muted)", borderTopColor: "var(--text-3)" }} />
+                <span className="text-sm" style={{ color: "var(--text-5)" }}>Searching</span>
               </div>
             )}
 
             {/* No query yet — hint */}
             {!query && !searching && (
-              <div className="flex flex-col items-center justify-center gap-3 py-24">
-                <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center"
-                  style={{ background: "rgba(124,91,245,0.12)" }}
-                >
-                  <Search size={28} style={{ color: "#7C5BF5" }} />
-                </div>
-                <p className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>
+              <div className="flex flex-col items-center justify-center gap-2 py-24 px-6 text-center">
+                <Search size={24} strokeWidth={1.75} style={{ color: "var(--text-5)" }} />
+                <p className="text-sm font-medium mt-2" style={{ color: "var(--text-2)" }}>
                   Search Ortists
                 </p>
-                <p className="text-xs text-center max-w-xs" style={{ color: "var(--text-5)" }}>
-                  Find artists by name, tag, or location. Find posts by title or category.
+                <p className="text-sm max-w-xs" style={{ color: "var(--text-5)" }}>
+                  Find artists by name, tag or location, and work by title or category
                 </p>
               </div>
             )}
 
             {/* Empty results */}
             {query && !searching && !hasResults && (
-              <div className="flex flex-col items-center justify-center gap-3 py-24">
-                <p className="text-4xl">🔍</p>
-                <p className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>
+              <div className="flex flex-col items-center justify-center gap-2 py-24 px-6 text-center">
+                <Search size={24} strokeWidth={1.75} style={{ color: "var(--text-5)" }} />
+                <p className="text-sm font-medium mt-2" style={{ color: "var(--text-2)" }}>
                   No results for &ldquo;{query}&rdquo;
                 </p>
-                <p className="text-xs" style={{ color: "var(--text-5)" }}>
-                  Try a different keyword, artist name, or tag
+                <p className="text-sm" style={{ color: "var(--text-5)" }}>
+                  Try an artist&apos;s name, a medium like watercolor, or a city
                 </p>
               </div>
             )}
 
             {/* ── Accounts tab ── */}
             {(resultTab === "All" || resultTab === "Accounts") && searchAccounts.length > 0 && (
-              <section className="px-4 pt-5">
+              <section className="px-4 pt-6">
                 {resultTab === "All" && (
-                  <div className="flex items-center gap-2 mb-3">
-                    <Users size={14} style={{ color: "var(--text-5)" }} />
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-5)" }}>
-                      Accounts
-                    </p>
-                    <span className="text-xs" style={{ color: "var(--text-6)" }}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <p className="text-sm font-medium" style={{ color: "var(--text-3)" }}>Accounts</p>
+                    <span className="text-xs tabular-nums" style={{ color: "var(--text-6)" }}>
                       {searchAccounts.length}
                     </span>
                   </div>
@@ -365,43 +352,36 @@ export default function FeedPage() {
                       key={a.clerk_id}
                       href={`/u/${a.username ?? a.clerk_id}`}
                       onClick={closeSearch}
-                      className="flex items-center gap-3 py-3 transition-all"
+                      className="group flex items-center gap-3 py-3"
                       style={{ borderBottom: "1px solid var(--border)" }}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={a.avatar_url ?? `https://i.pravatar.cc/80?u=${a.clerk_id}`}
-                        alt={a.display_name ?? "Artist"}
-                        className="w-12 h-12 rounded-full object-cover shrink-0"
-                        style={{ border: "2px solid rgba(124,91,245,0.3)" }}
-                      />
+                      <Avatar name={a.display_name ?? a.username ?? "Artist"} src={a.avatar_url} size={44} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-semibold truncate" style={{ color: "var(--text-1)" }}>
+                        <p className="text-sm font-medium truncate" style={{ color: "var(--text-1)" }}>
                           {a.display_name ?? a.username}
                         </p>
-                        <div className="flex items-center gap-1.5 text-xs mt-0.5" style={{ color: "var(--text-5)" }}>
-                          <span>@{a.username}</span>
+                        <div className="flex items-center gap-1 text-xs mt-0.5 min-w-0" style={{ color: "var(--text-5)" }}>
+                          <span className="truncate">@{a.username}</span>
                           {a.location && (
                             <>
-                              <span>·</span>
-                              <MapPin size={10} />
+                              <span aria-hidden="true">·</span>
+                              <MapPin size={12} strokeWidth={1.75} className="shrink-0" />
                               <span className="truncate">{a.location}</span>
                             </>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 mt-1">
-                          <span
-                            className="text-[9px] font-bold px-2 py-0.5 rounded-full"
-                            style={{ background: "rgba(124,91,245,0.12)", color: "#9B7CF5", border: "1px solid rgba(124,91,245,0.2)" }}
-                          >
-                            {a.tag}
-                          </span>
-                          <span className="text-[10px]" style={{ color: "var(--text-6)" }}>
-                            {a.followers_count.toLocaleString()} followers
-                          </span>
-                        </div>
+                        <p className="text-xs mt-0.5 truncate" style={{ color: "var(--text-5)" }}>
+                          {a.tag}
+                          <span aria-hidden="true"> · </span>
+                          <span className="tabular-nums">{a.followers_count.toLocaleString("en-IN")}</span> followers
+                        </p>
                       </div>
-                      <span className="text-xs shrink-0" style={{ color: "#9B7CF5" }}>View →</span>
+                      <ChevronRight
+                        size={16}
+                        strokeWidth={1.75}
+                        className="shrink-0 transition-colors"
+                        style={{ color: "var(--text-6)" }}
+                      />
                     </Link>
                   ))}
                 </div>
@@ -410,57 +390,49 @@ export default function FeedPage() {
 
             {/* ── Posts tab ── */}
             {(resultTab === "All" || resultTab === "Posts") && searchPosts.length > 0 && (
-              <section className={resultTab === "All" ? "px-4 pt-6 pb-8" : "px-4 pt-5 pb-8"}>
+              <section className="px-4 pt-6 pb-8">
                 {resultTab === "All" && (
-                  <div className="flex items-center gap-2 mb-3">
-                    <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-5)" }}>
-                      Posts
-                    </p>
-                    <span className="text-xs" style={{ color: "var(--text-6)" }}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <p className="text-sm font-medium" style={{ color: "var(--text-3)" }}>Posts</p>
+                    <span className="text-xs tabular-nums" style={{ color: "var(--text-6)" }}>
                       {searchPosts.length}
                     </span>
                   </div>
                 )}
-                <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-3">
+                <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-4">
                   {searchPosts.map(p => (
                     <Link
                       key={p.id}
                       href={`/feed/${p.id}`}
                       onClick={closeSearch}
-                      className="block break-inside-avoid mb-3 group"
+                      className="block break-inside-avoid mb-4 group"
                     >
-                      <div className="relative overflow-hidden rounded-2xl"
-                        style={{ boxShadow: "0 4px 20px var(--shadow)" }}>
+                      <div className="relative overflow-hidden rounded-xl" style={{ background: "var(--bg-subtle)" }}>
                         <Image
                           src={firstImage(p.image_url)}
                           alt={p.title}
                           width={400}
                           height={500}
-                          className="w-full object-cover transition-all duration-300 group-hover:scale-[1.03] group-hover:brightness-110"
+                          className="w-full object-cover transition-[filter] duration-200 group-hover:brightness-90"
                           sizes="(max-width: 768px) 50vw, 33vw"
                         />
                         {p.category && (
                           <span
-                            className="absolute top-2 left-2 text-[9px] font-bold px-2 py-0.5 rounded-full"
-                            style={{ background: "rgba(0,0,0,0.65)", color: "#fff", backdropFilter: "blur(4px)" }}
+                            className="absolute top-2 left-2 text-[11px] font-medium px-2 py-0.5 rounded-md"
+                            style={{ background: "rgba(0,0,0,0.6)", color: "#fff" }}
                           >
                             {p.category}
                           </span>
                         )}
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-200 rounded-2xl" />
                       </div>
-                      <div className="flex items-center gap-1.5 mt-1.5 px-0.5">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={p.author_avatar ?? `https://i.pravatar.cc/40`}
-                          alt={p.author_name}
-                          className="w-5 h-5 rounded-full object-cover shrink-0"
-                        />
-                        <span className="text-xs truncate flex-1 min-w-0" style={{ color: "var(--text-4)" }}>
+                      <div className="flex items-center gap-2 mt-2">
+                        <Avatar name={p.author_name || p.author_username} src={p.author_avatar} size={20} />
+                        <span className="text-xs truncate flex-1 min-w-0" style={{ color: "var(--text-3)" }}>
                           {p.author_name || p.author_username}
                         </span>
-                        <span className="text-[10px] shrink-0" style={{ color: "var(--text-5)" }}>
-                          ♥ {p.likes_count}
+                        <span className="flex items-center gap-1 text-xs tabular-nums shrink-0" style={{ color: "var(--text-5)" }}>
+                          <Heart size={12} strokeWidth={1.75} />
+                          {p.likes_count}
                         </span>
                       </div>
                     </Link>

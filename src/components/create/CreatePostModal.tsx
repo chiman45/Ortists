@@ -6,15 +6,12 @@ import {
 } from "lucide-react";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
-import { Playfair_Display } from "next/font/google";
 import { useCallback, useRef, useState } from "react";
 import { AddressPopup, useMyAddress } from "@/components/address/AddressEditor";
 import { invalidate } from "@/lib/clientCache";
 import { uploadMedia } from "@/lib/uploadMedia";
 
 // Same editorial serif the landing page uses — warmer than the gradient display text
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], display: "swap" });
-
 const STEPS = ["Type", "Media", "Details", "Options", "Preview"] as const;
 
 const CONTENT_TYPES = [
@@ -103,7 +100,7 @@ function LocationField({ value, onChange }: { value: string; onChange: (v: strin
   return (
     <div className="relative">
       <label className="flex items-center gap-1.5 text-xs font-medium mb-1.5" style={{ color: "var(--text-4)" }}>
-        📍 Location (optional)
+        Location (optional)
       </label>
       <input
         ref={inputRef}
@@ -117,7 +114,7 @@ function LocationField({ value, onChange }: { value: string; onChange: (v: strin
       />
       {loading && (
         <div className="absolute right-3 top-9.5">
-          <div className="w-3.5 h-3.5 rounded-full border-2 animate-spin" style={{ borderColor: "rgba(124,91,245,0.3)", borderTopColor: "#7C5BF5" }} />
+          <div className="w-3.5 h-3.5 rounded-full border-2 animate-spin" style={{ borderColor: "var(--border-card)", borderTopColor: "var(--text-3)" }} />
         </div>
       )}
       {open && results.length > 0 && dropdownRect && (
@@ -138,7 +135,7 @@ function LocationField({ value, onChange }: { value: string; onChange: (v: strin
             <button
               key={i}
               onMouseDown={() => pick(r)}
-              className="w-full text-left px-3 py-2 text-xs transition-all hover:opacity-80"
+              className="w-full text-left px-3 py-2 text-xs transition hover:opacity-80"
               style={{ color: "var(--text-2)", borderBottom: i < results.length - 1 ? "1px solid var(--border)" : "none" }}
             >
               {r}
@@ -269,7 +266,7 @@ export default function CreatePostModal({ onClose }: Props) {
 
         {/* Header */}
         <div className="text-center pt-8 pb-4 px-8 shrink-0">
-          <h2 className={`${playfair.className} text-[26px] font-semibold mb-1`} style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>
+          <h2 className={`text-[26px] font-medium mb-1`} style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>
             New post
           </h2>
           <p className="text-[13px]" style={{ color: "var(--text-5)" }}>What have you been working on?</p>
@@ -281,19 +278,19 @@ export default function CreatePostModal({ onClose }: Props) {
             <div key={s} className="flex items-center">
               <div className="flex flex-col items-center gap-1">
                 <div
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold transition"
                   style={{
-                    background: i < step ? "#7C5BF5" : i === step ? "rgba(124,91,245,0.2)" : "var(--bg-subtle)",
-                    color: i <= step ? "#9B7CF5" : "var(--text-5)",
-                    border: i === step ? "2px solid #7C5BF5" : i < step ? "none" : "1px solid var(--border)",
+                    background: i < step ? "var(--buy-bg)" : i === step ? "var(--bg-muted)" : "var(--bg-subtle)",
+                    color: i <= step ? "var(--text-1)" : "var(--text-5)",
+                    border: i === step ? "2px solid var(--text-3)" : i < step ? "none" : "1px solid var(--border)",
                   }}
                 >
-                  {i < step ? <Check size={13} strokeWidth={2.5} style={{ color: "#fff" }} /> : i + 1}
+                  {i < step ? <Check size={13} strokeWidth={2.5} style={{ color: "var(--text-1)" }} /> : i + 1}
                 </div>
-                <span className="text-[10px]" style={{ color: i === step ? "#9B7CF5" : "var(--text-5)" }}>{s}</span>
+                <span className="text-[10px]" style={{ color: i === step ? "var(--text-1)" : "var(--text-5)" }}>{s}</span>
               </div>
               {i < STEPS.length - 1 && (
-                <div className="w-10 h-px mx-1 mb-4" style={{ background: i < step ? "#7C5BF5" : "var(--border)" }} />
+                <div className="w-10 h-px mx-1 mb-4" style={{ background: i < step ? "var(--buy-bg)" : "var(--border)" }} />
               )}
             </div>
           ))}
@@ -305,25 +302,25 @@ export default function CreatePostModal({ onClose }: Props) {
           {/* Step 1: Type */}
           {step === 0 && (
             <div>
-              <h3 className="text-base font-bold text-center mb-4" style={{ color: "var(--text-1)" }}>What are you posting?</h3>
+              <h3 className="text-base font-semibold text-center mb-4" style={{ color: "var(--text-1)" }}>What are you posting?</h3>
               <div className="grid grid-cols-2 gap-3">
                 {CONTENT_TYPES.map(({ id, Icon, title: t, desc: d }) => (
                   <button
                     key={id}
                     onClick={() => setType(id)}
-                    className="text-left p-4 rounded-2xl transition-all"
+                    className="text-left p-4 rounded-2xl transition"
                     style={{
-                      background: type === id ? "rgba(124,91,245,0.12)" : "var(--bg-card)",
-                      border: type === id ? "1.5px solid #7C5BF5" : "1px solid var(--border)",
+                      background: type === id ? "var(--bg-muted)" : "var(--bg-card)",
+                      border: type === id ? "1.5px solid var(--text-3)" : "1px solid var(--border)",
                     }}
                   >
                     <div
                       className="w-9 h-9 rounded-xl flex items-center justify-center mb-2.5"
-                      style={{ background: type === id ? "#7C5BF5" : "var(--bg-subtle)" }}
+                      style={{ background: type === id ? "var(--buy-bg)" : "var(--bg-subtle)" }}
                     >
-                      <Icon size={17} style={{ color: type === id ? "#fff" : "var(--text-4)" }} />
+                      <Icon size={17} style={{ color: type === id ? "var(--text-1)" : "var(--text-4)" }} />
                     </div>
-                    <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-1)" }}>{t}</p>
+                    <p className="text-sm font-medium mb-1" style={{ color: "var(--text-1)" }}>{t}</p>
                     <p className="text-[11px] leading-relaxed" style={{ color: "var(--text-5)" }}>{d}</p>
                   </button>
                 ))}
@@ -334,7 +331,7 @@ export default function CreatePostModal({ onClose }: Props) {
           {/* Step 2: Media */}
           {step === 1 && (
             <div>
-              <h3 className="text-base font-bold text-center mb-4" style={{ color: "var(--text-1)" }}>Add your images</h3>
+              <h3 className="text-base font-semibold text-center mb-4" style={{ color: "var(--text-1)" }}>Add your images</h3>
 
               {type === "gallery" ? (
                 /* ── Gallery: multiple photos supported ── */
@@ -350,18 +347,18 @@ export default function CreatePostModal({ onClose }: Props) {
                       onDragOver={e => { e.preventDefault(); setDragging(true); }}
                       onDragLeave={() => setDragging(false)}
                       onDrop={onDrop}
-                      className="w-full rounded-2xl flex flex-col items-center justify-center cursor-pointer transition-all overflow-hidden"
+                      className="w-full rounded-2xl flex flex-col items-center justify-center cursor-pointer transition overflow-hidden"
                       style={{
                         minHeight: 200,
-                        border: `2px dashed ${dragging ? "#7C5BF5" : "var(--border)"}`,
-                        background: dragging ? "rgba(124,91,245,0.06)" : "var(--bg-card)",
+                        border: `2px dashed ${dragging ? "var(--text-3)" : "var(--border)"}`,
+                        background: dragging ? "var(--bg-subtle)" : "var(--bg-card)",
                       }}
                     >
                       <div className="flex flex-col items-center py-10">
-                        <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ background: "rgba(124,91,245,0.15)" }}>
-                          <Upload size={20} style={{ color: "#9B7CF5" }} />
+                        <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ background: "var(--bg-muted)" }}>
+                          <Upload size={20} style={{ color: "var(--text-1)" }} />
                         </div>
-                        <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-2)" }}>Drag in photos of the artwork</p>
+                        <p className="text-sm font-medium mb-1" style={{ color: "var(--text-2)" }}>Drag in photos of the artwork</p>
                         <p className="text-xs" style={{ color: "var(--text-5)" }}>main image first, then close-ups or other angles — up to 10</p>
                       </div>
                     </div>
@@ -379,7 +376,7 @@ export default function CreatePostModal({ onClose }: Props) {
                           >
                             <X size={10} color="#fff" />
                           </button>
-                          <span className="absolute bottom-1 left-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full" style={{ background: "#7C5BF5", color: "#fff" }}>Cover</span>
+                          <span className="absolute bottom-1 left-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full" style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>Cover</span>
                         </div>
 
                         {/* Additional images */}
@@ -431,18 +428,18 @@ export default function CreatePostModal({ onClose }: Props) {
                       onDragOver={e => { e.preventDefault(); setDragging(true); }}
                       onDragLeave={() => setDragging(false)}
                       onDrop={onDrop}
-                      className="w-full rounded-2xl flex flex-col items-center justify-center cursor-pointer transition-all overflow-hidden"
+                      className="w-full rounded-2xl flex flex-col items-center justify-center cursor-pointer transition overflow-hidden"
                       style={{
                         minHeight: 200,
-                        border: `2px dashed ${dragging ? "#7C5BF5" : "var(--border)"}`,
-                        background: dragging ? "rgba(124,91,245,0.06)" : "var(--bg-card)",
+                        border: `2px dashed ${dragging ? "var(--text-3)" : "var(--border)"}`,
+                        background: dragging ? "var(--bg-subtle)" : "var(--bg-card)",
                       }}
                     >
                       <div className="flex flex-col items-center py-10">
-                        <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ background: "rgba(124,91,245,0.15)" }}>
-                          <Upload size={20} style={{ color: "#9B7CF5" }} />
+                        <div className="w-12 h-12 rounded-full flex items-center justify-center mb-3" style={{ background: "var(--bg-muted)" }}>
+                          <Upload size={20} style={{ color: "var(--text-1)" }} />
                         </div>
-                        <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-2)" }}>Drag your work in here</p>
+                        <p className="text-sm font-medium mb-1" style={{ color: "var(--text-2)" }}>Drag your work in here</p>
                         <p className="text-xs" style={{ color: "var(--text-5)" }}>or click to pick a file — photos and video both work</p>
                       </div>
                     </div>
@@ -470,7 +467,7 @@ export default function CreatePostModal({ onClose }: Props) {
                           >
                             <X size={10} color="#fff" />
                           </button>
-                          <span className="absolute bottom-1 left-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full" style={{ background: "#7C5BF5", color: "#fff" }}>Cover</span>
+                          <span className="absolute bottom-1 left-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full" style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>Cover</span>
                         </div>
 
                         {/* Additional images */}
@@ -514,7 +511,7 @@ export default function CreatePostModal({ onClose }: Props) {
           {/* Step 3: Details */}
           {step === 2 && (
             <div className="flex flex-col gap-4">
-              <h3 className="text-base font-bold text-center mb-1" style={{ color: "var(--text-1)" }}>
+              <h3 className="text-base font-semibold text-center mb-1" style={{ color: "var(--text-1)" }}>
                 {type === "gallery" ? "About this artwork" : "Tell us about it"}
               </h3>
               <p className="text-xs text-center -mt-1" style={{ color: "var(--text-5)" }}>
@@ -528,7 +525,7 @@ export default function CreatePostModal({ onClose }: Props) {
                 <div className="flex flex-col gap-4 p-4 rounded-2xl" style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)" }}>
                   <div>
                     <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-4)" }}>
-                      Title <span style={{ color: "rgba(124,91,245,0.7)" }}>*</span>
+                      Title <span style={{ color: "var(--bg-muted)" }}>*</span>
                     </label>
                     <input
                       value={title}
@@ -541,7 +538,7 @@ export default function CreatePostModal({ onClose }: Props) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-4)" }}>
-                        Price <span style={{ color: "rgba(124,91,245,0.7)" }}>*</span>
+                        Price <span style={{ color: "var(--bg-muted)" }}>*</span>
                       </label>
                       <div className="flex gap-2">
                         {/* Currency selector — display symbol only; checkout always charges in ₹ via Razorpay */}
@@ -606,7 +603,7 @@ export default function CreatePostModal({ onClose }: Props) {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-xs font-medium" style={{ color: "var(--text-4)" }}>Artwork Type</label>
-                  <span className="text-[10px]" style={{ color: artworkType.length === 3 ? "#9B7CF5" : "var(--text-5)" }}>
+                  <span className="text-[10px]" style={{ color: artworkType.length === 3 ? "var(--text-1)" : "var(--text-5)" }}>
                     {artworkType.length}/3 selected
                   </span>
                 </div>
@@ -619,11 +616,11 @@ export default function CreatePostModal({ onClose }: Props) {
                         key={t}
                         onClick={() => toggleArtworkType(t)}
                         disabled={maxed}
-                        className="px-3 py-1 rounded-full text-xs font-medium transition-all"
+                        className="px-3 py-1 rounded-full text-xs font-medium transition"
                         style={{
-                          background: selected ? "#7C5BF5" : "var(--bg-card)",
-                          color: selected ? "#fff" : maxed ? "var(--text-5)" : "var(--text-4)",
-                          border: selected ? "1px solid #7C5BF5" : "1px solid var(--border)",
+                          background: selected ? "var(--buy-bg)" : "var(--bg-card)",
+                          color: selected ? "var(--buy-text)" : maxed ? "var(--text-5)" : "var(--text-4)",
+                          border: selected ? "1px solid var(--text-3)" : "1px solid var(--border)",
                           opacity: maxed ? 0.45 : 1,
                         }}
                       >
@@ -651,11 +648,11 @@ export default function CreatePostModal({ onClose }: Props) {
                     <button
                       key={m}
                       onClick={() => { setMedium(medium === m ? "" : m); setTechnique(""); }}
-                      className="flex-1 py-2 rounded-xl text-xs font-semibold transition-all"
+                      className="flex-1 py-2 rounded-xl text-xs font-medium transition"
                       style={{
-                        background: medium === m ? "#7C5BF5" : "var(--bg-card)",
-                        color: medium === m ? "#fff" : "var(--text-4)",
-                        border: medium === m ? "1px solid #7C5BF5" : "1px solid var(--border)",
+                        background: medium === m ? "var(--buy-bg)" : "var(--bg-card)",
+                        color: medium === m ? "var(--buy-text)" : "var(--text-4)",
+                        border: medium === m ? "1px solid var(--text-3)" : "1px solid var(--border)",
                       }}
                     >
                       {m}
@@ -681,11 +678,11 @@ export default function CreatePostModal({ onClose }: Props) {
                         <button
                           key={tech}
                           onClick={() => setTechnique(technique === tech ? "" : tech)}
-                          className="px-3 py-1 rounded-full text-xs font-medium transition-all"
+                          className="px-3 py-1 rounded-full text-xs font-medium transition"
                           style={{
-                            background: technique === tech ? "rgba(124,91,245,0.2)" : "var(--bg-card)",
-                            color: technique === tech ? "#9B7CF5" : "var(--text-4)",
-                            border: technique === tech ? "1px solid rgba(124,91,245,0.5)" : "1px solid var(--border)",
+                            background: technique === tech ? "var(--bg-muted)" : "var(--bg-card)",
+                            color: technique === tech ? "var(--text-1)" : "var(--text-4)",
+                            border: technique === tech ? "1px solid var(--border-card)" : "1px solid var(--border)",
                           }}
                         >
                           {tech}
@@ -709,7 +706,7 @@ export default function CreatePostModal({ onClose }: Props) {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-xs font-medium" style={{ color: "var(--text-4)" }}>Style</label>
-                  <span className="text-[10px]" style={{ color: styles.length === 2 ? "#9B7CF5" : "var(--text-5)" }}>
+                  <span className="text-[10px]" style={{ color: styles.length === 2 ? "var(--text-1)" : "var(--text-5)" }}>
                     up to 2
                   </span>
                 </div>
@@ -722,11 +719,11 @@ export default function CreatePostModal({ onClose }: Props) {
                         key={s}
                         onClick={() => toggleStyle(s)}
                         disabled={maxed}
-                        className="px-3 py-1 rounded-full text-xs font-medium transition-all"
+                        className="px-3 py-1 rounded-full text-xs font-medium transition"
                         style={{
-                          background: selected ? "#7C5BF5" : "var(--bg-card)",
-                          color: selected ? "#fff" : maxed ? "var(--text-5)" : "var(--text-4)",
-                          border: selected ? "1px solid #7C5BF5" : "1px solid var(--border)",
+                          background: selected ? "var(--buy-bg)" : "var(--bg-card)",
+                          color: selected ? "var(--buy-text)" : maxed ? "var(--text-5)" : "var(--text-4)",
+                          border: selected ? "1px solid var(--text-3)" : "1px solid var(--border)",
                           opacity: maxed ? 0.45 : 1,
                         }}
                       >
@@ -754,7 +751,7 @@ export default function CreatePostModal({ onClose }: Props) {
           {/* Step 4: Options */}
           {step === 3 && (
             <div className="flex flex-col gap-5">
-              <h3 className="text-base font-bold text-center mb-1" style={{ color: "var(--text-1)" }}>A few settings</h3>
+              <h3 className="text-base font-semibold text-center mb-1" style={{ color: "var(--text-1)" }}>A few settings</h3>
               <div>
                 <label className="text-xs font-medium mb-2 block" style={{ color: "var(--text-4)" }}>Visibility</label>
                 <div className="flex gap-2">
@@ -762,11 +759,11 @@ export default function CreatePostModal({ onClose }: Props) {
                     <button
                       key={v}
                       onClick={() => setVisibility(v)}
-                      className="flex-1 py-2 rounded-xl text-xs font-semibold transition-all"
+                      className="flex-1 py-2 rounded-xl text-xs font-medium transition"
                       style={{
-                        background: visibility === v ? "#7C5BF5" : "var(--bg-card)",
-                        color: visibility === v ? "#fff" : "var(--text-4)",
-                        border: visibility === v ? "1px solid #7C5BF5" : "1px solid var(--border)",
+                        background: visibility === v ? "var(--buy-bg)" : "var(--bg-card)",
+                        color: visibility === v ? "var(--buy-text)" : "var(--text-4)",
+                        border: visibility === v ? "1px solid var(--text-3)" : "1px solid var(--border)",
                       }}
                     >
                       {v}
@@ -782,11 +779,11 @@ export default function CreatePostModal({ onClose }: Props) {
                   <span className="text-sm font-medium" style={{ color: "var(--text-2)" }}>{label}</span>
                   <button
                     onClick={() => set((v: boolean) => !v)}
-                    className="w-11 h-6 rounded-full relative transition-all"
-                    style={{ background: val ? "#7C5BF5" : "var(--bg-subtle)" }}
+                    className="w-11 h-6 rounded-full relative transition"
+                    style={{ background: val ? "var(--buy-bg)" : "var(--bg-subtle)" }}
                   >
                     <span
-                      className="absolute top-0.5 w-5 h-5 rounded-full transition-all"
+                      className="absolute top-0.5 w-5 h-5 rounded-full transition"
                       style={{ background: "#fff", left: val ? "calc(100% - 22px)" : 2 }}
                     />
                   </button>
@@ -798,7 +795,7 @@ export default function CreatePostModal({ onClose }: Props) {
           {/* Step 5: Preview */}
           {step === 4 && (
             <div>
-              <h3 className="text-base font-bold text-center mb-4" style={{ color: "var(--text-1)" }}>One last look</h3>
+              <h3 className="text-base font-semibold text-center mb-4" style={{ color: "var(--text-1)" }}>One last look</h3>
               <div className="rounded-2xl overflow-hidden" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                 {isVideo && imageUrl ? (
                   <video src={imageUrl} controls className="w-full object-cover" style={{ maxHeight: 260 }} />
@@ -819,13 +816,13 @@ export default function CreatePostModal({ onClose }: Props) {
                           style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.15)" }}>
                           <ArrowRight size={14} color="#fff" />
                         </button>
-                        <div className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold" style={{ background: "rgba(0,0,0,0.65)", color: "#fff", backdropFilter: "blur(6px)" }}>
+                        <div className="absolute top-2 right-2 flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold" style={{ background: "rgba(0,0,0,0.65)", color: "#fff", backdropFilter: "blur(6px)" }}>
                           <Grid2X2 size={10} /> {safePreviewIdx + 1} / {previewImages.length}
                         </div>
                         <div className="absolute bottom-2 left-0 right-0 flex justify-center gap-1">
                           {previewImages.map((_, i) => (
                             <button key={i} type="button" onClick={() => setPreviewIdx(i)} aria-label={`Image ${i + 1}`}
-                              className="rounded-full transition-all"
+                              className="rounded-full transition"
                               style={{ width: i === safePreviewIdx ? 14 : 5, height: 5, background: i === safePreviewIdx ? "#fff" : "rgba(255,255,255,0.45)" }} />
                           ))}
                         </div>
@@ -839,22 +836,22 @@ export default function CreatePostModal({ onClose }: Props) {
                 )}
                 <div className="p-4">
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center text-xs font-bold" style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", color: "#fff" }}>
+                    <div className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center text-xs font-semibold" style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
                       {user?.imageUrl
                         // eslint-disable-next-line @next/next/no-img-element
                         ? <img src={user.imageUrl} alt="" className="w-full h-full object-cover" />
                         : (user?.firstName?.[0] ?? "Y")}
                     </div>
                     <div>
-                      <p className="text-xs font-semibold leading-none" style={{ color: "var(--text-1)" }}>{user?.fullName ?? user?.username ?? "You"}</p>
+                      <p className="text-xs font-medium leading-none" style={{ color: "var(--text-1)" }}>{user?.fullName ?? user?.username ?? "You"}</p>
                       <p className="text-[10px]" style={{ color: "var(--text-5)" }}>@{user?.username ?? user?.id.slice(0, 12) ?? "you"}</p>
                     </div>
                   </div>
-                  <p className="text-sm font-bold mb-0.5" style={{ color: "var(--text-1)" }}>{title || "Your post title"}</p>
+                  <p className="text-sm font-semibold mb-0.5" style={{ color: "var(--text-1)" }}>{title || "Your post title"}</p>
                   {desc && <p className="text-xs mb-2" style={{ color: "var(--text-4)" }}>{desc}</p>}
                   <div className="flex flex-wrap gap-1 mb-3">
                     {(artworkType.length ? artworkType : ["Artwork"]).map(t => (
-                      <span key={t} className="text-[10px] px-2 py-0.5 rounded-full" style={{ background: "rgba(124,91,245,0.15)", color: "#9B7CF5" }}>
+                      <span key={t} className="text-[10px] px-2 py-0.5 rounded-full" style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
                         {t}
                       </span>
                     ))}
@@ -862,8 +859,8 @@ export default function CreatePostModal({ onClose }: Props) {
                   <button
                     type="button"
                     onClick={() => setFullPreview(true)}
-                    className="w-full py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-85"
-                    style={{ background: "#7C5BF5" }}
+                    className="w-full py-2.5 rounded-xl text-sm font-medium text-[var(--buy-text)] transition-opacity hover:opacity-85"
+                    style={{ background: "var(--buy-bg)" }}
                   >
                     View Full Post
                   </button>
@@ -905,7 +902,7 @@ export default function CreatePostModal({ onClose }: Props) {
                       style={{ background: "rgba(0,0,0,0.6)", border: "1px solid rgba(255,255,255,0.15)" }}>
                       <ArrowRight size={16} color="#fff" />
                     </button>
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold text-white" style={{ background: "rgba(0,0,0,0.65)" }}>
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold text-white" style={{ background: "rgba(0,0,0,0.65)" }}>
                       {safePreviewIdx + 1} / {previewImages.length}
                     </div>
                   </>
@@ -915,7 +912,7 @@ export default function CreatePostModal({ onClose }: Props) {
               {/* Details */}
               <div className="w-full md:w-[320px] shrink-0 flex flex-col" style={{ borderLeft: "1px solid var(--border)" }}>
                 <div className="flex items-center gap-2 px-4 py-3.5" style={{ borderBottom: "1px solid var(--border)" }}>
-                  <p className="flex-1 text-sm font-bold truncate" style={{ color: "var(--text-1)" }}>{title || "Untitled"}</p>
+                  <p className="flex-1 text-sm font-semibold truncate" style={{ color: "var(--text-1)" }}>{title || "Untitled"}</p>
                   <button type="button" onClick={() => setFullPreview(false)} aria-label="Close preview"
                     className="w-7 h-7 rounded-lg flex items-center justify-center hover:opacity-70" style={{ color: "var(--text-4)" }}>
                     <X size={15} />
@@ -923,25 +920,25 @@ export default function CreatePostModal({ onClose }: Props) {
                 </div>
                 <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-4" style={{ scrollbarWidth: "none" }}>
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center text-xs font-bold text-white" style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                    <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center text-xs font-semibold text-[var(--buy-text)]" style={{ background: "var(--buy-bg)" }}>
                       {user?.imageUrl
                         // eslint-disable-next-line @next/next/no-img-element
                         ? <img src={user.imageUrl} alt="" className="w-full h-full object-cover" />
                         : (user?.firstName?.[0] ?? "Y")}
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold truncate" style={{ color: "var(--text-1)" }}>{user?.fullName ?? user?.username ?? "You"}</p>
+                      <p className="text-xs font-medium truncate" style={{ color: "var(--text-1)" }}>{user?.fullName ?? user?.username ?? "You"}</p>
                       {location && <p className="text-[10px] truncate" style={{ color: "var(--text-5)" }}>{location}</p>}
                     </div>
                   </div>
                   {desc && <p className="text-sm leading-relaxed whitespace-pre-wrap" style={{ color: "var(--text-3)" }}>{desc}</p>}
                   {type === "gallery" && price && (
-                    <p className="text-lg font-bold" style={{ color: "#9B7CF5" }}>{currency}{price}{dimensions ? <span className="text-xs font-normal ml-2" style={{ color: "var(--text-5)" }}>{dimensions}</span> : null}</p>
+                    <p className="text-lg font-semibold" style={{ color: "var(--text-1)" }}>{currency}{price}{dimensions ? <span className="text-xs font-normal ml-2" style={{ color: "var(--text-5)" }}>{dimensions}</span> : null}</p>
                   )}
                   {(artworkType.length > 0 || styles.length > 0) && (
                     <div className="flex flex-wrap gap-1.5">
                       {[...artworkType, ...styles].map(t => (
-                        <span key={t} className="px-2.5 py-0.5 rounded-full text-[10px] font-medium" style={{ background: "rgba(124,91,245,0.15)", color: "#9B7CF5" }}>
+                        <span key={t} className="px-2.5 py-0.5 rounded-full text-[10px] font-medium" style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
                           {t === OTHER ? (artworkType.includes(t) ? artworkTypeOther || t : styleOther || t) : t}
                         </span>
                       ))}
@@ -973,7 +970,7 @@ export default function CreatePostModal({ onClose }: Props) {
           {step > 0 ? (
             <button
               onClick={() => setStep(s => s - 1)}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-opacity hover:opacity-80"
               style={{ background: "var(--bg-card)", color: "var(--text-3)", border: "1px solid var(--border)" }}
             >
               <ArrowLeft size={14} /> Back
@@ -983,15 +980,15 @@ export default function CreatePostModal({ onClose }: Props) {
           {step === STEPS.length - 1 ? (
             <div className="flex gap-2 ml-auto">
               <button
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80"
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium transition-opacity hover:opacity-80"
                 style={{ background: "var(--bg-card)", color: "var(--text-3)", border: "1px solid var(--border)" }}
                 onClick={onClose}
               >
                 <BookmarkCheck size={14} /> Save Draft
               </button>
               <button
-                className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-85 disabled:opacity-50"
-                style={{ background: "#7C5BF5" }}
+                className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-medium text-[var(--buy-text)] transition-opacity hover:opacity-85 disabled:opacity-50"
+                style={{ background: "var(--buy-bg)" }}
                 disabled={publishing}
                 onClick={async () => {
                   if (!user) { setPublishError("You're signed out — please log in again."); return; }
@@ -1084,8 +1081,8 @@ export default function CreatePostModal({ onClose }: Props) {
                 setStep(s => s + 1);
               }}
               disabled={!canContinue}
-              className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity disabled:opacity-40 hover:opacity-85 ml-auto"
-              style={{ background: "#7C5BF5" }}
+              className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-medium text-[var(--buy-text)] transition-opacity disabled:opacity-40 hover:opacity-85 ml-auto"
+              style={{ background: "var(--buy-bg)" }}
             >
               Continue <ArrowRight size={14} />
             </button>

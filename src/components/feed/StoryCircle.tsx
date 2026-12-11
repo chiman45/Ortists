@@ -9,13 +9,13 @@ export default function StoryCircle({ designer, onClick }: StoryCircleProps) {
     <button onClick={onClick} className="flex flex-col items-center gap-2 shrink-0 group">
       <div className="relative">
         <div
-          className="w-14 h-14 rounded-full p-[2.5px] transition-all duration-200 group-hover:shadow-lg"
+          className="w-14 h-14 rounded-full p-[2.5px] transition duration-200 group-hover:shadow-lg"
           style={{
-            background: "linear-gradient(135deg, #361E7B, #7C5BF5, #FF7EA0)",
-            boxShadow: "0 0 0 0 rgba(124,91,245,0)",
+            background: "var(--buy-bg)",
+            boxShadow: "0 0 0 0 var(--text-2)",
           }}
-          onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 16px rgba(124,91,245,0.45)")}
-          onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 0 0 0 rgba(124,91,245,0)")}
+          onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 0 16px var(--bg-muted)")}
+          onMouseLeave={e => (e.currentTarget.style.boxShadow = "0 0 0 0 var(--bg-hover)")}
         >
           <div
             className="w-full h-full rounded-full overflow-hidden"

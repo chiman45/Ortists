@@ -56,7 +56,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
     <div style={{ minHeight: "100vh", background: "var(--bg)", padding: "24px 16px" }}>
       <div style={{ maxWidth: 700, margin: "0 auto" }}>
         {[1,2,3].map(i => (
-          <div key={i} style={{ height: 120, borderRadius: 16, background: "rgba(255,255,255,0.04)", marginBottom: 12 }} className="skeleton-shimmer" />
+          <div key={i} style={{ height: 120, borderRadius: 16, background: "var(--bg-card)", marginBottom: 12 }} className="skeleton-shimmer" />
         ))}
       </div>
     </div>
@@ -87,10 +87,10 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 }}>
           <div>
-            <h1 style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>{order.item_title}</h1>
+            <h1 style={{ fontSize: 22, fontWeight: 600, marginBottom: 4 }}>{order.item_title}</h1>
             <p style={{ color: "var(--text-4)", fontSize: 13 }}>Ordered on {date}</p>
           </div>
-          <div style={{ fontWeight: 700, fontSize: 20, color: "#7C5BF5" }}>₹{amount}</div>
+          <div style={{ fontWeight: 600, fontSize: 20, color: "var(--text-1)" }}>₹{amount}</div>
         </div>
 
         {/* Status Timeline */}
@@ -107,19 +107,19 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
                   <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
                     <div style={{
                       width: 36, height: 36, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
-                      background: done ? (active ? "rgba(124,91,245,0.2)" : "rgba(52,211,153,0.15)") : "rgba(255,255,255,0.05)",
-                      border: `2px solid ${done ? (active ? "#7C5BF5" : "#34d399") : "rgba(255,255,255,0.12)"}`,
+                      background: done ? (active ? "var(--bg-muted)" : "rgba(52,211,153,0.15)") : "var(--bg-card)",
+                      border: `2px solid ${done ? (active ? "var(--text-3)" : "var(--positive)") : "var(--border-card)"}`,
                       transition: "all 0.3s",
                     }}>
                       {done
-                        ? <Icon size={16} color={active ? "#7C5BF5" : "#34d399"} />
+                        ? <Icon size={16} color={active ? "var(--text-1)" : "var(--positive)"} />
                         : <Circle size={14} color="var(--text-5)" />
                       }
                     </div>
                     {i < TIMELINE.length - 1 && (
                       <div style={{
                         width: 2, flex: 1, minHeight: 32,
-                        background: done && currentStep > stepIndex ? "#34d399" : "rgba(255,255,255,0.08)",
+                        background: done && currentStep > stepIndex ? "var(--positive)" : "var(--bg-muted)",
                         transition: "background 0.3s",
                       }} />
                     )}
@@ -145,7 +145,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
               <div>
                 {order.awb_code && (
                   <div style={{ fontSize: 13, color: "var(--text-3)" }}>
-                    AWB: <span style={{ color: "var(--text-1)", fontWeight: 600, fontFamily: "monospace" }}>{order.awb_code}</span>
+                    AWB: <span style={{ color: "var(--text-1)", fontWeight: 500, fontFamily: "monospace" }}>{order.awb_code}</span>
                   </div>
                 )}
                 {order.courier_name && (
@@ -159,8 +159,8 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
                   rel="noopener noreferrer"
                   style={{
                     display: "flex", alignItems: "center", gap: 6, padding: "8px 14px", borderRadius: 10,
-                    background: "rgba(124,91,245,0.12)", color: "#7C5BF5", textDecoration: "none",
-                    fontSize: 13, fontWeight: 600, border: "1px solid rgba(124,91,245,0.3)",
+                    background: "var(--bg-muted)", color: "var(--text-1)", textDecoration: "none",
+                    fontSize: 13, fontWeight: 500, border: "1px solid var(--border-card)",
                   }}
                 >
                   Track <ExternalLink size={13} />
@@ -169,15 +169,15 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
             </div>
 
             {activities.length > 0 && (
-              <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)", paddingTop: 14 }}>
-                <div style={{ fontSize: 12, color: "var(--text-4)", marginBottom: 10, fontWeight: 600, letterSpacing: "0.06em" }}>
-                  ACTIVITY
+              <div style={{ borderTop: "1px solid var(--border)", paddingTop: 14 }}>
+                <div style={{ fontSize: 12, color: "var(--text-4)", marginBottom: 10, fontWeight: 500,}}>
+                  Activity
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   {activities.slice(0, 6).map((act, i) => (
                     <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                       <div style={{
-                        width: 8, height: 8, borderRadius: "50%", background: i === 0 ? "#34d399" : "rgba(255,255,255,0.2)",
+                        width: 8, height: 8, borderRadius: "50%", background: i === 0 ? "var(--positive)" : "rgba(255,255,255,0.2)",
                         marginTop: 5, flexShrink: 0,
                       }} />
                       <div>
@@ -200,7 +200,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
             <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
               <MapPin size={16} color="var(--text-3)" style={{ marginTop: 2, flexShrink: 0 }} />
               <div>
-                <div style={{ fontWeight: 600, marginBottom: 4 }}>{order.shipping_name}</div>
+                <div style={{ fontWeight: 500, marginBottom: 4 }}>{order.shipping_name}</div>
                 <div style={{ color: "var(--text-3)", fontSize: 13, lineHeight: 1.6 }}>
                   {order.shipping_address}<br />
                   {order.shipping_city}, {order.shipping_state} – {order.shipping_pincode}
@@ -217,7 +217,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
         <Card title="Payment">
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <span style={{ color: "var(--text-3)", fontSize: 14 }}>Amount Paid</span>
-            <span style={{ fontWeight: 700, fontSize: 16 }}>₹{amount}</span>
+            <span style={{ fontWeight: 600, fontSize: 16 }}>₹{amount}</span>
           </div>
           <div style={{ color: "var(--text-5)", fontSize: 12, marginTop: 6 }}>via Razorpay · Prepaid</div>
         </Card>
@@ -230,10 +230,10 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{
-      borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)",
-      background: "rgba(255,255,255,0.03)", padding: "18px 20px", marginBottom: 14,
+      borderRadius: 16, border: "1px solid var(--border)",
+      background: "var(--bg-card)", padding: "18px 20px", marginBottom: 14,
     }}>
-      <div style={{ fontWeight: 700, fontSize: 12, color: "var(--text-4)", letterSpacing: "0.08em", marginBottom: 16, textTransform: "uppercase" }}>
+      <div style={{ fontWeight: 600, fontSize: 12, color: "var(--text-4)", marginBottom: 16, textTransform: "uppercase" }}>
         {title}
       </div>
       {children}

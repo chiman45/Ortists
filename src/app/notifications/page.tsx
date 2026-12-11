@@ -17,17 +17,17 @@ type Notif = {
 };
 
 const TODAY: Notif[] = [
-  { id: 1,  icon: UserPlus,       iconColor: "#9B7CF5", iconBg: "rgba(124,91,245,0.15)", text: "Alex Morgan started following you",                                          time: "2 minutes ago",  read: false },
+  { id: 1,  icon: UserPlus,       iconColor: "var(--text-1)", iconBg: "var(--bg-muted)", text: "Alex Morgan started following you",                                          time: "2 minutes ago",  read: false },
   { id: 2,  icon: Heart,          iconColor: "#f43f5e", iconBg: "rgba(244,63,94,0.15)",  text: "Emma Watson liked your artwork 'Cyberpunk Dreams'",                          time: "15 minutes ago", read: false },
   { id: 3,  icon: MessageCircle,  iconColor: "#60A5FA", iconBg: "rgba(96,165,250,0.15)", text: "James Chen commented on your post",  sub: "This is absolutely stunning! The color palette is perfect. Would love to see more like this!", time: "32 minutes ago", read: false },
-  { id: 4,  icon: DollarSign,     iconColor: "#10B981", iconBg: "rgba(16,185,129,0.15)", text: "Sarah Miller sent you a commission request", sub: "Looking for a custom illustration for my upcoming project. Budget: $500–$1000. Timeline: 2 weeks.", time: "1 hour ago",     read: false },
+  { id: 4,  icon: DollarSign,     iconColor: "var(--positive)", iconBg: "rgba(16,185,129,0.15)", text: "Sarah Miller sent you a commission request", sub: "Looking for a custom illustration for my upcoming project. Budget: $500–$1000. Timeline: 2 weeks.", time: "1 hour ago",     read: false },
   { id: 5,  icon: AtSign,         iconColor: "#F59E0B", iconBg: "rgba(245,158,11,0.15)", text: "Marcus Rivera mentioned you in a comment", sub: "@YourUsername your style would be perfect for this collaboration project!", time: "2 hours ago",    read: false },
-  { id: 6,  icon: DollarSign,     iconColor: "#10B981", iconBg: "rgba(16,185,129,0.15)", text: "Luna Park purchased your artwork 'Abstract Horizons'",                       time: "3 hours ago",    read: true  },
+  { id: 6,  icon: DollarSign,     iconColor: "var(--positive)", iconBg: "rgba(16,185,129,0.15)", text: "Luna Park purchased your artwork 'Abstract Horizons'",                       time: "3 hours ago",    read: true  },
   { id: 7,  icon: Trophy,         iconColor: "#F59E0B", iconBg: "rgba(245,158,11,0.15)", text: "Congratulations! You've reached 1,000 followers",                            time: "5 hours ago",    read: true  },
 ];
 
 const YESTERDAY: Notif[] = [
-  { id: 8,  icon: UserPlus,       iconColor: "#9B7CF5", iconBg: "rgba(124,91,245,0.15)", text: "David Kim saved your artwork to their collection",                           time: "Yesterday",      read: true  },
+  { id: 8,  icon: UserPlus,       iconColor: "var(--text-1)", iconBg: "var(--bg-muted)", text: "David Kim saved your artwork to their collection",                           time: "Yesterday",      read: true  },
   { id: 9,  icon: Heart,          iconColor: "#f43f5e", iconBg: "rgba(244,63,94,0.15)",  text: "Nina Brush liked your post",                                                 time: "Yesterday",      read: true  },
   { id: 10, icon: MessageCircle,  iconColor: "#60A5FA", iconBg: "rgba(96,165,250,0.15)", text: "Leo Studio replied to your comment", sub: "Yes! Let's set up a call this week.", time: "Yesterday", read: true  },
 ];
@@ -80,7 +80,7 @@ export default function NotificationsPage() {
           {n.sub && <p className="text-xs leading-relaxed mb-1" style={{ color: "var(--text-4)" }}>{n.sub}</p>}
           <p className="text-[11px]" style={{ color: "var(--text-5)" }}>{n.time}</p>
         </div>
-        {!n.read && <span className="w-2 h-2 rounded-full shrink-0 mt-1.5" style={{ background: "#9B7CF5" }} />}
+        {!n.read && <span className="w-2 h-2 rounded-full shrink-0 mt-1.5" style={{ background: "var(--buy-bg)" }} />}
       </div>
     );
   }
@@ -102,9 +102,9 @@ export default function NotificationsPage() {
               style={{ background: "var(--bg-header)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", borderBottom: "1px solid var(--border)" }}
             >
               <div className="flex items-center gap-2 flex-1">
-                <h1 className="text-lg font-bold" style={{ color: "var(--text-1)" }}>Notifications</h1>
+                <h1 className="text-lg font-semibold" style={{ color: "var(--text-1)" }}>Notifications</h1>
                 {unread > 0 && (
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: "#7C5BF5", color: "#fff" }}>{unread}</span>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>{unread}</span>
                 )}
               </div>
               <button onClick={markAllRead} className="flex items-center gap-1.5 text-xs font-medium transition-opacity hover:opacity-70" style={{ color: "var(--text-4)" }}>
@@ -120,13 +120,13 @@ export default function NotificationsPage() {
 
             {/* Today */}
             <div className="px-5 py-3">
-              <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: "var(--text-5)" }}>Today</p>
+              <p className="text-[11px] font-semibold" style={{ color: "var(--text-5)" }}>Today</p>
             </div>
             {notifs.today.map(n => <NotifRow key={n.id} n={n} />)}
 
             {/* Yesterday */}
             <div className="px-5 py-3 mt-2">
-              <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: "var(--text-5)" }}>Yesterday</p>
+              <p className="text-[11px] font-semibold" style={{ color: "var(--text-5)" }}>Yesterday</p>
             </div>
             {notifs.yesterday.map(n => <NotifRow key={n.id} n={n} />)}
           </div>
@@ -139,8 +139,8 @@ export default function NotificationsPage() {
             {/* Trending Artists */}
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <TrendingUp size={14} style={{ color: "#9B7CF5" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Trending Artists</p>
+                <TrendingUp size={14} style={{ color: "var(--text-1)" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Trending Artists</p>
               </div>
               <div className="flex flex-col gap-3">
                 {TRENDING.map(({ name, role, avatar }) => (
@@ -148,12 +148,12 @@ export default function NotificationsPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={avatar} alt={name} className="w-8 h-8 rounded-full object-cover shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs font-semibold truncate" style={{ color: "var(--text-1)" }}>{name}</p>
+                      <p className="text-xs font-medium truncate" style={{ color: "var(--text-1)" }}>{name}</p>
                       <p className="text-[10px]" style={{ color: "var(--text-5)" }}>{role}</p>
                     </div>
                     <button
-                      className="text-[10px] font-semibold px-2.5 py-1 rounded-full shrink-0 transition-opacity hover:opacity-80"
-                      style={{ background: "rgba(124,91,245,0.15)", color: "#9B7CF5", border: "1px solid rgba(124,91,245,0.3)" }}
+                      className="text-[10px] font-medium px-2.5 py-1 rounded-full shrink-0 transition-opacity hover:opacity-80"
+                      style={{ background: "var(--bg-muted)", color: "var(--text-1)", border: "1px solid var(--border-card)" }}
                     >
                       Follow
                     </button>
@@ -165,17 +165,17 @@ export default function NotificationsPage() {
             {/* Upcoming Deadlines */}
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <Calendar size={14} style={{ color: "#9B7CF5" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Upcoming Deadlines</p>
+                <Calendar size={14} style={{ color: "var(--text-1)" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Upcoming Deadlines</p>
               </div>
               <div className="flex flex-col gap-3">
                 {DEADLINES.map(({ title, company, due, urgent }) => (
                   <div key={title} className="p-3 rounded-xl" style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)" }}>
-                    <p className="text-xs font-semibold mb-0.5" style={{ color: "var(--text-1)" }}>{title}</p>
+                    <p className="text-xs font-medium mb-0.5" style={{ color: "var(--text-1)" }}>{title}</p>
                     <p className="text-[10px] mb-1.5" style={{ color: "var(--text-5)" }}>{company}</p>
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-semibold" style={{ color: urgent ? "#EF4444" : "#F59E0B" }}>{due}</span>
-                      <button className="text-[10px] font-semibold" style={{ color: "#9B7CF5" }}>View</button>
+                      <span className="text-[10px] font-medium" style={{ color: urgent ? "var(--danger)" : "#F59E0B" }}>{due}</span>
+                      <button className="text-[10px] font-medium" style={{ color: "var(--text-1)" }}>View</button>
                     </div>
                   </div>
                 ))}
@@ -185,8 +185,8 @@ export default function NotificationsPage() {
             {/* Recommended Actions */}
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <CheckCircle2 size={14} style={{ color: "#9B7CF5" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Recommended Actions</p>
+                <CheckCircle2 size={14} style={{ color: "var(--text-1)" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Recommended Actions</p>
               </div>
               <div className="flex flex-col gap-2">
                 {[
@@ -204,17 +204,17 @@ export default function NotificationsPage() {
             {/* Activity Summary */}
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <Bell size={14} style={{ color: "#9B7CF5" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Activity Summary</p>
+                <Bell size={14} style={{ color: "var(--text-1)" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Activity Summary</p>
               </div>
               {[
-                { label: "Today",         value: "12 new",   color: "#9B7CF5" },
+                { label: "Today",         value: "12 new",   color: "var(--text-1)" },
                 { label: "This Week",     value: "47 total", color: "var(--text-2)" },
-                { label: "Response Rate", value: "98%",      color: "#10B981" },
+                { label: "Response Rate", value: "98%",      color: "var(--positive)" },
               ].map(({ label, value, color }) => (
                 <div key={label} className="flex justify-between items-center py-1.5" style={{ borderBottom: "1px solid var(--border)" }}>
                   <span className="text-xs" style={{ color: "var(--text-4)" }}>{label}</span>
-                  <span className="text-xs font-semibold" style={{ color }}>{value}</span>
+                  <span className="text-xs font-medium" style={{ color }}>{value}</span>
                 </div>
               ))}
             </div>

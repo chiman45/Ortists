@@ -1,9 +1,6 @@
 "use client";
 
-import { Playfair_Display } from "next/font/google";
 import { CalendarDays, ExternalLink, Frame, Maximize2, PackageCheck, Ruler, Wallet } from "lucide-react";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], style: ["normal", "italic"], display: "swap" });
 
 // The hire form stores everything the client wrote in `project_description`:
 //   brief \n\n details \n\n "Canvas size: …" \n\n "Deliverables: …" \n\n "References:\n<url>\n<url>"
@@ -58,7 +55,7 @@ function describeDeadline(deadline: string): { date: string; note: string | null
   };
 }
 
-const LABEL = "text-[11px] font-semibold tracking-[0.16em] uppercase";
+const LABEL = "text-[11px] font-medium uppercase";
 
 export default function HireBrief({ description, budget, deadline }: {
   description: string | null | undefined;
@@ -84,11 +81,11 @@ export default function HireBrief({ description, budget, deadline }: {
 
       {/* The client's own words, set like a quotation */}
       <div className="relative pl-5 md:pl-6">
-        <span aria-hidden className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full" style={{ background: "linear-gradient(180deg,#7C5BF5,#361E7B)" }} />
-        <p className={`${LABEL} mb-3`} style={{ color: "#9B7CF5" }}>In the client&apos;s words</p>
+        <span aria-hidden className="absolute left-0 top-1 bottom-1 w-[3px] rounded-full" style={{ background: "var(--buy-bg)" }} />
+        <p className={`${LABEL} mb-3`} style={{ color: "var(--text-1)" }}>In the client&apos;s words</p>
         {lead ? (
           <>
-            <p className={`${playfair.className} text-xl md:text-2xl leading-snug whitespace-pre-wrap break-words`} style={{ color: "var(--text-1)" }}>
+            <p className={`text-xl md:text-2xl leading-snug whitespace-pre-wrap break-words`} style={{ color: "var(--text-1)" }}>
               {lead}
             </p>
             {rest.map((t, i) => (
@@ -96,7 +93,7 @@ export default function HireBrief({ description, budget, deadline }: {
             ))}
           </>
         ) : (
-          <p className={`${playfair.className} italic text-lg`} style={{ color: "var(--text-4)" }}>No written description was added.</p>
+          <p className={`italic text-lg`} style={{ color: "var(--text-4)" }}>No written description was added.</p>
         )}
       </div>
 
@@ -105,11 +102,11 @@ export default function HireBrief({ description, budget, deadline }: {
         <dl className="rounded-2xl overflow-hidden" style={{ background: "var(--bg-card)", border: "1px solid var(--border-card)" }}>
           {facts.map((f, i) => (
             <div key={f.label} className="flex items-start gap-3.5 px-4 md:px-5 py-3.5" style={{ borderTop: i ? "1px solid var(--border)" : "none" }}>
-              <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "rgba(124,91,245,0.12)" }}>
-                <f.icon size={15} style={{ color: "#9B7CF5" }} />
+              <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: "var(--bg-muted)" }}>
+                <f.icon size={15} style={{ color: "var(--text-1)" }} />
               </span>
               <dt className="w-28 shrink-0 text-sm pt-1.5" style={{ color: "var(--text-4)" }}>{f.label}</dt>
-              <dd className="flex-1 min-w-0 text-[15px] font-semibold pt-1 break-words" style={{ color: "var(--text-1)" }}>
+              <dd className="flex-1 min-w-0 text-[15px] font-medium pt-1 break-words" style={{ color: "var(--text-1)" }}>
                 {f.value}
                 {f.note && (
                   <span className="block text-xs font-medium mt-0.5" style={{ color: f.urgent ? "#F87171" : "var(--text-5)" }}>{f.note}</span>
@@ -136,8 +133,8 @@ export default function HireBrief({ description, budget, deadline }: {
                   aria-label={`Open reference image ${i + 1} at full size`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={src} alt={`Reference ${i + 1}`} loading="lazy"
-                    className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${b.images.length === 1 ? "max-h-[420px]" : "h-44 md:h-52"}`} />
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold text-white"
+                    className={`w-full object-cover transition-transform duration-500 ${b.images.length === 1 ? "max-h-[420px]" : "h-44 md:h-52"}`} />
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium text-white"
                     style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(8px)" }}>
                     <Maximize2 size={11} /> View full size
                   </span>
@@ -148,7 +145,7 @@ export default function HireBrief({ description, budget, deadline }: {
 
           {b.links.map(l => (
             <a key={l} href={l} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
-              className="flex items-center gap-2 text-sm mt-3 break-all underline underline-offset-4" style={{ color: "#9B7CF5" }}>
+              className="flex items-center gap-2 text-sm mt-3 break-all underline underline-offset-4" style={{ color: "var(--text-1)" }}>
               <ExternalLink size={14} className="shrink-0" /> {l}
             </a>
           ))}

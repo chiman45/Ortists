@@ -121,16 +121,16 @@ export default function UploadFlow() {
           <div className="flex items-center gap-1.5">
             {STEPS.slice(0, 3).map((s, i) => (
               <div key={s} className="flex items-center gap-1.5">
-                <div className={`flex items-center justify-center w-6 h-6 rounded-full text-[10px] font-bold transition-all ${
+                <div className={`flex items-center justify-center w-6 h-6 rounded-full text-[10px] font-semibold transition ${
                   i < stepIndex
-                    ? "bg-violet-500 text-white"
+                    ? "bg-[var(--bg-muted)] text-white"
                     : i === stepIndex
-                    ? "bg-linear-to-br from-violet-500 to-purple-600 text-white shadow-md shadow-purple-200"
+                    ? "bg-linear-to-br   text-white shadow-md shadow-purple-200"
                     : "bg-gray-100 text-gray-400"
                 }`}>
                   {i < stepIndex ? <Check size={10} strokeWidth={3} /> : i + 1}
                 </div>
-                {i < 2 && <div className={`w-8 h-0.5 rounded-full ${i < stepIndex ? "bg-violet-300" : "bg-gray-100"}`} />}
+                {i < 2 && <div className={`w-8 h-0.5 rounded-full ${i < stepIndex ? "bg-[var(--bg-muted)]" : "bg-gray-100"}`} />}
               </div>
             ))}
           </div>
@@ -144,7 +144,7 @@ export default function UploadFlow() {
         {/* Step title */}
         {step !== "done" && (
           <div className="px-6 pt-5 pb-1">
-            <h2 className="text-lg font-bold text-gray-900">{STEP_LABELS[step]}</h2>
+            <h2 className="text-lg font-semibold text-gray-900">{STEP_LABELS[step]}</h2>
             <p className="text-xs text-gray-400 mt-0.5">
               {step === "pick"    && "Upload from your gallery or take a photo"}
               {step === "edit"    && "Apply a filter to your image"}
@@ -158,12 +158,12 @@ export default function UploadFlow() {
           <div className="p-6 space-y-4">
             <div onDrop={onDrop} onDragOver={e => e.preventDefault()}
               onClick={() => fileRef.current?.click()}
-              className="border-2 border-dashed border-gray-200 rounded-2xl p-10 flex flex-col items-center justify-center gap-3 cursor-pointer hover:border-violet-300 hover:bg-violet-50/30 transition-all group">
-              <div className="w-14 h-14 rounded-2xl bg-linear-to-br from-violet-100 to-purple-100 flex items-center justify-center group-hover:scale-105 transition-transform">
-                <Upload size={24} className="text-violet-500" />
+              className="border-2 border-dashed border-gray-200 rounded-2xl p-10 flex flex-col items-center justify-center gap-3 cursor-pointer hover: hover:bg-[var(--bg-muted)] transition group">
+              <div className="w-14 h-14 rounded-2xl bg-linear-to-br flex items-center justify-center transition-transform">
+                <Upload size={24} className="text-[var(--text-1)]" />
               </div>
               <div className="text-center">
-                <p className="font-semibold text-gray-700 text-sm">Drag & drop or click to upload</p>
+                <p className="font-medium text-gray-700 text-sm">Drag & drop or click to upload</p>
                 <p className="text-xs text-gray-400 mt-0.5">PNG, JPG, GIF, AVIF up to 20MB</p>
               </div>
             </div>
@@ -201,18 +201,18 @@ export default function UploadFlow() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Filters</p>
+              <p className="text-xs font-medium text-gray-500 mb-3">Filters</p>
               <div className="flex gap-3 overflow-x-auto pb-1">
                 {FILTERS.map(f => (
                   <button key={f.id} onClick={() => setActiveFilter(f.id)}
                     className="flex flex-col items-center gap-1.5 shrink-0">
-                    <div className={`w-14 h-14 rounded-xl overflow-hidden ring-2 transition-all ${
-                      activeFilter === f.id ? "ring-violet-500 scale-[1.05]" : "ring-transparent hover:ring-gray-200"
+                    <div className={`w-14 h-14 rounded-xl overflow-hidden ring-2 transition ${
+                      activeFilter === f.id ? " scale-[1.05]" : "ring-transparent hover:ring-gray-200"
                     }`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={preview} alt={f.label} className="w-full h-full object-cover" style={{ filter: f.style }} />
                     </div>
-                    <span className={`text-[10px] font-medium ${activeFilter === f.id ? "text-violet-600" : "text-gray-400"}`}>
+                    <span className={`text-[10px] font-medium ${activeFilter === f.id ? "text-[var(--text-1)]" : "text-gray-400"}`}>
                       {f.label}
                     </span>
                   </button>
@@ -221,7 +221,7 @@ export default function UploadFlow() {
             </div>
 
             <button onClick={() => setStep("details")}
-              className="w-full flex items-center justify-center gap-2 py-3.5 bg-linear-to-r from-violet-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-purple-200 transition-all">
+              className="w-full flex items-center justify-center gap-2 py-3.5 bg-linear-to-r text-white font-medium rounded-xl hover:shadow-lg hover:shadow-purple-200 transition">
               Next <ChevronRight size={16} />
             </button>
           </div>
@@ -240,17 +240,17 @@ export default function UploadFlow() {
               <textarea value={caption} onChange={e => setCaption(e.target.value)}
                 placeholder="Write a caption..."
                 rows={3}
-                className="flex-1 bg-gray-50 rounded-xl px-3 py-2.5 text-sm text-gray-800 placeholder-gray-400 outline-none resize-none focus:ring-2 focus:ring-violet-300 transition-all" />
+                className="flex-1 bg-gray-50 rounded-xl px-3 py-2.5 text-sm text-gray-800 placeholder-gray-400 outline-none resize-none focus:ring-2 focus: transition" />
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Category</p>
+              <p className="text-xs font-medium text-gray-500 mb-2">Category</p>
               <div className="flex flex-wrap gap-2">
                 {["UI/UX", "Branding", "3D", "Motion", "Illustration", "Typography", "Photography", "General"].map(c => (
                   <button key={c} onClick={() => setCategory(c)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                       category === c
-                        ? "bg-violet-100 text-violet-700 ring-1 ring-violet-300"
+                        ? "bg-[var(--bg-muted)] text-[var(--text-1)] ring-1 "
                         : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                     }`}>
                     {c}
@@ -260,7 +260,7 @@ export default function UploadFlow() {
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Tags</p>
+              <p className="text-xs font-medium text-gray-500 mb-2">Tags</p>
               <div className="flex flex-wrap gap-2">
                 {[
                   "Painting", "Drawing", "Sketching", "Illustration", "Watercolor",
@@ -271,9 +271,9 @@ export default function UploadFlow() {
                   "Conceptual Art", "Mixed Media Art", "Mural Art", "Fresco Art",
                 ].map(t => (
                   <button key={t} onClick={() => setTags(prev => prev.includes(t) ? prev.filter(x => x !== t) : [...prev, t])}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                       tags.includes(t)
-                        ? "bg-violet-100 text-violet-700 ring-1 ring-violet-300"
+                        ? "bg-[var(--bg-muted)] text-[var(--text-1)] ring-1 "
                         : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                     }`}>
                     {t}
@@ -294,7 +294,7 @@ export default function UploadFlow() {
             )}
 
             <button onClick={publish} disabled={publishing || !preview}
-              className="w-full flex items-center justify-center gap-2 py-3.5 bg-linear-to-r from-violet-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-purple-200 transition-all text-sm disabled:opacity-60">
+              className="w-full flex items-center justify-center gap-2 py-3.5 bg-linear-to-r text-white font-medium rounded-xl hover:shadow-lg hover:shadow-purple-200 transition text-sm disabled:opacity-60">
               {publishing ? <><Loader2 size={16} className="animate-spin" /> Publishing…</> : "Publish to Ortists"}
             </button>
           </div>
@@ -303,10 +303,10 @@ export default function UploadFlow() {
         {/* ── DONE ── */}
         {step === "done" && (
           <div className="p-10 flex flex-col items-center text-center">
-            <div className="w-20 h-20 rounded-full bg-linear-to-br from-violet-500 to-purple-600 flex items-center justify-center mb-6 shadow-xl shadow-purple-200">
+            <div className="w-20 h-20 rounded-full bg-linear-to-br flex items-center justify-center mb-6 shadow-xl shadow-purple-200">
               <Check size={36} strokeWidth={2.5} className="text-white" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Published!</h2>
+            <h2 className="text-2xl font-semibold text-gray-900 mb-2">Published!</h2>
             <p className="text-gray-400 text-sm mb-8">Your work is now live on Ortists</p>
 
             {preview && (
@@ -318,11 +318,11 @@ export default function UploadFlow() {
 
             <div className="flex flex-col gap-3 w-full">
               <button onClick={() => router.push("/profile")}
-                className="w-full py-3.5 bg-linear-to-r from-violet-500 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-purple-200 transition-all">
+                className="w-full py-3.5 bg-linear-to-r text-white font-medium rounded-xl hover:shadow-lg hover:shadow-purple-200 transition">
                 View My Profile
               </button>
               <button onClick={() => router.push("/feed")}
-                className="w-full py-3 bg-gray-100 text-gray-700 font-semibold rounded-xl hover:bg-gray-200 transition-all text-sm">
+                className="w-full py-3 bg-gray-100 text-gray-700 font-medium rounded-xl hover:bg-gray-200 transition text-sm">
                 Back to Feed
               </button>
             </div>

@@ -6,10 +6,7 @@ import HireModal from "@/components/hiring/HireModal";
 import HireBrief, { parseBrief } from "@/components/hiring/HireBrief";
 import type { Artist } from "@/lib/hiringData";
 import { useUser, UserButton } from "@clerk/nextjs";
-import {
-  ArrowRight, Briefcase, ChevronRight, Clock, Plus,
-  Search, SlidersHorizontal, Star, X,
-} from "lucide-react";
+import { ArrowRight, Briefcase, ChevronRight, Clock, Palette, Plus, Search, SlidersHorizontal, Star, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { withPlatformFee } from "@/lib/pricing";
@@ -190,15 +187,15 @@ function ArtistCard({ a, price, onHire }: { a: ArtistProfile; price: number; onH
   return (
     <Link
       href={profileUrl}
-      className="shrink-0 rounded-2xl overflow-hidden transition-all hover:scale-[1.02] active:scale-[0.99] flex flex-col"
+      className="shrink-0 rounded-2xl overflow-hidden transition active:scale-[0.99] flex flex-col"
       style={{
         width: 172,
-        background: "#0e0824",
-        border: "1px solid rgba(255,255,255,0.08)",
+        background: "var(--bg-raised)",
+        border: "1px solid var(--border)",
         boxShadow: "0 4px 20px rgba(0,0,0,0.35)",
         textDecoration: "none",
       }}
-      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,91,245,0.35)"; }}
+      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "var(--bg-muted)"; }}
       onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.08)"; }}
     >
       {/* Portfolio image */}
@@ -208,15 +205,15 @@ function ArtistCard({ a, price, onHire }: { a: ArtistProfile; price: number; onH
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 45%)" }} />
         {/* Available / Busy badge */}
         <div
-          className="absolute top-2.5 left-2.5 flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full"
+          className="absolute top-2.5 left-2.5 flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full"
           style={{
             background:     a.available ? "rgba(16,185,129,0.18)" : "rgba(245,158,11,0.18)",
-            color:          a.available ? "#10B981"                : "#F59E0B",
+            color:          a.available ? "var(--positive)"                : "#F59E0B",
             border:         `1px solid ${a.available ? "rgba(16,185,129,0.35)" : "rgba(245,158,11,0.35)"}`,
             backdropFilter: "blur(8px)",
           }}
         >
-          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: a.available ? "#10B981" : "#F59E0B" }} />
+          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: a.available ? "var(--positive)" : "#F59E0B" }} />
           {a.available ? "Available" : "Busy"}
         </div>
       </div>
@@ -224,27 +221,27 @@ function ArtistCard({ a, price, onHire }: { a: ArtistProfile; price: number; onH
       {/* Card footer */}
       <div className="px-3 pt-2.5 pb-3 flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
-          <p className="text-sm font-bold leading-tight truncate flex-1 mr-2" style={{ color: "var(--text-1)" }}>{name}</p>
+          <p className="text-sm font-semibold leading-tight truncate flex-1 mr-2" style={{ color: "var(--text-1)" }}>{name}</p>
           {a.rating > 0 && (
-            <span className="flex items-center gap-0.5 text-[11px] font-bold shrink-0" style={{ color: "#FBBF24" }}>
+            <span className="flex items-center gap-0.5 text-[11px] font-semibold shrink-0" style={{ color: "#FBBF24" }}>
               <Star size={10} fill="currentColor" />
               {a.rating % 1 === 0 ? a.rating : a.rating.toFixed(1)}
             </span>
           )}
         </div>
-        <p className="text-[11px] truncate" style={{ color: "rgba(255,255,255,0.42)" }}>{subtitle}</p>
+        <p className="text-[11px] truncate" style={{ color: "var(--text-4)" }}>{subtitle}</p>
         <div className="flex items-center justify-between mb-1">
           <span>
-            <span className="text-[11px]" style={{ color: "rgba(255,255,255,0.4)" }}>from </span>
-            <span className="text-sm font-bold" style={{ color: "#9B7CF5" }}>₹{price}</span>
+            <span className="text-[11px]" style={{ color: "var(--text-4)" }}>from </span>
+            <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>₹{price}</span>
           </span>
-          <span className="text-[10px]" style={{ color: "rgba(255,255,255,0.32)" }}>{delivery}</span>
+          <span className="text-[10px]" style={{ color: "var(--text-5)" }}>{delivery}</span>
         </div>
         {/* Hire button — stops propagation so card link doesn't fire */}
         <button
           onClick={e => { e.preventDefault(); e.stopPropagation(); onHire(); }}
-          className="w-full py-1.5 rounded-xl text-xs font-bold text-white transition-all hover:opacity-90 active:scale-95"
-          style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}
+          className="w-full py-1.5 rounded-xl text-xs font-semibold text-[var(--buy-text)] transition hover:opacity-90 active:scale-95"
+          style={{ background: "var(--buy-bg)" }}
         >
           Hire
         </button>
@@ -259,22 +256,22 @@ function ViewAllCard({ category, onViewAll }: { category: string; onViewAll: () 
   return (
     <button
       onClick={onViewAll}
-      className="shrink-0 rounded-2xl flex flex-col items-center justify-center gap-3 transition-all hover:scale-[1.02] active:scale-[0.99]"
+      className="shrink-0 rounded-2xl flex flex-col items-center justify-center gap-3 transition active:scale-[0.99]"
       style={{
         width: 134,
         height: 252,
-        background: "rgba(124,91,245,0.06)",
-        border: "1px solid rgba(124,91,245,0.18)",
+        background: "var(--bg-subtle)",
+        border: "1px solid var(--border-card)",
       }}
     >
       <div
         className="w-12 h-12 rounded-full flex items-center justify-center"
-        style={{ background: "rgba(124,91,245,0.15)", border: "1px solid rgba(124,91,245,0.3)" }}
+        style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}
       >
-        <ArrowRight size={20} style={{ color: "#9B7CF5" }} />
+        <ArrowRight size={20} style={{ color: "var(--text-1)" }} />
       </div>
       <div className="text-center px-3">
-        <p className="text-xs font-semibold leading-snug" style={{ color: "var(--text-3)" }}>View all {category}</p>
+        <p className="text-xs font-medium leading-snug" style={{ color: "var(--text-3)" }}>View all {category}</p>
         <p className="text-xs mt-0.5" style={{ color: "var(--text-5)" }}>artists</p>
       </div>
     </button>
@@ -294,7 +291,7 @@ function BrowseArtistCard({ a, price, onHire }: { a: ArtistProfile; price: numbe
 
   return (
     <div
-      className="rounded-2xl overflow-hidden flex flex-col transition-all hover:scale-[1.01]"
+      className="rounded-2xl overflow-hidden flex flex-col transition"
       style={{
         background: "var(--bg-card)",
         border: "1px solid var(--border)",
@@ -307,15 +304,15 @@ function BrowseArtistCard({ a, price, onHire }: { a: ArtistProfile; price: numbe
         <img src={img} alt={name} className="w-full h-full object-cover" draggable={false} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 50%)" }} />
         <div
-          className="absolute top-2.5 right-2.5 flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full"
+          className="absolute top-2.5 right-2.5 flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full"
           style={{
             background:     a.available ? "rgba(16,185,129,0.18)" : "rgba(245,158,11,0.18)",
-            color:          a.available ? "#10B981"                : "#F59E0B",
+            color:          a.available ? "var(--positive)"                : "#F59E0B",
             border:         `1px solid ${a.available ? "rgba(16,185,129,0.35)" : "rgba(245,158,11,0.35)"}`,
             backdropFilter: "blur(8px)",
           }}
         >
-          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: a.available ? "#10B981" : "#F59E0B" }} />
+          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: a.available ? "var(--positive)" : "#F59E0B" }} />
           {a.available ? "Available" : "Busy"}
         </div>
       </div>
@@ -328,17 +325,17 @@ function BrowseArtistCard({ a, price, onHire }: { a: ArtistProfile; price: numbe
             // eslint-disable-next-line @next/next/no-img-element
             <img src={a.avatar_url} alt={name} className="w-9 h-9 rounded-full object-cover shrink-0" />
           ) : (
-            <div className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-sm font-bold text-white"
-              style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+            <div className="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-sm font-semibold text-[var(--buy-text)]"
+              style={{ background: "var(--buy-bg)" }}>
               {name[0]?.toUpperCase()}
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold truncate" style={{ color: "var(--text-1)" }}>{name}</p>
+            <p className="text-sm font-semibold truncate" style={{ color: "var(--text-1)" }}>{name}</p>
             {locationStr && <p className="text-[11px] truncate" style={{ color: "var(--text-5)" }}>{locationStr}</p>}
           </div>
           {a.rating > 0 && (
-            <span className="flex items-center gap-0.5 text-[11px] font-bold shrink-0" style={{ color: "#FBBF24" }}>
+            <span className="flex items-center gap-0.5 text-[11px] font-semibold shrink-0" style={{ color: "#FBBF24" }}>
               <Star size={10} fill="currentColor" />
               {a.rating % 1 === 0 ? a.rating : a.rating.toFixed(1)}
             </span>
@@ -346,12 +343,12 @@ function BrowseArtistCard({ a, price, onHire }: { a: ArtistProfile; price: numbe
         </div>
 
         {/* Tag / medium */}
-        <p className="text-xs font-medium" style={{ color: "#9B7CF5" }}>{medium}</p>
+        <p className="text-xs font-medium" style={{ color: "var(--text-1)" }}>{medium}</p>
 
         {/* Price + delivery */}
         <div className="flex items-center gap-1.5">
           <span className="text-[11px]" style={{ color: "var(--text-5)" }}>from</span>
-          <span className="text-base font-bold" style={{ color: "var(--text-1)" }}>₹{price}</span>
+          <span className="text-base font-semibold" style={{ color: "var(--text-1)" }}>₹{price}</span>
           <span className="ml-auto flex items-center gap-1 text-[11px]" style={{ color: "var(--text-5)" }}>
             <Clock size={11} />
             {delivery}
@@ -362,15 +359,15 @@ function BrowseArtistCard({ a, price, onHire }: { a: ArtistProfile; price: numbe
         <div className="flex gap-2 mt-0.5">
           <Link
             href={profileUrl}
-            className="flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all hover:opacity-80"
+            className="flex-1 py-2 rounded-xl text-xs font-medium text-center transition hover:opacity-80"
             style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-3)" }}
           >
             View Profile
           </Link>
           <button
             onClick={onHire}
-            className="flex-1 py-2 rounded-xl text-xs font-bold text-white transition-all hover:opacity-90 active:scale-95"
-            style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}
+            className="flex-1 py-2 rounded-xl text-xs font-semibold text-[var(--buy-text)] transition hover:opacity-90 active:scale-95"
+            style={{ background: "var(--buy-bg)" }}
           >
             Hire
           </button>
@@ -384,18 +381,18 @@ function BrowseArtistCard({ a, price, onHire }: { a: ArtistProfile; price: numbe
 
 function ArtistSkeleton() {
   return (
-    <div className="rounded-2xl overflow-hidden animate-pulse" style={{ background: "rgba(22,14,50,0.97)", border: "1px solid rgba(255,255,255,0.08)" }}>
-      <div className="h-44 w-full" style={{ background: "rgba(255,255,255,0.05)" }} />
+    <div className="rounded-2xl overflow-hidden animate-pulse" style={{ background: "var(--bg-raised)", border: "1px solid var(--border)" }}>
+      <div className="h-44 w-full" style={{ background: "var(--bg-card)" }} />
       <div className="px-4 pt-3 pb-4 flex flex-col gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full shrink-0" style={{ background: "rgba(255,255,255,0.07)" }} />
+          <div className="w-8 h-8 rounded-full shrink-0" style={{ background: "var(--bg-subtle)" }} />
           <div className="flex-1 flex flex-col gap-1.5">
-            <div className="h-3 w-24 rounded-full" style={{ background: "rgba(255,255,255,0.07)" }} />
-            <div className="h-2.5 w-16 rounded-full" style={{ background: "rgba(255,255,255,0.05)" }} />
+            <div className="h-3 w-24 rounded-full" style={{ background: "var(--bg-subtle)" }} />
+            <div className="h-2.5 w-16 rounded-full" style={{ background: "var(--bg-card)" }} />
           </div>
         </div>
-        <div className="h-3 w-20 rounded-full" style={{ background: "rgba(255,255,255,0.07)" }} />
-        <div className="h-9 w-full rounded-xl" style={{ background: "rgba(255,255,255,0.05)" }} />
+        <div className="h-3 w-20 rounded-full" style={{ background: "var(--bg-subtle)" }} />
+        <div className="h-9 w-full rounded-xl" style={{ background: "var(--bg-card)" }} />
       </div>
     </div>
   );
@@ -417,19 +414,19 @@ function DeleteConfirmModal({ onConfirm, onCancel, deleting }: { onConfirm: () =
         onClick={e => e.stopPropagation()}
       >
         <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: "rgba(239,68,68,0.12)", border: "1px solid rgba(239,68,68,0.25)" }}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EF4444" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
           </svg>
         </div>
         <div className="text-center">
-          <p className="text-base font-bold mb-1" style={{ color: "var(--text-1)" }}>Delete Project?</p>
+          <p className="text-base font-semibold mb-1" style={{ color: "var(--text-1)" }}>Delete Project?</p>
           <p className="text-sm" style={{ color: "var(--text-5)" }}>This action cannot be undone. The request will be permanently removed.</p>
         </div>
         <div className="flex gap-3 w-full">
           <button
             onClick={onCancel}
             disabled={deleting}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all hover:opacity-80 disabled:opacity-40"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium transition hover:opacity-80 disabled:opacity-40"
             style={{ background: "var(--bg-subtle)", color: "var(--text-2)", border: "1px solid var(--border)" }}
           >
             Cancel
@@ -437,7 +434,7 @@ function DeleteConfirmModal({ onConfirm, onCancel, deleting }: { onConfirm: () =
           <button
             onClick={onConfirm}
             disabled={deleting}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white transition-all hover:opacity-85 disabled:opacity-50"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium text-white transition hover:opacity-85 disabled:opacity-50"
             style={{ background: "linear-gradient(135deg, #b91c1c, #EF4444)" }}
           >
             {deleting ? "Deleting…" : "Delete"}
@@ -474,7 +471,7 @@ function ThreeDotsMenu({ onDelete }: { onDelete: () => Promise<void> }) {
       <div ref={ref} className="relative" onClick={e => e.stopPropagation()}>
         <button
           onClick={e => { e.stopPropagation(); setOpen(v => !v); }}
-          className="w-7 h-7 rounded-lg flex items-center justify-center transition-all hover:opacity-70"
+          className="w-7 h-7 rounded-lg flex items-center justify-center transition hover:opacity-70"
           style={{ background: "var(--bg-subtle)", color: "var(--text-4)", border: "1px solid var(--border)" }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
@@ -486,8 +483,8 @@ function ThreeDotsMenu({ onDelete }: { onDelete: () => Promise<void> }) {
           >
             <button
               onClick={e => { e.stopPropagation(); setOpen(false); setConfirm(true); }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left transition-all hover:opacity-80"
-              style={{ color: "#EF4444" }}
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left transition hover:opacity-80"
+              style={{ color: "var(--danger)" }}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
@@ -511,17 +508,17 @@ function ThreeDotsMenu({ onDelete }: { onDelete: () => Promise<void> }) {
 function EmptyProjects({ onHire }: { onHire: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center py-20 text-center">
-      <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: "rgba(124,91,245,0.1)", border: "1px solid rgba(124,91,245,0.2)" }}>
-        <Briefcase size={28} style={{ color: "#9B7CF5" }} />
+      <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}>
+        <Briefcase size={28} style={{ color: "var(--text-1)" }} />
       </div>
-      <p className="text-base font-bold mb-1" style={{ color: "var(--text-1)" }}>No projects yet</p>
+      <p className="text-base font-semibold mb-1" style={{ color: "var(--text-1)" }}>No projects yet</p>
       <p className="text-sm mb-6 max-w-xs" style={{ color: "var(--text-5)" }}>
         Hire an artist to start your first commission. Your projects will appear here.
       </p>
       <button
         onClick={onHire}
-        className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-85"
-        style={{ background: "#7C5BF5" }}
+        className="px-5 py-2.5 rounded-xl text-sm font-medium text-[var(--buy-text)] transition-opacity hover:opacity-85"
+        style={{ background: "var(--buy-bg)" }}
       >
         Browse Artists
       </button>
@@ -596,8 +593,8 @@ function Face({ src, name, size = 40 }: { src: string | null; name: string; size
     return <img src={src} alt="" className="rounded-full object-cover shrink-0" style={{ width: size, height: size }} />;
   }
   return (
-    <span aria-hidden className="rounded-full shrink-0 flex items-center justify-center font-bold"
-      style={{ width: size, height: size, fontSize: size * 0.4, background: "rgba(124,91,245,0.18)", color: "#9B7CF5" }}>
+    <span aria-hidden className="rounded-full shrink-0 flex items-center justify-center font-semibold"
+      style={{ width: size, height: size, fontSize: size * 0.4, background: "var(--bg-muted)", color: "var(--text-1)" }}>
       {(name.trim()[0] ?? "?").toUpperCase()}
     </span>
   );
@@ -629,7 +626,7 @@ function CommissionRowItem({ row, onOpen, onDelete }: { row: CommissionRow; onOp
       )}
 
       <div className="flex-1 min-w-0">
-        <p className="text-[15px] font-semibold truncate" style={{ color: "var(--text-1)" }}>
+        <p className="text-[15px] font-medium truncate" style={{ color: "var(--text-1)" }}>
           {row.role === "client" ? `Commission with ${row.other}` : `Commission for ${row.other}`}
         </p>
         {row.summary && <p className="text-sm truncate mt-0.5" style={{ color: "var(--text-4)" }}>{row.summary}</p>}
@@ -641,7 +638,7 @@ function CommissionRowItem({ row, onOpen, onDelete }: { row: CommissionRow; onOp
       </div>
 
       {row.budget ? (
-        <p className="hidden sm:block text-sm font-semibold shrink-0" style={{ color: "var(--text-2)" }}>
+        <p className="hidden sm:block text-sm font-medium shrink-0" style={{ color: "var(--text-2)" }}>
           ₹{row.budget.toLocaleString("en-IN")}
         </p>
       ) : null}
@@ -653,7 +650,7 @@ function CommissionRowItem({ row, onOpen, onDelete }: { row: CommissionRow; onOp
 
 function SectionTitle({ children, count }: { children: React.ReactNode; count?: number }) {
   return (
-    <h2 className="flex items-baseline gap-2.5 text-lg md:text-xl font-bold pb-3" style={{ color: "var(--text-1)", borderBottom: "1px solid var(--border)" }}>
+    <h2 className="flex items-baseline gap-2.5 text-lg md:text-xl font-semibold pb-3" style={{ color: "var(--text-1)", borderBottom: "1px solid var(--border)" }}>
       {children}
       {count !== undefined && <span className="text-sm font-medium" style={{ color: "var(--text-5)" }}>{count}</span>}
     </h2>
@@ -759,12 +756,12 @@ function MyProjectsView({ userId, onSwitchToHire }: { userId: string; onSwitchTo
         {/* Heading */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-7 md:pt-10 pb-6">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-1.5" style={{ color: "#9B7CF5" }}>Your work</p>
-            <h1 className="text-3xl md:text-4xl font-bold" style={{ color: "var(--text-1)", letterSpacing: "-0.02em" }}>Commissions</h1>
+            <p className="text-[11px] font-medium mb-1.5" style={{ color: "var(--text-1)" }}>Your work</p>
+            <h1 className="text-3xl md:text-4xl font-semibold" style={{ color: "var(--text-1)", letterSpacing: "-0.02em" }}>Commissions</h1>
           </div>
           <button onClick={onSwitchToHire}
-            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white transition-opacity hover:opacity-90"
-            style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-90"
+            style={{ background: "var(--buy-bg)" }}>
             <Plus size={15} /> New commission
           </button>
         </div>
@@ -775,7 +772,7 @@ function MyProjectsView({ userId, onSwitchToHire }: { userId: string; onSwitchTo
           {facts.map((f, i) => (
             <div key={f.label} className={`px-5 py-4 ${i ? "border-t sm:border-t-0 sm:border-l" : ""}`} style={{ borderColor: "var(--border)" }}>
               <dt className="text-xs font-medium" style={{ color: "var(--text-4)" }}>{f.label}</dt>
-              <dd className="text-2xl font-bold mt-1" style={{ color: "var(--text-1)" }}>{f.value}</dd>
+              <dd className="text-2xl font-semibold mt-1" style={{ color: "var(--text-1)" }}>{f.value}</dd>
               <dd className="text-xs mt-0.5 truncate" style={{ color: "var(--text-5)" }}>{f.note}</dd>
             </div>
           ))}
@@ -791,7 +788,7 @@ function MyProjectsView({ userId, onSwitchToHire }: { userId: string; onSwitchTo
                   <header className="flex items-center gap-3 p-4 md:p-5" style={{ borderBottom: "1px solid var(--border)" }}>
                     <Face src={r.client_avatar} name={r.client_name ?? "Client"} />
                     <div className="flex-1 min-w-0">
-                      <p className="text-[15px] font-semibold truncate" style={{ color: "var(--text-1)" }}>{r.client_name ?? "A client"}</p>
+                      <p className="text-[15px] font-medium truncate" style={{ color: "var(--text-1)" }}>{r.client_name ?? "A client"}</p>
                       <p className="text-xs" style={{ color: "var(--text-5)" }}>Sent {shortDate(r.created_at)}</p>
                     </div>
                   </header>
@@ -803,18 +800,18 @@ function MyProjectsView({ userId, onSwitchToHire }: { userId: string; onSwitchTo
 
                   <footer className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 md:p-5" style={{ borderTop: "1px solid var(--border)" }}>
                     <button onClick={() => router.push(`/hiring/projects/${r.id}`)}
-                      className="text-sm font-semibold underline underline-offset-4 py-2 sm:mr-auto text-left transition-opacity hover:opacity-75" style={{ color: "var(--text-4)" }}>
+                      className="text-sm font-medium underline underline-offset-4 py-2 sm:mr-auto text-left transition-opacity hover:opacity-75" style={{ color: "var(--text-4)" }}>
                       Open full request
                     </button>
                     <div className="flex gap-2.5">
                       <button onClick={() => handleDecide(r.id, "declined")} disabled={!!deciding}
-                        className="flex-1 sm:flex-none px-5 py-2.5 rounded-full text-sm font-bold transition-opacity hover:opacity-75 disabled:opacity-50"
+                        className="flex-1 sm:flex-none px-5 py-2.5 rounded-full text-sm font-semibold transition-opacity hover:opacity-75 disabled:opacity-50"
                         style={{ color: "#F87171", border: "1px solid rgba(239,68,68,0.35)" }}>
                         Decline
                       </button>
                       <button onClick={() => handleDecide(r.id, "accepted")} disabled={!!deciding}
-                        className="flex-1 sm:flex-none px-6 py-2.5 rounded-full text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-                        style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                        className="flex-1 sm:flex-none px-6 py-2.5 rounded-full text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                        style={{ background: "var(--buy-bg)" }}>
                         {deciding === r.id ? "Saving…" : "Accept"}
                       </button>
                     </div>
@@ -858,7 +855,7 @@ function MyProjectsView({ userId, onSwitchToHire }: { userId: string; onSwitchTo
         {past.length > 0 && (
           <section className="mb-8">
             <button onClick={() => setPastOpen(v => !v)} aria-expanded={pastOpen}
-              className="flex items-center gap-2 text-sm font-semibold py-2 transition-opacity hover:opacity-75" style={{ color: "var(--text-3)" }}>
+              className="flex items-center gap-2 text-sm font-medium py-2 transition-opacity hover:opacity-75" style={{ color: "var(--text-3)" }}>
               <ChevronRight size={15} style={{ transform: pastOpen ? "rotate(90deg)" : "none", transition: "transform 0.2s" }} />
               Completed and declined
               <span style={{ color: "var(--text-5)", fontWeight: 500 }}>{past.length}</span>
@@ -1057,7 +1054,7 @@ function HiringPageInner() {
     <div
       className="flex min-h-screen overflow-x-hidden"
       style={{
-        background: "radial-gradient(ellipse 70% 50% at 5% 40%, rgba(54,30,123,0.18) 0%, transparent 55%), radial-gradient(ellipse 50% 40% at 95% 15%, rgba(124,91,245,0.08) 0%, transparent 50%), var(--bg)",
+        background: "var(--bg-muted)",
       }}
     >
       <Sidebar />
@@ -1086,17 +1083,17 @@ function HiringPageInner() {
                   onClick={() => t === "projects" ? requireAuth(() => switchTab(t)) : switchTab(t)}
                   aria-label={t === "projects" && pendingRequests > 0
                     ? `My Projects, ${pendingRequests} new request${pendingRequests === 1 ? "" : "s"}` : undefined}
-                  className="relative px-5 py-1.5 rounded-full text-sm font-semibold transition-all whitespace-nowrap"
+                  className="relative px-5 py-1.5 rounded-full text-sm font-medium transition whitespace-nowrap"
                   style={{
-                    background: tab === t ? "linear-gradient(135deg,#361E7B,#7C5BF5)" : "transparent",
-                    color: tab === t ? "#fff" : "var(--text-4)",
-                    boxShadow: tab === t ? "0 2px 12px rgba(124,91,245,0.35)" : "none",
+                    background: tab === t ? "var(--buy-bg)" : "transparent",
+                    color: tab === t ? "var(--buy-text)" : "var(--text-4)",
+                    boxShadow: tab === t ? "none" : "none",
                   }}
                 >
                   {t === "hire" ? "Hire Artists" : "My Projects"}
                   {t === "projects" && pendingRequests > 0 && (
                     <span aria-hidden
-                      className="absolute -top-1.5 -right-1 flex items-center justify-center rounded-full text-[10px] font-bold text-white"
+                      className="absolute -top-1.5 -right-1 flex items-center justify-center rounded-full text-[10px] font-semibold text-[var(--buy-text)]"
                       style={{ minWidth: 18, height: 18, padding: "0 5px", background: "#f43f5e", boxShadow: "0 0 0 2px var(--bg)" }}>
                       {pendingRequests > 9 ? "9+" : pendingRequests}
                     </span>
@@ -1133,14 +1130,13 @@ function HiringPageInner() {
               className="px-4 md:px-8 flex flex-col items-center text-center"
               style={{
                 paddingTop: "48px",
-                paddingBottom: "28px",
-                background: "radial-gradient(ellipse 60% 60% at 50% 0%, rgba(124,91,245,0.12) 0%, transparent 70%)",
+                paddingBottom: "32px",
               }}
             >
               {/* Headline */}
-              <h1 className="text-3xl md:text-4xl font-bold mb-2 leading-tight">
+              <h1 className="text-3xl md:text-4xl font-semibold mb-2 leading-tight">
                 <span style={{ color: "var(--text-1)" }}>Find your next </span>
-                <span style={{ background: "linear-gradient(90deg,#9B7CF5,#7C5BF5)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                <span style={{ color: "var(--text-1)" }}>
                   creative collaborator
                 </span>
               </h1>
@@ -1172,7 +1168,7 @@ function HiringPageInner() {
                 )}
                 <div style={{ width: 1, height: 18, background: "var(--border)", flexShrink: 0 }} />
                 <button
-                  className="flex items-center gap-1.5 text-xs font-semibold shrink-0 transition-opacity hover:opacity-70"
+                  className="flex items-center gap-1.5 text-xs font-medium shrink-0 transition-opacity hover:opacity-70"
                   style={{ color: "var(--text-4)" }}
                 >
                   <SlidersHorizontal size={14} />
@@ -1188,12 +1184,12 @@ function HiringPageInner() {
                     <button
                       key={cat}
                       onClick={() => selectCategory(isActive ? "All" : cat)}
-                      className="shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all hover:opacity-85"
+                      className="shrink-0 px-4 py-2 rounded-full text-xs font-medium transition hover:opacity-85"
                       style={{
-                        background: isActive ? "linear-gradient(135deg,#361E7B,#7C5BF5)" : "var(--bg-subtle)",
+                        background: isActive ? "var(--buy-bg)" : "var(--bg-subtle)",
                         border: `1px solid ${isActive ? "transparent" : "var(--border)"}`,
-                        color: isActive ? "#fff" : "var(--text-3)",
-                        boxShadow: isActive ? "0 2px 12px rgba(124,91,245,0.35)" : "none",
+                        color: isActive ? "var(--buy-text)" : "var(--text-3)",
+                        boxShadow: isActive ? "none" : "none",
                       }}
                     >
                       {cat}
@@ -1207,7 +1203,7 @@ function HiringPageInner() {
                 <div className="w-full max-w-3xl flex gap-2 overflow-x-auto pb-1 mb-2" style={{ scrollbarWidth: "none" }}>
                   <button
                     onClick={() => selectCategory("All")}
-                    className="shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all hover:opacity-80"
+                    className="shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition hover:opacity-80"
                     style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-3)" }}
                   >
                     <X size={11} /> Clear
@@ -1218,11 +1214,11 @@ function HiringPageInner() {
                       <button
                         key={sub}
                         onClick={() => setActiveSubcategory(isActive ? "" : sub)}
-                        className="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all hover:opacity-85"
+                        className="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition hover:opacity-85"
                         style={{
-                          background: isActive ? "rgba(124,91,245,0.18)" : "var(--bg-subtle)",
-                          border: `1px solid ${isActive ? "rgba(124,91,245,0.5)" : "var(--border)"}`,
-                          color: isActive ? "#9B7CF5" : "var(--text-4)",
+                          background: isActive ? "var(--bg-muted)" : "var(--bg-subtle)",
+                          border: `1px solid ${isActive ? "var(--border-card)" : "var(--border)"}`,
+                          color: isActive ? "var(--text-1)" : "var(--text-4)",
                         }}
                       >
                         {sub}
@@ -1234,7 +1230,7 @@ function HiringPageInner() {
 
               {/* Breadcrumb */}
               {activeCategory !== "All" && (
-                <p className="text-sm font-semibold mb-1" style={{ color: "#9B7CF5" }}>
+                <p className="text-sm font-medium mb-1" style={{ color: "var(--text-1)" }}>
                   {activeCategory}{activeSubcategory ? ` · ${activeSubcategory}` : ""}
                 </p>
               )}
@@ -1248,7 +1244,7 @@ function HiringPageInner() {
                       <button
                         onClick={() => setSearch(t)}
                         className="transition-opacity hover:opacity-70"
-                        style={{ color: "#9B7CF5" }}
+                        style={{ color: "var(--text-1)" }}
                       >
                         {t}
                       </button>
@@ -1282,10 +1278,10 @@ function HiringPageInner() {
                     <section>
                       <div className="px-4 md:px-8 mb-4 flex items-end justify-between">
                         <div>
-                          <h2 className="text-xl font-bold" style={{ color: "var(--text-1)" }}>Artists to Watch</h2>
+                          <h2 className="text-xl font-semibold" style={{ color: "var(--text-1)" }}>Artists to Watch</h2>
                           <p className="text-sm mt-0.5" style={{ color: "var(--text-5)" }}>Top-rated & available right now</p>
                         </div>
-                        <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full" style={{ background: "rgba(16,185,129,0.12)", color: "#10B981" }}>
+                        <span className="text-[11px] font-medium px-2.5 py-1 rounded-full" style={{ background: "rgba(16,185,129,0.12)", color: "var(--positive)" }}>
                           {toWatch.length} available
                         </span>
                       </div>
@@ -1300,13 +1296,13 @@ function HiringPageInner() {
 
                 {categoryGroups.length === 0 ? (
                   <div className="text-center py-20">
-                    <p className="text-3xl mb-3">🎨</p>
-                    <p className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>No artists yet</p>
+                    <Palette size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
+                    <p className="text-sm font-medium" style={{ color: "var(--text-2)" }}>No artists yet</p>
                   </div>
                 ) : categoryGroups.map(({ category, description, artists: catArtists }) => (
                   <section key={category}>
                     <div className="px-4 md:px-8 mb-4">
-                      <h2 className="text-xl font-bold" style={{ color: "var(--text-1)" }}>{category}</h2>
+                      <h2 className="text-xl font-semibold" style={{ color: "var(--text-1)" }}>{category}</h2>
                       {description && <p className="text-sm mt-0.5" style={{ color: "var(--text-5)" }}>{description}</p>}
                     </div>
                     <div className="px-4 md:px-8 flex gap-3 overflow-x-auto pb-2" style={{ scrollbarWidth: "none" }}>
@@ -1332,7 +1328,7 @@ function HiringPageInner() {
                       {/* Section header */}
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                         <div>
-                          <h2 className="text-xl font-bold" style={{ color: "var(--text-1)" }}>Browse All Artists</h2>
+                          <h2 className="text-xl font-semibold" style={{ color: "var(--text-1)" }}>Browse All Artists</h2>
                           <p className="text-sm mt-0.5" style={{ color: "var(--text-5)" }}>
                             {browseAll.length} artist{browseAll.length !== 1 ? "s" : ""} across all categories
                           </p>
@@ -1344,12 +1340,12 @@ function HiringPageInner() {
                               <button
                                 key={i}
                                 onClick={() => setBrowsePage(i)}
-                                className="w-8 h-8 rounded-full text-xs font-bold transition-all"
+                                className="w-8 h-8 rounded-full text-xs font-semibold transition"
                                 style={{
-                                  background: browsePage === i ? "linear-gradient(135deg,#361E7B,#7C5BF5)" : "var(--bg-subtle)",
-                                  color:      browsePage === i ? "#fff" : "var(--text-4)",
+                                  background: browsePage === i ? "var(--buy-bg)" : "var(--bg-subtle)",
+                                  color:      browsePage === i ? "var(--buy-text)" : "var(--text-4)",
                                   border:     browsePage === i ? "none" : "1px solid var(--border)",
-                                  boxShadow:  browsePage === i ? "0 2px 10px rgba(124,91,245,0.4)" : "none",
+                                  boxShadow:  browsePage === i ? "none" : "none",
                                 }}
                               >
                                 {i + 1}
@@ -1372,7 +1368,7 @@ function HiringPageInner() {
                           <button
                             onClick={() => setBrowsePage(p => Math.max(0, p - 1))}
                             disabled={browsePage === 0}
-                            className="px-4 py-1.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-30"
+                            className="px-4 py-1.5 rounded-xl text-xs font-medium transition disabled:opacity-30"
                             style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-3)" }}
                           >
                             ← Prev
@@ -1383,7 +1379,7 @@ function HiringPageInner() {
                           <button
                             onClick={() => setBrowsePage(p => Math.min(totalPages - 1, p + 1))}
                             disabled={browsePage === totalPages - 1}
-                            className="px-4 py-1.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-30"
+                            className="px-4 py-1.5 rounded-xl text-xs font-medium transition disabled:opacity-30"
                             style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-3)" }}
                           >
                             Next →
@@ -1400,21 +1396,21 @@ function HiringPageInner() {
             {!loadingArtists && (activeCategory !== "All" || search) && (
               <section className="px-4 md:px-8 pt-6 pb-10">
                 <div className="flex items-baseline gap-2 mb-5">
-                  <h3 className="text-base font-bold" style={{ color: "var(--text-1)" }}>
+                  <h3 className="text-base font-semibold" style={{ color: "var(--text-1)" }}>
                     {search
                       ? "Search Results"
                       : activeSubcategory
                         ? `${activeSubcategory} Artists`
                         : `${activeCategory} Artists`}
                   </h3>
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full" style={{ background: "rgba(124,91,245,0.12)", color: "#9B7CF5" }}>
+                  <span className="text-xs font-medium px-2 py-0.5 rounded-full" style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
                     {filtered.length}
                   </span>
                 </div>
                 {filtered.length === 0 ? (
                   <div className="text-center py-20">
-                    <p className="text-3xl mb-3">🎨</p>
-                    <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-2)" }}>
+                    <Palette size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
+                    <p className="text-sm font-medium mb-1" style={{ color: "var(--text-2)" }}>
                       No artists found{search ? ` for "${search}"` : ""}
                     </p>
                     <p className="text-xs" style={{ color: "var(--text-5)" }}>Try adjusting your filters or search term</p>

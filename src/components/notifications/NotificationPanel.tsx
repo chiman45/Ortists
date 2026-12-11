@@ -81,13 +81,13 @@ export function NotificationPanel({
           style={{ borderBottom: "1px solid var(--border)" }}
         >
           <div className="flex items-center gap-2">
-            <span className="text-sm font-bold" style={{ color: "var(--text-1)" }}>
+            <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>
               Notifications
             </span>
             {items.length > 0 && (
               <span
-                className="flex items-center justify-center rounded-full text-[10px] font-bold text-white"
-                style={{ minWidth: 18, height: 18, padding: "0 5px", background: "#7C5BF5" }}
+                className="flex items-center justify-center rounded-full text-[10px] font-semibold text-[var(--buy-text)]"
+                style={{ minWidth: 18, height: 18, padding: "0 5px", background: "var(--buy-bg)" }}
               >
                 {items.length > 99 ? "99+" : items.length}
               </span>
@@ -107,10 +107,10 @@ export function NotificationPanel({
             <button
               key={key}
               onClick={() => setTab(key)}
-              className="px-3 py-1 rounded-lg text-xs font-semibold transition-colors"
+              className="px-3 py-1 rounded-lg text-xs font-medium transition-colors"
               style={{
-                background: tab === key ? "rgba(124,91,245,0.18)" : "transparent",
-                color:      tab === key ? "#9B7CF5" : "var(--text-5)",
+                background: tab === key ? "var(--bg-muted)" : "transparent",
+                color:      tab === key ? "var(--text-1)" : "var(--text-5)",
               }}
             >
               {label}
@@ -124,7 +124,7 @@ export function NotificationPanel({
             <div className="flex items-center justify-center py-10">
               <div
                 className="w-5 h-5 rounded-full border-2 animate-spin"
-                style={{ borderColor: "rgba(124,91,245,0.3)", borderTopColor: "#7C5BF5" }}
+                style={{ borderColor: "var(--border-card)", borderTopColor: "var(--text-3)" }}
               />
             </div>
           ) : filtered.length === 0 ? (
@@ -150,17 +150,17 @@ export function NotificationPanel({
                   style={{
                     width: 34, height: 34,
                     background: item.type === "message"
-                      ? "rgba(124,91,245,0.15)"
+                      ? "var(--bg-muted)"
                       : "rgba(245,158,11,0.15)",
                   }}
                 >
                   {item.type === "message"
-                    ? <MessageSquare size={15} style={{ color: "#9B7CF5" }} />
+                    ? <MessageSquare size={15} style={{ color: "var(--text-1)" }} />
                     : <Briefcase    size={15} style={{ color: "#FCD34D" }} />
                   }
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold truncate" style={{ color: "var(--text-1)" }}>
+                  <p className="text-xs font-medium truncate" style={{ color: "var(--text-1)" }}>
                     {item.title}
                   </p>
                   <p className="text-[11px] truncate" style={{ color: "var(--text-4)" }}>
@@ -173,7 +173,7 @@ export function NotificationPanel({
                 {/* Unread dot */}
                 <div
                   className="shrink-0 w-2 h-2 rounded-full mt-2"
-                  style={{ background: "#7C5BF5" }}
+                  style={{ background: "var(--buy-bg)" }}
                 />
               </Link>
             ))

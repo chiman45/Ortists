@@ -53,7 +53,7 @@ export default function DashboardPage() {
       title: "My Posts",     value: loading ? "…" : totalPosts.toString(),
       change: "", positive: true,
       data: [0,0,0,0,0,0,0,0,0,0,0,totalPosts],
-      color: "#10b981", gradId: "s-posts",
+      color: "var(--positive)", gradId: "s-posts",
     },
     {
       title: "Total Likes",  value: loading ? "…" : totalLikes.toLocaleString(),
@@ -65,7 +65,7 @@ export default function DashboardPage() {
       title: "Followers",    value: loading ? "…" : followers.toLocaleString(),
       change: "", positive: true,
       data: [0,0,0,0,0,0,0,0,0,0,0,followers],
-      color: "#7C5BF5", gradId: "s-follow",
+      color: "var(--text-1)", gradId: "s-follow",
     },
     {
       title: "Total Saves",  value: loading ? "…" : totalSaves.toLocaleString(),
@@ -80,8 +80,8 @@ export default function DashboardPage() {
       className="flex min-h-screen"
       style={{
         background:
-          "radial-gradient(ellipse 65% 55% at 4% 55%, rgba(54,30,123,0.22) 0%, transparent 55%)," +
-          "radial-gradient(ellipse 45% 40% at 96% 15%, rgba(124,91,245,0.10) 0%, transparent 50%)," +
+          "var(--bg-muted)" +
+          "var(--bg-muted)" +
           "var(--bg)",
       }}
     >
@@ -99,10 +99,10 @@ export default function DashboardPage() {
           }}
         >
           <div>
-            <h1 className="text-xl font-bold" style={{ color: "var(--text-1)" }}>
-              Hi, {firstName} 👋
+            <h1 className="text-xl font-semibold" style={{ color: "var(--text-1)" }}>
+              Dashboard
             </h1>
-            <p className="text-sm" style={{ color: "var(--text-6)" }}>Welcome back to Ortists ✨</p>
+            <p className="text-sm" style={{ color: "var(--text-6)" }}>Your work and commissions at a glance</p>
           </div>
           <div className="flex items-center gap-1 sm:gap-2">
             <button

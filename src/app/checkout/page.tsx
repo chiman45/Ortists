@@ -5,13 +5,10 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { INDIAN_STATES } from "@/components/address/AddressEditor";
-import { Playfair_Display } from "next/font/google";
 import {
   AlertTriangle, ArrowLeft, ArrowRight, Check, CreditCard, Landmark, Loader2, Plus, ShieldCheck,
   Smartphone, Truck, Wallet,
 } from "lucide-react";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], display: "swap" });
 
 // Checkout, in the order a buyer expects:
 //   1. Delivery address  → checked with Shiprocket for this pincode
@@ -54,7 +51,7 @@ const PAY_METHODS = [
   { key: "wallet",     label: "Wallet",               hint: "Paytm, Mobikwik and others",              icon: Wallet },
 ] as const;
 
-const ACCENT = "#7C5BF5";
+const ACCENT = "var(--text-1)";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const rupees = (paise: number) =>
@@ -317,9 +314,9 @@ function Checkout() {
       <Page>
         <div className="max-w-md mx-auto text-center py-16 md:py-24">
           <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-6" style={{ background: "rgba(16,185,129,0.14)" }}>
-            <Check size={26} color="#10B981" />
+            <Check size={26} color="var(--positive)" />
           </div>
-          <h1 className={`${playfair.className} text-3xl md:text-4xl font-semibold mb-3`} style={{ color: "var(--text-1)" }}>Thank you</h1>
+          <h1 className={`text-3xl md:text-4xl font-medium mb-3`} style={{ color: "var(--text-1)" }}>Thank you</h1>
           <p className="text-sm leading-relaxed mb-2" style={{ color: "var(--text-3)" }}>
             {done.recorded
               ? "Your payment was received. The artist will pack and ship your artwork."
@@ -328,7 +325,7 @@ function Checkout() {
           <p className="text-xs mb-9" style={{ color: "var(--text-5)" }}>Payment ID {done.paymentId}</p>
           <div className="flex flex-col gap-3">
             <button onClick={() => router.push("/orders")} className={BTN} style={btnStyle(true)}>View your orders</button>
-            <button onClick={() => router.push("/gallery")} className="text-sm font-semibold py-2 underline underline-offset-4 transition-opacity hover:opacity-75" style={{ color: "var(--text-3)" }}>
+            <button onClick={() => router.push("/gallery")} className="text-sm font-medium py-2 underline underline-offset-4 transition-opacity hover:opacity-75" style={{ color: "var(--text-3)" }}>
               Continue browsing
             </button>
           </div>
@@ -342,7 +339,7 @@ function Checkout() {
     return (
       <Page>
         <div className="max-w-md mx-auto text-center py-16 md:py-24">
-          <h1 className={`${playfair.className} text-2xl md:text-3xl font-semibold mb-3`} style={{ color: "var(--text-1)" }}>Nothing to check out</h1>
+          <h1 className={`text-2xl md:text-3xl font-medium mb-3`} style={{ color: "var(--text-1)" }}>Nothing to check out</h1>
           <p className="text-sm mb-8" style={{ color: "var(--text-4)" }}>Add an artwork to your cart, or choose Buy Now on a listing.</p>
           <Link href="/gallery" className={`${BTN} inline-flex w-auto px-8`} style={btnStyle(true)}>Browse the gallery</Link>
         </div>
@@ -364,8 +361,8 @@ function Checkout() {
 
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 pb-6" style={{ borderBottom: "1px solid var(--border)" }}>
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.18em] uppercase mb-1.5" style={{ color: "#9B7CF5" }}>Secure checkout</p>
-          <h1 className={`${playfair.className} text-3xl md:text-4xl font-semibold`} style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>Checkout</h1>
+          <p className="text-[11px] font-medium mb-1.5" style={{ color: "var(--text-1)" }}>Secure checkout</p>
+          <h1 className={`text-3xl md:text-4xl font-medium`} style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>Checkout</h1>
         </div>
         <Steps step={step} />
       </div>
@@ -374,7 +371,7 @@ function Checkout() {
         <div className="min-w-0">
           {error && (
             <div role="alert" className="flex items-start gap-2.5 text-sm rounded-xl px-4 py-3 mb-6"
-              style={{ color: "#EF4444", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)" }}>
+              style={{ color: "var(--danger)", background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)" }}>
               <AlertTriangle size={16} className="shrink-0 mt-0.5" /> <span>{error}</span>
             </div>
           )}
@@ -393,9 +390,9 @@ function Checkout() {
                         onChange={() => { setSelectedId(a.id); setQuote(null); setError(null); }}
                         style={{ accentColor: ACCENT }} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-[15px] font-semibold" style={{ color: on ? "var(--text-1)" : "var(--text-2)" }}>
+                        <p className="text-[15px] font-medium" style={{ color: on ? "var(--text-1)" : "var(--text-2)" }}>
                           {a.name}
-                          <span className="text-[11px] font-medium uppercase tracking-wider ml-2.5" style={{ color: "var(--text-5)" }}>{a.label}</span>
+                          <span className="text-[11px] font-medium ml-2.5" style={{ color: "var(--text-5)" }}>{a.label}</span>
                         </p>
                         <p className="text-sm leading-relaxed mt-1" style={{ color: "var(--text-3)" }}>
                           {a.address_line}, {a.city}, {a.state} – {a.pincode}
@@ -420,7 +417,7 @@ function Checkout() {
                   onSave={saveAddress} onCancel={addresses.length ? () => { setShowForm(false); setFormError(null); } : undefined} />
               ) : (
                 <button onClick={() => setShowForm(true)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold py-4 transition-opacity hover:opacity-75" style={{ color: "#9B7CF5" }}>
+                  className="inline-flex items-center gap-1.5 text-sm font-medium py-4 transition-opacity hover:opacity-75" style={{ color: "var(--text-1)" }}>
                   <Plus size={15} /> Add a new address
                 </button>
               )}
@@ -452,13 +449,13 @@ function Checkout() {
               <div className="flex items-start justify-between gap-4 py-5" style={{ borderBottom: "1px solid var(--border)" }}>
                 <div className="min-w-0">
                   <p className={LABEL} style={{ color: "var(--text-5)" }}>Delivering to</p>
-                  <p className="text-[15px] font-semibold mt-2" style={{ color: "var(--text-1)" }}>{quote.address.name}</p>
+                  <p className="text-[15px] font-medium mt-2" style={{ color: "var(--text-1)" }}>{quote.address.name}</p>
                   <p className="text-sm leading-relaxed mt-1" style={{ color: "var(--text-3)" }}>
                     {quote.address.address_line}, {quote.address.city}, {quote.address.state} – {quote.address.pincode}
                   </p>
                   <p className="text-xs mt-1" style={{ color: "var(--text-5)" }}>{quote.address.phone}</p>
                 </div>
-                <button onClick={() => setStep(1)} className="text-sm font-semibold shrink-0 transition-opacity hover:opacity-75" style={{ color: "#9B7CF5" }}>Change</button>
+                <button onClick={() => setStep(1)} className="text-sm font-medium shrink-0 transition-opacity hover:opacity-75" style={{ color: "var(--text-1)" }}>Change</button>
               </div>
 
               <div className="py-5" style={{ borderBottom: "1px solid var(--border)" }}>
@@ -493,9 +490,9 @@ function Checkout() {
                   <label key={m.key} className="flex items-center gap-4 py-4 cursor-pointer" style={{ borderBottom: "1px solid var(--border)" }}>
                     <input type="radio" name="method" checked={method === m.key} onChange={() => setMethod(m.key)}
                       className="w-4 h-4 shrink-0" style={{ accentColor: ACCENT }} />
-                    <m.icon size={18} className="shrink-0" style={{ color: method === m.key ? "#9B7CF5" : "var(--text-5)" }} />
+                    <m.icon size={18} className="shrink-0" style={{ color: method === m.key ? "var(--text-1)" : "var(--text-5)" }} />
                     <span className="min-w-0">
-                      <span className="block text-[15px] font-semibold" style={{ color: method === m.key ? "var(--text-1)" : "var(--text-2)" }}>{m.label}</span>
+                      <span className="block text-[15px] font-medium" style={{ color: method === m.key ? "var(--text-1)" : "var(--text-2)" }}>{m.label}</span>
                       <span className="block text-xs mt-0.5" style={{ color: "var(--text-5)" }}>{m.hint}</span>
                     </span>
                   </label>
@@ -527,10 +524,10 @@ function Checkout() {
                   <img src={i.image} alt="" className="w-14 h-16 object-cover rounded-md shrink-0" style={{ background: "var(--bg-subtle)" }} />
                 )}
                 <div className="flex-1 min-w-0">
-                  <p className={`${playfair.className} text-[15px] font-semibold capitalize truncate`} style={{ color: "var(--text-1)" }}>{i.title}</p>
+                  <p className={`text-[15px] font-medium capitalize truncate`} style={{ color: "var(--text-1)" }}>{i.title}</p>
                   {i.artist_name && <p className="text-xs truncate mt-0.5" style={{ color: "var(--text-5)" }}>{i.artist_name}</p>}
                 </div>
-                <p className="text-sm font-semibold shrink-0" style={{ color: i.unavailable ? "var(--text-5)" : "var(--text-2)" }}>
+                <p className="text-sm font-medium shrink-0" style={{ color: i.unavailable ? "var(--text-5)" : "var(--text-2)" }}>
                   {i.unavailable ? "Unavailable" : rupees(i.price_paise)}
                 </p>
               </li>
@@ -555,8 +552,8 @@ function Checkout() {
           </div>
 
           <div className="flex justify-between items-baseline mt-5 pt-5" style={{ borderTop: "1px solid var(--border)" }}>
-            <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Total</span>
-            <span className={`${playfair.className} text-2xl font-semibold`} style={{ color: "var(--text-1)" }}>
+            <span className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Total</span>
+            <span className={`text-2xl font-medium`} style={{ color: "var(--text-1)" }}>
               {rupees(step > 1 && quote ? quote.total_paise
                 : subtotalPaise + (selectedDelivery?.state === "ok" ? selectedDelivery.shipping_paise : 0))}
             </span>
@@ -569,8 +566,8 @@ function Checkout() {
 
 /* ───────────────────────── pieces ───────────────────────── */
 
-const LABEL = "text-[11px] font-semibold tracking-[0.18em] uppercase";
-const BTN = "w-full flex items-center justify-center gap-2 py-4 rounded-full text-[15px] font-bold transition-opacity hover:opacity-90";
+const LABEL = "text-[11px] font-medium uppercase";
+const BTN = "w-full flex items-center justify-center gap-2 py-4 rounded-full text-[15px] font-semibold transition-opacity hover:opacity-90";
 const INPUT = "w-full px-3.5 py-3 rounded-xl text-base outline-none"; // 16px stops iOS zooming on focus
 
 const btnStyle = (on: boolean): React.CSSProperties => ({
@@ -591,7 +588,7 @@ function Page({ children }: { children: React.ReactNode }) {
 function Heading({ title, note }: { title: string; note?: string }) {
   return (
     <div className="pb-4" style={{ borderBottom: "1px solid var(--border)" }}>
-      <h2 className={`${playfair.className} text-xl md:text-2xl font-semibold`} style={{ color: "var(--text-1)" }}>{title}</h2>
+      <h2 className={`text-xl md:text-2xl font-medium`} style={{ color: "var(--text-1)" }}>{title}</h2>
       {note && <p className="text-sm mt-1.5" style={{ color: "var(--text-4)" }}>{note}</p>}
     </div>
   );
@@ -609,8 +606,8 @@ function Steps({ step }: { step: 1 | 2 | 3 }) {
             <span className="flex items-center gap-2 pb-1.5"
               style={{ borderBottom: `2px solid ${active ? "var(--buy-bg)" : "transparent"}`, color: active ? "var(--text-1)" : isDone ? "var(--text-3)" : "var(--text-5)", fontWeight: active ? 700 : 500 }}>
               {isDone
-                ? <Check size={14} color="#10B981" />
-                : <span className="text-xs tabular-nums" style={{ color: active ? "#9B7CF5" : "var(--text-6)" }}>0{n}</span>}
+                ? <Check size={14} color="var(--positive)" />
+                : <span className="text-xs tabular-nums" style={{ color: active ? "var(--text-1)" : "var(--text-6)" }}>0{n}</span>}
               {l}
             </span>
             {i < 2 && <span aria-hidden className="w-5 md:w-8 h-px mb-1.5" style={{ background: "var(--border-card)" }} />}
@@ -626,14 +623,14 @@ function DeliveryStatus({ d, pincode, onRetry, onDrop }: {
   d: Delivery | undefined; pincode: string; onRetry?: () => void; onDrop?: (badIds: string[]) => void;
 }) {
   const row = "flex items-start gap-1.5 text-xs mt-2.5";
-  const link = "text-xs font-semibold underline underline-offset-4";
+  const link = "text-xs font-medium underline underline-offset-4";
   if (!d) return null;
   if (d.state === "checking") {
     return <p className={row} style={{ color: "var(--text-5)" }}><Loader2 size={13} className="animate-spin" /> Checking delivery to {pincode}…</p>;
   }
   if (d.state === "ok") {
     return (
-      <p className={row} style={{ color: "#10B981" }}>
+      <p className={row} style={{ color: "var(--positive)" }}>
         <Check size={13} className="mt-px" />
         <span>Delivers here{d.days ? ` in about ${d.days} days` : ""}  ·  {rupees(d.shipping_paise)} delivery</span>
       </p>
@@ -641,16 +638,16 @@ function DeliveryStatus({ d, pincode, onRetry, onDrop }: {
   }
   if (d.state === "error") {
     return (
-      <p role="alert" className={`${row} flex-wrap`} style={{ color: "#EF4444" }}>
+      <p role="alert" className={`${row} flex-wrap`} style={{ color: "var(--danger)" }}>
         <AlertTriangle size={13} className="mt-px" /> <span>{d.message}</span>
-        {onRetry && <button type="button" onClick={e => { e.preventDefault(); onRetry(); }} className={link} style={{ color: "#9B7CF5" }}>Try again</button>}
+        {onRetry && <button type="button" onClick={e => { e.preventDefault(); onRetry(); }} className={link} style={{ color: "var(--text-1)" }}>Try again</button>}
       </p>
     );
   }
   const all = d.notes.length === d.total;
   return (
     <div role="alert" className="mt-2.5 text-xs">
-      <p className="flex items-start gap-1.5 font-semibold" style={{ color: "#f59e0b" }}>
+      <p className="flex items-start gap-1.5 font-medium" style={{ color: "#f59e0b" }}>
         <AlertTriangle size={13} className="mt-px shrink-0" />
         {!d.pincodeFault ? (d.total === 1 ? "This artwork can't be shipped yet" : `${d.notes.length} of ${d.total} artworks can't be shipped yet`)
           : all ? `We don't deliver to ${pincode} yet` : `${d.notes.length} of ${d.total} artworks can't be delivered to ${pincode}`}
@@ -659,7 +656,7 @@ function DeliveryStatus({ d, pincode, onRetry, onDrop }: {
         <p key={n.post_id} className="mt-1 leading-relaxed" style={{ color: "var(--text-4)" }}>{d.total > 1 ? `${n.title}: ` : ""}{n.note}</p>
       ))}
       {!all && onDrop && (
-        <button type="button" onClick={e => { e.preventDefault(); onDrop(d.notes.map(n => n.post_id)); }} className={`${link} mt-2`} style={{ color: "#9B7CF5" }}>
+        <button type="button" onClick={e => { e.preventDefault(); onDrop(d.notes.map(n => n.post_id)); }} className={`${link} mt-2`} style={{ color: "var(--text-1)" }}>
           Continue without {d.notes.length === 1 ? "it" : "them"}
         </button>
       )}
@@ -673,18 +670,18 @@ function AddressFormView({ form, setForm, onSave, onCancel, saving, error, deliv
 }) {
   const field = (key: keyof AddressForm, label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={`addr-${key}`} className="text-xs font-semibold" style={{ color: "var(--text-4)" }}>{label}</label>
+      <label htmlFor={`addr-${key}`} className="text-xs font-medium" style={{ color: "var(--text-4)" }}>{label}</label>
       <input id={`addr-${key}`} value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} className={INPUT} style={inputStyle} {...extra} />
     </div>
   );
   return (
     <div className="pt-6 flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-[15px] font-semibold" style={{ color: "var(--text-1)" }}>New address</h3>
+        <h3 className="text-[15px] font-medium" style={{ color: "var(--text-1)" }}>New address</h3>
         <div className="flex gap-1.5" role="radiogroup" aria-label="Address type">
           {(["Home", "Work", "Other"] as const).map(l => (
             <button key={l} type="button" role="radio" aria-checked={form.label === l} onClick={() => setForm({ ...form, label: l })}
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors"
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors"
               style={{
                 border: `1px solid ${form.label === l ? "var(--buy-bg)" : "var(--border-card)"}`,
                 background: form.label === l ? "var(--buy-bg)" : "transparent",
@@ -702,7 +699,7 @@ function AddressFormView({ form, setForm, onSave, onCancel, saving, error, deliv
         {field("pincode", "Pincode", { inputMode: "numeric", maxLength: 6, autoComplete: "postal-code" })}
         {field("city", "City", { autoComplete: "address-level2" })}
         <div className="flex flex-col gap-1.5 col-span-2 sm:col-span-1">
-          <label htmlFor="addr-state" className="text-xs font-semibold" style={{ color: "var(--text-4)" }}>State</label>
+          <label htmlFor="addr-state" className="text-xs font-medium" style={{ color: "var(--text-4)" }}>State</label>
           <select id="addr-state" value={form.state} onChange={e => setForm({ ...form, state: e.target.value })}
             className={INPUT} style={{ ...inputStyle, background: "var(--bg)", color: form.state ? "var(--text-1)" : "var(--text-5)" }}>
             <option value="">Select state</option>
@@ -713,16 +710,16 @@ function AddressFormView({ form, setForm, onSave, onCancel, saving, error, deliv
       {/* The answer appears as soon as the pincode is complete, before the address is saved */}
       <div className="-mt-2"><DeliveryStatus d={delivery} pincode={form.pincode.trim()} /></div>
 
-      {error && <p role="alert" className="text-sm" style={{ color: "#EF4444" }}>{error}</p>}
+      {error && <p role="alert" className="text-sm" style={{ color: "var(--danger)" }}>{error}</p>}
 
       <div className="flex items-center gap-5 pt-1">
         <button type="button" onClick={onSave} disabled={saving}
-          className="px-7 py-3 rounded-full text-sm font-bold transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="px-7 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-50"
           style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
           {saving ? "Saving…" : "Save address"}
         </button>
         {onCancel && (
-          <button type="button" onClick={onCancel} className="text-sm font-semibold transition-opacity hover:opacity-75" style={{ color: "var(--text-4)" }}>Cancel</button>
+          <button type="button" onClick={onCancel} className="text-sm font-medium transition-opacity hover:opacity-75" style={{ color: "var(--text-4)" }}>Cancel</button>
         )}
       </div>
     </div>

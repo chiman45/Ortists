@@ -16,7 +16,7 @@ interface FeatureCardProps {
 
 export default function FeatureCard({
   icon: Icon, title, description, featured = false,
-  accentColor = "#7C5BF5", revealed = true, delay = 0, children,
+  accentColor = "var(--text-1)", revealed = true, delay = 0, children,
 }: FeatureCardProps) {
   const [hovered, setHovered] = useState(false);
 
@@ -37,13 +37,13 @@ export default function FeatureCard({
         className="h-full p-6 rounded-2xl flex flex-col gap-4 cursor-default"
         style={{
           background: hovered
-            ? "rgba(124,91,245,0.10)"
+            ? "var(--bg-muted)"
             : "rgba(255,255,255,0.025)",
           border: hovered
-            ? `1px solid rgba(124,91,245,0.45)`
+            ? `1px solid var(--border-card)`
             : "1px solid rgba(255,255,255,0.06)",
           boxShadow: hovered
-            ? `0 0 32px rgba(124,91,245,0.12), 0 8px 32px rgba(0,0,0,0.3)`
+            ? `0 8px 32px rgba(0,0,0,0.3)`
             : "0 2px 8px rgba(0,0,0,0.2)",
           transition: "background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
           transform: hovered ? "scale(1.015)" : "scale(1)",
@@ -55,9 +55,9 @@ export default function FeatureCard({
           className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
           style={{
             background: hovered
-              ? `rgba(124,91,245,0.25)`
-              : "rgba(124,91,245,0.12)",
-            border: "1px solid rgba(124,91,245,0.2)",
+              ? `var(--bg-muted)`
+              : "var(--bg-muted)",
+            border: "1px solid var(--border-card)",
             transition: "background 0.3s ease",
           }}
         >
@@ -66,7 +66,7 @@ export default function FeatureCard({
 
         {/* Text */}
         <div className="flex-1">
-          <p className="font-bold text-base mb-1.5" style={{ color: "var(--text-1)" }}>{title}</p>
+          <p className="font-semibold text-base mb-1.5" style={{ color: "var(--text-1)" }}>{title}</p>
           <p className="text-sm leading-relaxed" style={{ color: "var(--text-5)" }}>{description}</p>
         </div>
 

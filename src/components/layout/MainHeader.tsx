@@ -24,20 +24,20 @@ interface Notification {
 // ── Helpers ─────────────────────────────────────────────────────
 
 const TYPE_META: Record<string, { color: string; bg: string; emoji: string; tab: string }> = {
-  like:            { color: "#f43f5e", bg: "rgba(244,63,94,0.18)",   emoji: "❤️", tab: "activity"    },
-  comment:         { color: "#60A5FA", bg: "rgba(96,165,250,0.18)",  emoji: "💬", tab: "activity"    },
-  follow:          { color: "#9B7CF5", bg: "rgba(124,91,245,0.18)",  emoji: "👤", tab: "activity"    },
+  like:            { color: "var(--text-2)", bg: "var(--bg-muted)",   emoji: "", tab: "activity" },
+  comment:         { color: "var(--text-2)", bg: "var(--bg-muted)",  emoji: "", tab: "activity" },
+  follow:          { color: "var(--text-2)", bg: "var(--bg-muted)",  emoji: "", tab: "activity" },
   mention:         { color: "#F59E0B", bg: "rgba(245,158,11,0.18)",  emoji: "@",  tab: "activity"    },
-  commission:      { color: "#10B981", bg: "rgba(16,185,129,0.18)",  emoji: "💼", tab: "projects"    },
-  message:         { color: "#60A5FA", bg: "rgba(96,165,250,0.18)",  emoji: "✉️", tab: "projects"    },
-  milestone:       { color: "#F59E0B", bg: "rgba(245,158,11,0.18)",  emoji: "🏆", tab: "projects"    },
-  purchase:        { color: "#10B981", bg: "rgba(16,185,129,0.18)",  emoji: "💰", tab: "marketplace" },
-  order:           { color: "#10B981", bg: "rgba(16,185,129,0.18)",  emoji: "📦", tab: "marketplace" },
-  artwork_inquiry: { color: "#9B7CF5", bg: "rgba(124,91,245,0.18)", emoji: "🎨", tab: "marketplace" },
+  commission:      { color: "var(--text-2)", bg: "var(--bg-muted)",  emoji: "", tab: "projects" },
+  message:         { color: "var(--text-2)", bg: "var(--bg-muted)",  emoji: "", tab: "projects" },
+  milestone:       { color: "var(--text-2)", bg: "var(--bg-muted)",  emoji: "", tab: "projects" },
+  purchase:        { color: "var(--text-2)", bg: "var(--bg-muted)",  emoji: "", tab: "marketplace" },
+  order:           { color: "var(--text-2)", bg: "var(--bg-muted)",  emoji: "", tab: "marketplace" },
+  artwork_inquiry: { color: "var(--text-2)", bg: "var(--bg-muted)", emoji: "", tab: "marketplace" },
 };
 
 function meta(type: string) {
-  return TYPE_META[type] ?? { color: "#9B7CF5", bg: "rgba(124,91,245,0.18)", emoji: "🔔", tab: "activity" };
+  return TYPE_META[type] ?? { color: "var(--text-2)", bg: "var(--bg-muted)", emoji: "", tab: "activity" };
 }
 
 function notifLink(n: Notification): string {
@@ -232,8 +232,8 @@ export default function MainHeader({ children }: { children?: React.ReactNode })
             <ShoppingCart size={19} strokeWidth={1.8} />
             {cartCount > 0 && (
               <span
-                className="absolute top-1 right-1 flex items-center justify-center rounded-full text-[9px] font-bold text-white"
-                style={{ minWidth: 16, height: 16, padding: "0 3px", background: "#7C5BF5" }}
+                className="absolute top-1 right-1 flex items-center justify-center rounded-full text-[10px] font-semibold text-[var(--buy-text)]"
+                style={{ minWidth: 16, height: 16, padding: "0 3px", background: "var(--buy-bg)" }}
               >
                 {cartCount > 9 ? "9+" : cartCount}
               </span>
@@ -273,7 +273,7 @@ export default function MainHeader({ children }: { children?: React.ReactNode })
             <Bell size={19} strokeWidth={1.8} />
             {totalBadge > 0 && (
               <span
-                className="absolute top-1 right-1 flex items-center justify-center rounded-full text-[9px] font-bold text-white"
+                className="absolute top-1 right-1 flex items-center justify-center rounded-full text-[10px] font-semibold text-white"
                 style={{ minWidth: 16, height: 16, padding: "0 3px", background: "#f43f5e" }}
               >
                 {totalBadge > 9 ? "9+" : totalBadge}
@@ -300,12 +300,12 @@ export default function MainHeader({ children }: { children?: React.ReactNode })
                 className="flex items-center gap-2 px-4 py-3 shrink-0"
                 style={{ borderBottom: "1px solid var(--border)" }}
               >
-                <span className="text-sm font-bold flex-1" style={{ color: "var(--text-1)" }}>
+                <span className="text-sm font-semibold flex-1" style={{ color: "var(--text-1)" }}>
                   Notifications
                   {unread > 0 && (
                     <span
-                      className="ml-2 inline-flex items-center justify-center rounded-full text-[10px] font-bold text-white"
-                      style={{ minWidth: 20, height: 20, padding: "0 6px", background: "#7C5BF5" }}
+                      className="ml-2 inline-flex items-center justify-center rounded-full text-[10px] font-semibold text-[var(--buy-text)]"
+                      style={{ minWidth: 20, height: 20, padding: "0 6px", background: "var(--buy-bg)" }}
                     >
                       {unread}
                     </span>
@@ -337,17 +337,17 @@ export default function MainHeader({ children }: { children?: React.ReactNode })
                     <button
                       key={key}
                       onClick={() => setTab(key)}
-                      className="relative flex items-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition-colors"
+                      className="relative flex items-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors"
                       style={{
-                        background: tab === key ? "rgba(124,91,245,0.18)" : "transparent",
-                        color:      tab === key ? "#9B7CF5" : "var(--text-5)",
+                        background: tab === key ? "var(--bg-muted)" : "transparent",
+                        color:      tab === key ? "var(--text-1)" : "var(--text-5)",
                       }}
                     >
                       {label}
                       {count > 0 && (
                         <span
-                          className="flex items-center justify-center rounded-full text-[8px] font-bold text-white"
-                          style={{ minWidth: 14, height: 14, padding: "0 3px", background: "#EF4444" }}
+                          className="flex items-center justify-center rounded-full text-[10px] font-semibold text-white"
+                          style={{ minWidth: 14, height: 14, padding: "0 3px", background: "var(--danger)" }}
                         >
                           {count}
                         </span>
@@ -362,7 +362,7 @@ export default function MainHeader({ children }: { children?: React.ReactNode })
                 {loading ? (
                   <div className="flex items-center justify-center py-10">
                     <div className="w-5 h-5 rounded-full border-2 animate-spin"
-                      style={{ borderColor: "rgba(124,91,245,0.3)", borderTopColor: "#7C5BF5" }} />
+                      style={{ borderColor: "var(--border-card)", borderTopColor: "var(--text-3)" }} />
                   </div>
                 ) : filtered.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-10 gap-2">
@@ -385,10 +385,10 @@ export default function MainHeader({ children }: { children?: React.ReactNode })
                           display: "flex", alignItems: "flex-start", gap: 12,
                           padding: "12px 16px", textDecoration: "none",
                           borderBottom: "1px solid var(--border)",
-                          background: n.read ? "transparent" : "rgba(124,91,245,0.05)",
+                          background: n.read ? "transparent" : "var(--bg-subtle)",
                         }}
-                        onMouseEnter={e => { e.currentTarget.style.background = "rgba(124,91,245,0.1)"; }}
-                        onMouseLeave={e => { e.currentTarget.style.background = n.read ? "transparent" : "rgba(124,91,245,0.05)"; }}
+                        onMouseEnter={e => { e.currentTarget.style.background = "var(--bg-muted)"; }}
+                        onMouseLeave={e => { e.currentTarget.style.background = n.read ? "transparent" : "var(--bg-hover)"; }}
                       >
                         <NotifIcon n={n} />
 
@@ -409,7 +409,7 @@ export default function MainHeader({ children }: { children?: React.ReactNode })
                               {timeAgo(n.created_at)}
                             </span>
                             <span
-                              className="text-[11px] font-semibold shrink-0"
+                              className="text-[11px] font-medium shrink-0"
                               style={{ color: m.color }}
                             >
                               {label} →
@@ -418,7 +418,7 @@ export default function MainHeader({ children }: { children?: React.ReactNode })
                         </div>
 
                         {!n.read && (
-                          <div className="shrink-0 w-2 h-2 rounded-full mt-1.5" style={{ background: "#7C5BF5" }} />
+                          <div className="shrink-0 w-2 h-2 rounded-full mt-1.5" style={{ background: "var(--buy-bg)" }} />
                         )}
                       </Link>
                     );
@@ -435,7 +435,7 @@ export default function MainHeader({ children }: { children?: React.ReactNode })
                   <Link
                     href="/notifications"
                     onClick={() => setOpen(false)}
-                    className="text-[11px] font-semibold transition-opacity hover:opacity-70"
+                    className="text-[11px] font-medium transition-opacity hover:opacity-70"
                     style={{ color: "var(--text-5)" }}
                   >
                     View all notifications ↗

@@ -79,10 +79,10 @@ export default function PhoneGate() {
         style={{ maxWidth: 400, background: "var(--bg)", border: "1px solid var(--border)", boxShadow: "0 24px 64px rgba(0,0,0,0.5)" }}
       >
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(124,91,245,0.15)" }}>
-            <Phone size={18} style={{ color: "#9B7CF5" }} />
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+            <Phone size={18} style={{ color: "var(--text-1)" }} />
           </div>
-          <h2 className="text-lg font-bold" style={{ color: "var(--text-1)" }}>One more thing</h2>
+          <h2 className="text-lg font-semibold" style={{ color: "var(--text-1)" }}>One more thing</h2>
         </div>
         <p className="text-sm mb-5" style={{ color: "var(--text-4)" }}>
           Add your phone number to finish setting up your account. We use it for order and commission updates — it&apos;s never shown publicly.
@@ -99,13 +99,13 @@ export default function PhoneGate() {
           className="w-full px-4 py-3 rounded-xl text-sm outline-none"
           style={{ background: "var(--bg-subtle)", border: `1px solid ${error ? "rgba(239,68,68,0.5)" : "var(--border)"}`, color: "var(--text-1)" }}
         />
-        {error && <p className="text-xs mt-2" style={{ color: "#EF4444" }}>{error}</p>}
+        {error && <p className="text-xs mt-2" style={{ color: "var(--danger)" }}>{error}</p>}
 
         <button
           onClick={save}
           disabled={saving || !phone.trim()}
-          className="w-full mt-4 py-3 rounded-xl text-sm font-bold text-white transition-opacity hover:opacity-85 disabled:opacity-50"
-          style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}
+          className="w-full mt-4 py-3 rounded-xl text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-85 disabled:opacity-50"
+          style={{ background: "var(--buy-bg)" }}
         >
           {saving ? "Saving…" : "Continue"}
         </button>

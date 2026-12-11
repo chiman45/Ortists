@@ -60,15 +60,15 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections, chil
         }
         .legal-fade { animation: fadeUp 0.55s ease both; }
         .toc-item { transition: color 0.2s, padding-left 0.2s; }
-        .toc-item.active { color: #9B7CF5 !important; padding-left: 10px; }
+        .toc-item.active { color: #EFE9DE !important; padding-left: 10px; }
         .section-card { transition: border-color 0.3s; }
-        .section-card:hover { border-color: rgba(155,124,245,0.22) !important; }
+        .section-card:hover { border-color: rgba(239,233,222,0.16) !important; }
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(155,124,245,0.25); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(239,233,222,0.14); border-radius: 4px; }
       `}</style>
 
-      <div style={{ background: "#0A0A0F", minHeight: "100vh", color: "#fff" }}>
+      <div style={{ background: "#0A0A0F", minHeight: "100vh", color: "#EFE9DE" }}>
         <PublicNav />
 
         {/* Hero band */}
@@ -76,7 +76,7 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections, chil
           className="relative overflow-hidden"
           style={{
             background: "linear-gradient(135deg, #0F0B1F 0%, #130D2A 50%, #0A0A0F 100%)",
-            borderBottom: "1px solid rgba(155,124,245,0.12)",
+            borderBottom: "1px solid rgba(239,233,222,0.11)",
             paddingTop: "100px",
             paddingBottom: "52px",
           }}
@@ -85,36 +85,36 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections, chil
           <div style={{
             position: "absolute", top: "-60px", left: "-80px",
             width: "400px", height: "400px", borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(54,30,123,0.35) 0%, transparent 70%)",
+            background: "rgba(239,233,222,0.09)",
             pointerEvents: "none",
           }} />
           <div style={{
             position: "absolute", bottom: "-80px", right: "-40px",
             width: "300px", height: "300px", borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(124,91,245,0.15) 0%, transparent 70%)",
+            background: "rgba(239,233,222,0.09)",
             pointerEvents: "none",
           }} />
 
           <div className="relative max-w-6xl mx-auto px-6">
             {/* pill */}
-            <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 mb-5 text-[11px] font-semibold tracking-widest uppercase"
-              style={{ background: "rgba(155,124,245,0.1)", border: "1px solid rgba(155,124,245,0.25)", color: "#9B7CF5" }}>
-              <Circle size={6} fill="#9B7CF5" stroke="none" /> Legal
+            <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 mb-5 text-[11px] font-medium"
+              style={{ background: "rgba(239,233,222,0.09)", border: "1px solid rgba(239,233,222,0.11)", color: "#EFE9DE" }}>
+              <Circle size={6} fill="#EFE9DE" stroke="none" /> Legal
             </div>
 
             <h1
-              className="text-4xl md:text-5xl font-black tracking-tight mb-3 legal-fade"
+              className="text-4xl md:text-5xl font-semibold tracking-tight mb-3 legal-fade"
               style={{ letterSpacing: "-0.025em", lineHeight: 1.1 }}
             >
               {title}
             </h1>
             {subtitle && (
-              <p className="text-base mb-4 legal-fade" style={{ color: "#8B8B95", animationDelay: "0.08s" }}>
+              <p className="text-base mb-4 legal-fade" style={{ color: "#8A847A", animationDelay: "0.08s" }}>
                 {subtitle}
               </p>
             )}
             {lastUpdated && (
-              <p className="text-xs legal-fade" style={{ color: "rgba(255,255,255,0.25)", animationDelay: "0.14s" }}>
+              <p className="text-xs legal-fade" style={{ color: "rgba(239,233,222,0.34)", animationDelay: "0.14s" }}>
                 Last updated: {lastUpdated}
               </p>
             )}
@@ -124,10 +124,10 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections, chil
         {/* Body */}
         <div className="max-w-6xl mx-auto px-6 py-14">
           <div style={{
-            border: "1px solid rgba(255,255,255,0.10)",
+            border: "1px solid rgba(239,233,222,0.11)",
             borderRadius: "24px",
-            boxShadow: "0 0 0 1px rgba(255,255,255,0.04), 0 8px 48px rgba(0,0,0,0.45), 0 0 80px rgba(124,91,245,0.06)",
-            background: "rgba(255,255,255,0.015)",
+            boxShadow: "0 0 0 1px rgba(255,255,255,0.04), 0 8px 48px rgba(0,0,0,0.45), 0 0 80px rgba(239,233,222,0.76)",
+            background: "rgba(239,233,222,0.04)",
             padding: "32px",
           }}>
           {hasToc ? (
@@ -137,7 +137,7 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections, chil
                 className="hidden lg:block shrink-0"
                 style={{ width: "220px", position: "sticky", top: "88px", maxHeight: "calc(100vh - 110px)", overflowY: "auto" }}
               >
-                <p className="text-[10px] font-bold uppercase tracking-widest mb-4" style={{ color: "rgba(255,255,255,0.25)" }}>
+                <p className="text-[10px] font-semibold mb-4" style={{ color: "rgba(239,233,222,0.34)" }}>
                   Contents
                 </p>
                 <nav className="space-y-1">
@@ -148,9 +148,9 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections, chil
                         key={i}
                         onClick={() => scrollTo(i)}
                         className={`toc-item block w-full text-left text-[12px] leading-snug py-1.5 rounded ${i === activeSection ? "active" : ""}`}
-                        style={{ color: i === activeSection ? "#9B7CF5" : "rgba(255,255,255,0.3)", background: "none", border: "none", cursor: "pointer" }}
+                        style={{ color: i === activeSection ? "#EFE9DE" : "rgba(239,233,222,0.47)", background: "none", border: "none", cursor: "pointer" }}
                       >
-                        <span className="mr-1.5 font-mono" style={{ color: "rgba(155,124,245,0.45)", fontSize: "10px" }}>
+                        <span className="mr-1.5 font-mono" style={{ color: "rgba(239,233,222,0.54)", fontSize: "10px" }}>
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         {label}
@@ -169,27 +169,27 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections, chil
                     className="section-card rounded-2xl p-7"
                     style={{
                       background: i === activeSection
-                        ? "rgba(54,30,123,0.12)"
+                        ? "rgba(239,233,222,0.09)"
                         : "rgba(255,255,255,0.025)",
                       border: i === activeSection
-                        ? "1px solid rgba(155,124,245,0.28)"
+                        ? "1px solid rgba(239,233,222,0.11)"
                         : "1px solid rgba(255,255,255,0.055)",
                       transition: "background 0.35s, border-color 0.35s",
                     }}
                   >
                     <div className="flex items-start gap-4">
                       <span
-                        className="shrink-0 text-[11px] font-mono font-bold mt-0.5 rounded-lg px-2 py-1"
-                        style={{ background: "rgba(155,124,245,0.12)", color: "#9B7CF5" }}
+                        className="shrink-0 text-[11px] font-mono font-semibold mt-0.5 rounded-lg px-2 py-1"
+                        style={{ background: "rgba(239,233,222,0.09)", color: "#EFE9DE" }}
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <div className="flex-1 min-w-0">
-                        <h2 className="text-[15px] font-bold mb-3" style={{ color: "#fff" }}>
+                        <h2 className="text-[15px] font-semibold mb-3" style={{ color: "#EFE9DE" }}>
                           {s.title.replace(/^\d+\.\s*/, "")}
                         </h2>
                         {s.content && (
-                          <p className="text-[13px] leading-[1.95] whitespace-pre-line" style={{ color: "#8B8B95" }}>
+                          <p className="text-[13px] leading-[1.95] whitespace-pre-line" style={{ color: "#8A847A" }}>
                             {s.content}
                           </p>
                         )}
@@ -207,8 +207,8 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections, chil
         </div>
 
         {/* Footer strip */}
-        <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }} className="py-8">
-          <p className="text-center text-[11px]" style={{ color: "rgba(255,255,255,0.18)" }}>
+        <div style={{ borderTop: "1px solid rgba(239,233,222,0.08)" }} className="py-8">
+          <p className="text-center text-[11px]" style={{ color: "rgba(239,233,222,0.34)" }}>
             © {new Date().getFullYear()} ORTISTS · All rights reserved
           </p>
         </div>

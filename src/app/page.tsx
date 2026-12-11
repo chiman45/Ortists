@@ -4,21 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import { useEffect, useRef, useState } from "react";
-import { Playfair_Display } from "next/font/google";
 import PublicNav from "@/components/layout/PublicNav";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const ACCENT = "#7B4DFF";
-const GOLD   = "#FFB800";
-const BG     = "#050505";
-const SURF   = "#0B0B0F";
-const MUTED  = "#8B8B95";
+const ACCENT = "#EFE9DE";
+const BG     = "#121110";
+const SURF   = "#181715";
+const MUTED  = "#8A847A";
 
 const FEATURED_ARTISTS = [
   { id: 1, name: "Aria Chen",      category: "Digital Art",   avatarSeed: "p-aria-1",   workImg: "/Landing-Images/33.jpeg" },
@@ -36,7 +27,7 @@ const STATS = [
   { value: "2,100+",  label: "Listings"   },
 ];
 
-const HERO_CATEGORIES = ["PORTRAIT", "WATERCOLOR", "ACRYLIC PAINTING", "OIL PAINTING", "SCULPTURE", "TRIBAL ART", "DIGITAL ART", "PRINTMAKING"];
+const HERO_CATEGORIES = ["Portrait", "Watercolor", "Acrylic painting", "Oil painting", "Sculpture", "Tribal art", "Digital art", "Printmaking"];
 
 /* ── Scroll-reveal ── */
 function useReveal(threshold = 0.15) {
@@ -63,9 +54,9 @@ function RevealFade({
     <div ref={ref} className={className} style={{
       ...style,
       opacity:    revealed ? 1 : 0,
-      transform:  revealed ? "translateY(0)" : "translateY(44px)",
+      transform:  revealed ? "translateY(0)" : "translateY(16px)",
       transition: revealed
-        ? `opacity 0.9s ease ${delay}s, transform 1s cubic-bezier(0.22,1,0.36,1) ${delay}s`
+        ? `opacity 0.6s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 0.6s cubic-bezier(0.22,1,0.36,1) ${delay}s`
         : "none",
     }}>
       {children}
@@ -75,7 +66,7 @@ function RevealFade({
 
 /* ── Thin divider line ── */
 function Divider() {
-  return <div style={{ height: 1, background: "rgba(255,255,255,0.06)" }} />;
+  return <div style={{ height: 1, background: "rgba(239,233,222,0.08)" }} />;
 }
 
 const ALL_SUGGESTIONS = [
@@ -124,7 +115,7 @@ export default function LandingPage() {
   }, []);
 
   return (
-    <div style={{ background: BG, color: "#fff", overflowX: "hidden" }}>
+    <div style={{ background: BG, color: "#EFE9DE", overflowX: "hidden" }}>
 
       <PublicNav />
 
@@ -158,48 +149,48 @@ export default function LandingPage() {
           />
 
           {/* Tagline */}
-          <p className="mb-8 text-[16px] sm:text-[20px] font-bold uppercase" style={{ color: "#fff", letterSpacing: "0.02em" }}>
-            Where Artists Connect, Showcase &amp; Get Hired
-          </p>
+          <h1 className="mb-8 text-[22px] sm:text-[28px] font-medium leading-snug" style={{ color: "#EFE9DE", letterSpacing: "-0.01em" }}>
+            Where artists show their work, sell it and get hired
+          </h1>
 
-          {/* Primary intent CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
+          {/* One primary action, one secondary, and the gallery as a quiet link */}
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
             <Link
               href="/hiring"
-              className="px-6 py-3 rounded-full text-[13px] font-bold tracking-[0.02em] transition-all duration-200 hover:scale-[1.03]"
-              style={{ background: ACCENT, color: "#fff" }}
+              className="flex items-center h-11 px-5 rounded-[10px] text-sm font-medium transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
+              style={{ background: "#EFE9DE", color: "#161513" }}
             >
-              I Want to Hire an Artist
+              Hire an artist
             </Link>
             <Link
               href="/login?mode=signup"
-              className="px-6 py-3 rounded-full text-[13px] font-bold tracking-[0.02em] transition-all duration-200 hover:scale-[1.03]"
-              style={{ background: GOLD, color: "#050505" }}
+              className="flex items-center h-11 px-5 rounded-[10px] text-sm font-medium transition-colors duration-150 hover:bg-[rgba(239,233,222,0.06)]"
+              style={{ color: "#EFE9DE", border: "1px solid rgba(239,233,222,0.2)" }}
             >
-              I Want to Work <span style={{ fontWeight: 500, opacity: 0.75 }}>(Join as Artist)</span>
-            </Link>
-            <Link
-              href="/gallery"
-              className="px-6 py-3 rounded-full text-[13px] font-bold tracking-[0.02em] transition-all duration-200 hover:scale-[1.03]"
-              style={{ background: "#2563EB", color: "#fff" }}
-            >
-              Explore &amp; Buy Art
+              Join as an artist
             </Link>
           </div>
+          <Link
+            href="/gallery"
+            className="mb-10 text-sm underline underline-offset-4 decoration-[rgba(239,233,222,0.3)] transition-colors duration-150 hover:text-[#EFE9DE]"
+            style={{ color: "rgba(239,233,222,0.62)" }}
+          >
+            Or buy original art in the gallery
+          </Link>
 
           {/* Search bar + dropdown */}
           <div ref={searchRef} className="w-full max-w-[540px] mb-6 relative">
             <div
-              className="flex items-center gap-3 px-5 py-3.5 rounded-lg"
+              className="flex items-center gap-3 h-12 px-4 rounded-[10px]"
               style={{
-                background: "rgba(255,255,255,0.07)",
-                border: `1px solid ${searchFocused ? "rgba(255,255,255,0.38)" : "rgba(255,255,255,0.18)"}`,
+                background: "rgba(239,233,222,0.06)",
+                border: `1px solid ${searchFocused ? "rgba(239,233,222,0.34)" : "rgba(239,233,222,0.11)"}`,
                 backdropFilter: "blur(16px)",
                 transition: "border-color 0.2s",
               }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="rgba(255,255,255,0.45)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                stroke="rgba(239,233,222,0.54)" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
               </svg>
               <input
@@ -211,12 +202,14 @@ export default function LandingPage() {
                   if (e.key === "Enter" && heroSearch.trim()) pickSuggestion(heroSearch.trim());
                   if (e.key === "Escape") setSearchFocused(false);
                 }}
-                placeholder="Artists, Gallery, Portrait, Arcylic & Oil Painting, Watercolor, Sculpture"
+                placeholder="Search a style, like Madhubani or watercolor"
                 className="flex-1 bg-transparent outline-none text-sm"
-                style={{ color: "#fff" }}
+                style={{ color: "#EFE9DE" }}
               />
               {heroSearch && (
-                <button onClick={() => setHeroSearch("")} style={{ color: "rgba(255,255,255,0.35)", lineHeight: 1 }}>✕</button>
+                <button onClick={() => setHeroSearch("")} aria-label="Clear search" style={{ color: "rgba(239,233,222,0.47)", lineHeight: 1 }}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+                </button>
               )}
             </div>
 
@@ -225,39 +218,39 @@ export default function LandingPage() {
               <div
                 className="absolute left-0 right-0 top-full mt-2 rounded-xl overflow-hidden"
                 style={{
-                  background: "rgba(10,10,16,0.97)",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  background: "#161513",
+                  border: "1px solid rgba(239,233,222,0.11)",
                   backdropFilter: "blur(24px)",
                   boxShadow: "0 20px 60px rgba(0,0,0,0.7)",
                   zIndex: 60,
                 }}
               >
                 <div className="px-3 pt-3 pb-1">
-                  <p className="text-[9px] font-bold tracking-[0.28em] uppercase px-2 mb-2" style={{ color: "rgba(255,255,255,0.25)" }}>
+                  <p className="text-xs px-2 mb-2" style={{ color: "rgba(239,233,222,0.47)" }}>
                     {heroSearch.trim() ? "Matching categories" : "Popular searches"}
                   </p>
                   {suggestions.map(s => (
                     <button
                       key={s}
                       onMouseDown={() => pickSuggestion(s)}
-                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-[13px] transition-all duration-100 group"
-                      style={{ color: "rgba(255,255,255,0.75)" }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(124,91,245,0.12)"; (e.currentTarget as HTMLElement).style.color = "#fff"; }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.75)"; }}
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-[13px] transition duration-100 group"
+                      style={{ color: "rgba(239,233,222,0.76)" }}
+                      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = "rgba(239,233,222,0.09)"; (e.currentTarget as HTMLElement).style.color = "#EFE9DE"; }}
+                      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "rgba(239,233,222,0.76)"; }}
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
-                        stroke="rgba(255,255,255,0.3)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        stroke="rgba(239,233,222,0.34)" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                         <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
                       </svg>
                       {s}
-                      <span className="ml-auto text-[10px]" style={{ color: "rgba(255,255,255,0.2)" }}>→</span>
+                      <span className="ml-auto text-[10px]" style={{ color: "rgba(239,233,222,0.34)" }}>→</span>
                     </button>
                   ))}
                 </div>
-                <div className="px-5 py-3 mt-1" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                <div className="px-5 py-3 mt-1" style={{ borderTop: "1px solid rgba(239,233,222,0.08)" }}>
                   <button
                     onMouseDown={() => { if (heroSearch.trim()) pickSuggestion(heroSearch.trim()); else router.push("/hiring"); setSearchFocused(false); }}
-                    className="text-[11px] font-semibold transition-opacity hover:opacity-70"
+                    className="text-xs font-medium transition-opacity hover:opacity-70"
                     style={{ color: ACCENT }}
                   >
                     Browse all artists →
@@ -268,13 +261,13 @@ export default function LandingPage() {
           </div>
 
           {/* Category chips */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div className="flex flex-wrap justify-center gap-2 mb-12 max-w-[640px]">
             {HERO_CATEGORIES.map(cat => (
               <Link
                 key={cat}
                 href={`/hiring?search=${encodeURIComponent(cat)}`}
-                className="px-4 py-2 text-[10px] font-semibold tracking-[0.18em] uppercase transition-all duration-200 hover:bg-white/10 hover:border-white/50"
-                style={{ border: "1px solid rgba(255,255,255,0.22)", color: "rgba(255,255,255,0.72)", borderRadius: 4 }}
+                className="flex items-center h-8 px-3 rounded-lg text-[13px] transition-colors duration-150 hover:bg-[rgba(239,233,222,0.06)] hover:text-[#EFE9DE]"
+                style={{ border: "1px solid rgba(239,233,222,0.14)", color: "rgba(239,233,222,0.7)" }}
               >
                 {cat}
               </Link>
@@ -287,10 +280,10 @@ export default function LandingPage() {
         <button
           onClick={() => window.scrollTo({ top: window.innerHeight * 0.9, behavior: "smooth" })}
           aria-label="Scroll down"
-          className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce transition-opacity duration-300 hover:opacity-70"
-          style={{ color: "rgba(255,255,255,0.5)", bottom: "17px" }}
+          className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 transition-opacity duration-300 hover:opacity-70"
+          style={{ color: "rgba(239,233,222,0.62)", bottom: "16px" }}
         >
-          <span className="text-[10px] font-semibold tracking-[0.2em] uppercase">Scroll</span>
+          <span className="text-[11px]">Scroll</span>
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m6 9 6 6 6-6" />
@@ -305,43 +298,43 @@ export default function LandingPage() {
 
           {/* Image */}
           <RevealFade>
-            <div className="relative overflow-hidden" style={{ borderRadius: 3, aspectRatio: "3/4" }}>
+            <div className="relative overflow-hidden" style={{ borderRadius: 12, aspectRatio: "3/4" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/Landing-Images/Message_2.jpg"
                 alt="Creative Feed"
-                className="w-full h-full object-cover transition-transform duration-1000 hover:scale-[1.04]"
+                className="w-full h-full object-cover transition-transform duration-1000"
               />
               <div className="absolute inset-0 pointer-events-none" style={{
                 background: "linear-gradient(to top, rgba(5,5,5,0.55) 0%, transparent 55%)",
               }} />
               <span
-                className="absolute top-5 left-5 text-[10px] font-bold tracking-[0.2em] uppercase px-3 py-1.5"
-                style={{ background: "rgba(5,5,5,0.65)", color: MUTED, backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.07)" }}
+                className="absolute top-4 left-4 text-[11px] font-medium px-2 py-1 rounded-md"
+                style={{ background: "rgba(5,5,5,0.65)", color: MUTED, backdropFilter: "blur(8px)", border: "1px solid rgba(239,233,222,0.08)" }}
               >
-                Featured Work
+                Featured work
               </span>
             </div>
           </RevealFade>
 
           {/* Text */}
           <RevealFade delay={0.18}>
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: ACCENT }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: MUTED }}>
               01 — Discover
             </p>
-            <h2 className={`${playfair.className} mb-7 leading-[1.08]`}
-              style={{ fontSize: "clamp(36px, 4.2vw, 62px)", fontWeight: 700 }}>
-              Creative Feed
+            <h2 className={`mb-7 leading-[1.08]`}
+              style={{ fontSize: "clamp(36px, 4.2vw, 60px)", fontWeight: 500, letterSpacing: "-0.03em" }}>
+              Creative feed
             </h2>
             <p className="text-[17px] leading-[1.8] mb-10" style={{ color: MUTED, maxWidth: 380 }}>
               Discover artwork, stories, and creative projects from artists around the world.
             </p>
             <Link
               href="/feed"
-              className="inline-flex items-center gap-3 text-sm font-semibold tracking-wide transition-all duration-200 hover:gap-5"
+              className="inline-flex items-center gap-3 text-sm font-medium transition-opacity duration-150 hover:opacity-75"
               style={{ color: ACCENT }}
             >
-              Enter Feed <span>→</span>
+              Enter the feed <span>→</span>
             </Link>
           </RevealFade>
         </div>
@@ -355,42 +348,42 @@ export default function LandingPage() {
 
           {/* Text */}
           <RevealFade>
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: GOLD }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: MUTED }}>
               02 — Commission
             </p>
-            <h2 className={`${playfair.className} mb-7 leading-[1.08]`}
-              style={{ fontSize: "clamp(36px, 4.2vw, 62px)", fontWeight: 700 }}>
-              Hire Artists
+            <h2 className={`mb-7 leading-[1.08]`}
+              style={{ fontSize: "clamp(36px, 4.2vw, 60px)", fontWeight: 500, letterSpacing: "-0.03em" }}>
+              Hire artists
             </h2>
-            <div className="mb-8 pb-8" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-              <p className="text-[15px] font-semibold leading-[1.7] mb-2" style={{ color: "#fff" }}>
+            <div className="mb-8 pb-8" style={{ borderBottom: "1px solid rgba(239,233,222,0.08)" }}>
+              <p className="text-[15px] font-medium leading-[1.7] mb-2" style={{ color: "#EFE9DE" }}>
                 A wall is not just a wall. It is a feeling waiting to be painted.
               </p>
               <p className="text-[13px] leading-[1.8] mb-3" style={{ color: MUTED }}>
                 Bring life, warmth, and emotion into your home with original handmade artwork created by talented artists from across India and beyond.
               </p>
-              <p className="text-[10px] font-bold tracking-[0.2em] uppercase" style={{ color: GOLD }}>
-                Hire an Artist · Make Your Home Feel Like Home
+              <p className="text-[13px]" style={{ color: MUTED }}>
+                Hire an artist and make your home feel like home
               </p>
             </div>
 
             <Link
               href="/hiring"
-              className="inline-flex items-center gap-3 text-sm font-semibold tracking-wide transition-all duration-200 hover:gap-5"
-              style={{ color: GOLD }}
+              className="inline-flex items-center gap-3 text-sm font-medium transition-opacity duration-150 hover:opacity-75"
+              style={{ color: ACCENT }}
             >
-              Explore Talent <span>→</span>
+              Explore artists <span>→</span>
             </Link>
           </RevealFade>
 
           {/* Image */}
           <RevealFade delay={0.18}>
-            <div className="relative overflow-hidden" style={{ borderRadius: 3, aspectRatio: "3/4" }}>
+            <div className="relative overflow-hidden" style={{ borderRadius: 12, aspectRatio: "3/4" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/Landing-Images/Message_1.jpg"
                 alt="Hire Artists"
-                className="w-full h-full object-cover transition-transform duration-1000 hover:scale-[1.04]"
+                className="w-full h-full object-cover transition-transform duration-1000"
               />
               <div className="absolute inset-0 pointer-events-none" style={{
                 background: "linear-gradient(to bottom, transparent 55%, rgba(5,5,5,0.45) 100%)",
@@ -408,12 +401,12 @@ export default function LandingPage() {
 
           {/* Image */}
           <RevealFade>
-            <div className="relative overflow-hidden" style={{ borderRadius: 3, aspectRatio: "1/1" }}>
+            <div className="relative overflow-hidden" style={{ borderRadius: 12, aspectRatio: "1/1" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/Landing-Images/Gallery_Showcase.jpg"
-                alt="gallery"
-                className="w-full h-full object-cover transition-transform duration-1000 hover:scale-[1.04]"
+                alt="Gallery"
+                className="w-full h-full object-cover transition-transform duration-1000"
               />
               <div className="absolute inset-0 pointer-events-none" style={{
                 background: "linear-gradient(to top, rgba(5,5,5,0.55) 0%, transparent 55%)",
@@ -423,11 +416,11 @@ export default function LandingPage() {
 
           {/* Text */}
           <RevealFade delay={0.18}>
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: ACCENT }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: MUTED }}>
               03 — Collect
             </p>
-            <h2 className={`${playfair.className} mb-7 leading-[1.08]`}
-              style={{ fontSize: "clamp(36px, 4.2vw, 62px)", fontWeight: 700 }}>
+            <h2 className={`mb-7 leading-[1.08]`}
+              style={{ fontSize: "clamp(36px, 4.2vw, 60px)", fontWeight: 500, letterSpacing: "-0.03em" }}>
               Gallery
             </h2>
             <p className="text-[17px] leading-[1.8] mb-10" style={{ color: MUTED, maxWidth: 380 }}>
@@ -435,10 +428,10 @@ export default function LandingPage() {
             </p>
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-3 text-sm font-semibold tracking-wide transition-all duration-200 hover:gap-5"
+              className="inline-flex items-center gap-3 text-sm font-medium transition-opacity duration-150 hover:opacity-75"
               style={{ color: ACCENT }}
             >
-              Visit Gallery <span>→</span>
+              Visit the gallery <span>→</span>
             </Link>
           </RevealFade>
         </div>
@@ -452,37 +445,37 @@ export default function LandingPage() {
 
           {/* Text */}
           <RevealFade>
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: GOLD }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: MUTED }}>
               04 — Grow
             </p>
-            <p className="text-[13px] font-bold leading-[1.7] mb-6 uppercase tracking-[0.02em]" style={{ color: "#fff", maxWidth: 400 }}>
+            <p className="text-[15px] leading-[1.7] mb-6" style={{ color: "#EFE9DE", maxWidth: 400 }}>
               Your art deserves to be seen, valued, and hired.<br />
               Create your Ortists profile and let the world discover your talent.
             </p>
-            <h2 className={`${playfair.className} mb-7 leading-[1.08]`}
-              style={{ fontSize: "clamp(36px, 4.2vw, 62px)", fontWeight: 700 }}>
-              Create Your<br />Profile
+            <h2 className={`mb-7 leading-[1.08]`}
+              style={{ fontSize: "clamp(36px, 4.2vw, 60px)", fontWeight: 500, letterSpacing: "-0.03em" }}>
+              Create your<br />profile
             </h2>
             <p className="text-[17px] leading-[1.8] mb-10" style={{ color: MUTED, maxWidth: 380 }}>
               Build a portfolio, share your journey, and grow your creative presence.
             </p>
             <Link
               href="/login"
-              className="inline-flex items-center px-8 py-4 rounded-full text-sm font-bold transition-all duration-300 hover:scale-[1.04]"
-              style={{ background: GOLD, color: "#050505" }}
+              className="inline-flex items-center h-11 px-5 rounded-[10px] text-sm font-medium transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.98]"
+              style={{ background: ACCENT, color: "#161513" }}
             >
-              Get Started
+              Get started
             </Link>
           </RevealFade>
 
           {/* Image */}
           <RevealFade delay={0.18}>
-            <div className="relative overflow-hidden" style={{ borderRadius: 3, aspectRatio: "3/4" }}>
+            <div className="relative overflow-hidden" style={{ borderRadius: 12, aspectRatio: "3/4" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/Landing-Images/Message_4.jpg"
                 alt="Create Profile"
-                className="w-full h-full object-cover transition-transform duration-1000 hover:scale-[1.04]"
+                className="w-full h-full object-cover transition-transform duration-1000"
               />
             </div>
           </RevealFade>
@@ -495,45 +488,33 @@ export default function LandingPage() {
         <RevealFade className="px-8 md:px-14 lg:px-20 mb-14">
           <div className="max-w-7xl mx-auto flex items-end justify-between">
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-4" style={{ color: ACCENT }}>
+              <p className="text-[11px] font-medium mb-4" style={{ color: MUTED }}>
                 05 — Artists
               </p>
-              <h2 className={`${playfair.className} leading-[1.08]`}
-                style={{ fontSize: "clamp(34px, 4vw, 58px)", fontWeight: 700 }}>
-                Featured Artists
+              <h2 className={`leading-[1.08]`}
+                style={{ fontSize: "clamp(34px, 4vw, 56px)", fontWeight: 500, letterSpacing: "-0.03em" }}>
+                Featured artists
               </h2>
             </div>
             <Link
               href="/hiring"
-              className="hidden md:flex items-center gap-2 text-sm font-semibold transition-colors duration-200 hover:text-white"
+              className="hidden md:flex items-center gap-2 text-sm font-medium transition-colors duration-200 hover:text-[#EFE9DE]"
               style={{ color: MUTED }}
             >
-              View All <span>→</span>
+              View all <span>→</span>
             </Link>
           </div>
         </RevealFade>
 
-        {/* Auto-scrolling artist carousel */}
-        <style>{`
-          @keyframes scrollArtists {
-            from { transform: translateX(0); }
-            to   { transform: translateX(-50%); }
-          }
-          .artists-track { animation: scrollArtists 18s linear infinite; }
-          .artists-track:hover { animation-play-state: paused; }
-        `}</style>
-
-        <div
-          className="overflow-hidden"
-          style={{ maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)" }}
-        >
-          <div className="artists-track flex gap-5" style={{ width: "max-content" }}>
-            {[...FEATURED_ARTISTS, ...FEATURED_ARTISTS].map((artist, i) => (
+        {/* Featured artists: a row you scroll yourself */}
+        <div className="overflow-x-auto px-8 md:px-14 lg:px-20 pb-2" style={{ scrollbarWidth: "none" }}>
+          <div className="flex gap-4 snap-x snap-mandatory" style={{ width: "max-content" }}>
+            {FEATURED_ARTISTS.map((artist, i) => (
               <Link
                 key={`${artist.id}-${i}`}
                 href={`/hiring?search=${encodeURIComponent(artist.category)}`}
-                className="group block shrink-0"
-                style={{ width: 276, background: SURF, borderRadius: 3, overflow: "hidden", border: "1px solid rgba(255,255,255,0.05)", textDecoration: "none" }}
+                className="group block shrink-0 snap-start"
+                style={{ width: 276, background: SURF, borderRadius: 12, overflow: "hidden", border: "1px solid rgba(239,233,222,0.08)", textDecoration: "none" }}
               >
                 {/* Work image */}
                 <div className="relative overflow-hidden" style={{ height: 360 }}>
@@ -541,7 +522,7 @@ export default function LandingPage() {
                   <img
                     src={artist.workImg}
                     alt={artist.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                    className="w-full h-full object-cover transition-transform duration-700"
                   />
                   <div className="absolute inset-0 pointer-events-none" style={{
                     background: "linear-gradient(to top, rgba(5,5,5,0.75) 0%, transparent 50%)",
@@ -551,8 +532,8 @@ export default function LandingPage() {
                     style={{ background: "rgba(0,0,0,0.35)" }}
                   >
                     <span
-                      className="px-5 py-2 rounded-full text-xs font-bold text-white"
-                      style={{ background: ACCENT, boxShadow: `0 0 24px ${ACCENT}60` }}
+                      className="flex items-center h-9 px-4 rounded-[10px] text-xs font-medium"
+                      style={{ background: ACCENT, color: "#161513" }}
                     >
                       Explore {artist.category} →
                     </span>
@@ -565,10 +546,10 @@ export default function LandingPage() {
                     src={`https://picsum.photos/seed/${artist.avatarSeed}/80/80`}
                     alt={artist.name}
                     className="w-10 h-10 rounded-full object-cover shrink-0"
-                    style={{ border: `2px solid ${ACCENT}55` }}
+                    style={{ background: "rgba(239,233,222,0.09)" }}
                   />
                   <div className="min-w-0">
-                    <p className="text-[13px] font-semibold text-white">{artist.name}</p>
+                    <p className="text-[13px] font-medium" style={{ color: "#EFE9DE" }}>{artist.name}</p>
                     <p className="text-[11px]" style={{ color: MUTED }}>{artist.category}</p>
                   </div>
                 </div>
@@ -585,23 +566,18 @@ export default function LandingPage() {
         className="relative py-28 md:py-44 px-8 md:px-14 lg:px-20 overflow-hidden"
         style={{ background: SURF }}
       >
-        {/* Glow */}
-        <div className="absolute inset-0 pointer-events-none" style={{
-          background: `radial-gradient(ellipse 80% 60% at 50% 50%, ${ACCENT}10 0%, transparent 70%)`,
-        }} />
-
         <div className="relative max-w-7xl mx-auto">
           <RevealFade className="text-center mb-20">
-            <p className="text-[11px] font-semibold tracking-[0.28em] uppercase mb-5" style={{ color: MUTED }}>
-              By the Numbers
+            <p className="text-[11px] font-medium mb-5" style={{ color: MUTED }}>
+              By the numbers
             </p>
-            <h2 className={`${playfair.className} leading-[1.1]`}
-              style={{ fontSize: "clamp(30px, 4vw, 52px)", fontWeight: 700, color: "rgba(255,255,255,0.88)" }}>
-              A Growing Creative Community
+            <h2 className={`leading-[1.1]`}
+              style={{ fontSize: "clamp(30px, 4vw, 48px)", fontWeight: 500, letterSpacing: "-0.02em", color: "#EFE9DE" }}>
+              A growing creative community
             </h2>
           </RevealFade>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px" style={{ background: "rgba(255,255,255,0.05)" }}>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px" style={{ background: "rgba(239,233,222,0.04)" }}>
             {STATS.map((stat, i) => (
               <RevealFade
                 key={stat.label}
@@ -610,12 +586,12 @@ export default function LandingPage() {
                 style={{ background: SURF }}
               >
                 <p
-                  className={`${playfair.className} font-black mb-3`}
-                  style={{ fontSize: "clamp(38px, 5vw, 68px)", color: i % 2 === 0 ? ACCENT : GOLD }}
+                  className="font-medium mb-2 tabular-nums"
+                  style={{ fontSize: "clamp(36px, 4.5vw, 60px)", letterSpacing: "-0.02em", color: ACCENT }}
                 >
                   {stat.value}
                 </p>
-                <p className="text-sm font-semibold tracking-[0.16em] uppercase" style={{ color: MUTED }}>
+                <p className="text-sm" style={{ color: MUTED }}>
                   {stat.label}
                 </p>
               </RevealFade>
@@ -627,22 +603,22 @@ export default function LandingPage() {
       {/* ════════════════════════════ FOOTER ════════════════════════════ */}
       <footer
         className="relative pt-28 md:pt-36 pb-10 px-8 md:px-14 lg:px-20 overflow-hidden"
-        style={{ background: "#08080C", borderTop: "1px solid rgba(255,255,255,0.05)" }}
+        style={{ background: "#08080C", borderTop: "1px solid rgba(239,233,222,0.08)" }}
       >
         <div className="max-w-7xl mx-auto">
 
           {/* Static wordmark */}
-          <div className="mb-16 pb-16" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+          <div className="mb-16 pb-16" style={{ borderBottom: "1px solid rgba(239,233,222,0.08)" }}>
             <h2
-              className={`${playfair.className} font-black leading-none select-none`}
+              className={`font-semibold leading-none select-none`}
               style={{
                 fontSize: "clamp(66px, 16vw, 232px)",
-                color: "rgba(255,255,255,0.06)",
-                letterSpacing: "0.07em",
+                color: "rgba(239,233,222,0.06)",
+                letterSpacing: "-0.03em",
                 whiteSpace: "nowrap",
               }}
             >
-              ORTISTS<sup style={{ fontSize: "0.3em" }}>™</sup>
+              Ortists<sup style={{ fontSize: "0.3em" }}>™</sup>
             </h2>
           </div>
 
@@ -654,7 +630,7 @@ export default function LandingPage() {
                 <div className="flex items-center gap-2.5 mb-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/login-image/ortists-badge.png" alt="Ortists" className="w-7 h-7 rounded-md object-cover" />
-                  <span className="font-bold text-white text-[15px] tracking-[0.06em]">Ortists<sup style={{ fontSize: "0.5em", color: ACCENT }}>™</sup></span>
+                  <span className="font-semibold text-[#EFE9DE] text-[15px]">Ortists<sup style={{ fontSize: "0.5em", color: ACCENT }}>™</sup></span>
                 </div>
                 <p className="text-[13px] leading-relaxed mb-7" style={{ color: MUTED, maxWidth: 220 }}>
                   A creative ecosystem for artists to showcase, connect, and thrive.
@@ -670,8 +646,8 @@ export default function LandingPage() {
                       key={label}
                       href="#"
                       aria-label={label}
-                      className="w-9 h-9 flex items-center justify-center rounded-full transition-all duration-200 hover:opacity-70"
-                      style={{ border: "1px solid rgba(255,255,255,0.1)", color: MUTED }}
+                      className="w-9 h-9 flex items-center justify-center rounded-full transition duration-200 hover:opacity-70"
+                      style={{ border: "1px solid rgba(239,233,222,0.11)", color: MUTED }}
                     >
                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -684,12 +660,12 @@ export default function LandingPage() {
 
               {/* Platform */}
               <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] uppercase mb-5"
-                  style={{ color: "rgba(255,255,255,0.22)" }}>Platform</p>
+                <p className="text-[13px] font-medium mb-4"
+                  style={{ color: "rgba(239,233,222,0.62)" }}>Platform</p>
                 <ul className="flex flex-col gap-3">
-                  {[["Feed", "/feed"], ["gallery", "/gallery"], ["Hiring", "/hiring"], ["Artists", "/hiring"]].map(([l, h]) => (
+                  {[["Feed", "/feed"], ["Gallery", "/gallery"], ["Hiring", "/hiring"], ["Artists", "/hiring"]].map(([l, h]) => (
                     <li key={l}>
-                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-white" style={{ color: MUTED }}>
+                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-[#EFE9DE]" style={{ color: MUTED }}>
                         {l}
                       </Link>
                     </li>
@@ -699,12 +675,12 @@ export default function LandingPage() {
 
               {/* Company */}
               <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] uppercase mb-5"
-                  style={{ color: "rgba(255,255,255,0.22)" }}>Company</p>
+                <p className="text-[13px] font-medium mb-4"
+                  style={{ color: "rgba(239,233,222,0.62)" }}>Company</p>
                 <ul className="flex flex-col gap-3">
                   {[["About", "/about"], ["Blog", "#"], ["Careers", "#"], ["Press", "#"]].map(([l, h]) => (
                     <li key={l}>
-                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-white" style={{ color: MUTED }}>
+                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-[#EFE9DE]" style={{ color: MUTED }}>
                         {l}
                       </Link>
                     </li>
@@ -714,8 +690,8 @@ export default function LandingPage() {
 
               {/* Legal */}
               <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] uppercase mb-5"
-                  style={{ color: "rgba(255,255,255,0.22)" }}>Legal</p>
+                <p className="text-[13px] font-medium mb-4"
+                  style={{ color: "rgba(239,233,222,0.62)" }}>Legal</p>
                 <ul className="flex flex-col gap-3">
                   {[
                     ["Privacy Policy",            "/privacy"],
@@ -726,7 +702,7 @@ export default function LandingPage() {
                     ["Client Agreement",          "/client-agreement"],
                   ].map(([l, h]) => (
                     <li key={l}>
-                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-white" style={{ color: MUTED }}>
+                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-[#EFE9DE]" style={{ color: MUTED }}>
                         {l}
                       </Link>
                     </li>
@@ -736,15 +712,15 @@ export default function LandingPage() {
 
               {/* Support */}
               <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] uppercase mb-5"
-                  style={{ color: "rgba(255,255,255,0.22)" }}>Support</p>
+                <p className="text-[13px] font-medium mb-4"
+                  style={{ color: "rgba(239,233,222,0.62)" }}>Support</p>
                 <ul className="flex flex-col gap-3">
                   {[
                     ["Help & Support", "/help"],
                     ["Contact Us",     "/contact"],
                   ].map(([l, h]) => (
                     <li key={l}>
-                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-white" style={{ color: MUTED }}>
+                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-[#EFE9DE]" style={{ color: MUTED }}>
                         {l}
                       </Link>
                     </li>
@@ -757,12 +733,12 @@ export default function LandingPage() {
           {/* Bottom bar */}
           <div
             className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8"
-            style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+            style={{ borderTop: "1px solid rgba(239,233,222,0.08)" }}
           >
-            <p className="text-xs" style={{ color: "rgba(255,255,255,0.22)" }}>
+            <p className="text-xs" style={{ color: "rgba(239,233,222,0.34)" }}>
               © {new Date().getFullYear()} Ortists. All rights reserved.
             </p>
-            <p className="text-xs" style={{ color: "rgba(255,255,255,0.22)" }}>
+            <p className="text-xs" style={{ color: "rgba(239,233,222,0.34)" }}>
               Built for creators, by creators.
             </p>
           </div>

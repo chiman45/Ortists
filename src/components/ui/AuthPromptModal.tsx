@@ -37,9 +37,9 @@ export default function AuthPromptModal({ onClose }: Props) {
       <div
         className="w-full max-w-sm rounded-3xl overflow-hidden"
         style={{
-          background: "linear-gradient(160deg, rgba(28,18,60,0.98) 0%, rgba(18,12,40,0.99) 100%)",
-          border: "1px solid rgba(124,91,245,0.25)",
-          boxShadow: "0 -4px 60px rgba(124,91,245,0.15), 0 20px 60px rgba(0,0,0,0.7)",
+          background: "var(--bg-raised)",
+          border: "1px solid var(--border-card)",
+          boxShadow: "none",
         }}
       >
         {/* Close */}
@@ -47,7 +47,7 @@ export default function AuthPromptModal({ onClose }: Props) {
           <button
             onClick={onClose}
             className="w-8 h-8 rounded-full flex items-center justify-center transition-opacity hover:opacity-70"
-            style={{ background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.5)" }}
+            style={{ background: "var(--bg-subtle)", color: "var(--text-3)" }}
           >
             <X size={15} />
           </button>
@@ -60,28 +60,28 @@ export default function AuthPromptModal({ onClose }: Props) {
             src="/login-image/ortists-badge.png"
             alt="Ortists"
             className="w-14 h-14 object-contain mb-3"
-            style={{ filter: "drop-shadow(0 0 12px rgba(124,91,245,0.5))" }}
+            style={{ filter: "drop-shadow(0 0 12px var(--bg-muted))" }}
           />
-          <h2 className="text-xl font-bold text-center text-white mb-1">
+          <h2 className="text-xl font-semibold text-center text-white mb-1">
             Join the creative community
           </h2>
-          <p className="text-sm text-center" style={{ color: "rgba(255,255,255,0.45)" }}>
+          <p className="text-sm text-center" style={{ color: "var(--text-4)" }}>
             Sign in to interact with artists and their work
           </p>
         </div>
 
         {/* Feature list */}
         <div className="mx-5 mb-5 rounded-2xl px-4 py-3 flex flex-col gap-2.5"
-          style={{ background: "rgba(124,91,245,0.08)", border: "1px solid rgba(124,91,245,0.15)" }}>
+          style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)" }}>
           {FEATURES.map(f => (
             <div key={f.text} className="flex items-center gap-3">
               <span
                 className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0"
-                style={{ background: "rgba(124,91,245,0.2)", color: "#9B7CF5" }}
+                style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}
               >
                 {f.icon}
               </span>
-              <span className="text-sm" style={{ color: "rgba(255,255,255,0.75)" }}>{f.text}</span>
+              <span className="text-sm" style={{ color: "var(--text-2)" }}>{f.text}</span>
             </div>
           ))}
         </div>
@@ -90,21 +90,21 @@ export default function AuthPromptModal({ onClose }: Props) {
         <div className="px-5 pb-6 flex flex-col gap-2.5">
           <button
             onClick={handleSignUp}
-            className="w-full py-3.5 rounded-2xl text-sm font-bold text-white transition-all hover:opacity-90 active:scale-[0.98]"
+            className="w-full py-3.5 rounded-2xl text-sm font-semibold text-[var(--buy-text)] transition hover:opacity-90 active:scale-[0.98]"
             style={{
-              background: "linear-gradient(135deg,#361E7B,#7C5BF5)",
-              boxShadow: "0 4px 20px rgba(124,91,245,0.4)",
+              background: "var(--buy-bg)",
+              boxShadow: "none",
             }}
           >
             Create free account
           </button>
           <button
             onClick={handleSignIn}
-            className="w-full py-3.5 rounded-2xl text-sm font-semibold transition-all hover:opacity-80"
+            className="w-full py-3.5 rounded-2xl text-sm font-medium transition hover:opacity-80"
             style={{
-              background: "rgba(255,255,255,0.06)",
-              color: "rgba(255,255,255,0.85)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "var(--bg-subtle)",
+              color: "var(--text-2)",
+              border: "1px solid var(--border-card)",
             }}
           >
             Sign in

@@ -1,158 +1,181 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #151515;
-  --color-foreground: #ffffff;
+  --color-background: #161513;
+  --color-foreground: #EFE9DE;
 }
 
-/* ── Theme tokens ── */
+/* ── Theme tokens ──
+   Every theme is a neutral studio ramp. Dark and Light are warm (paper, canvas);
+   the four named themes keep only a faint tint of their character in the
+   background. Text, borders and surfaces never take a colour of their own. */
 
+/* ── Dark — warm studio near-black (default) ── */
 :root {
-  /* Buy / checkout buttons: warm off-white, so buying stands apart from
-     purple (brand) and yellow (Follow). Flipped to near-black in the light theme. */
-  --buy-bg:      #F5F0E6;
-  --buy-text:    #151515;
-  --bg:          #151515;
-  --bg-header:   rgba(21,21,21,0.82);
-  --bg-sidebar:  rgba(21,21,21,0.88);
-  --bg-nav:      rgba(21,21,21,0.90);
-  --bg-card:     rgba(255,255,255,0.04);
-  --bg-hover:    rgba(255,255,255,0.05);
-  --bg-input:    rgba(255,255,255,0.06);
-  --bg-subtle:   rgba(255,255,255,0.07);
-  --bg-muted:    rgba(255,255,255,0.08);
-  --border:      rgba(255,255,255,0.07);
-  --border-card: rgba(255,255,255,0.08);
-  --text-1:      #ffffff;
-  --text-2:      rgba(255,255,255,0.75);
-  --text-3:      rgba(255,255,255,0.55);
-  --text-4:      rgba(255,255,255,0.42);
-  --text-5:      rgba(255,255,255,0.35);
-  --text-6:      rgba(255,255,255,0.28);
-  --text-icon:   rgba(255,255,255,0.50);
-  --shadow:      rgba(0,0,0,0.25);
-  --ring-bg:     #151515;
+  /* Primary action (Create post, Hire, Buy): warm off-white on dark themes,
+     ink on light. There is no colour accent: the artwork carries the colour. */
+  --buy-bg:      #EFE9DE;
+  --buy-text:    #161513;
+  --bg:          #161513;
+  --bg-header:   rgba(22,21,19,0.86);
+  --bg-sidebar:  rgba(22,21,19,0.92);
+  --bg-nav:      rgba(22,21,19,0.92);
+  --bg-raised:   #1F1D1B;
+  --bg-card:     rgba(239,233,222,0.04);
+  --bg-hover:    rgba(239,233,222,0.05);
+  --bg-input:    rgba(239,233,222,0.06);
+  --bg-subtle:   rgba(239,233,222,0.06);
+  --bg-muted:    rgba(239,233,222,0.09);
+  --border:      rgba(239,233,222,0.08);
+  --border-card: rgba(239,233,222,0.11);
+  --text-1:      #EFE9DE;
+  --text-2:      rgba(239,233,222,0.76);
+  --text-3:      rgba(239,233,222,0.62);
+  --text-4:      rgba(239,233,222,0.54);
+  --text-5:      rgba(239,233,222,0.47);
+  --text-6:      rgba(239,233,222,0.34);
+  --text-icon:   rgba(239,233,222,0.58);
+  --shadow:      rgba(0,0,0,0.32);
+  --ring-bg:     #161513;
+  --danger:      #E5484D;
+  --positive:    #4CC38A;
 }
 
+/* ── Light — warm paper ── */
 html.light {
-  --buy-bg:      #151515;
-  --buy-text:    #F5F0E6;
-  --bg:          #EEE9FB;
-  --bg-header:   rgba(226,219,252,0.88);
-  --bg-sidebar:  rgba(222,215,252,0.94);
-  --bg-nav:      rgba(222,215,252,0.92);
-  --bg-card:     rgba(54,30,123,0.05);
-  --bg-hover:    rgba(54,30,123,0.07);
-  --bg-input:    rgba(0,0,0,0.05);
-  --bg-subtle:   rgba(0,0,0,0.06);
-  --bg-muted:    rgba(0,0,0,0.08);
-  --border:      rgba(0,0,0,0.09);
-  --border-card: rgba(0,0,0,0.11);
-  --text-1:      #0f0f0f;
-  --text-2:      rgba(0,0,0,0.80);
-  --text-3:      rgba(0,0,0,0.60);
-  --text-4:      rgba(0,0,0,0.50);
-  --text-5:      rgba(0,0,0,0.42);
-  --text-6:      rgba(0,0,0,0.32);
-  --text-icon:   rgba(0,0,0,0.55);
-  --shadow:      rgba(54,30,123,0.12);
-  --ring-bg:     #EEE9FB;
+  --buy-bg:      #1F1B16;
+  --buy-text:    #F7F4EE;
+  --bg:          #F7F4EE;
+  --bg-header:   rgba(247,244,238,0.88);
+  --bg-sidebar:  rgba(247,244,238,0.94);
+  --bg-nav:      rgba(247,244,238,0.94);
+  --bg-raised:   #FDFBF7;
+  --bg-card:     rgba(31,27,22,0.03);
+  --bg-hover:    rgba(31,27,22,0.05);
+  --bg-input:    rgba(31,27,22,0.05);
+  --bg-subtle:   rgba(31,27,22,0.05);
+  --bg-muted:    rgba(31,27,22,0.08);
+  --border:      rgba(31,27,22,0.09);
+  --border-card: rgba(31,27,22,0.12);
+  --text-1:      #1F1B16;
+  --text-2:      rgba(31,27,22,0.80);
+  --text-3:      rgba(31,27,22,0.66);
+  --text-4:      rgba(31,27,22,0.58);
+  --text-5:      rgba(31,27,22,0.52);
+  --text-6:      rgba(31,27,22,0.38);
+  --text-icon:   rgba(31,27,22,0.62);
+  --shadow:      rgba(31,27,22,0.08);
+  --ring-bg:     #F7F4EE;
+  --danger:      #DC2626;
+  --positive:    #16A34A;
 }
 
-/* ── Midnight — deep navy blue ── */
+/* ── Midnight — ink blue, faint ── */
 html.midnight {
-  --bg:          #0C0F1E;
-  --bg-header:   rgba(12,15,30,0.85);
-  --bg-sidebar:  rgba(12,15,30,0.92);
-  --bg-nav:      rgba(12,15,30,0.90);
-  --bg-card:     rgba(255,255,255,0.04);
-  --bg-hover:    rgba(255,255,255,0.05);
-  --bg-input:    rgba(255,255,255,0.06);
-  --bg-subtle:   rgba(255,255,255,0.07);
-  --bg-muted:    rgba(255,255,255,0.08);
-  --border:      rgba(99,132,255,0.13);
-  --border-card: rgba(99,132,255,0.16);
-  --text-1:      #ffffff;
-  --text-2:      rgba(255,255,255,0.75);
-  --text-3:      rgba(255,255,255,0.55);
-  --text-4:      rgba(255,255,255,0.42);
-  --text-5:      rgba(255,255,255,0.35);
-  --text-6:      rgba(255,255,255,0.28);
-  --text-icon:   rgba(255,255,255,0.50);
-  --shadow:      rgba(0,0,0,0.40);
-  --ring-bg:     #0C0F1E;
+  --bg:          #0E1018;
+  --bg-header:   rgba(14,16,24,0.86);
+  --bg-sidebar:  rgba(14,16,24,0.92);
+  --bg-nav:      rgba(14,16,24,0.92);
+  --bg-raised:   #161925;
+  --bg-card:     rgba(238,240,245,0.04);
+  --bg-hover:    rgba(238,240,245,0.05);
+  --bg-input:    rgba(238,240,245,0.06);
+  --bg-subtle:   rgba(238,240,245,0.06);
+  --bg-muted:    rgba(238,240,245,0.09);
+  --border:      rgba(238,240,245,0.08);
+  --border-card: rgba(238,240,245,0.11);
+  --text-1:      #EEF0F5;
+  --text-2:      rgba(238,240,245,0.76);
+  --text-3:      rgba(238,240,245,0.62);
+  --text-4:      rgba(238,240,245,0.54);
+  --text-5:      rgba(238,240,245,0.47);
+  --text-6:      rgba(238,240,245,0.34);
+  --text-icon:   rgba(238,240,245,0.58);
+  --shadow:      rgba(0,0,0,0.32);
+  --ring-bg:     #0E1018;
+  --danger:      #E5484D;
+  --positive:    #4CC38A;
 }
 
-/* ── Forest — dark emerald green ── */
+/* ── Forest — moss, faint ── */
 html.forest {
-  --bg:          #0A1410;
-  --bg-header:   rgba(10,20,16,0.85);
-  --bg-sidebar:  rgba(10,20,16,0.92);
-  --bg-nav:      rgba(10,20,16,0.90);
-  --bg-card:     rgba(255,255,255,0.04);
-  --bg-hover:    rgba(255,255,255,0.05);
-  --bg-input:    rgba(255,255,255,0.06);
-  --bg-subtle:   rgba(255,255,255,0.07);
-  --bg-muted:    rgba(255,255,255,0.08);
-  --border:      rgba(52,211,153,0.11);
-  --border-card: rgba(52,211,153,0.14);
-  --text-1:      #ffffff;
-  --text-2:      rgba(255,255,255,0.75);
-  --text-3:      rgba(255,255,255,0.55);
-  --text-4:      rgba(255,255,255,0.42);
-  --text-5:      rgba(255,255,255,0.35);
-  --text-6:      rgba(255,255,255,0.28);
-  --text-icon:   rgba(255,255,255,0.50);
-  --shadow:      rgba(0,0,0,0.38);
-  --ring-bg:     #0A1410;
+  --bg:          #0F1310;
+  --bg-header:   rgba(15,19,16,0.86);
+  --bg-sidebar:  rgba(15,19,16,0.92);
+  --bg-nav:      rgba(15,19,16,0.92);
+  --bg-raised:   #171C18;
+  --bg-card:     rgba(236,240,234,0.04);
+  --bg-hover:    rgba(236,240,234,0.05);
+  --bg-input:    rgba(236,240,234,0.06);
+  --bg-subtle:   rgba(236,240,234,0.06);
+  --bg-muted:    rgba(236,240,234,0.09);
+  --border:      rgba(236,240,234,0.08);
+  --border-card: rgba(236,240,234,0.11);
+  --text-1:      #ECF0EA;
+  --text-2:      rgba(236,240,234,0.76);
+  --text-3:      rgba(236,240,234,0.62);
+  --text-4:      rgba(236,240,234,0.54);
+  --text-5:      rgba(236,240,234,0.47);
+  --text-6:      rgba(236,240,234,0.34);
+  --text-icon:   rgba(236,240,234,0.58);
+  --shadow:      rgba(0,0,0,0.32);
+  --ring-bg:     #0F1310;
+  --danger:      #E5484D;
+  --positive:    #4CC38A;
 }
 
-/* ── Rose — dark mauve ── */
+/* ── Rose — dried rose, faint ── */
 html.rose {
-  --bg:          #180D12;
-  --bg-header:   rgba(24,13,18,0.85);
-  --bg-sidebar:  rgba(24,13,18,0.92);
-  --bg-nav:      rgba(24,13,18,0.90);
-  --bg-card:     rgba(255,255,255,0.04);
-  --bg-hover:    rgba(255,255,255,0.05);
-  --bg-input:    rgba(255,255,255,0.06);
-  --bg-subtle:   rgba(255,255,255,0.07);
-  --bg-muted:    rgba(255,255,255,0.08);
-  --border:      rgba(244,114,182,0.11);
-  --border-card: rgba(244,114,182,0.14);
-  --text-1:      #ffffff;
-  --text-2:      rgba(255,255,255,0.75);
-  --text-3:      rgba(255,255,255,0.55);
-  --text-4:      rgba(255,255,255,0.42);
-  --text-5:      rgba(255,255,255,0.35);
-  --text-6:      rgba(255,255,255,0.28);
-  --text-icon:   rgba(255,255,255,0.50);
-  --shadow:      rgba(0,0,0,0.38);
-  --ring-bg:     #180D12;
+  --bg:          #151012;
+  --bg-header:   rgba(21,16,18,0.86);
+  --bg-sidebar:  rgba(21,16,18,0.92);
+  --bg-nav:      rgba(21,16,18,0.92);
+  --bg-raised:   #1E181A;
+  --bg-card:     rgba(242,236,238,0.04);
+  --bg-hover:    rgba(242,236,238,0.05);
+  --bg-input:    rgba(242,236,238,0.06);
+  --bg-subtle:   rgba(242,236,238,0.06);
+  --bg-muted:    rgba(242,236,238,0.09);
+  --border:      rgba(242,236,238,0.08);
+  --border-card: rgba(242,236,238,0.11);
+  --text-1:      #F2ECEE;
+  --text-2:      rgba(242,236,238,0.76);
+  --text-3:      rgba(242,236,238,0.62);
+  --text-4:      rgba(242,236,238,0.54);
+  --text-5:      rgba(242,236,238,0.47);
+  --text-6:      rgba(242,236,238,0.34);
+  --text-icon:   rgba(242,236,238,0.58);
+  --shadow:      rgba(0,0,0,0.32);
+  --ring-bg:     #151012;
+  --danger:      #E5484D;
+  --positive:    #4CC38A;
 }
 
-/* ── Ocean — deep teal ── */
+/* ── Ocean — deep teal, faint ── */
 html.ocean {
-  --bg:          #071419;
-  --bg-header:   rgba(7,20,25,0.85);
-  --bg-sidebar:  rgba(7,20,25,0.92);
-  --bg-nav:      rgba(7,20,25,0.90);
-  --bg-card:     rgba(255,255,255,0.04);
-  --bg-hover:    rgba(255,255,255,0.05);
-  --bg-input:    rgba(255,255,255,0.06);
-  --bg-subtle:   rgba(255,255,255,0.07);
-  --bg-muted:    rgba(255,255,255,0.08);
-  --border:      rgba(34,211,238,0.11);
-  --border-card: rgba(34,211,238,0.14);
-  --text-1:      #ffffff;
-  --text-2:      rgba(255,255,255,0.75);
-  --text-3:      rgba(255,255,255,0.55);
-  --text-4:      rgba(255,255,255,0.42);
-  --text-5:      rgba(255,255,255,0.35);
-  --text-6:      rgba(255,255,255,0.28);
-  --text-icon:   rgba(255,255,255,0.50);
-  --shadow:      rgba(0,0,0,0.38);
-  --ring-bg:     #071419;
+  --bg:          #0D1315;
+  --bg-header:   rgba(13,19,21,0.86);
+  --bg-sidebar:  rgba(13,19,21,0.92);
+  --bg-nav:      rgba(13,19,21,0.92);
+  --bg-raised:   #151C1E;
+  --bg-card:     rgba(234,240,241,0.04);
+  --bg-hover:    rgba(234,240,241,0.05);
+  --bg-input:    rgba(234,240,241,0.06);
+  --bg-subtle:   rgba(234,240,241,0.06);
+  --bg-muted:    rgba(234,240,241,0.09);
+  --border:      rgba(234,240,241,0.08);
+  --border-card: rgba(234,240,241,0.11);
+  --text-1:      #EAF0F1;
+  --text-2:      rgba(234,240,241,0.76);
+  --text-3:      rgba(234,240,241,0.62);
+  --text-4:      rgba(234,240,241,0.54);
+  --text-5:      rgba(234,240,241,0.47);
+  --text-6:      rgba(234,240,241,0.34);
+  --text-icon:   rgba(234,240,241,0.58);
+  --shadow:      rgba(0,0,0,0.32);
+  --ring-bg:     #0D1315;
+  --danger:      #E5484D;
+  --positive:    #4CC38A;
 }
 
 html {
@@ -172,10 +195,11 @@ body {
 
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
-html.light ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); }
-html.light ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.28); }
+::-webkit-scrollbar-thumb { background: var(--border-card); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-6); }
+
+/* Visible focus for keyboard users, in every theme */
+:focus-visible { outline: 2px solid var(--text-3); outline-offset: 2px; }
 
 /* ── Theme toggle: circular reveal from click point ── */
 ::view-transition-old(root),
@@ -237,56 +261,11 @@ html.light ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.28); }
   100% { background-position:  600px 0; }
 }
 
+/* Loading placeholder: a slow neutral sweep, the same in every theme */
 .skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255,255,255,0.04) 0%,
-    rgba(124,91,245,0.10) 40%,
-    rgba(255,255,255,0.07) 60%,
-    rgba(255,255,255,0.04) 100%
-  );
+  background: linear-gradient(90deg, var(--bg-subtle) 0%, var(--bg-muted) 50%, var(--bg-subtle) 100%);
   background-size: 600px 100%;
-  animation: skeleton-shimmer 1.6s ease-in-out infinite;
-}
-
-html.light .skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(54,30,123,0.05) 0%,
-    rgba(124,91,245,0.14) 40%,
-    rgba(54,30,123,0.07) 60%,
-    rgba(54,30,123,0.05) 100%
-  );
-  background-size: 600px 100%;
-  animation: skeleton-shimmer 1.6s ease-in-out infinite;
-}
-html.midnight .skeleton-shimmer {
-  background: linear-gradient(90deg,
-    rgba(255,255,255,0.03) 0%, rgba(99,132,255,0.12) 40%,
-    rgba(255,255,255,0.05) 60%, rgba(255,255,255,0.03) 100%);
-  background-size: 600px 100%;
-  animation: skeleton-shimmer 1.6s ease-in-out infinite;
-}
-html.forest .skeleton-shimmer {
-  background: linear-gradient(90deg,
-    rgba(255,255,255,0.03) 0%, rgba(52,211,153,0.12) 40%,
-    rgba(255,255,255,0.05) 60%, rgba(255,255,255,0.03) 100%);
-  background-size: 600px 100%;
-  animation: skeleton-shimmer 1.6s ease-in-out infinite;
-}
-html.rose .skeleton-shimmer {
-  background: linear-gradient(90deg,
-    rgba(255,255,255,0.03) 0%, rgba(244,114,182,0.12) 40%,
-    rgba(255,255,255,0.05) 60%, rgba(255,255,255,0.03) 100%);
-  background-size: 600px 100%;
-  animation: skeleton-shimmer 1.6s ease-in-out infinite;
-}
-html.ocean .skeleton-shimmer {
-  background: linear-gradient(90deg,
-    rgba(255,255,255,0.03) 0%, rgba(34,211,238,0.12) 40%,
-    rgba(255,255,255,0.05) 60%, rgba(255,255,255,0.03) 100%);
-  background-size: 600px 100%;
-  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
 }
 
 /* Project detail page: full height on desktop, minus BottomNav on mobile */
@@ -308,14 +287,14 @@ html.ocean .skeleton-shimmer {
 
 /* Hire form field containers */
 .hire-field {
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 14px;
-  background: rgba(255,255,255,0.04);
-  transition: border-color 0.18s, background 0.18s;
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  background: var(--bg-card);
+  transition: border-color 0.15s, background-color 0.15s;
 }
 .hire-field:focus-within {
-  border-color: rgba(124,91,245,0.6) !important;
-  background: rgba(124,91,245,0.04) !important;
+  border-color: var(--text-5) !important;
+  background: var(--bg-subtle) !important;
 }
 
 .word-clip {

@@ -84,8 +84,8 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
       <div
         className="relative w-full max-w-lg rounded-3xl flex flex-col overflow-hidden"
         style={{
-          background: "rgba(15,10,35,0.97)",
-          border: "1px solid rgba(124,91,245,0.25)",
+          background: "var(--bg)",
+          border: "1px solid var(--border-card)",
           boxShadow: "0 24px 64px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06)",
           maxHeight: "90vh",
         }}
@@ -94,30 +94,30 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-opacity hover:opacity-70"
-          style={{ background: "rgba(124,91,245,0.15)", color: "rgba(255,255,255,0.6)" }}
+          style={{ background: "var(--bg-muted)", color: "var(--text-3)" }}
         >
           <X size={15} />
         </button>
 
         {/* Header */}
-        <div className="flex items-center gap-3 px-6 pt-6 pb-4 shrink-0" style={{ borderBottom: "1px solid rgba(124,91,245,0.15)" }}>
+        <div className="flex items-center gap-3 px-6 pt-6 pb-4 shrink-0" style={{ borderBottom: "1px solid var(--border-card)" }}>
           {authorAvatar ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={authorAvatar} alt={authorName} className="w-11 h-11 rounded-full object-cover" style={{ border: "2px solid #7C5BF5" }} />
+            <img src={authorAvatar} alt={authorName} className="w-11 h-11 rounded-full object-cover" style={{ border: "2px solid var(--text-3)" }} />
           ) : (
-            <div className="w-11 h-11 rounded-full flex items-center justify-center text-lg font-bold"
-              style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", color: "#fff" }}>
+            <div className="w-11 h-11 rounded-full flex items-center justify-center text-lg font-semibold"
+              style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
               {authorName[0]?.toUpperCase()}
             </div>
           )}
           <div>
-            <h2 className="text-lg font-black" style={{ color: "#fff" }}>
+            <h2 className="text-lg font-semibold" style={{ color: "var(--text-1)" }}>
               Hire{" "}
-              <span style={{ background: "linear-gradient(90deg,#9B7CF5,#F59E0B)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              <span style={{ color: "var(--text-1)" }}>
                 {authorName}
               </span>
             </h2>
-            <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>Fill in the details below to send a professional inquiry</p>
+            <p className="text-xs" style={{ color: "var(--text-4)" }}>Fill in the details below to send a professional inquiry</p>
           </div>
         </div>
 
@@ -125,14 +125,14 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
         {sent ? (
           <div className="flex flex-col items-center justify-center py-12 gap-5 px-6">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg,rgba(54,30,123,0.5),rgba(124,91,245,0.3))", border: "1px solid rgba(124,91,245,0.4)" }}>
-              <Briefcase size={36} style={{ color: "#9B7CF5" }} />
+              style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}>
+              <Briefcase size={36} style={{ color: "var(--text-1)" }} />
             </div>
             <div className="text-center">
-              <p className="text-xl font-black mb-1.5" style={{ color: "#fff" }}>Request Sent!</p>
-              <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.5)" }}>
+              <p className="text-xl font-semibold mb-1.5" style={{ color: "var(--text-1)" }}>Request Sent!</p>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--text-3)" }}>
                 Your hire request has been sent to{" "}
-                <span style={{ color: "#9B7CF5", fontWeight: 600 }}>{authorName}</span>
+                <span style={{ color: "var(--text-1)", fontWeight: 500 }}>{authorName}</span>
                 .<br />They&apos;ll review it in their hiring dashboard and get back to you.
               </p>
             </div>
@@ -141,15 +141,15 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
               <Link
                 href="/my-hires"
                 onClick={onClose}
-                className="w-full py-3 rounded-2xl text-sm font-bold text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-85"
-                style={{ background: "linear-gradient(135deg, #361E7B, #7C5BF5)", boxShadow: "0 4px 20px rgba(124,91,245,0.4)" }}
+                className="w-full py-3 rounded-2xl text-sm font-semibold text-[var(--buy-text)] flex items-center justify-center gap-2 transition-opacity hover:opacity-85"
+                style={{ background: "var(--buy-bg)", boxShadow: "none" }}
               >
                 <Briefcase size={15} /> View My Hires
               </Link>
               <button
                 onClick={onClose}
                 className="w-full py-3 rounded-2xl text-sm font-medium transition-opacity hover:opacity-70"
-                style={{ background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.55)", border: "1px solid rgba(255,255,255,0.08)" }}
+                style={{ background: "var(--bg-subtle)", color: "var(--text-3)", border: "1px solid var(--border)" }}
               >
                 Close
               </button>
@@ -161,7 +161,7 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
 
               {/* What */}
               <div>
-                <label className="text-xs font-semibold mb-1.5 block" style={{ color: "rgba(255,255,255,0.5)" }}>
+                <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-3)" }}>
                   What are you hiring for? <span style={{ color: "#f43f5e" }}>*</span>
                 </label>
                 <input
@@ -169,34 +169,34 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
                   onChange={e => setWhat(e.target.value)}
                   placeholder="e.g. Illustration for book cover, Logo design, Portrait commission"
                   className="w-full px-3 py-2.5 rounded-xl text-sm outline-none"
-                  style={{ background: "rgba(124,91,245,0.08)", border: "1px solid rgba(124,91,245,0.2)", color: "#fff" }}
+                  style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)", color: "var(--text-1)" }}
                 />
               </div>
 
               {/* Categories */}
               <div className="relative">
-                <label className="text-xs font-semibold mb-1.5 block" style={{ color: "rgba(255,255,255,0.5)" }}>
+                <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-3)" }}>
                   Art style / category <span style={{ color: "rgba(255,255,255,0.3)", fontWeight: 400 }}>(up to 3)</span>
                 </label>
                 <button
                   onClick={() => setCatOpen(v => !v)}
                   className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm"
-                  style={{ background: "rgba(124,91,245,0.08)", border: "1px solid rgba(124,91,245,0.2)", color: categories.length ? "#fff" : "rgba(255,255,255,0.35)" }}
+                  style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)", color: categories.length ? "var(--text-1)" : "var(--text-5)" }}
                 >
                   <span>{categories.length ? categories.join(", ") : "Select up to 3 categories"}</span>
-                  <ChevronDown size={14} style={{ color: "rgba(255,255,255,0.4)", transform: catOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
+                  <ChevronDown size={14} style={{ color: "var(--text-4)", transform: catOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
                 </button>
                 {catOpen && (
                   <div className="absolute left-0 right-0 top-full mt-1 rounded-xl overflow-hidden z-20 max-h-48 overflow-y-auto"
-                    style={{ background: "rgba(15,10,35,0.98)", border: "1px solid rgba(124,91,245,0.25)", boxShadow: "0 8px 32px rgba(0,0,0,0.5)" }}>
+                    style={{ background: "var(--bg)", border: "1px solid var(--border-card)", boxShadow: "0 8px 32px rgba(0,0,0,0.5)" }}>
                     {CATEGORIES.map(c => (
                       <button key={c} onClick={() => toggleCat(c)}
                         className="w-full text-left px-3 py-2 text-sm transition-colors"
                         style={{
-                          background: categories.includes(c) ? "rgba(124,91,245,0.2)" : "transparent",
-                          color: categories.includes(c) ? "#9B7CF5" : "rgba(255,255,255,0.6)",
+                          background: categories.includes(c) ? "var(--bg-muted)" : "transparent",
+                          color: categories.includes(c) ? "var(--text-1)" : "var(--text-3)",
                         }}
-                        onMouseEnter={e => { if (!categories.includes(c)) (e.currentTarget as HTMLButtonElement).style.background = "rgba(124,91,245,0.08)"; }}
+                        onMouseEnter={e => { if (!categories.includes(c)) (e.currentTarget as HTMLButtonElement).style.background = "var(--bg-hover)"; }}
                         onMouseLeave={e => { if (!categories.includes(c)) (e.currentTarget as HTMLButtonElement).style.background = "transparent"; }}
                       >
                         {c}
@@ -208,20 +208,20 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
 
               {/* Budget */}
               <div>
-                <label className="text-xs font-semibold mb-2 block" style={{ color: "rgba(255,255,255,0.5)" }}>Budget range</label>
+                <label className="text-xs font-medium mb-2 block" style={{ color: "var(--text-3)" }}>Budget range</label>
                 <div className="grid grid-cols-3 gap-2">
                   {BUDGETS.map(b => (
                     <button key={b} onClick={() => setBudget(b)}
-                      className="flex items-center gap-2 px-2 py-2 rounded-lg text-xs transition-all"
+                      className="flex items-center gap-2 px-2 py-2 rounded-lg text-xs transition"
                       style={{
-                        background: budget === b ? "rgba(124,91,245,0.2)" : "rgba(124,91,245,0.05)",
-                        border: budget === b ? "1px solid #7C5BF5" : "1px solid rgba(124,91,245,0.15)",
-                        color: budget === b ? "#9B7CF5" : "rgba(255,255,255,0.45)",
+                        background: budget === b ? "var(--bg-muted)" : "var(--bg-subtle)",
+                        border: budget === b ? "1px solid var(--text-3)" : "1px solid var(--border-card)",
+                        color: budget === b ? "var(--text-1)" : "var(--text-4)",
                       }}
                     >
                       <span className="w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0"
-                        style={{ borderColor: budget === b ? "#7C5BF5" : "rgba(255,255,255,0.3)" }}>
-                        {budget === b && <span className="w-2 h-2 rounded-full block" style={{ background: "#7C5BF5" }} />}
+                        style={{ borderColor: budget === b ? "var(--text-3)" : "var(--text-6)" }}>
+                        {budget === b && <span className="w-2 h-2 rounded-full block" style={{ background: "var(--buy-bg)" }} />}
                       </span>
                       {b}
                     </button>
@@ -231,23 +231,23 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
 
               {/* Job description */}
               <div>
-                <label className="text-xs font-semibold mb-1.5 block" style={{ color: "rgba(255,255,255,0.5)" }}>Project description</label>
+                <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-3)" }}>Project description</label>
                 <textarea
                   value={jobDesc}
                   onChange={e => setJobDesc(e.target.value)}
                   placeholder={"- Overview of your project\n- Key deliverables expected\n- Ideal timeline\n- Any style references or mood board"}
                   rows={4}
                   className="w-full px-3 py-2.5 rounded-xl text-sm outline-none resize-none"
-                  style={{ background: "rgba(124,91,245,0.08)", border: "1px solid rgba(124,91,245,0.2)", color: "#fff" }}
+                  style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)", color: "var(--text-1)" }}
                 />
-                <button className="flex items-center gap-1.5 mt-1.5 text-xs transition-opacity hover:opacity-70" style={{ color: "rgba(255,255,255,0.35)" }}>
+                <button className="flex items-center gap-1.5 mt-1.5 text-xs transition-opacity hover:opacity-70" style={{ color: "var(--text-5)" }}>
                   <Paperclip size={12} /> Add attachments
                 </button>
               </div>
 
               {/* Personal note */}
               <div>
-                <label className="text-xs font-semibold mb-1.5 block" style={{ color: "rgba(255,255,255,0.5)" }}>
+                <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-3)" }}>
                   Personal note to {authorName}
                 </label>
                 <textarea
@@ -256,26 +256,26 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
                   placeholder={`Hi ${authorName.split(" ")[0]}, I came across your work and think you'd be a perfect match for my project...`}
                   rows={3}
                   className="w-full px-3 py-2.5 rounded-xl text-sm outline-none resize-none"
-                  style={{ background: "rgba(124,91,245,0.08)", border: "1px solid rgba(124,91,245,0.2)", color: "#fff" }}
+                  style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)", color: "var(--text-1)" }}
                 />
               </div>
 
               {/* Hiring for */}
               <div>
-                <label className="text-xs font-semibold mb-2 block" style={{ color: "rgba(255,255,255,0.5)" }}>Hiring on behalf of:</label>
+                <label className="text-xs font-medium mb-2 block" style={{ color: "var(--text-3)" }}>Hiring on behalf of:</label>
                 <div className="grid grid-cols-2 gap-3">
                   {(["Personal Project", "Company"] as const).map(opt => (
                     <button key={opt} onClick={() => setHiringFor(opt)}
-                      className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium transition-all"
+                      className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium transition"
                       style={{
-                        background: hiringFor === opt ? "rgba(124,91,245,0.15)" : "rgba(124,91,245,0.05)",
-                        border: hiringFor === opt ? "1.5px solid #7C5BF5" : "1px solid rgba(124,91,245,0.15)",
-                        color: hiringFor === opt ? "#9B7CF5" : "rgba(255,255,255,0.45)",
+                        background: hiringFor === opt ? "var(--bg-muted)" : "var(--bg-subtle)",
+                        border: hiringFor === opt ? "1.5px solid var(--text-3)" : "1px solid var(--border-card)",
+                        color: hiringFor === opt ? "var(--text-1)" : "var(--text-4)",
                       }}
                     >
                       <span className="w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0"
-                        style={{ borderColor: hiringFor === opt ? "#7C5BF5" : "rgba(255,255,255,0.3)" }}>
-                        {hiringFor === opt && <span className="w-2 h-2 rounded-full block" style={{ background: "#7C5BF5" }} />}
+                        style={{ borderColor: hiringFor === opt ? "var(--text-3)" : "var(--text-6)" }}>
+                        {hiringFor === opt && <span className="w-2 h-2 rounded-full block" style={{ background: "var(--buy-bg)" }} />}
                       </span>
                       {opt}
                     </button>
@@ -285,22 +285,22 @@ export default function HireModal({ authorUserId, authorName, authorAvatar, onCl
 
               {/* Info strip */}
               <div className="flex items-start gap-2.5 p-3 rounded-xl"
-                style={{ background: "rgba(124,91,245,0.07)", border: "1px solid rgba(124,91,245,0.15)" }}>
-                <ExternalLink size={13} style={{ color: "#9B7CF5", marginTop: 1, flexShrink: 0 }} />
-                <p className="text-[11px] leading-relaxed" style={{ color: "rgba(255,255,255,0.4)" }}>
+                style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)" }}>
+                <ExternalLink size={13} style={{ color: "var(--text-1)", marginTop: 1, flexShrink: 0 }} />
+                <p className="text-[11px] leading-relaxed" style={{ color: "var(--text-4)" }}>
                   The artist will receive your request in their hiring dashboard only — no message will be sent. You can track your hire status in{" "}
-                  <Link href="/my-hires" onClick={onClose} className="underline" style={{ color: "#9B7CF5" }}>My Hires</Link>.
+                  <Link href="/my-hires" onClick={onClose} className="underline" style={{ color: "var(--text-1)" }}>My Hires</Link>.
                 </p>
               </div>
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 shrink-0" style={{ borderTop: "1px solid rgba(124,91,245,0.15)" }}>
+            <div className="px-6 py-4 shrink-0" style={{ borderTop: "1px solid var(--border-card)" }}>
               <button
                 onClick={handleSubmit}
                 disabled={sending || !what.trim()}
-                className="w-full py-3.5 rounded-2xl text-sm font-bold text-white flex items-center justify-center gap-2 transition-all disabled:opacity-50"
-                style={{ background: "linear-gradient(135deg, #361E7B, #7C5BF5)", boxShadow: "0 4px 20px rgba(124,91,245,0.4)" }}
+                className="w-full py-3.5 rounded-2xl text-sm font-semibold text-[var(--buy-text)] flex items-center justify-center gap-2 transition disabled:opacity-50"
+                style={{ background: "var(--buy-bg)", boxShadow: "none" }}
               >
                 {sending ? <><Loader2 size={16} className="animate-spin" /> Sending…</> : "Send Hire Request"}
               </button>

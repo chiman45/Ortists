@@ -3,21 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 // Link kept for footer/body links; useEffect/useState used by RevealFade & scroll
-import { Playfair_Display } from "next/font/google";
 import PublicNav from "@/components/layout/PublicNav";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const ACCENT = "#7B4DFF";
+const ACCENT = "#EFE9DE";
 const GOLD   = "#FFB800";
 const BG     = "#050505";
 const SURF   = "#0B0B0F";
-const MUTED  = "#8B8B95";
+const MUTED  = "#8A847A";
 
 
 const VALUES = [
@@ -101,7 +93,7 @@ function Divider() {
 
 export default function AboutPage() {
   return (
-    <div style={{ background: BG, color: "#fff", overflowX: "hidden" }}>
+    <div style={{ background: BG, color: "#EFE9DE", overflowX: "hidden" }}>
 
       <PublicNav />
 
@@ -122,19 +114,19 @@ export default function AboutPage() {
         </div>
 
         <div className="relative z-10 w-full max-w-[1440px] mx-auto px-8 md:px-14 lg:px-20 pb-28 md:pb-40">
-          <p className="text-[11px] font-semibold tracking-[0.32em] uppercase mb-7" style={{ color: GOLD }}>
-            ✦ &nbsp;About ORTISTS
+          <p className="text-[11px] font-medium mb-7" style={{ color: GOLD }}>
+            About Ortists
           </p>
           <h1
-            className={`${playfair.className} mb-8 leading-[1.05]`}
-            style={{ fontSize: "clamp(48px, 7vw, 96px)", fontWeight: 700, maxWidth: 820 }}
+            className={`mb-8 leading-[1.05]`}
+            style={{ fontSize: "clamp(48px, 7vw, 96px)", fontWeight: 600, maxWidth: 820 }}
           >
             A Platform for Artists,<br />
             <em style={{ color: ACCENT, fontStyle: "italic" }}>Art Lovers and Original Art</em>
           </h1>
           <p
             className="text-[18px] leading-[1.85]"
-            style={{ color: "rgba(255,255,255,0.48)", maxWidth: 480 }}
+            style={{ color: "rgba(239,233,222,0.54)", maxWidth: 480 }}
           >
             ORTISTS is a platform created to bring artists and art lovers closer together. We believe every artist has a story to tell through their art, and every artist deserves an opportunity to share their work with the world.
           </p>
@@ -151,7 +143,7 @@ export default function AboutPage() {
               <img
                 src="https://picsum.photos/seed/about-mission-studio/800/1000"
                 alt="Our mission"
-                className="w-full h-full object-cover transition-transform duration-1000 hover:scale-[1.04]"
+                className="w-full h-full object-cover transition-transform duration-1000"
               />
               <div className="absolute inset-0 pointer-events-none" style={{
                 background: "linear-gradient(to top, rgba(5,5,5,0.6) 0%, transparent 50%)",
@@ -160,12 +152,12 @@ export default function AboutPage() {
           </RevealFade>
 
           <RevealFade delay={0.18}>
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: ACCENT }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: ACCENT }}>
               01 — Mission
             </p>
             <h2
-              className={`${playfair.className} mb-8 leading-[1.08]`}
-              style={{ fontSize: "clamp(34px, 4.2vw, 58px)", fontWeight: 700 }}
+              className={`mb-8 leading-[1.08]`}
+              style={{ fontSize: "clamp(34px, 4.2vw, 58px)", fontWeight: 600 }}
             >
               Recognised, Hired<br />and Earning
             </h2>
@@ -188,10 +180,10 @@ export default function AboutPage() {
       <section className="py-28 md:py-36 px-8 md:px-14 lg:px-20">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
           <RevealFade>
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: GOLD }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: GOLD }}>
               Our Artist Advisory Panel
             </p>
-            <h2 className={`${playfair.className} mb-8 leading-[1.08]`} style={{ fontSize: "clamp(30px, 3.6vw, 48px)", fontWeight: 700 }}>
+            <h2 className={`mb-8 leading-[1.08]`} style={{ fontSize: "clamp(30px, 3.6vw, 48px)", fontWeight: 600 }}>
               Built with artists
             </h2>
             <p className="text-[17px] leading-[1.85] mb-6" style={{ color: MUTED }}>
@@ -205,10 +197,10 @@ export default function AboutPage() {
             </p>
           </RevealFade>
           <RevealFade delay={0.18}>
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: ACCENT }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: ACCENT }}>
               Our Promise
             </p>
-            <h2 className={`${playfair.className} mb-8 leading-[1.08]`} style={{ fontSize: "clamp(30px, 3.6vw, 48px)", fontWeight: 700 }}>
+            <h2 className={`mb-8 leading-[1.08]`} style={{ fontSize: "clamp(30px, 3.6vw, 48px)", fontWeight: 600 }}>
               With artists, for artists
             </h2>
             <p className="text-[17px] leading-[1.85]" style={{ color: MUTED }}>
@@ -225,12 +217,12 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto">
 
           <RevealFade className="mb-20">
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: GOLD }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: GOLD }}>
               02 — History
             </p>
             <h2
-              className={`${playfair.className} leading-[1.08]`}
-              style={{ fontSize: "clamp(34px, 4.2vw, 58px)", fontWeight: 700 }}
+              className={`leading-[1.08]`}
+              style={{ fontSize: "clamp(34px, 4.2vw, 58px)", fontWeight: 600 }}
             >
               How We Got Here
             </h2>
@@ -240,14 +232,14 @@ export default function AboutPage() {
             {/* Vertical line */}
             <div
               className="absolute left-0 top-0 bottom-0 w-px hidden md:block"
-              style={{ background: "rgba(255,255,255,0.07)" }}
+              style={{ background: "rgba(239,233,222,0.06)" }}
             />
 
             <div className="flex flex-col gap-0">
               {MILESTONES.map((m, i) => (
                 <RevealFade key={m.year} delay={i * 0.1}>
                   <div className="md:pl-14 py-10 md:py-12 relative" style={{
-                    borderBottom: i < MILESTONES.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none",
+                    borderBottom: i < MILESTONES.length - 1 ? "1px solid rgba(239,233,222,0.08)" : "none",
                   }}>
                     {/* dot */}
                     <div
@@ -256,7 +248,7 @@ export default function AboutPage() {
                     />
                     <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-12">
                       <span
-                        className={`${playfair.className} font-black shrink-0`}
+                        className={`font-semibold shrink-0`}
                         style={{ fontSize: "clamp(28px, 3vw, 44px)", color: i % 2 === 0 ? ACCENT : GOLD, minWidth: 88 }}
                       >
                         {m.year}
@@ -280,18 +272,18 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto">
 
           <RevealFade className="mb-20">
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: ACCENT }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: ACCENT }}>
               03 — Values
             </p>
             <h2
-              className={`${playfair.className} leading-[1.08]`}
-              style={{ fontSize: "clamp(34px, 4.2vw, 58px)", fontWeight: 700 }}
+              className={`leading-[1.08]`}
+              style={{ fontSize: "clamp(34px, 4.2vw, 58px)", fontWeight: 600 }}
             >
               What We Stand For
             </h2>
           </RevealFade>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px" style={{ background: "rgba(255,255,255,0.05)" }}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px" style={{ background: "rgba(239,233,222,0.04)" }}>
             {VALUES.map((v, i) => (
               <RevealFade key={v.label} delay={i * 0.1}>
                 <div
@@ -308,7 +300,7 @@ export default function AboutPage() {
                     </svg>
                   </div>
                   <p
-                    className={`${playfair.className} font-bold`}
+                    className={`font-semibold`}
                     style={{ fontSize: "clamp(22px, 2.2vw, 30px)", color: v.color }}
                   >
                     {v.label}
@@ -330,12 +322,12 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto">
 
           <RevealFade className="mb-20">
-            <p className="text-[11px] font-semibold tracking-[0.26em] uppercase mb-6" style={{ color: GOLD }}>
+            <p className="text-[11px] font-medium mb-6" style={{ color: GOLD }}>
               04 — People
             </p>
             <h2
-              className={`${playfair.className} leading-[1.08]`}
-              style={{ fontSize: "clamp(34px, 4.2vw, 58px)", fontWeight: 700 }}
+              className={`leading-[1.08]`}
+              style={{ fontSize: "clamp(34px, 4.2vw, 58px)", fontWeight: 600 }}
             >
               The Team
             </h2>
@@ -353,15 +345,15 @@ export default function AboutPage() {
                     <img
                       src={`https://picsum.photos/seed/${member.seed}/480/640`}
                       alt={member.name}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                      className="w-full h-full object-cover transition-transform duration-700"
                       style={{ filter: "grayscale(25%)" }}
                     />
                     <div className="absolute inset-0 pointer-events-none" style={{
                       background: "linear-gradient(to top, rgba(5,5,5,0.7) 0%, transparent 50%)",
                     }} />
                   </div>
-                  <p className="text-[15px] font-semibold text-white mb-1">{member.name}</p>
-                  <p className="text-[12px] font-medium tracking-wide" style={{ color: MUTED }}>{member.role}</p>
+                  <p className="text-[15px] font-medium text-white mb-1">{member.name}</p>
+                  <p className="text-[12px] font-medium" style={{ color: MUTED }}>{member.role}</p>
                 </div>
               </RevealFade>
             ))}
@@ -382,12 +374,12 @@ export default function AboutPage() {
 
         <div className="relative max-w-3xl mx-auto">
           <RevealFade>
-            <p className="text-[11px] font-semibold tracking-[0.32em] uppercase mb-7" style={{ color: MUTED }}>
-              ✦ &nbsp;Join Us
+            <p className="text-[11px] font-medium mb-7" style={{ color: MUTED }}>
+              Join us
             </p>
             <h2
-              className={`${playfair.className} mb-8 leading-[1.06]`}
-              style={{ fontSize: "clamp(40px, 5.5vw, 74px)", fontWeight: 700 }}
+              className={`mb-8 leading-[1.06]`}
+              style={{ fontSize: "clamp(40px, 5.5vw, 74px)", fontWeight: 600 }}
             >
               Your art deserves<br />
               <em style={{ color: ACCENT, fontStyle: "italic" }}>a real home.</em>
@@ -398,15 +390,15 @@ export default function AboutPage() {
             <div className="flex items-center justify-center gap-4 flex-wrap">
               <Link
                 href="/login"
-                className="inline-flex items-center px-9 py-4 rounded-full text-sm font-bold text-white transition-all duration-300 hover:scale-[1.04]"
+                className="inline-flex items-center px-9 py-4 rounded-full text-sm font-semibold text-white transition duration-300"
                 style={{ background: ACCENT, boxShadow: `0 0 44px ${ACCENT}48` }}
               >
                 Start for Free
               </Link>
               <Link
                 href="/feed"
-                className="inline-flex items-center px-9 py-4 rounded-full text-sm font-semibold transition-all duration-300 hover:bg-white/8"
-                style={{ border: "1px solid rgba(255,255,255,0.14)", color: "rgba(255,255,255,0.7)" }}
+                className="inline-flex items-center px-9 py-4 rounded-full text-sm font-medium transition duration-300 hover:bg-white/8"
+                style={{ border: "1px solid rgba(239,233,222,0.11)", color: "rgba(239,233,222,0.76)" }}
               >
                 Explore the Feed
               </Link>
@@ -418,20 +410,20 @@ export default function AboutPage() {
       {/* FOOTER */}
       <footer
         className="relative pt-28 md:pt-36 pb-10 px-8 md:px-14 lg:px-20 overflow-hidden"
-        style={{ background: "#08080C", borderTop: "1px solid rgba(255,255,255,0.05)" }}
+        style={{ background: "#08080C", borderTop: "1px solid rgba(239,233,222,0.08)" }}
       >
         <div className="max-w-7xl mx-auto">
           <RevealFade>
-            <div className="mb-16 pb-16" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+            <div className="mb-16 pb-16" style={{ borderBottom: "1px solid rgba(239,233,222,0.08)" }}>
               <h2
-                className={`${playfair.className} font-black leading-none select-none`}
+                className={`font-semibold leading-none select-none`}
                 style={{
                   fontSize: "clamp(56px, 11vw, 148px)",
-                  color: "rgba(255,255,255,0.045)",
+                  color: "rgba(239,233,222,0.34)",
                   letterSpacing: "-0.02em",
                 }}
               >
-                ORTIST
+                Ortist
               </h2>
             </div>
           </RevealFade>
@@ -442,7 +434,7 @@ export default function AboutPage() {
                 <div className="flex items-center gap-2.5 mb-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/login-image/ortists-badge.png" alt="Ortists" className="w-7 h-7 rounded-md object-cover" />
-                  <span className="font-bold text-white text-[15px]">Ortists</span>
+                  <span className="font-semibold text-white text-[15px]">Ortists</span>
                 </div>
                 <p className="text-[13px] leading-relaxed" style={{ color: MUTED, maxWidth: 220 }}>
                   A creative ecosystem for artists to showcase, connect, and thrive.
@@ -450,7 +442,7 @@ export default function AboutPage() {
               </div>
 
               <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] uppercase mb-5" style={{ color: "rgba(255,255,255,0.22)" }}>Platform</p>
+                <p className="text-[11px] font-semibold mb-5" style={{ color: "rgba(239,233,222,0.34)" }}>Platform</p>
                 <ul className="flex flex-col gap-3">
                   {[["Feed", "/feed"], ["gallery", "/gallery"], ["Hiring", "/hiring"], ["Artists", "/hiring"]].map(([l, h]) => (
                     <li key={l}>
@@ -461,18 +453,18 @@ export default function AboutPage() {
               </div>
 
               <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] uppercase mb-5" style={{ color: "rgba(255,255,255,0.22)" }}>Company</p>
+                <p className="text-[11px] font-semibold mb-5" style={{ color: "rgba(239,233,222,0.34)" }}>Company</p>
                 <ul className="flex flex-col gap-3">
                   {[["About", "/about"], ["Blog", "#"], ["Careers", "#"], ["Press", "#"]].map(([l, h]) => (
                     <li key={l}>
-                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-white" style={{ color: l === "About" ? "#fff" : MUTED }}>{l}</Link>
+                      <Link href={h} className="text-[13px] transition-colors duration-200 hover:text-white" style={{ color: l === "About" ? "#EFE9DE" : MUTED }}>{l}</Link>
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] uppercase mb-5" style={{ color: "rgba(255,255,255,0.22)" }}>Legal</p>
+                <p className="text-[11px] font-semibold mb-5" style={{ color: "rgba(239,233,222,0.34)" }}>Legal</p>
                 <ul className="flex flex-col gap-3">
                   {[["Privacy Policy", "#"], ["Terms of Service", "#"], ["Cookie Policy", "#"]].map(([l, h]) => (
                     <li key={l}>
@@ -486,12 +478,12 @@ export default function AboutPage() {
 
           <div
             className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8"
-            style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+            style={{ borderTop: "1px solid rgba(239,233,222,0.08)" }}
           >
-            <p className="text-xs" style={{ color: "rgba(255,255,255,0.22)" }}>
+            <p className="text-xs" style={{ color: "rgba(239,233,222,0.34)" }}>
               © {new Date().getFullYear()} Ortists. All rights reserved.
             </p>
-            <p className="text-xs" style={{ color: "rgba(255,255,255,0.22)" }}>
+            <p className="text-xs" style={{ color: "rgba(239,233,222,0.34)" }}>
               Built for creators, by creators.
             </p>
           </div>

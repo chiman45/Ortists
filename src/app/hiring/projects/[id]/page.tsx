@@ -271,10 +271,10 @@ function fileExt(name: string) {
 function fileIconColor(type: string, name: string): string {
   if (type.startsWith("image/")) return "#14B8A6";
   const ext = name.split(".").pop()?.toLowerCase();
-  if (ext === "pdf") return "#EF4444";
+  if (ext === "pdf") return "var(--danger)";
   if (ext === "psd" || ext === "ai") return "#3B82F6";
   if (ext === "zip" || ext === "rar") return "#F59E0B";
-  return "#8B5CF6";
+  return "var(--text-1)";
 }
 
 // ── Lightbox ──────────────────────────────────────────────────
@@ -289,10 +289,10 @@ function Lightbox({ src, name, onClose, onDownload }: { src: string; name: strin
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={name} className="max-w-[90vw] max-h-[80vh] rounded-2xl object-contain"
         style={{ boxShadow: "0 24px 80px rgba(0,0,0,0.6)" }} onClick={e => e.stopPropagation()} />
-      <p className="mt-3 text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>{name} · click outside to close</p>
+      <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{name} · click outside to close</p>
       {onDownload && (
         <button onClick={e => { e.stopPropagation(); onDownload(); }}
-          className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition-opacity hover:opacity-90"
+          className="mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-opacity hover:opacity-90"
           style={{ background: "#F5F0E6", color: "#151515" }}>
           <Download size={15} /> Download
         </button>
@@ -353,7 +353,7 @@ function FileBubble({ text, isMe, convId, userId, onImageLoad }: {
       <div className="rounded-xl overflow-hidden" style={{ maxWidth: 260 }}>
         <video src={resolvedUrl} controls className="w-full block" style={{ maxHeight: 200 }} />
         <button onClick={() => downloadFile(f, convId, userId, resolvedUrl)}
-          className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-semibold transition-opacity hover:opacity-80"
+          className="w-full flex items-center justify-center gap-1.5 py-2 text-xs font-medium transition-opacity hover:opacity-80"
           style={{ background: "var(--bg-subtle)", color: "var(--text-2)" }}>
           <Download size={13} /> Download video
         </button>
@@ -364,17 +364,17 @@ function FileBubble({ text, isMe, convId, userId, onImageLoad }: {
     <button type="button" onClick={e => { e.stopPropagation(); downloadFile(f, convId, userId, resolvedUrl); }}
       title={`Download ${f.name}`}
       className="flex items-center gap-2 rounded-xl text-left transition-opacity hover:opacity-85"
-      style={{ minWidth: 180, maxWidth: 240, background: isMe ? "rgba(255,255,255,0.12)" : "var(--bg-subtle)", border: `1px solid ${isMe ? "rgba(255,255,255,0.18)" : "var(--border)"}`, padding: "8px 10px" }}
+      style={{ minWidth: 180, maxWidth: 240, background: isMe ? "var(--bg-muted)" : "var(--bg-subtle)", border: `1px solid ${isMe ? "var(--border-card)" : "var(--border)"}`, padding: "8px 10px" }}
     >
       <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-        style={{ background: isMe ? "rgba(255,255,255,0.15)" : "rgba(124,91,245,0.15)" }}>
-        <FileText size={13} style={{ color: isMe ? "#fff" : "#9B7CF5" }} />
+        style={{ background: isMe ? "rgba(255,255,255,0.15)" : "var(--bg-muted)" }}>
+        <FileText size={13} style={{ color: isMe ? "var(--text-1)" : "var(--text-1)" }} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold truncate" style={{ color: isMe ? "#fff" : "var(--text-1)" }}>{f.name}</p>
-        <p className="text-[10px]" style={{ color: isMe ? "rgba(255,255,255,0.55)" : "var(--text-5)" }}>{fmtBytes(f.size)}</p>
+        <p className="text-xs font-medium truncate" style={{ color: isMe ? "var(--text-1)" : "var(--text-1)" }}>{f.name}</p>
+        <p className="text-[10px]" style={{ color: isMe ? "var(--text-3)" : "var(--text-5)" }}>{fmtBytes(f.size)}</p>
       </div>
-      <Download size={14} className="shrink-0" style={{ color: isMe ? "#fff" : "var(--text-3)" }} />
+      <Download size={14} className="shrink-0" style={{ color: isMe ? "var(--text-1)" : "var(--text-3)" }} />
     </button>
   );
 }
@@ -403,11 +403,11 @@ function UploadPreview({ file, onSend, onCancel }: { file: File; onSend: () => P
         {previewUrl && isVideo && <video src={previewUrl} controls className="w-full" style={{ maxHeight: 260 }} />}
         {!previewUrl && (
           <div className="flex items-center gap-3 px-4 py-4" style={{ borderBottom: "1px solid var(--border)" }}>
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(124,91,245,0.12)" }}>
-              <FileText size={18} style={{ color: "#9B7CF5" }} />
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+              <FileText size={18} style={{ color: "var(--text-1)" }} />
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-semibold truncate" style={{ color: "var(--text-1)" }}>{file.name}</p>
+              <p className="text-sm font-medium truncate" style={{ color: "var(--text-1)" }}>{file.name}</p>
               <p className="text-xs" style={{ color: "var(--text-5)" }}>{fmtBytes(file.size)}</p>
             </div>
           </div>
@@ -416,11 +416,11 @@ function UploadPreview({ file, onSend, onCancel }: { file: File; onSend: () => P
           <p className="text-xs truncate flex-1 pr-2" style={{ color: "var(--text-4)" }}>{file.name}</p>
           <div className="flex gap-2 shrink-0">
             <button onClick={onCancel} disabled={sending}
-              className="px-3 py-1.5 rounded-xl text-xs font-semibold transition-opacity hover:opacity-70"
+              className="px-3 py-1.5 rounded-xl text-xs font-medium transition-opacity hover:opacity-70"
               style={{ background: "var(--bg-subtle)", color: "var(--text-3)", border: "1px solid var(--border)" }}>Cancel</button>
             <button onClick={handleSend} disabled={sending}
-              className="px-4 py-1.5 rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-85 disabled:opacity-50"
-              style={{ background: "#7C5BF5" }}>{sending ? "Sending…" : "Send"}</button>
+              className="px-4 py-1.5 rounded-xl text-xs font-medium text-[var(--buy-text)] transition-opacity hover:opacity-85 disabled:opacity-50"
+              style={{ background: "var(--buy-bg)" }}>{sending ? "Sending…" : "Send"}</button>
           </div>
         </div>
       </div>
@@ -454,7 +454,7 @@ function FilesSidebar({ messages, onUpload, convId, userId }: {
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3" style={{ borderBottom: "1px solid var(--border)" }}>
-        <p className="text-[10px] font-bold tracking-widest" style={{ color: "var(--text-5)" }}>FILES</p>
+        <p className="text-[10px] font-semibold" style={{ color: "var(--text-5)" }}>Files</p>
         <button
           onClick={() => fileRef.current?.click()}
           className="w-6 h-6 rounded-lg flex items-center justify-center transition-opacity hover:opacity-70"
@@ -484,18 +484,18 @@ function FilesSidebar({ messages, onUpload, convId, userId }: {
               onClick={() => downloadFile(f, convId, userId)}
               title={`Download ${f.name}`}
               aria-label={`Download ${f.name}`}
-              className="mx-2 flex items-center gap-2 px-2 py-2 rounded-xl cursor-pointer text-left transition-all hover:opacity-80"
+              className="mx-2 flex items-center gap-2 px-2 py-2 rounded-xl cursor-pointer text-left transition hover:opacity-80"
               style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}
             >
               <div
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-[9px] font-bold shrink-0"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[10px] font-semibold shrink-0"
                 style={{ background: `${color}22`, color }}
               >
                 {ext.slice(0, 3)}
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold truncate" style={{ color: "var(--text-2)" }}>{shortName}</p>
-                <p className="text-[9px]" style={{ color: "var(--text-6)" }}>{fmtBytes(f.size)}</p>
+                <p className="text-[11px] font-medium truncate" style={{ color: "var(--text-2)" }}>{shortName}</p>
+                <p className="text-[10px]" style={{ color: "var(--text-6)" }}>{fmtBytes(f.size)}</p>
               </div>
               <Download size={12} className="shrink-0 ml-auto" style={{ color: "var(--text-5)" }} />
             </button>
@@ -542,20 +542,20 @@ function RightSidebar({ project, isArtist, online }: { project: HireRequest; isA
           {avatar
             // eslint-disable-next-line @next/next/no-img-element
             ? <img src={avatar} alt={name} className="w-16 h-16 rounded-full object-cover"
-                style={{ border: "2px solid rgba(124,91,245,0.4)" }} />
-            : <div className="w-16 h-16 rounded-full flex items-center justify-center text-lg font-bold text-white"
-                style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", border: "2px solid rgba(124,91,245,0.4)" }}>
+                style={{ border: "2px solid var(--border-card)" }} />
+            : <div className="w-16 h-16 rounded-full flex items-center justify-center text-lg font-semibold text-[var(--buy-text)]"
+                style={{ background: "var(--buy-bg)", border: "2px solid var(--border-card)" }}>
                 {name[0]?.toUpperCase()}
               </div>
           }
           <div className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full border-2"
             title={online ? "Online" : "Offline"}
-            style={{ background: online ? "#10B981" : "var(--text-6)", borderColor: "var(--bg)" }} />
+            style={{ background: online ? "var(--positive)" : "var(--text-6)", borderColor: "var(--bg)" }} />
         </div>
 
         {/* Name + role */}
         <div>
-          <p className="text-sm font-bold" style={{ color: "var(--text-1)" }}>{name}</p>
+          <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>{name}</p>
           <p className="text-[11px] mt-0.5" style={{ color: "var(--text-5)" }}>{role}</p>
         </div>
 
@@ -567,7 +567,7 @@ function RightSidebar({ project, isArtist, online }: { project: HireRequest; isA
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
               </svg>
             ))}
-            <span className="text-xs font-bold ml-0.5" style={{ color: "#FBBF24" }}>{rating}</span>
+            <span className="text-xs font-semibold ml-0.5" style={{ color: "#FBBF24" }}>{rating}</span>
           </div>
         )}
 
@@ -584,8 +584,8 @@ function RightSidebar({ project, isArtist, online }: { project: HireRequest; isA
                 className="flex flex-col items-center py-2.5"
                 style={{ background: "var(--bg-card)", borderRight: i < 2 ? "1px solid var(--border)" : "none" }}
               >
-                <p className="text-sm font-bold" style={{ color: "var(--text-1)" }}>{s.val}</p>
-                <p className="text-[9px]" style={{ color: "var(--text-5)" }}>{s.label}</p>
+                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>{s.val}</p>
+                <p className="text-[10px]" style={{ color: "var(--text-5)" }}>{s.label}</p>
               </div>
             ))}
           </div>
@@ -594,21 +594,21 @@ function RightSidebar({ project, isArtist, online }: { project: HireRequest; isA
 
       {/* Deadline card */}
       {project.deadline && (
-        <div className="mx-4 my-4 p-4 rounded-2xl" style={{ background: "rgba(124,91,245,0.08)", border: "1px solid rgba(124,91,245,0.2)" }}>
+        <div className="mx-4 my-4 p-4 rounded-2xl" style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)" }}>
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: "rgba(124,91,245,0.2)" }}>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9B7CF5" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-1)" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             </div>
-            <p className="text-[9px] font-bold tracking-widest" style={{ color: "#9B7CF5" }}>DEADLINE</p>
+            <p className="text-[10px] font-semibold" style={{ color: "var(--text-1)" }}>Deadline</p>
           </div>
-          <p className="text-xs font-semibold mb-0.5" style={{ color: "var(--text-2)" }}>Final Artwork Delivery</p>
-          <p className="text-sm font-bold mb-2" style={{ color: "var(--text-1)" }}>{fmtDateFull(project.deadline)}</p>
+          <p className="text-xs font-medium mb-0.5" style={{ color: "var(--text-2)" }}>Final Artwork Delivery</p>
+          <p className="text-sm font-semibold mb-2" style={{ color: "var(--text-1)" }}>{fmtDateFull(project.deadline)}</p>
           {days !== null && (
             <div className="flex items-center gap-1.5">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" strokeWidth="2">
                 <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
               </svg>
-              <p className="text-[11px] font-semibold" style={{ color: days <= 3 ? "#EF4444" : "#F59E0B" }}>
+              <p className="text-[11px] font-medium" style={{ color: days <= 3 ? "var(--danger)" : "#F59E0B" }}>
                 {days > 0 ? `${days} days remaining` : days === 0 ? "Due today" : "Overdue"}
               </p>
             </div>
@@ -750,8 +750,8 @@ function ConversationPanel({
       {/* Chat header — who you're talking to + live presence / typing status */}
       <div className="shrink-0 flex items-center gap-3 px-5 py-3" style={{ borderBottom: "1px solid var(--border)" }}>
         <div className="relative shrink-0">
-          <div className="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center text-sm font-bold text-white"
-            style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+          <div className="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center text-sm font-semibold text-[var(--buy-text)]"
+            style={{ background: "var(--buy-bg)" }}>
             {otherAvatar
               // eslint-disable-next-line @next/next/no-img-element
               ? <img src={otherAvatar} alt={otherName} className="w-full h-full object-cover" />
@@ -759,12 +759,12 @@ function ConversationPanel({
           </div>
           <span
             className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2"
-            style={{ background: otherOnline ? "#10B981" : "var(--text-6)", borderColor: "var(--bg)" }}
+            style={{ background: otherOnline ? "var(--positive)" : "var(--text-6)", borderColor: "var(--bg)" }}
           />
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-semibold truncate leading-tight" style={{ color: "var(--text-1)" }}>{otherName}</p>
-          <p className="text-[11px] leading-tight mt-0.5" style={{ color: otherTyping ? "#9B7CF5" : otherOnline ? "#10B981" : "var(--text-5)" }}>
+          <p className="text-sm font-medium truncate leading-tight" style={{ color: "var(--text-1)" }}>{otherName}</p>
+          <p className="text-[11px] leading-tight mt-0.5" style={{ color: otherTyping ? "var(--text-1)" : otherOnline ? "var(--positive)" : "var(--text-5)" }}>
             {otherTyping ? "typing…" : otherOnline ? "Online" : "Offline"}
           </p>
         </div>
@@ -777,7 +777,7 @@ function ConversationPanel({
             <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3" style={{ background: "var(--bg-subtle)" }}>
               <FileText size={20} style={{ color: "var(--text-5)" }} />
             </div>
-            <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-3)" }}>No messages yet</p>
+            <p className="text-sm font-medium mb-1" style={{ color: "var(--text-3)" }}>No messages yet</p>
             <p className="text-xs" style={{ color: "var(--text-5)" }}>
               {canChat
                 ? "Start the conversation about your project"
@@ -792,7 +792,7 @@ function ConversationPanel({
           <div key={group.date}>
             <div className="flex items-center gap-3 mb-4">
               <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
-              <span className="text-[10px] font-semibold" style={{ color: "var(--text-6)" }}>{group.date}</span>
+              <span className="text-[10px] font-medium" style={{ color: "var(--text-6)" }}>{group.date}</span>
               <div className="flex-1 h-px" style={{ background: "var(--border)" }} />
             </div>
             <div className="flex flex-col gap-5">
@@ -806,8 +806,8 @@ function ConversationPanel({
                 return (
                   <div key={m.id} className={`flex items-start gap-3 ${isMe ? "flex-row-reverse" : ""}`}>
                     {/* Avatar */}
-                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden mt-0.5"
-                      style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 overflow-hidden mt-0.5"
+                      style={{ background: "var(--buy-bg)" }}>
                       {m.sender_avatar
                         // eslint-disable-next-line @next/next/no-img-element
                         ? <img src={m.sender_avatar} alt="" className="w-full h-full object-cover" />
@@ -817,7 +817,7 @@ function ConversationPanel({
                     <div className={`flex flex-col gap-1.5 max-w-[65%] ${isMe ? "items-end" : ""}`}>
                       {/* Name + time */}
                       <div className="flex items-center gap-2">
-                        {!isMe && <span className="text-[11px] font-semibold" style={{ color: "#9B7CF5" }}>{m.sender_name ?? "Artist"}</span>}
+                        {!isMe && <span className="text-[11px] font-medium" style={{ color: "var(--text-1)" }}>{m.sender_name ?? "Artist"}</span>}
                         <span className="text-[10px]" style={{ color: "var(--text-6)" }}>
                           {fmtDate(m.created_at)} · {fmtTime(m.created_at)}
                           {isMe && <span className="ml-1" style={{ color: "var(--text-6)" }}>You</span>}
@@ -831,8 +831,8 @@ function ConversationPanel({
                           <div
                             className="px-4 py-2.5 rounded-2xl text-sm leading-relaxed"
                             style={{
-                              background: isMe ? "#7C5BF5" : "var(--bg-card)",
-                              color: isMe ? "#fff" : "var(--text-2)",
+                              background: isMe ? "var(--buy-bg)" : "var(--bg-card)",
+                              color: isMe ? "var(--buy-text)" : "var(--text-2)",
                               border: isMe ? "none" : "1px solid var(--border)",
                               borderBottomRightRadius: isMe ? 4 : 16,
                               borderBottomLeftRadius: isMe ? 16 : 4,
@@ -855,15 +855,15 @@ function ConversationPanel({
                             <>
                               <button
                                 onClick={() => setApprovals(prev => ({ ...prev, [m.id]: "approved" }))}
-                                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all hover:opacity-85"
-                                style={{ background: "rgba(16,185,129,0.15)", color: "#10B981", border: "1px solid rgba(16,185,129,0.35)" }}
+                                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition hover:opacity-85"
+                                style={{ background: "rgba(16,185,129,0.15)", color: "var(--positive)", border: "1px solid rgba(16,185,129,0.35)" }}
                               >
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
                                 Approve
                               </button>
                               <button
                                 onClick={() => setApprovals(prev => ({ ...prev, [m.id]: "revision" }))}
-                                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all hover:opacity-85"
+                                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition hover:opacity-85"
                                 style={{ background: "rgba(245,158,11,0.12)", color: "#F59E0B", border: "1px solid rgba(245,158,11,0.35)" }}
                               >
                                 <RefreshCw size={11} />
@@ -871,13 +871,13 @@ function ConversationPanel({
                               </button>
                             </>
                           ) : approval === "approved" ? (
-                            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
-                              style={{ background: "rgba(16,185,129,0.12)", color: "#10B981" }}>
+                            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
+                              style={{ background: "rgba(16,185,129,0.12)", color: "var(--positive)" }}>
                               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><polyline points="20 6 9 17 4 12"/></svg>
                               Approved
                             </span>
                           ) : (
-                            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
+                            <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
                               style={{ background: "rgba(245,158,11,0.12)", color: "#F59E0B" }}>
                               <RefreshCw size={11} />
                               Revision requested
@@ -895,8 +895,8 @@ function ConversationPanel({
         {/* Typing indicator — WhatsApp-style three bouncing dots from the other side */}
         {otherTyping && (
           <div className="flex items-end gap-3">
-            <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden text-white"
-              style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+            <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 overflow-hidden text-[var(--buy-text)]"
+              style={{ background: "var(--buy-bg)" }}>
               {otherAvatar
                 // eslint-disable-next-line @next/next/no-img-element
                 ? <img src={otherAvatar} alt="" className="w-full h-full object-cover" />
@@ -905,7 +905,7 @@ function ConversationPanel({
             <div className="px-4 py-3 rounded-2xl flex items-center gap-1"
               style={{ background: "var(--bg-card)", border: "1px solid var(--border)", borderBottomLeftRadius: 4 }}>
               {[0, 1, 2].map(i => (
-                <span key={i} className="w-1.5 h-1.5 rounded-full animate-bounce"
+                <span key={i} className="w-1.5 h-1.5 rounded-full"
                   style={{ background: "var(--text-4)", animationDelay: `${i * 150}ms` }} />
               ))}
             </div>
@@ -923,8 +923,8 @@ function ConversationPanel({
           >
             <button
               onClick={() => fileRef.current?.click()}
-              className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-all hover:opacity-70"
-              style={{ background: showPlus ? "rgba(124,91,245,0.15)" : "var(--bg-subtle)", color: "var(--text-4)", border: "1px solid var(--border)" }}
+              className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition hover:opacity-70"
+              style={{ background: showPlus ? "var(--bg-muted)" : "var(--bg-subtle)", color: "var(--text-4)", border: "1px solid var(--border)" }}
             >
               <Plus size={14} />
             </button>
@@ -941,8 +941,8 @@ function ConversationPanel({
             <button
               onClick={sendMessage}
               disabled={!text.trim() || sending}
-              className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-all hover:opacity-85 disabled:opacity-30"
-              style={{ background: text.trim() ? "#7C5BF5" : "var(--bg-subtle)", color: text.trim() ? "#fff" : "var(--text-5)" }}
+              className="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition hover:opacity-85 disabled:opacity-30"
+              style={{ background: text.trim() ? "var(--buy-bg)" : "var(--bg-subtle)", color: text.trim() ? "var(--buy-text)" : "var(--text-5)" }}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -1052,7 +1052,7 @@ function ReferencesTab({ messages, description }: { messages: Message[]; descrip
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
           </svg>
         </div>
-        <p className="text-sm font-semibold" style={{ color: "var(--text-3)" }}>No references yet</p>
+        <p className="text-sm font-medium" style={{ color: "var(--text-3)" }}>No references yet</p>
         <p className="text-xs max-w-xs" style={{ color: "var(--text-5)" }}>
           Images attached to the request and links shared in the conversation appear here
         </p>
@@ -1070,18 +1070,18 @@ function ReferencesTab({ messages, description }: { messages: Message[]; descrip
             href={src}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-2xl overflow-hidden no-underline transition-all hover:scale-[1.01] hover:opacity-90"
+            className="group block rounded-2xl overflow-hidden no-underline transition hover:opacity-90"
             style={{ background: "var(--bg-card)", border: "1px solid var(--border)", textDecoration: "none" }}
           >
             <div className="relative overflow-hidden" style={{ height: 160 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt={`Reference image ${i + 1}`} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <img src={src} alt={`Reference image ${i + 1}`} className="w-full h-full object-cover transition-transform duration-300" />
             </div>
             <div className="flex items-center justify-between px-3.5 py-2.5">
-              <p className="text-xs font-semibold truncate flex-1 mr-2" style={{ color: "var(--text-2)" }}>
+              <p className="text-xs font-medium truncate flex-1 mr-2" style={{ color: "var(--text-2)" }}>
                 Reference image{brief.images.length > 1 ? ` ${i + 1}` : ""}
               </p>
-              <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: "rgba(124,91,245,0.15)", color: "#9B7CF5" }}>
+              <span className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
                 From the brief
               </span>
             </div>
@@ -1093,7 +1093,7 @@ function ReferencesTab({ messages, description }: { messages: Message[]; descrip
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-2xl overflow-hidden no-underline transition-all hover:scale-[1.01] hover:opacity-90"
+            className="group block rounded-2xl overflow-hidden no-underline transition hover:opacity-90"
             style={{ background: "var(--bg-card)", border: "1px solid var(--border)", textDecoration: "none" }}
           >
             {/* Preview image */}
@@ -1103,7 +1103,7 @@ function ReferencesTab({ messages, description }: { messages: Message[]; descrip
                 <img
                   src={p.image}
                   alt={p.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-300"
                   onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
                 />
               ) : (
@@ -1120,12 +1120,12 @@ function ReferencesTab({ messages, description }: { messages: Message[]; descrip
 
             {/* Footer */}
             <div className="flex items-center justify-between px-3.5 py-2.5">
-              <p className="text-xs font-semibold truncate flex-1 mr-2" style={{ color: "var(--text-2)" }}>
+              <p className="text-xs font-medium truncate flex-1 mr-2" style={{ color: "var(--text-2)" }}>
                 {p.title || p.siteName}
               </p>
               <span
-                className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full"
-                style={{ background: "rgba(124,91,245,0.15)", color: "#9B7CF5" }}
+                className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full"
+                style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}
               >
                 {p.tag}
               </span>
@@ -1181,7 +1181,7 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
     ]),
   ];
 
-  const LABEL = "text-[11px] font-semibold tracking-[0.16em] uppercase";
+  const LABEL = "text-[11px] font-medium uppercase";
   type Spec = { label: string; value: string; note?: string | null; urgent?: boolean };
   const specs = ([
     size ? { label: "Canvas size", value: size } : null,
@@ -1200,8 +1200,8 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
 
         {/* ── What the client asked for ── */}
         <section aria-labelledby="del-asked">
-          <p className={`${LABEL} mb-1.5`} style={{ color: "#9B7CF5" }}>From the request</p>
-          <h2 id="del-asked" className="text-2xl font-bold pb-4" style={{ color: "var(--text-1)", letterSpacing: "-0.01em", borderBottom: "1px solid var(--border)" }}>
+          <p className={`${LABEL} mb-1.5`} style={{ color: "var(--text-1)" }}>From the request</p>
+          <h2 id="del-asked" className="text-2xl font-semibold pb-4" style={{ color: "var(--text-1)", letterSpacing: "-0.01em", borderBottom: "1px solid var(--border)" }}>
             {isArtist ? "What the client asked for" : "What you asked for"}
           </h2>
 
@@ -1209,8 +1209,8 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
             <ul>
               {asked.map((item, i) => (
                 <li key={i} className="flex items-start gap-4 py-4" style={{ borderBottom: "1px solid var(--border)" }}>
-                  <span className="text-xs font-semibold tabular-nums pt-1 w-6 shrink-0" style={{ color: "var(--text-6)" }}>{String(i + 1).padStart(2, "0")}</span>
-                  <span className="text-[17px] font-semibold break-words" style={{ color: "var(--text-1)" }}>{item}</span>
+                  <span className="text-xs font-medium tabular-nums pt-1 w-6 shrink-0" style={{ color: "var(--text-6)" }}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className="text-[17px] font-medium break-words" style={{ color: "var(--text-1)" }}>{item}</span>
                 </li>
               ))}
             </ul>
@@ -1225,7 +1225,7 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
               {specs.map(s => (
                 <div key={s.label}>
                   <dt className="text-xs" style={{ color: "var(--text-5)" }}>{s.label}</dt>
-                  <dd className="text-[15px] font-semibold mt-1 break-words" style={{ color: "var(--text-1)" }}>
+                  <dd className="text-[15px] font-medium mt-1 break-words" style={{ color: "var(--text-1)" }}>
                     {s.value}
                     {s.note && <span className="block text-xs font-medium mt-0.5" style={{ color: s.urgent ? "#F87171" : "var(--text-5)" }}>{s.note}</span>}
                   </dd>
@@ -1237,7 +1237,7 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
 
         {/* ── What has actually been delivered ── */}
         <section aria-labelledby="del-sent">
-          <h2 id="del-sent" className="flex items-baseline gap-2.5 text-lg font-bold pb-3" style={{ color: "var(--text-1)", borderBottom: "1px solid var(--border)" }}>
+          <h2 id="del-sent" className="flex items-baseline gap-2.5 text-lg font-semibold pb-3" style={{ color: "var(--text-1)", borderBottom: "1px solid var(--border)" }}>
             Files delivered
             <span className="text-sm font-medium" style={{ color: "var(--text-5)" }}>{sent.length}</span>
           </h2>
@@ -1252,8 +1252,8 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
               </p>
               {isArtist && project.status === "accepted" && (
                 <button onClick={onOpenChat}
-                  className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-full text-sm font-bold text-white transition-opacity hover:opacity-90"
-                  style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                  className="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-full text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-90"
+                  style={{ background: "var(--buy-bg)" }}>
                   <Upload size={14} /> Send a file
                 </button>
               )}
@@ -1264,17 +1264,17 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
                 const color = fileIconColor(f.type, f.name);
                 return (
                   <li key={m.id} className="flex items-center gap-4 py-3.5" style={{ borderBottom: "1px solid var(--border)" }}>
-                    <span className="w-11 h-11 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0" style={{ background: `${color}22`, color }}>
+                    <span className="w-11 h-11 rounded-lg flex items-center justify-center text-[10px] font-semibold shrink-0" style={{ background: `${color}22`, color }}>
                       {fileExt(f.name).slice(0, 4)}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[15px] font-semibold truncate" style={{ color: "var(--text-1)" }}>{f.name}</p>
+                      <p className="text-[15px] font-medium truncate" style={{ color: "var(--text-1)" }}>{f.name}</p>
                       <p className="text-xs mt-0.5" style={{ color: "var(--text-5)" }}>
                         {fmtBytes(f.size)} · sent by {artist === "You" ? "you" : artist} on {fmtDateFull(m.created_at)}
                       </p>
                     </div>
                     <button onClick={() => downloadFile(f, project.conversation_id ?? "", userId)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold shrink-0 px-4 py-2 rounded-full transition-opacity hover:opacity-80"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium shrink-0 px-4 py-2 rounded-full transition-opacity hover:opacity-80"
                       style={{ color: "var(--text-1)", border: "1px solid var(--border-card)" }}>
                       <Download size={14} /> Download
                     </button>
@@ -1287,7 +1287,7 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
 
         {/* ── What has happened, with real dates ── */}
         <section aria-labelledby="del-time">
-          <h2 id="del-time" className="text-lg font-bold pb-3" style={{ color: "var(--text-1)", borderBottom: "1px solid var(--border)" }}>Timeline</h2>
+          <h2 id="del-time" className="text-lg font-semibold pb-3" style={{ color: "var(--text-1)", borderBottom: "1px solid var(--border)" }}>Timeline</h2>
           <ol className="pt-5">
             {events.map((e, i) => {
               const happened = !!e.at;
@@ -1297,12 +1297,12 @@ function DeliverablesTab({ project, messages, isArtist, onOpenChat, userId }: {
                   <div className="flex flex-col items-center">
                     <span className="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
                       style={{ background: happened ? (bad ? "rgba(239,68,68,0.16)" : "rgba(16,185,129,0.16)") : "transparent", border: happened ? "none" : "1.5px solid var(--border-card)" }}>
-                      {happened && !bad && <CheckCircle2 size={14} color="#10B981" />}
+                      {happened && !bad && <CheckCircle2 size={14} color="var(--positive)" />}
                     </span>
                     {i < events.length - 1 && <span className="w-px flex-1 my-1" style={{ background: "var(--border-card)", minHeight: 22 }} />}
                   </div>
                   <div className="pb-5 min-w-0">
-                    <p className="text-[15px] font-semibold" style={{ color: happened ? (bad ? "#F87171" : "var(--text-1)") : "var(--text-5)" }}>{e.label}</p>
+                    <p className="text-[15px] font-medium" style={{ color: happened ? (bad ? "#F87171" : "var(--text-1)") : "var(--text-5)" }}>{e.label}</p>
                     <p className="text-xs mt-0.5" style={{ color: "var(--text-5)" }}>{happened ? fmtDateFull(e.at!) : e.note}</p>
                   </div>
                 </li>
@@ -1416,7 +1416,7 @@ export default function ProjectDetailPage() {
       <div className="flex min-h-screen" style={{ background: "var(--bg)" }}>
         <Sidebar />
         <div className="flex-1 lg:ml-17 flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 animate-spin" style={{ borderColor: "#7C5BF5", borderTopColor: "transparent" }} />
+          <div className="w-8 h-8 rounded-full border-2 animate-spin" style={{ borderColor: "var(--text-3)", borderTopColor: "transparent" }} />
         </div>
       </div>
     );
@@ -1427,8 +1427,8 @@ export default function ProjectDetailPage() {
       <div className="flex min-h-screen" style={{ background: "var(--bg)" }}>
         <Sidebar />
         <div className="flex-1 lg:ml-17 flex flex-col items-center justify-center gap-4">
-          <p className="text-lg font-bold" style={{ color: "var(--text-1)" }}>Project not found</p>
-          <button onClick={() => router.push("/hiring")} className="text-sm" style={{ color: "#9B7CF5" }}>← Back to Hiring</button>
+          <p className="text-lg font-semibold" style={{ color: "var(--text-1)" }}>Project not found</p>
+          <button onClick={() => router.push("/hiring")} className="text-sm" style={{ color: "var(--text-1)" }}>← Back to Hiring</button>
         </div>
       </div>
     );
@@ -1458,7 +1458,7 @@ export default function ProjectDetailPage() {
             <button
               onClick={() => router.push("/hiring?tab=projects")}
               aria-label="Back to commissions"
-              className="flex items-center gap-1.5 shrink-0 h-9 pl-2 pr-3 -ml-2 rounded-full text-sm font-semibold transition-opacity hover:opacity-75"
+              className="flex items-center gap-1.5 shrink-0 h-9 pl-2 pr-3 -ml-2 rounded-full text-sm font-medium transition-opacity hover:opacity-75"
               style={{ color: "var(--text-2)", background: "var(--bg-subtle)" }}
             >
               <ArrowLeft size={16} />
@@ -1473,7 +1473,7 @@ export default function ProjectDetailPage() {
               <img src="/login-image/ortists-badge.png" alt="Ortists" style={{ height: 22, objectFit: "contain" }} />
             </button>
             <ChevronRight size={14} style={{ color: "var(--text-6)", flexShrink: 0 }} />
-            <p className="text-sm font-semibold truncate" style={{ color: "var(--text-2)" }}>{project.project_title}</p>
+            <p className="text-sm font-medium truncate" style={{ color: "var(--text-2)" }}>{project.project_title}</p>
           </div>
 
           {/* Right actions */}
@@ -1482,8 +1482,8 @@ export default function ProjectDetailPage() {
               <button
                 onClick={completeProject}
                 disabled={completing}
-                className="px-4 py-1.5 rounded-full text-xs font-bold text-white transition-all hover:opacity-85 disabled:opacity-50"
-                style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", boxShadow: "0 2px 12px rgba(124,91,245,0.4)" }}
+                className="px-4 py-1.5 rounded-full text-xs font-semibold text-[var(--buy-text)] transition hover:opacity-85 disabled:opacity-50"
+                style={{ background: "var(--buy-bg)", boxShadow: "none" }}
               >
                 {completing ? "Completing…" : "Complete Project"}
               </button>
@@ -1518,11 +1518,11 @@ export default function ProjectDetailPage() {
                 <button
                   key={t}
                   onClick={() => setActiveTab(t)}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold capitalize transition-all"
+                  className="px-4 py-1.5 rounded-full text-sm font-medium capitalize transition"
                   style={{
-                    background: activeTab === t ? "linear-gradient(135deg,#361E7B,#7C5BF5)" : "transparent",
-                    color: activeTab === t ? "#fff" : "var(--text-4)",
-                    boxShadow: activeTab === t ? "0 2px 12px rgba(124,91,245,0.3)" : "none",
+                    background: activeTab === t ? "var(--buy-bg)" : "transparent",
+                    color: activeTab === t ? "var(--buy-text)" : "var(--text-4)",
+                    boxShadow: activeTab === t ? "none" : "none",
                   }}
                 >
                   {t}
@@ -1541,8 +1541,8 @@ export default function ProjectDetailPage() {
                       const avatar = isArtist ? project.client_avatar : project.artist_avatar;
                       const pill = ({
                         pending:   { label: isArtist ? "Awaiting your reply" : "Awaiting the artist", color: "#FCD34D", bg: "rgba(245,158,11,0.14)" },
-                        accepted:  { label: "Accepted",  color: "#34D399", bg: "rgba(16,185,129,0.14)" },
-                        completed: { label: "Completed", color: "#34D399", bg: "rgba(16,185,129,0.14)" },
+                        accepted:  { label: "Accepted",  color: "var(--positive)", bg: "rgba(16,185,129,0.14)" },
+                        completed: { label: "Completed", color: "var(--positive)", bg: "rgba(16,185,129,0.14)" },
                         declined:  { label: "Declined",  color: "#F87171", bg: "rgba(239,68,68,0.12)" },
                       } as Record<string, { label: string; color: string; bg: string }>)[project.status]
                         ?? { label: project.status, color: "var(--text-3)", bg: "var(--bg-subtle)" };
@@ -1550,21 +1550,21 @@ export default function ProjectDetailPage() {
                         <div className="flex items-center gap-4 pb-6" style={{ borderBottom: "1px solid var(--border)" }}>
                           {avatar ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={avatar} alt="" className="w-14 h-14 rounded-full object-cover shrink-0" style={{ border: "2px solid rgba(124,91,245,0.5)" }} />
+                            <img src={avatar} alt="" className="w-14 h-14 rounded-full object-cover shrink-0" style={{ border: "2px solid var(--border-card)" }} />
                           ) : (
-                            <span aria-hidden className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center text-xl font-bold"
-                              style={{ background: "rgba(124,91,245,0.18)", color: "#9B7CF5" }}>
+                            <span aria-hidden className="w-14 h-14 rounded-full shrink-0 flex items-center justify-center text-xl font-semibold"
+                              style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
                               {(who.trim()[0] ?? "?").toUpperCase()}
                             </span>
                           )}
                           <div className="flex-1 min-w-0">
-                            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--text-5)" }}>
+                            <p className="text-[11px] font-medium" style={{ color: "var(--text-5)" }}>
                               {isArtist ? "Commission request from" : "Your request to"}
                             </p>
-                            <h2 className="text-2xl md:text-[28px] font-bold truncate leading-tight mt-0.5" style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>{who}</h2>
+                            <h2 className="text-2xl md:text-[28px] font-semibold truncate leading-tight mt-0.5" style={{ color: "var(--text-1)", letterSpacing: "-0.01em" }}>{who}</h2>
                             <p className="text-xs mt-1" style={{ color: "var(--text-5)" }}>Sent {fmtDateFull(project.created_at)}</p>
                           </div>
-                          <span className="text-xs font-semibold px-3 py-1.5 rounded-full shrink-0 self-start" style={{ background: pill.bg, color: pill.color }}>
+                          <span className="text-xs font-medium px-3 py-1.5 rounded-full shrink-0 self-start" style={{ background: pill.bg, color: pill.color }}>
                             {pill.label}
                           </span>
                         </div>
@@ -1578,13 +1578,13 @@ export default function ProjectDetailPage() {
                     {isArtist && project.status === "pending" && (
                       <div className="flex gap-3 pt-6" style={{ borderTop: "1px solid var(--border)" }}>
                         <button onClick={() => decide("declined")} disabled={!!deciding}
-                          className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-bold transition-opacity hover:opacity-75 disabled:opacity-50"
+                          className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-75 disabled:opacity-50"
                           style={{ background: "rgba(239,68,68,0.1)", color: "#F87171", border: "1px solid rgba(239,68,68,0.3)" }}>
                           {deciding === "declined" ? "Declining…" : "Decline"}
                         </button>
                         <button onClick={() => decide("accepted")} disabled={!!deciding}
-                          className="flex-1 sm:flex-none px-7 py-2.5 rounded-xl text-sm font-bold text-white transition-opacity hover:opacity-85 disabled:opacity-50"
-                          style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                          className="flex-1 sm:flex-none px-7 py-2.5 rounded-xl text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-85 disabled:opacity-50"
+                          style={{ background: "var(--buy-bg)" }}>
                           {deciding === "accepted" ? "Accepting…" : "Accept request"}
                         </button>
                       </div>

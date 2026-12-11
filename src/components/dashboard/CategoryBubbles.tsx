@@ -1,7 +1,7 @@
 import { MoreHorizontal } from "lucide-react";
 
 const LEGEND = [
-  { label: "Digital Art",  amount: "$12,450", color: "#7C5BF5" },
+  { label: "Digital Art",  amount: "$12,450", color: "var(--text-1)" },
   { label: "Illustration", amount: "$8,320",  color: "#F5C842" },
   { label: "Photography",  amount: "$4,120",  color: "#F5814A" },
 ];
@@ -18,7 +18,7 @@ export default function CategoryBubbles() {
   return (
     <div className="rounded-2xl p-5" style={GLASS}>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-bold" style={{ color: "var(--text-1)" }}>Top Categories</h3>
+        <h3 className="font-semibold" style={{ color: "var(--text-1)" }}>Top Categories</h3>
         <button style={{ color: "var(--text-6)" }} className="hover:opacity-70 transition-opacity">
           <MoreHorizontal size={18} />
         </button>
@@ -26,16 +26,16 @@ export default function CategoryBubbles() {
 
       <div className="relative" style={{ height: 180 }}>
         <div
-          className="absolute flex items-center justify-center rounded-full text-white font-bold text-2xl"
+          className="absolute flex items-center justify-center rounded-full text-[var(--buy-text)] font-semibold text-2xl"
           style={{
             width: 148, height: 148, left: 8, top: 16,
-            background: "linear-gradient(135deg, #361E7B, #7C5BF5)",
-            boxShadow: "0 8px 32px rgba(124,91,245,0.45), 0 0 0 1px rgba(124,91,245,0.22)",
+            background: "var(--buy-bg)",
+            boxShadow: "0 8px 32px var(--text-2), 0 0 0 1px var(--text-2)",
           }}
         >65%</div>
 
         <div
-          className="absolute flex items-center justify-center rounded-full text-white font-bold text-base"
+          className="absolute flex items-center justify-center rounded-full text-white font-semibold text-base"
           style={{
             width: 104, height: 104, right: 20, top: 6,
             background: "linear-gradient(135deg, #C89820, #F5C842)",
@@ -44,7 +44,7 @@ export default function CategoryBubbles() {
         >25%</div>
 
         <div
-          className="absolute flex items-center justify-center rounded-full text-white font-bold text-sm"
+          className="absolute flex items-center justify-center rounded-full text-white font-semibold text-sm"
           style={{
             width: 74, height: 74, right: 42, bottom: 8,
             background: "linear-gradient(135deg, #C05818, #F5814A)",
@@ -60,7 +60,7 @@ export default function CategoryBubbles() {
               <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: item.color }} />
               <span className="text-sm" style={{ color: "var(--text-3)" }}>{item.label}</span>
             </div>
-            <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>{item.amount}</span>
+            <span className="text-sm font-medium" style={{ color: "var(--text-1)" }}>{item.amount}</span>
           </div>
         ))}
       </div>

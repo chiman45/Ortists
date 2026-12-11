@@ -4,20 +4,25 @@ import { THEMES, useTheme } from "@/contexts/ThemeContext";
 import { useUser, UserButton } from "@clerk/nextjs";
 import CreatePostModal from "@/components/create/CreatePostModal";
 import { useNotifications } from "@/hooks/useNotifications";
-import { Palette, Plus, UserCircle } from "lucide-react";
+import { CreateIcon, FeedIcon, GalleryIcon, HiringIcon, ProfileIcon } from "@/components/ui/NavIcons";
+import { Palette } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-const NAV_ITEMS: { icon: string | null; lucideIcon: React.ElementType | null; label: string; href: string }[] = [
-  { icon: "/icons/1.png", lucideIcon: null,       label: "Feed",        href: "/feed" },
-  { icon: "/icons/7.png", lucideIcon: null,       label: "gallery", href: "/gallery" },
-  { icon: "/icons/6.png", lucideIcon: null,       label: "Hiring",      href: "/hiring" },
-  { icon: "/icons/4.png",           lucideIcon: UserCircle, label: "Profile",     href: "/profile" },
+const NAV_ITEMS: { Icon: React.ComponentType<{ size?: number }>; label: string; href: string }[] = [
+  { Icon: FeedIcon,    label: "Feed",    href: "/feed" },
+  { Icon: GalleryIcon, label: "Gallery", href: "/gallery" },
+  { Icon: HiringIcon,  label: "Hiring",  href: "/hiring" },
+  { Icon: ProfileIcon, label: "Profile", href: "/profile" },
 ];
 
-function Tooltip({ label, children }: { label: string; children: React.ReactNode }) {
+/** Row height shared by every item in the sidebar */
+const ROW = 44;
+
+function Tooltip({ label, children, off = false }: { label: string; children: React.ReactNode; off?: boolean }) {
   const [visible, setVisible] = useState(false);
+  if (off) return <div className="flex">{children}</div>;
   return (
     <div
       className="relative flex"
@@ -27,27 +32,25 @@ function Tooltip({ label, children }: { label: string; children: React.ReactNode
       {children}
       {visible && (
         <div
-          className="absolute left-full ml-3 top-1/2 -translate-y-1/2 z-50 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap pointer-events-none"
-          style={{
-            background: "rgba(30,20,60,0.95)",
-            color: "#fff",
-            border: "1px solid rgba(124,91,245,0.25)",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
-          }}
+          className="absolute left-full ml-3 top-1/2 -translate-y-1/2 z-50 px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap pointer-events-none"
+          style={{ background: "var(--text-1)", color: "var(--bg)" }}
         >
           {label}
-          {/* Arrow */}
-          <span
-            className="absolute right-full top-1/2 -translate-y-1/2"
-            style={{
-              borderTop: "5px solid transparent",
-              borderBottom: "5px solid transparent",
-              borderRight: "6px solid rgba(30,20,60,0.95)",
-            }}
-          />
         </div>
       )}
     </div>
+  );
+}
+
+function CountBadge({ count }: { count: number }) {
+  if (!count) return null;
+  return (
+    <span
+      className="absolute -top-1 -right-1.5 flex items-center justify-center rounded-full text-[10px] font-medium tabular-nums text-white"
+      style={{ minWidth: 16, height: 16, padding: "0 4px", background: "#E5484D", boxShadow: "0 0 0 2px var(--bg)" }}
+    >
+      {count > 99 ? "99+" : count}
+    </span>
   );
 }
 
@@ -71,7 +74,7 @@ export default function Sidebar() {
   return (
     <>
     <aside
-      className="hidden lg:flex flex-col fixed left-0 top-0 h-full z-40 transition-all duration-300"
+      className="hidden lg:flex flex-col fixed left-0 top-0 h-full z-40 transition-[width] duration-200 ease-out"
       style={{
         width: w,
         background: "var(--bg-sidebar)",
@@ -83,25 +86,25 @@ export default function Sidebar() {
       {/* Logo + toggle */}
       {expanded ? (
         <div className="flex items-center justify-between px-3 py-4 shrink-0">
-          <Link href="/feed" className="flex items-center gap-2.5" aria-label="Home">
+          <Link href="/feed" className="flex items-center gap-2" aria-label="Home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.jpeg"
               alt="Ortists"
-              style={{ height: 42, width: 42, objectFit: "cover", borderRadius: 11 }}
+              style={{ height: 40, width: 40, objectFit: "cover", borderRadius: 10 }}
             />
-            <span className="text-[16px] font-bold tracking-tight" style={{ color: "var(--text-1)" }}>
+            <span className="text-[16px] font-medium" style={{ color: "var(--text-1)" }}>
               Ortists
             </span>
           </Link>
           <button
             onClick={() => setExpanded(v => !v)}
-            className="flex flex-col gap-1.5 p-1.5 rounded-lg transition-opacity hover:opacity-60 shrink-0"
+            className="flex flex-col gap-1 p-2 rounded-lg transition-colors hover:bg-[var(--bg-hover)] shrink-0"
             aria-label="Collapse sidebar"
           >
-            <span className="block w-5 h-0.5 rounded-full" style={{ background: "var(--text-4)" }} />
-            <span className="block w-5 h-0.5 rounded-full" style={{ background: "var(--text-4)" }} />
-            <span className="block w-5 h-0.5 rounded-full" style={{ background: "var(--text-4)" }} />
+            <span className="block w-4 h-0.5 rounded-full" style={{ background: "var(--text-4)" }} />
+            <span className="block w-4 h-0.5 rounded-full" style={{ background: "var(--text-4)" }} />
+            <span className="block w-4 h-0.5 rounded-full" style={{ background: "var(--text-4)" }} />
           </button>
         </div>
       ) : (
@@ -111,39 +114,40 @@ export default function Sidebar() {
             <img
               src="/logo.jpeg"
               alt="Ortists"
-              style={{ height: 44, width: 44, objectFit: "cover", borderRadius: 12 }}
+              style={{ height: 40, width: 40, objectFit: "cover", borderRadius: 10 }}
             />
           </Link>
         </div>
       )}
 
-      {/* Create button */}
-      <div className="px-2 pb-2 shrink-0">
+      {/* Create button — the one primary action in the sidebar */}
+      <div className="px-3 pb-4 shrink-0">
         {!expanded ? (
-          <Tooltip label="Create Post">
+          <Tooltip label="Create post">
             <button
               onClick={() => setCreateOpen(true)}
-              className="flex items-center justify-center w-full rounded-xl transition-all hover:opacity-85"
-              style={{ padding: "11px 0", background: "rgba(124,91,245,0.15)", border: "1px solid rgba(124,91,245,0.3)" }}
+              aria-label="Create post"
+              className="flex items-center justify-center w-full rounded-[10px] transition-[opacity,transform] hover:opacity-90 active:scale-[0.97]"
+              style={{ height: ROW, background: "var(--buy-bg)", color: "var(--buy-text)" }}
             >
-              <Plus size={22} style={{ color: "#9B7CF5" }} />
+              <CreateIcon size={20} />
             </button>
           </Tooltip>
         ) : (
           <button
             onClick={() => setCreateOpen(true)}
-            className="flex items-center gap-2 w-full rounded-xl transition-all hover:opacity-85"
-            style={{ padding: "11px 12px", background: "#7C5BF5" }}
+            className="flex items-center gap-2 w-full rounded-[10px] px-3 transition-[opacity,transform] hover:opacity-90 active:scale-[0.97]"
+            style={{ height: ROW, background: "var(--buy-bg)", color: "var(--buy-text)" }}
           >
-            <Plus size={18} style={{ color: "#fff" }} />
-            <span className="text-sm font-semibold text-white whitespace-nowrap">Create Post</span>
+            <CreateIcon size={20} />
+            <span className="text-sm font-medium whitespace-nowrap">Create post</span>
           </button>
         )}
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 flex flex-col gap-0 px-1.5 py-1">
-        {NAV_ITEMS.map(({ icon, lucideIcon: LucideIcon, label, href }) => {
+      <nav className="flex-1 flex flex-col gap-1 px-3">
+        {NAV_ITEMS.map(({ Icon, label, href }) => {
           const active = pathname === href || (href !== "/" && pathname.startsWith(href));
           const badge  = badges[href] ?? 0;
 
@@ -151,69 +155,24 @@ export default function Sidebar() {
             <Link
               key={href}
               href={href}
-              className="relative flex items-center rounded-xl transition-all duration-150 w-full"
+              aria-current={active ? "page" : undefined}
+              className={`relative flex items-center w-full rounded-[10px] transition-colors ${active ? "" : "hover:bg-[var(--bg-hover)]"}`}
               style={{
-                gap: expanded ? 12 : 0,
-                padding: expanded ? "7px 10px" : "4px 0",
+                height: ROW,
+                gap: 12,
+                padding: expanded ? "0 10px" : 0,
                 justifyContent: expanded ? "flex-start" : "center",
-                color:      active ? "#9B7CF5" : "var(--text-4)",
-                background: active ? "rgba(124,91,245,0.14)" : "transparent",
+                color:      active ? "var(--text-1)" : "var(--text-4)",
+                background: active ? "var(--bg-muted)" : undefined,
               }}
-              onMouseEnter={e => { if (!active) e.currentTarget.style.background = "var(--bg-hover)"; }}
-              onMouseLeave={e => { if (!active) e.currentTarget.style.background = "transparent"; }}
             >
-              {active && (
-                <span
-                  className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-0.75 rounded-r-full"
-                  style={{ background: "linear-gradient(to bottom, #361E7B, #7C5BF5)" }}
-                />
-              )}
+              <span className="relative shrink-0 flex items-center justify-center" style={{ width: 24, height: 24 }}>
+                <Icon size={24} />
+                <CountBadge count={badge} />
+              </span>
 
-              {/* Icon */}
-              <div className="relative shrink-0 flex items-center justify-center" style={{ width: 60, height: 60 }}>
-                {badge > 0 && (
-                  <span
-                    className="absolute top-2 right-2 z-10 flex items-center justify-center rounded-full text-[9px] font-bold text-white"
-                    style={{
-                      minWidth: 16, height: 16,
-                      padding: "0 4px",
-                      background: "#EF4444",
-                      boxShadow: "0 0 0 2px var(--bg-sidebar)",
-                    }}
-                  >
-                    {badge > 99 ? "99+" : badge}
-                  </span>
-                )}
-                {icon ? (
-                  <img
-                    src={icon}
-                    alt={label}
-                    width={60}
-                    height={60}
-                    style={{
-                      width: 60,
-                      height: 60,
-                      objectFit: "contain",
-                      display: "block",
-                      filter: active
-                        ? "brightness(1) saturate(1.2) drop-shadow(0 0 4px rgba(124,91,245,0.6))"
-                        : "opacity(0.5)",
-                    }}
-                  />
-                ) : LucideIcon ? (
-                  <LucideIcon
-                    size={28}
-                    strokeWidth={1.8}
-                    style={{ color: active ? "#9B7CF5" : "var(--text-4)", opacity: active ? 1 : 0.5 }}
-                  />
-                ) : null}
-              </div>
-
-              {/* Label */}
               {expanded && (
-                <span className={`text-sm flex-1 whitespace-nowrap ${active ? "font-semibold" : "font-medium"}`}>
-                  {label}
-                </span>
+                <span className="text-sm font-medium flex-1 whitespace-nowrap">{label}</span>
               )}
             </Link>
           );
@@ -230,93 +189,86 @@ export default function Sidebar() {
       <div className="mx-3" style={{ borderTop: "1px solid var(--border)" }} />
 
       {/* Theme picker — single button + popover */}
-      <div className="relative px-2 pt-2 pb-1">
-        {!expanded ? (
-          <Tooltip label="Theme">
-            <button
-              onClick={() => setThemeOpen(v => !v)}
-              className="flex items-center justify-center w-full rounded-xl transition-colors"
-              style={{ padding: "11px 0", color: themeOpen ? "#9B7CF5" : "var(--text-4)", background: themeOpen ? "rgba(124,91,245,0.12)" : "transparent" }}
-              onMouseEnter={e => { if (!themeOpen) e.currentTarget.style.background = "var(--bg-hover)"; }}
-              onMouseLeave={e => { if (!themeOpen) e.currentTarget.style.background = "transparent"; }}
-            >
-              <Palette size={22} strokeWidth={1.8} />
-            </button>
-          </Tooltip>
-        ) : (
+      <div className="relative px-3 pt-2 pb-1">
+        <Tooltip label="Theme" off={expanded}>
           <button
             onClick={() => setThemeOpen(v => !v)}
-            className="flex items-center gap-3 w-full rounded-xl transition-colors"
-            style={{ padding: "11px 12px", color: themeOpen ? "#9B7CF5" : "var(--text-4)", background: themeOpen ? "rgba(124,91,245,0.12)" : "transparent" }}
-            onMouseEnter={e => { if (!themeOpen) e.currentTarget.style.background = "var(--bg-hover)"; }}
-            onMouseLeave={e => { if (!themeOpen) e.currentTarget.style.background = "transparent"; }}
+            className={`flex items-center w-full rounded-[10px] transition-colors ${themeOpen ? "" : "hover:bg-[var(--bg-hover)]"}`}
+            style={{
+              height: ROW,
+              gap: 12,
+              padding: expanded ? "0 10px" : 0,
+              justifyContent: expanded ? "flex-start" : "center",
+              color: themeOpen ? "var(--text-1)" : "var(--text-4)",
+              background: themeOpen ? "var(--bg-muted)" : undefined,
+            }}
           >
-            <Palette size={22} strokeWidth={1.8} />
-            <span className="text-sm font-medium whitespace-nowrap">Theme</span>
+            <Palette size={22} strokeWidth={1.75} />
+            {expanded && <span className="text-sm font-medium whitespace-nowrap">Theme</span>}
           </button>
-        )}
+        </Tooltip>
 
         {/* Popover */}
         {themeOpen && (
           <div
-            className="absolute z-50 p-3 rounded-2xl"
+            className="absolute z-50 p-2 rounded-xl"
             style={{
               bottom: "calc(100% + 8px)",
-              left: expanded ? 8 : "calc(100% + 10px)",
+              left: expanded ? 12 : "calc(100% + 8px)",
               minWidth: 180,
-              background: "var(--bg-sidebar)",
-              border: "1px solid var(--border)",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.45)",
-              backdropFilter: "blur(20px)",
+              background: "var(--bg)",
+              border: "1px solid var(--border-card)",
+              boxShadow: "0 8px 24px rgba(0,0,0,0.3)",
             }}
           >
-            <p className="text-[10px] font-bold tracking-[0.18em] uppercase mb-2.5 px-1" style={{ color: "var(--text-6)" }}>
+            <p className="text-xs font-medium px-2 pt-1 pb-2" style={{ color: "var(--text-5)" }}>
               Theme
             </p>
-            {THEMES.map(t => (
-              <button
-                key={t.id}
-                onClick={e => { setTheme(t.id, e); setThemeOpen(false); }}
-                className="flex items-center gap-2.5 w-full px-2 py-1.5 rounded-xl text-xs font-medium transition-all"
-                style={{
-                  background: theme === t.id ? "rgba(124,91,245,0.14)" : "transparent",
-                  color: theme === t.id ? "#9B7CF5" : "var(--text-3)",
-                }}
-                onMouseEnter={e => { if (theme !== t.id) e.currentTarget.style.background = "var(--bg-hover)"; }}
-                onMouseLeave={e => { if (theme !== t.id) e.currentTarget.style.background = "transparent"; }}
-              >
-                <span style={{
-                  width: 12, height: 12, borderRadius: "50%", flexShrink: 0,
-                  background: t.swatch,
-                  border: theme === t.id ? "2px solid #9B7CF5" : "1.5px solid rgba(255,255,255,0.2)",
-                  display: "inline-block",
-                }} />
-                {t.label}
-              </button>
-            ))}
+            {THEMES.map(t => {
+              const current = theme === t.id;
+              return (
+                <button
+                  key={t.id}
+                  onClick={e => { setTheme(t.id, e); setThemeOpen(false); }}
+                  className={`flex items-center gap-2 w-full px-2 h-8 rounded-md text-xs font-medium transition-colors ${current ? "" : "hover:bg-[var(--bg-hover)]"}`}
+                  style={{
+                    background: current ? "var(--bg-muted)" : undefined,
+                    color: current ? "var(--text-1)" : "var(--text-3)",
+                  }}
+                >
+                  <span style={{
+                    width: 12, height: 12, borderRadius: "50%", flexShrink: 0,
+                    background: t.swatch,
+                    boxShadow: current ? "0 0 0 1.5px var(--bg), 0 0 0 3px var(--text-1)" : "inset 0 0 0 1px rgba(255,255,255,0.2)",
+                    display: "inline-block",
+                  }} />
+                  {t.label}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
 
       {/* Clerk UserButton */}
-      <div className="px-2 pb-5">
+      <div className="px-3 pb-4">
         {!expanded ? (
           <Tooltip label="Account">
-            <div className="flex justify-center py-1">
+            <div className="flex justify-center w-full py-2">
               <UserButton />
             </div>
           </Tooltip>
         ) : (
           <div
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5"
+            className="flex items-center gap-3 rounded-xl px-3 py-2"
             style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)" }}
           >
             <UserButton />
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold truncate" style={{ color: "var(--text-1)" }}>
+              <p className="text-xs font-medium truncate" style={{ color: "var(--text-1)" }}>
                 {user?.fullName ?? user?.username ?? "Artist"}
               </p>
-              <p className="text-[10px] truncate" style={{ color: "var(--text-5)" }}>
+              <p className="text-[11px] truncate" style={{ color: "var(--text-5)" }}>
                 {user?.primaryEmailAddress?.emailAddress ?? user?.primaryPhoneNumber?.phoneNumber ?? ""}
               </p>
             </div>

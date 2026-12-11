@@ -40,20 +40,20 @@ export default function HelpPage() {
             key={i}
             className="rounded-2xl p-6"
             style={{
-              background: "rgba(255,255,255,0.025)",
-              border: "1px solid rgba(255,255,255,0.06)",
+              background: "rgba(239,233,222,0.04)",
+              border: "1px solid rgba(239,233,222,0.08)",
             }}
           >
             <div className="flex items-start gap-4">
               <span
-                className="shrink-0 text-[11px] font-mono font-bold mt-0.5 rounded-lg px-2 py-1"
-                style={{ background: "rgba(155,124,245,0.12)", color: "#9B7CF5" }}
+                className="shrink-0 text-[11px] font-mono font-semibold mt-0.5 rounded-lg px-2 py-1"
+                style={{ background: "rgba(239,233,222,0.09)", color: "#EFE9DE" }}
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
-                <p className="text-[14px] font-bold text-white mb-2">{faq.q}</p>
-                <p className="text-[13px] leading-relaxed" style={{ color: "#8B8B95" }}>{faq.a}</p>
+                <p className="text-[14px] font-semibold text-white mb-2">{faq.q}</p>
+                <p className="text-[13px] leading-relaxed" style={{ color: "#8A847A" }}>{faq.a}</p>
               </div>
             </div>
           </div>
@@ -62,14 +62,14 @@ export default function HelpPage() {
         <div
           className="rounded-2xl p-6 mt-4"
           style={{
-            background: "linear-gradient(135deg, rgba(54,30,123,0.25), rgba(124,91,245,0.12))",
-            border: "1px solid rgba(155,124,245,0.28)",
+            background: "rgba(239,233,222,0.09)",
+            border: "1px solid rgba(239,233,222,0.11)",
           }}
         >
-          <p className="text-[14px] font-bold text-white mb-1">Still need help?</p>
-          <p className="text-[13px]" style={{ color: "#8B8B95" }}>
+          <p className="text-[14px] font-semibold text-white mb-1">Still need help?</p>
+          <p className="text-[13px]" style={{ color: "#8A847A" }}>
             Email us at{" "}
-            <span style={{ color: "#9B7CF5" }}>support@ortists.com</span> — we respond within 1–2 business days.
+            <span style={{ color: "#EFE9DE" }}>support@ortists.com</span> — we respond within 1–2 business days.
           </p>
         </div>
       </div>

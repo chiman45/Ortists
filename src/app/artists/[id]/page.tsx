@@ -79,13 +79,13 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                    <h1 className="text-xl font-bold" style={{ color: "var(--text-1)" }}>{artist.name}</h1>
+                    <h1 className="text-xl font-semibold" style={{ color: "var(--text-1)" }}>{artist.name}</h1>
                     {artist.available ? (
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ background: "rgba(16,185,129,0.15)", color: "#10B981", border: "1px solid rgba(16,185,129,0.3)" }}>
+                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ background: "rgba(16,185,129,0.15)", color: "var(--positive)", border: "1px solid rgba(16,185,129,0.3)" }}>
                         Available
                       </span>
                     ) : (
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ background: "rgba(156,163,175,0.12)", color: "var(--text-5)", border: "1px solid var(--border)" }}>
+                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ background: "rgba(156,163,175,0.12)", color: "var(--text-5)", border: "1px solid var(--border)" }}>
                         Busy
                       </span>
                     )}
@@ -94,8 +94,8 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
                     <MapPin size={12} style={{ color: "var(--text-5)" }} />
                     <span className="text-xs" style={{ color: "var(--text-5)" }}>{artist.location}</span>
                     {artist.medium.map(m => (
-                      <span key={m} className="text-[10px] font-semibold px-2 py-0.5 rounded-full ml-1 capitalize"
-                        style={{ background: "rgba(124,91,245,0.15)", color: "#9B7CF5", border: "1px solid rgba(124,91,245,0.3)" }}>
+                      <span key={m} className="text-[10px] font-medium px-2 py-0.5 rounded-full ml-1 capitalize"
+                        style={{ background: "var(--bg-muted)", color: "var(--text-1)", border: "1px solid var(--border-card)" }}>
                         {m}
                       </span>
                     ))}
@@ -107,7 +107,7 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => setFollowing(v => !v)}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all hover:opacity-85"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition hover:opacity-85"
                     style={followStyle(following)}
                   >
                     <UserPlus size={14} />
@@ -115,15 +115,15 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
                   </button>
                   <Link
                     href="/messages"
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all hover:opacity-85"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition hover:opacity-85"
                     style={{ background: "var(--bg-subtle)", color: "var(--text-2)", border: "1px solid var(--border)" }}
                   >
                     <MessageCircle size={14} /> Message
                   </Link>
                   <button
                     onClick={() => setShowHire(true)}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all hover:opacity-85"
-                    style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", color: "#fff", boxShadow: "0 2px 12px rgba(124,91,245,0.35)" }}
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition hover:opacity-85"
+                    style={{ background: "var(--buy-bg)", color: "var(--buy-text)", boxShadow: "none" }}
                   >
                     Hire {artist.name.split(" ")[0]}
                   </button>
@@ -138,11 +138,11 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
                   { icon: Heart, value: "2.1k",           label: "Likes"     },
                 ].map(({ icon: Icon, value, label }) => (
                   <div key={label} className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "rgba(124,91,245,0.12)" }}>
-                      <Icon size={13} style={{ color: "#9B7CF5" }} />
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+                      <Icon size={13} style={{ color: "var(--text-1)" }} />
                     </div>
                     <div>
-                      <p className="text-sm font-bold leading-none" style={{ color: "var(--text-1)" }}>{value}</p>
+                      <p className="text-sm font-semibold leading-none" style={{ color: "var(--text-1)" }}>{value}</p>
                       <p className="text-[10px]" style={{ color: "var(--text-5)" }}>{label}</p>
                     </div>
                   </div>
@@ -156,11 +156,11 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className="px-4 py-2 rounded-xl text-sm font-medium transition-all"
+                  className="px-4 py-2 rounded-xl text-sm font-medium transition"
                   style={{
-                    background: activeTab === tab ? "rgba(124,91,245,0.15)" : "transparent",
-                    color: activeTab === tab ? "#9B7CF5" : "var(--text-4)",
-                    border: activeTab === tab ? "1px solid rgba(124,91,245,0.3)" : "1px solid transparent",
+                    background: activeTab === tab ? "var(--bg-muted)" : "transparent",
+                    color: activeTab === tab ? "var(--text-1)" : "var(--text-4)",
+                    border: activeTab === tab ? "1px solid var(--border-card)" : "1px solid transparent",
                   }}
                 >
                   {tab}
@@ -177,9 +177,9 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
                     <img
                       src={`https://picsum.photos/seed/${artist.cover}${seed}/400/${300 + (i % 3) * 80}`}
                       alt=""
-                      className="w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="w-full object-cover transition-transform duration-300"
                     />
-                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-200 flex items-end p-2">
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition duration-200 flex items-end p-2">
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2">
                         <span className="flex items-center gap-1 text-[11px] text-white"><Heart size={11} /> {120 + i * 37}</span>
                         <span className="flex items-center gap-1 text-[11px] text-white"><Bookmark size={11} /> Save</span>
@@ -193,12 +193,12 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
             {/* About */}
             {activeTab === "About" && (
               <div className="rounded-2xl p-5" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-                <h3 className="text-sm font-semibold mb-3" style={{ color: "var(--text-1)" }}>About {artist.name}</h3>
+                <h3 className="text-sm font-medium mb-3" style={{ color: "var(--text-1)" }}>About {artist.name}</h3>
                 <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--text-3)" }}>{artist.bio}</p>
                 <div className="flex flex-wrap gap-2">
                   {artist.medium.map(m => (
                     <span key={m} className="text-xs capitalize px-3 py-1.5 rounded-full font-medium"
-                      style={{ background: "rgba(124,91,245,0.12)", color: "#9B7CF5", border: "1px solid rgba(124,91,245,0.2)" }}>
+                      style={{ background: "var(--bg-muted)", color: "var(--text-1)", border: "1px solid var(--border-card)" }}>
                       {m}
                     </span>
                   ))}
@@ -213,8 +213,8 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
             {/* Availability */}
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <span className="w-2 h-2 rounded-full" style={{ background: artist.available ? "#10B981" : "#9CA3AF" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>
+                <span className="w-2 h-2 rounded-full" style={{ background: artist.available ? "var(--positive)" : "#9CA3AF" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>
                   {artist.available ? "Available for projects" : "Currently busy"}
                 </p>
               </div>
@@ -225,7 +225,7 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
               ].map(({ label, value }) => (
                 <div key={label} className="flex justify-between text-xs mb-1.5">
                   <span style={{ color: "var(--text-5)" }}>{label}</span>
-                  <span className="font-semibold" style={{ color: "var(--text-2)" }}>{value}</span>
+                  <span className="font-medium" style={{ color: "var(--text-2)" }}>{value}</span>
                 </div>
               ))}
             </div>
@@ -233,17 +233,17 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
             {/* Rating */}
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <TrendingUp size={14} style={{ color: "#9B7CF5" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Artist Stats</p>
+                <TrendingUp size={14} style={{ color: "var(--text-1)" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Artist Stats</p>
               </div>
               {[
-                { label: "Rating",     value: `⭐ ${artist.rating}` },
+                { label: "Rating",     value: `${artist.rating} ★` },
                 { label: "Followers",  value: artist.followers },
                 { label: "Projects",   value: "42 completed" },
               ].map(({ label, value }) => (
                 <div key={label} className="flex justify-between text-xs py-1.5" style={{ borderBottom: "1px solid var(--border)" }}>
                   <span style={{ color: "var(--text-5)" }}>{label}</span>
-                  <span className="font-semibold" style={{ color: "var(--text-2)" }}>{value}</span>
+                  <span className="font-medium" style={{ color: "var(--text-2)" }}>{value}</span>
                 </div>
               ))}
             </div>
@@ -251,12 +251,12 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
             {/* Recent Activity */}
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <Clock size={14} style={{ color: "#9B7CF5" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Recent Activity</p>
+                <Clock size={14} style={{ color: "var(--text-1)" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Recent Activity</p>
               </div>
               {[
-                { text: "Uploaded new artwork",   time: "2 days ago",  color: "#9B7CF5" },
-                { text: "Completed commission",   time: "1 week ago",  color: "#10B981" },
+                { text: "Uploaded new artwork",   time: "2 days ago",  color: "var(--text-1)" },
+                { text: "Completed commission",   time: "1 week ago",  color: "var(--positive)" },
                 { text: "Joined new exhibition",  time: "2 weeks ago", color: "#F59E0B" },
               ].map(({ text, time, color }) => (
                 <div key={text} className="flex items-start gap-2 mb-2.5">
@@ -272,8 +272,8 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
             {/* Hire CTA */}
             <button
               onClick={() => setShowHire(true)}
-              className="w-full py-3 rounded-2xl text-sm font-bold text-white transition-opacity hover:opacity-85"
-              style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", boxShadow: "0 4px 20px rgba(124,91,245,0.35)" }}
+              className="w-full py-3 rounded-2xl text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-85"
+              style={{ background: "var(--buy-bg)", boxShadow: "none" }}
             >
               Hire {artist.name.split(" ")[0]} · ₹{withPlatformFee(artist.price).toLocaleString()}
             </button>

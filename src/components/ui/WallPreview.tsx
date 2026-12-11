@@ -155,7 +155,7 @@ export default function WallPreview({ imageUrl, dimensions, className = "" }: Pr
         </div>
 
         <span
-          className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+          className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-medium"
           style={{ background: "rgba(0,0,0,0.6)", color: "#fff", backdropFilter: "blur(6px)" }}
         >
           {size.label}

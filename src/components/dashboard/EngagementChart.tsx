@@ -52,15 +52,15 @@ export default function EngagementChart() {
   return (
     <div className="rounded-2xl p-5" style={GLASS}>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h3 className="font-bold" style={{ color: "var(--text-1)" }}>Engagement Report</h3>
+        <h3 className="font-semibold" style={{ color: "var(--text-1)" }}>Engagement Report</h3>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-0.5 p-1 rounded-xl" style={{ background: "var(--bg-input)" }}>
             {TABS.map(t => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className="px-2.5 py-1 text-[9px] font-bold rounded-lg transition-colors"
-                style={tab === t ? { background: "#361E7B", color: "white" } : { color: "var(--text-5)" }}
+                className="px-2.5 py-1 text-[10px] font-semibold rounded-lg transition-colors"
+                style={tab === t ? { background: "var(--buy-bg)", color: "var(--buy-text)" } : { color: "var(--text-5)" }}
               >
                 {t}
               </button>
@@ -68,9 +68,9 @@ export default function EngagementChart() {
           </div>
           <button
             className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 transition-colors"
-            style={{ fontSize: 11, fontWeight: 600, color: "var(--text-4)", border: "1px solid var(--border-card)" }}
+            style={{ fontSize: 11, fontWeight: 500, color: "var(--text-4)", border: "1px solid var(--border-card)" }}
           >
-            <Download size={12} /> EXPORT
+            <Download size={12} /> Export
           </button>
         </div>
       </div>
@@ -78,8 +78,8 @@ export default function EngagementChart() {
       <svg width="100%" height={162} viewBox={`0 0 ${W} 162`} preserveAspectRatio="xMidYMid meet">
         <defs>
           <linearGradient id="eg-v" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#7C5BF5" stopOpacity={0.40} />
-            <stop offset="100%" stopColor="#7C5BF5" stopOpacity={0} />
+            <stop offset="0%" stopColor="var(--text-1)" stopOpacity={0.40} />
+            <stop offset="100%" stopColor="var(--text-1)" stopOpacity={0} />
           </linearGradient>
           <linearGradient id="eg-s" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#F5C842" stopOpacity={0.28} />
@@ -106,21 +106,21 @@ export default function EngagementChart() {
         {/* Areas + lines */}
         <path d={va} fill="url(#eg-v)" />
         <path d={sa} fill="url(#eg-s)" />
-        <path d={vl} fill="none" stroke="#7C5BF5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={vl} fill="none" stroke="var(--text-1)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
         <path d={sl} fill="none" stroke="#F5C842" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
 
         {/* Tooltip */}
         <line x1={tx} y1={PY} x2={tx} y2={PY + CH} stroke="rgba(255,255,255,0.18)" strokeWidth={1} strokeDasharray="3 3" />
-        <rect x={tx - 50} y={6} width={100} height={54} rx={10} fill="#1E1A3A" filter="url(#eg-tip)" stroke="rgba(124,91,245,0.30)" strokeWidth={1} />
-        <text x={tx} y={20} textAnchor="middle" fontSize={8.5} fill="rgba(255,255,255,0.45)" fontWeight={600}>JUL 2025</text>
-        <circle cx={tx - 30} cy={33} r={3} fill="#7C5BF5" />
+        <rect x={tx - 50} y={6} width={100} height={54} rx={10} fill="var(--text-1)" filter="url(#eg-tip)" stroke="var(--bg-muted)" strokeWidth={1} />
+        <text x={tx} y={20} textAnchor="middle" fontSize={8.5} fill="rgba(255,255,255,0.45)" fontWeight={600}>Jul 2025</text>
+        <circle cx={tx - 30} cy={33} r={3} fill="var(--text-1)" />
         <text x={tx - 24} y={37} fontSize={8.5} fill="white" fontWeight={700}>9,292</text>
-        <text x={tx + 18} y={37} textAnchor="end" fontSize={8} fill="#34d399">+24.8%</text>
+        <text x={tx + 18} y={37} textAnchor="end" fontSize={8} fill="var(--positive)">+24.8%</text>
         <circle cx={tx - 30} cy={47} r={3} fill="#F5C842" />
         <text x={tx - 24} y={51} fontSize={8.5} fill="white" fontWeight={700}>4,254</text>
-        <text x={tx + 18} y={51} textAnchor="end" fontSize={8} fill="#34d399">+3.4%</text>
-        <circle cx={tx} cy={vp[ti].y} r={4.5} fill="#1E1A3A" stroke="#7C5BF5" strokeWidth={2.5} />
-        <circle cx={tx} cy={sp[ti].y} r={4.5} fill="#1E1A3A" stroke="#F5C842" strokeWidth={2.5} />
+        <text x={tx + 18} y={51} textAnchor="end" fontSize={8} fill="var(--positive)">+3.4%</text>
+        <circle cx={tx} cy={vp[ti].y} r={4.5} fill="var(--text-1)" stroke="var(--text-1)" strokeWidth={2.5} />
+        <circle cx={tx} cy={sp[ti].y} r={4.5} fill="var(--text-1)" stroke="#F5C842" strokeWidth={2.5} />
 
         {/* X labels */}
         {MONTHS.map((m, i) => {
@@ -131,7 +131,7 @@ export default function EngagementChart() {
       </svg>
 
       <div className="flex items-center gap-4 mt-1">
-        {[["#7C5BF5","Views"],["#F5C842","Sales"]].map(([c, l]) => (
+        {[["var(--text-1)","Views"],["#F5C842","Sales"]].map(([c, l]) => (
           <div key={l} className="flex items-center gap-1.5">
             <div className="w-3 h-0.5 rounded-full" style={{ background: c }} />
             <span className="text-xs" style={{ color: "var(--text-5)" }}>{l}</span>

@@ -77,7 +77,7 @@ export function PincodeStatus({ pin, pincode }: { pin: PinState; pincode: string
         </p>
       )}
       {info.pickup ? (
-        <p className={row} style={{ color: "#10B981" }}><Check size={13} className="mt-px shrink-0" /> Courier pickup and delivery are available at {pincode}.</p>
+        <p className={row} style={{ color: "var(--positive)" }}><Check size={13} className="mt-px shrink-0" /> Courier pickup and delivery are available at {pincode}.</p>
       ) : (
         <p role="alert" className={row} style={{ color: "#f59e0b" }}>
           <AlertTriangle size={13} className="mt-px shrink-0" />
@@ -187,7 +187,7 @@ export default function AddressEditor({ initial, onSaved, onCancel, saveLabel = 
   const inputStyle = { background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-1)" };
   const field = (key: keyof Fields, label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}, optional = false) => (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={`pa-${key}`} className="text-xs font-semibold" style={{ color: "var(--text-4)" }}>
+      <label htmlFor={`pa-${key}`} className="text-xs font-medium" style={{ color: "var(--text-4)" }}>
         {label}{optional && <span className="font-normal" style={{ color: "var(--text-6)" }}> (optional)</span>}
       </label>
       <input id={`pa-${key}`} value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })}
@@ -218,7 +218,7 @@ export default function AddressEditor({ initial, onSaved, onCancel, saveLabel = 
       <div className="grid grid-cols-2 gap-3">
         {field("city", "City / district", { autoComplete: "address-level2" })}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="pa-state" className="text-xs font-semibold" style={{ color: "var(--text-4)" }}>State</label>
+          <label htmlFor="pa-state" className="text-xs font-medium" style={{ color: "var(--text-4)" }}>State</label>
           <select id="pa-state" value={form.state} onChange={e => setForm({ ...form, state: e.target.value })}
             className={input} style={{ ...inputStyle, background: "var(--bg-card)", color: form.state ? "var(--text-1)" : "var(--text-5)" }}>
             <option value="">Select state</option>
@@ -227,19 +227,19 @@ export default function AddressEditor({ initial, onSaved, onCancel, saveLabel = 
         </div>
       </div>
 
-      {error && <p role="alert" className="text-xs" style={{ color: "#EF4444" }}>{error}</p>}
+      {error && <p role="alert" className="text-xs" style={{ color: "var(--danger)" }}>{error}</p>}
 
       <div className="flex gap-3 pt-1">
         {onCancel && (
           <button type="button" onClick={onCancel}
-            className="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80"
+            className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-opacity hover:opacity-80"
             style={{ background: "var(--bg-subtle)", color: "var(--text-3)", border: "1px solid var(--border)" }}>
             Cancel
           </button>
         )}
         <button type="button" onClick={save} disabled={saving}
-          className="flex-[2] py-2.5 rounded-xl text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-          style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+          className="flex-[2] py-2.5 rounded-xl text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-90 disabled:opacity-50"
+          style={{ background: "var(--buy-bg)" }}>
           {saving ? "Saving…" : saveLabel}
         </button>
       </div>
@@ -292,11 +292,11 @@ export function AddressPopup({ title, message, onSaved, onClose, defaultName }: 
         style={{ background: "var(--bg)", border: "1px solid var(--border)", maxHeight: "92dvh", boxShadow: "0 24px 80px rgba(0,0,0,0.6)" }}>
         <div className="flex items-start gap-3 px-5 pt-5 pb-4" style={{ borderBottom: "1px solid var(--border)" }}>
           <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: "rgba(124,91,245,0.12)", border: "1px solid rgba(124,91,245,0.25)" }}>
-            <MapPin size={18} style={{ color: "#9B7CF5" }} />
+            style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}>
+            <MapPin size={18} style={{ color: "var(--text-1)" }} />
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="text-base font-bold" style={{ color: "var(--text-1)" }}>{title}</h2>
+            <h2 className="text-base font-semibold" style={{ color: "var(--text-1)" }}>{title}</h2>
             <p className="text-xs mt-1 leading-relaxed" style={{ color: "var(--text-4)" }}>{message}</p>
           </div>
           <button onClick={onClose} aria-label="Close"
