@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import { useEffect } from "react";
 import PublicNav from "@/components/layout/PublicNav";
-import GalleryWall from "@/components/landing/GalleryWall";
+import GalleryHall from "@/components/landing/GalleryHall";
 import FlipStack from "@/components/landing/FlipStack";
 import AssembleGrid, { type Tile } from "@/components/landing/AssembleGrid";
 import HireSearch from "@/components/landing/HireSearch";
-import { WALL, STACK, FEATURE } from "@/lib/landingArt";
+import { HALL_SETS, HALL_SIDES, STACK, FEATURE } from "@/lib/landingArt";
 
 /* The landing page is always dark (a lit gallery), whatever theme the app uses */
 const BG    = "#0E0D0C";
@@ -97,51 +97,8 @@ export default function LandingPage() {
     <div style={{ background: BG, color: INK, overflowX: "clip" }}>
       <PublicNav />
 
-      {/* ═══════════ HERO: the wall ═══════════ */}
-      <section
-        className="relative flex flex-col"
-        style={{
-          minHeight: "100svh",
-          background: "radial-gradient(120% 75% at 50% 45%, #1B1916 0%, #0E0D0C 72%)",
-        }}
-      >
-        <div className="wrap text-center pt-[clamp(104px,15vh,152px)]">
-          <p className="t-label" style={{ color: MUTED }}>(A gallery for living artists)</p>
-          <h1 className="t-h1 mt-5 mx-auto max-w-[18ch]" style={{ color: INK }}>
-            Where artists show their work, sell it and <span className="t-serif">get hired</span>
-          </h1>
-        </div>
-
-        <div className="flex-1 flex items-center mt-6">
-          <GalleryWall paintings={WALL} />
-        </div>
-
-        {/* Skirting line: where the wall meets the floor */}
-        <div aria-hidden style={{ height: 1, background: "rgba(239,233,222,0.07)" }} />
-
-        <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-5 py-[clamp(20px,4vh,36px)]">
-          <p className="t-small text-center sm:text-left" style={{ color: MUTED }}>
-            Hire an artist, buy an original, or show your own work.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/hiring"
-              className="inline-flex items-center h-11 px-5 t-small font-medium transition-opacity duration-150 hover:opacity-90"
-              style={{ borderRadius: "var(--radius-ui)", background: GILT, color: "#161513" }}>
-              Hire an artist
-            </Link>
-            <Link href="/login?mode=signup"
-              className="inline-flex items-center h-11 px-5 t-small font-medium transition-colors duration-150 hover:bg-[rgba(239,233,222,0.06)]"
-              style={{ borderRadius: "var(--radius-ui)", color: INK, border: "1px solid rgba(239,233,222,0.2)" }}>
-              Join as an artist
-            </Link>
-            <Link href="/gallery"
-              className="t-small underline underline-offset-4 px-2 transition-colors duration-150 hover:text-[#EFE9DE]"
-              style={{ color: MUTED, textDecorationColor: "rgba(239,233,222,0.3)" }}>
-              Buy original art
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ═══════════ HERO: the hall ═══════════ */}
+      <GalleryHall sets={HALL_SETS} sides={HALL_SIDES} />
 
       {/* ═══════════ FLIP STACK ═══════════ */}
       <FlipStack paintings={STACK} />
@@ -193,7 +150,9 @@ export default function LandingPage() {
             <p>
               Paintings on this page are public domain, from{" "}
               <a href="https://www.metmuseum.org/hubs/open-access" target="_blank" rel="noreferrer"
-                className="underline underline-offset-4 hover:text-[#EFE9DE]">The Met Open Access</a>.
+                className="underline underline-offset-4 hover:text-[#EFE9DE]">The Met Open Access</a>{" "}and{" "}
+              <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer"
+                className="underline underline-offset-4 hover:text-[#EFE9DE]">Wikimedia Commons</a>.
             </p>
           </div>
         </div>

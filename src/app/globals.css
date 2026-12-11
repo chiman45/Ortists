@@ -357,15 +357,6 @@ select optgroup {
 
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 
-/* Landing wall: the frames drift left to right; hover or focus holds them */
-@keyframes wall-drift { from { transform: translate3d(-50%,0,0); } to { transform: translate3d(0,0,0); } }
-.wall-track { animation: wall-drift var(--wall-speed, 110s) linear infinite; will-change: transform; }
-.wall:hover .wall-track, .wall:focus-within .wall-track { animation-play-state: paused; }
-
-@media (prefers-reduced-motion: reduce) {
-  .wall-track { animation: none; transform: translate3d(-25%,0,0); }
-}
-
 /* Landing feature tiles: scatter less on small screens, not at all if motion is reduced */
 .assemble { --spread: 1; }
 @media (max-width: 1023px) { .assemble { --spread: 0.3; } }

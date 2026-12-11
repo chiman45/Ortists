@@ -57,12 +57,14 @@ Don't invent new sizes with `text-[17px]`. Pick one of the above.
 
 - Native scroll always. Scroll effects only read the scroll position
   (`useScrollProgress`). They never take it over.
-- The landing wall drifts left to right. Hover or focus holds it still.
-- `prefers-reduced-motion` stops the drift and settles the tiles.
+- The landing hall changes its three paintings every 7 seconds with a slow
+  crossfade; the gilt bar shows the time left and the bar segments pick a wall.
+- `prefers-reduced-motion` stops the hall changing and settles the tiles.
 
 ## Images
 
 - No stock or AI room scenes, no made-up artists, no made-up numbers.
-- Landing paintings are public domain from The Met Open Access (CC0), resized
-  to 560px (about 60 KB each) in `public/art`. Their details are in
-  `src/lib/landingArt.ts`, and the footer credits the source.
+- Landing paintings are well-known public-domain works from The Met Open
+  Access (CC0) and Wikimedia Commons, resized to 640px or less (60 to 140 KB
+  each) in `public/art`. No nudity on public pages. Details and the holding
+  museum for each are in `src/lib/landingArt.ts`; the footer credits sources.

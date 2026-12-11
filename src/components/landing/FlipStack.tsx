@@ -45,7 +45,7 @@ export default function FlipStack({ paintings }: { paintings: Painting[] }) {
       <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col">
 
         <p className="t-label text-center pt-[clamp(88px,13vh,140px)]" style={{ color: "rgba(239,233,222,0.62)" }}>
-          (Five centuries of artists who started out unknown)
+          (Artists the world was slow to notice)
         </p>
 
         <div className="relative flex-1 flex items-center justify-center" style={{ perspective: "1400px" }}>
@@ -53,7 +53,7 @@ export default function FlipStack({ paintings }: { paintings: Painting[] }) {
           <div className="relative" style={{ width: "clamp(220px, 30vw, 440px)", aspectRatio: "4 / 5" }}>
             {paintings.map((pt, i) => (
               <div
-                key={pt.id}
+                key={pt.key}
                 ref={el => { cardRefs.current[i] = el; }}
                 className="absolute inset-0 overflow-hidden"
                 style={{
