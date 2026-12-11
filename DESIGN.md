@@ -9,10 +9,10 @@ work, it is the wrong choice.
 - **Archivo** for everything: headings, body, buttons, labels. One family keeps
   every page consistent. Its width axis gives museum-label caps without a
   second font.
-- **Instrument Serif, italic only**, for one phrase inside a display headline,
-  like a curator's emphasis: "sell it and *get hired*". Never in body text,
-  buttons, or UI. At most one serif phrase per headline, and not in every
-  headline.
+- **Newsreader, light (300)**, is the one serif. Upright only for the landing
+  title ("Made by Living Hands"). Italic for one phrase inside a display
+  headline, like a curator's emphasis: "have one *made for you*". Never in
+  body text, buttons, or UI.
 - Both load through `next/font` in `src/app/layout.tsx` (self-hosted, no
   request to Google).
 
@@ -26,7 +26,7 @@ work, it is the wrong choice.
 | `t-body`     | 15px                     | Running text                             |
 | `t-small`    | 13px                     | UI text, buttons, captions               |
 | `t-label`    | 11px expanded caps       | Section indices and wall labels only     |
-| `t-serif`    | inherits size            | The one italic phrase                    |
+| `t-serif`    | inherits size            | The one italic phrase (Newsreader 300)   |
 
 Don't invent new sizes with `text-[17px]`. Pick one of the above.
 
@@ -57,9 +57,11 @@ Don't invent new sizes with `text-[17px]`. Pick one of the above.
 
 - Native scroll always. Scroll effects only read the scroll position
   (`useScrollProgress`). They never take it over.
-- The landing hall changes its three paintings every 7 seconds with a slow
-  crossfade; the gilt bar shows the time left and the bar segments pick a wall.
-- `prefers-reduced-motion` stops the hall changing and settles the tiles.
+- Landing hero: our own scene (`public/art/hero-scene.jpg`, a gilt frame on a
+  lit wall with blurred visitors). A public-domain painting is hung inside the
+  frame, locked to it at every screen size. Clicking a small greyscale work
+  hangs it in the frame instead.
+- `prefers-reduced-motion` settles the tiles.
 
 ## Images
 

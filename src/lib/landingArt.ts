@@ -75,3 +75,6 @@ export const FEATURE = {
   gallery: ART.sunflowers,
   profile: ART.durer,
 };
+
+/** Crowd hero: the first hangs on the wall, the rest wait as thumbnails. */
+export const HERO_PAINTINGS = [ART.pearl, ART.rembrandt, ART.milkmaid, ART.cavalier];

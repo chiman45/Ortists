@@ -4,12 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import { useEffect } from "react";
-import PublicNav from "@/components/layout/PublicNav";
-import GalleryHall from "@/components/landing/GalleryHall";
+import SceneHero from "@/components/landing/SceneHero";
 import FlipStack from "@/components/landing/FlipStack";
 import AssembleGrid, { type Tile } from "@/components/landing/AssembleGrid";
 import HireSearch from "@/components/landing/HireSearch";
-import { HALL_SETS, HALL_SIDES, STACK, FEATURE } from "@/lib/landingArt";
+import { HERO_PAINTINGS, STACK, FEATURE } from "@/lib/landingArt";
 
 /* The landing page is always dark (a lit gallery), whatever theme the app uses */
 const BG    = "#0E0D0C";
@@ -95,10 +94,10 @@ export default function LandingPage() {
 
   return (
     <div style={{ background: BG, color: INK, overflowX: "clip" }}>
-      <PublicNav />
 
-      {/* ═══════════ HERO: the hall ═══════════ */}
-      <GalleryHall sets={HALL_SETS} sides={HALL_SIDES} />
+      {/* ═══════════ HERO: our gallery scene, a painting in its frame, the title ═══════════ */}
+      {/* The previous hero (GalleryHall, commit 6e75ce2) is kept in components/landing */}
+      <SceneHero paintings={HERO_PAINTINGS} />
 
       {/* ═══════════ FLIP STACK ═══════════ */}
       <FlipStack paintings={STACK} />

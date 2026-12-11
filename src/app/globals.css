@@ -333,8 +333,8 @@ select optgroup {
 
 /* ══════════════════════════════════════════════════════════════
    Ortists type + layout system (see DESIGN.md)
-   One grotesk (Archivo) for everything. Instrument Serif appears only as
-   italic, only inside display headlines, at most one phrase each.
+   One grotesk (Archivo) for everything. Newsreader is the one serif: light
+   italic for one phrase in a display headline, light upright for the landing title.
    ══════════════════════════════════════════════════════════════ */
 :root {
   --gutter: clamp(20px, 4vw, 56px);
@@ -353,7 +353,7 @@ select optgroup {
 .t-small   { font-size: 13px; line-height: 1.5; }
 /* Museum label: expanded caps, used for section indices and wall labels only */
 .t-label   { font-size: 11px; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; font-stretch: 115%; font-weight: 500; }
-.t-serif   { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.t-serif   { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 300; letter-spacing: -0.02em; }
 
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 

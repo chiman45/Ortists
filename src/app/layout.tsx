@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Instrument_Serif } from "next/font/google";
+import { Archivo, Newsreader } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import ProfileSync from "@/components/layout/ProfileSync";
@@ -10,8 +10,9 @@ import { Toaster } from "sonner";
 // Archivo: one grotesk for everything. Its width axis gives the expanded
 // museum-label caps (font-stretch) without loading a second family.
 const archivo = Archivo({ subsets: ["latin"], display: "swap", axes: ["wdth"], variable: "--font-sans" });
-// Instrument Serif: italic only, one phrase per display headline at most.
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["italic"], display: "swap", preload: false, variable: "--font-serif" });
+// Newsreader: the one serif. Light upright for the landing title, light italic
+// for one phrase in a display headline. Its optical-size axis keeps it fine at huge sizes.
+const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], display: "swap", preload: false, variable: "--font-serif" });
 
 export const metadata: Metadata = {
   title: "Ortists — Art & Artists Community",
