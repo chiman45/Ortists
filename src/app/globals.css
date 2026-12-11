@@ -3,6 +3,15 @@
 @theme inline {
   --color-background: #161513;
   --color-foreground: #EFE9DE;
+  /* Three corner sizes for the whole site (see DESIGN.md). Tailwind's
+     rounded-* names map onto them so every page matches. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 10px;
+  --radius-2xl: 14px;
+  --radius-3xl: 14px;
+  --radius-4xl: 14px;
 }
 
 /* ── Theme tokens ──
@@ -296,7 +305,7 @@ body {
 /* Hire form field containers */
 .hire-field {
   border: 1px solid var(--border-card);
-  border-radius: 12px;
+  border-radius: var(--radius-ui);
   background: var(--bg-card);
   transition: border-color 0.15s, background-color 0.15s;
 }
@@ -340,8 +349,9 @@ select optgroup {
   --gutter: clamp(20px, 4vw, 56px);
   --section-y: clamp(96px, 14vh, 176px);
   --max: 1440px;
-  --radius-art: 2px;   /* artwork, frames, image tiles */
-  --radius-ui: 10px;   /* buttons, inputs, menus */
+  --radius-art: 2px;   /* artwork on its own: landing paintings, the artwork page */
+  --radius-ui: 10px;   /* buttons, inputs, menus, chips (rounded-lg / rounded-xl) */
+  --radius-card: 14px; /* cards, panels, modals (rounded-2xl and up) */
 }
 
 .t-display { font-size: clamp(44px, 7.4vw, 124px); line-height: 0.95; letter-spacing: -0.035em; font-weight: 400; }

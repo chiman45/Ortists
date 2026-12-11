@@ -125,7 +125,7 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections, chil
         <div className="max-w-6xl mx-auto px-6 py-14">
           <div style={{
             border: "1px solid rgba(239,233,222,0.11)",
-            borderRadius: "24px",
+            borderRadius: "var(--radius-card)",
             boxShadow: "0 0 0 1px rgba(255,255,255,0.04), 0 8px 48px rgba(0,0,0,0.45), 0 0 80px rgba(239,233,222,0.76)",
             background: "rgba(239,233,222,0.04)",
             padding: "32px",

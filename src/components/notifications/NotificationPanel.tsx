@@ -69,7 +69,7 @@ export function NotificationPanel({
           maxHeight: 460,
           background: "var(--bg-card)",
           border: "1px solid var(--border)",
-          borderRadius: 16,
+          borderRadius: "var(--radius-card)",
           boxShadow: "0 16px 48px rgba(0,0,0,0.45)",
           backdropFilter: "blur(20px)",
           ...style,

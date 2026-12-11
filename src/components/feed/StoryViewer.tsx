@@ -295,7 +295,7 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
       {/* Story card */}
       <div
         className="relative overflow-hidden select-none"
-        style={{ width: "min(420px, 100vw)", height: "min(88vh, 860px)", borderRadius: 20, background: "#111" }}
+        style={{ width: "min(420px, 100vw)", height: "min(88vh, 860px)", borderRadius: "var(--radius-card)", background: "#111" }}
       >
         {/* Background image */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -653,7 +653,7 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
         <button
           onClick={() => { setStoryIdx(s => s - 1); setFrameIdx(0); setProgress(0); }}
           className="absolute left-4 lg:left-[calc(50%-260px)] top-1/2 -translate-y-1/2 overflow-hidden transition-transform"
-          style={{ width: 80, height: 130, borderRadius: 12, opacity: 0.5 }}
+          style={{ width: 80, height: 130, borderRadius: "var(--radius-ui)", opacity: 0.5 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={stories[storyIdx - 1].frames[0].image} alt="" className="w-full h-full object-cover" />
@@ -665,7 +665,7 @@ export default function StoryViewer({ stories, startIndex, onClose, currentUserI
         <button
           onClick={() => { setStoryIdx(s => s + 1); setFrameIdx(0); setProgress(0); }}
           className="absolute right-4 lg:right-[calc(50%-260px)] top-1/2 -translate-y-1/2 overflow-hidden transition-transform"
-          style={{ width: 80, height: 130, borderRadius: 12, opacity: 0.5 }}
+          style={{ width: 80, height: 130, borderRadius: "var(--radius-ui)", opacity: 0.5 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={stories[storyIdx + 1].frames[0].image} alt="" className="w-full h-full object-cover" />

@@ -48,7 +48,7 @@ export default function OrdersPage() {
         {loading && (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {[1,2,3].map(i => (
-              <div key={i} style={{ height: 96, borderRadius: 16, background: "var(--bg-card)" }} className="skeleton-shimmer" />
+              <div key={i} style={{ height: 96, borderRadius: "var(--radius-card)", background: "var(--bg-card)" }} className="skeleton-shimmer" />
             ))}
           </div>
         )}
@@ -72,13 +72,13 @@ export default function OrdersPage() {
             return (
               <Link key={order.id} href={`/orders/${order.id}`} style={{ textDecoration: "none" }}>
                 <div style={{
-                  borderRadius: 16, border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-card)", border: "1px solid var(--border)",
                   background: "var(--bg-card)", padding: "18px 20px",
                   display: "flex", alignItems: "center", gap: 16, cursor: "pointer",
                   transition: "border-color 0.15s",
                 }}>
                   <div style={{
-                    width: 48, height: 48, borderRadius: 12,
+                    width: 48, height: 48, borderRadius: "var(--radius-ui)",
                     background: "var(--bg-muted)", display: "flex", alignItems: "center", justifyContent: "center",
                     flexShrink: 0,
                   }}>

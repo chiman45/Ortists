@@ -15,7 +15,7 @@ const APPEARANCE = {
     colorText: "#ffffff",
     colorTextSecondary: "rgba(255,255,255,0.5)",
     colorNeutral: "rgba(255,255,255,0.15)",
-    borderRadius: "12px",
+    borderRadius: "var(--radius-ui)",
     fontFamily: "inherit",
     fontSize: "15px",
   },

@@ -127,7 +127,7 @@ export default function Sidebar() {
             <button
               onClick={() => setCreateOpen(true)}
               aria-label="Create post"
-              className="flex items-center justify-center w-full rounded-[10px] transition-[opacity,transform] hover:opacity-90 active:scale-[0.97]"
+              className="flex items-center justify-center w-full rounded-[var(--radius-ui)] transition-[opacity,transform] hover:opacity-90 active:scale-[0.97]"
               style={{ height: ROW, background: "var(--buy-bg)", color: "var(--buy-text)" }}
             >
               <CreateIcon size={20} />
@@ -136,7 +136,7 @@ export default function Sidebar() {
         ) : (
           <button
             onClick={() => setCreateOpen(true)}
-            className="flex items-center gap-2 w-full rounded-[10px] px-3 transition-[opacity,transform] hover:opacity-90 active:scale-[0.97]"
+            className="flex items-center gap-2 w-full rounded-[var(--radius-ui)] px-3 transition-[opacity,transform] hover:opacity-90 active:scale-[0.97]"
             style={{ height: ROW, background: "var(--buy-bg)", color: "var(--buy-text)" }}
           >
             <CreateIcon size={20} />
@@ -156,7 +156,7 @@ export default function Sidebar() {
               key={href}
               href={href}
               aria-current={active ? "page" : undefined}
-              className={`relative flex items-center w-full rounded-[10px] transition-colors ${active ? "" : "hover:bg-[var(--bg-hover)]"}`}
+              className={`relative flex items-center w-full rounded-[var(--radius-ui)] transition-colors ${active ? "" : "hover:bg-[var(--bg-hover)]"}`}
               style={{
                 height: ROW,
                 gap: 12,
@@ -193,7 +193,7 @@ export default function Sidebar() {
         <Tooltip label="Theme" off={expanded}>
           <button
             onClick={() => setThemeOpen(v => !v)}
-            className={`flex items-center w-full rounded-[10px] transition-colors ${themeOpen ? "" : "hover:bg-[var(--bg-hover)]"}`}
+            className={`flex items-center w-full rounded-[var(--radius-ui)] transition-colors ${themeOpen ? "" : "hover:bg-[var(--bg-hover)]"}`}
             style={{
               height: ROW,
               gap: 12,

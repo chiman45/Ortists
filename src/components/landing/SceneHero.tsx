@@ -20,11 +20,11 @@ const SCENE = { src: "/art/hero-scene.jpg", w: 1672, h: 941 };
 const OPENING = { x: 707, y: 259, w: 263, h: 283 };
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-function Thumb({ p, onPick, style }: { p: Painting; onPick: () => void; style: React.CSSProperties }) {
+function Thumb({ p, onPick, style, delay }: { p: Painting; onPick: () => void; style: React.CSSProperties; delay: number }) {
   return (
     <button onClick={onPick} aria-label={`Hang ${p.title} by ${p.artist}`}
-      className="hidden md:block absolute z-20 overflow-hidden group"
-      style={{ borderRadius: 6, ...style }}>
+      className="thumb-in hidden md:block absolute z-20 overflow-hidden group"
+      style={{ borderRadius: "var(--radius-art)", animationDelay: `${delay}ms`, ...style }}>
       <img src={p.src} alt="" width={p.w} height={p.h} loading="lazy" decoding="async"
         className="w-full h-full object-cover transition duration-500 group-hover:scale-[1.03]"
         style={{ filter: "grayscale(1) contrast(1.05) brightness(0.85)" }} />
@@ -43,6 +43,13 @@ export default function SceneHero({ paintings }: { paintings: Painting[] }) {
         .scene-box { width: max(100vw, calc(max(100svh, 620px) * ${SCENE.w / SCENE.h})); aspect-ratio: ${SCENE.w} / ${SCENE.h}; }
         .hero-intro { top: 34%; }
         .hero-title { font-size: clamp(44px, 10.4vw, 230px); white-space: nowrap; }
+        /* The waiting exhibits arrive one by one as the page opens */
+        @keyframes thumb-in {
+          from { opacity: 0; transform: translateY(14px) scale(0.96); filter: blur(6px); }
+          to   { opacity: 1; transform: none; filter: none; }
+        }
+        .thumb-in { animation: thumb-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        @media (prefers-reduced-motion: reduce) { .thumb-in { animation: none; } }
         @media (max-width: 767px) {
           .hero-intro { top: 11%; }
           .hero-title { font-size: 18vw; white-space: normal; line-height: 0.86 !important; }
@@ -79,9 +86,8 @@ export default function SceneHero({ paintings }: { paintings: Painting[] }) {
           <Link href="/hiring" className="hidden sm:inline hover:opacity-70 transition-opacity">Hire</Link>
           <Link href="/about" className="hidden sm:inline hover:opacity-70 transition-opacity">About</Link>
         </nav>
-        <Link href="/" aria-label="Ortists home" className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
-          style={{ width: 32, height: 44, borderRadius: "50%", border: `1px solid ${SOFT}`, color: INK }}>
-          <span style={{ fontFamily: "var(--font-serif), Georgia, serif", fontWeight: 300, fontSize: 22, lineHeight: 1 }}>O</span>
+        <Link href="/" aria-label="Ortists home" className="absolute left-1/2 top-3 -translate-x-1/2 transition-opacity hover:opacity-80">
+          <img src="/login-image/ortists-badge.png" alt="Ortists" width={44} height={44} className="block w-11 h-11" draggable={false} />
         </Link>
         <div className="flex items-center gap-3 text-[13px]" style={{ color: INK }}>
           <Link href="/login" className="hidden sm:inline hover:opacity-70 transition-opacity">Log in</Link>
@@ -101,11 +107,11 @@ export default function SceneHero({ paintings }: { paintings: Painting[] }) {
       </p>
 
       {/* Next exhibits: click one to hang it in the frame */}
-      {order[1] && <Thumb p={order[1]} onPick={() => pick(1)}
+      {order[1] && <Thumb p={order[1]} onPick={() => pick(1)} delay={350}
         style={{ left: "clamp(16px,2.4vw,32px)", top: "51%", width: "clamp(110px, 9vw, 150px)", height: "clamp(100px, 8.5vw, 140px)" }} />}
-      {order[2] && <Thumb p={order[2]} onPick={() => pick(2)}
+      {order[2] && <Thumb p={order[2]} onPick={() => pick(2)} delay={500}
         style={{ right: "clamp(90px, 9vw, 150px)", top: "27%", width: "clamp(70px, 6vw, 92px)", height: "clamp(60px, 5vw, 80px)" }} />}
-      {order[3] && <Thumb p={order[3]} onPick={() => pick(3)}
+      {order[3] && <Thumb p={order[3]} onPick={() => pick(3)} delay={650}
         style={{ right: "clamp(16px,2.4vw,32px)", top: "40%", width: "clamp(100px, 8vw, 130px)", height: "clamp(90px, 7vw, 115px)" }} />}
       <span className="hidden md:block absolute z-30 text-[11px]" style={{ right: "clamp(16px,2.4vw,32px)", top: "61%", color: SOFT }}>scroll</span>
 

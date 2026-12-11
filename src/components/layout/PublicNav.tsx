@@ -413,7 +413,7 @@ export default function PublicNav() {
       <div className="flex items-center gap-2 ml-auto shrink-0">
         <Link
           href="/login"
-          className="flex items-center h-9 px-3 rounded-[10px] text-[13px] font-medium transition-colors duration-150 hover:text-[#EFE9DE]"
+          className="flex items-center h-9 px-3 rounded-[var(--radius-ui)] text-[13px] font-medium transition-colors duration-150 hover:text-[#EFE9DE]"
           style={{ color: MUTED }}
         >
           Log in
@@ -421,7 +421,7 @@ export default function PublicNav() {
 
         <Link
           href="/login?mode=signup"
-          className="hidden md:flex items-center h-9 px-4 rounded-[10px] text-[13px] font-medium transition-opacity duration-150 hover:opacity-90"
+          className="hidden md:flex items-center h-9 px-4 rounded-[var(--radius-ui)] text-[13px] font-medium transition-opacity duration-150 hover:opacity-90"
           style={{ background: "#EFE9DE", color: "#161513" }}
         >
           Sign up

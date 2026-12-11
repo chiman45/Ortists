@@ -48,8 +48,12 @@ Don't invent new sizes with `text-[17px]`. Pick one of the above.
 - Spacing steps of 4px: 4, 8, 12, 16, 24, 32, 48, 64, 96. Sections use
   `--section-y` (96 to 176px) top and bottom.
 - Corners: `--radius-art` (2px) for artwork, frames and image tiles, because
-  paintings have square corners. `--radius-ui` (10px) for buttons, inputs and
-  menus. Nothing else.
+  paintings have square corners. `--radius-ui` (10px) for buttons, inputs,
+  menus and chips. `--radius-card` (14px) for cards, panels and modals.
+  Pills stay fully round. Nothing else; Tailwind's `rounded-*` steps are
+  mapped onto these in `globals.css`.
+- The artwork page shows the image at its own size: the box is the image,
+  no mat or padding around it.
 - Artwork is never cropped where it's the subject (detail page, tiles). Hang it
   on a panel and let it keep its shape.
 

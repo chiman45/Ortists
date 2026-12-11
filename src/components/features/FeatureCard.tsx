@@ -47,7 +47,7 @@ export default function FeatureCard({
             : "0 2px 8px rgba(0,0,0,0.2)",
           transition: "background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease",
           transform: hovered ? "scale(1.015)" : "scale(1)",
-          borderRadius: 18,
+          borderRadius: "var(--radius-card)",
         }}
       >
         {/* Icon */}

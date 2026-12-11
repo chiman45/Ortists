@@ -162,7 +162,7 @@ export default function FeedPage() {
             <button
               onClick={openSearch}
               aria-label="Search"
-              className="flex items-center gap-2 h-9 px-3 rounded-[10px] text-sm transition-colors hover:bg-[var(--bg-muted)]"
+              className="flex items-center gap-2 h-9 px-3 rounded-[var(--radius-ui)] text-sm transition-colors hover:bg-[var(--bg-muted)]"
               style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-4)" }}
             >
               <Search size={16} strokeWidth={1.75} />
@@ -227,14 +227,14 @@ export default function FeedPage() {
             <button
               onClick={closeSearch}
               aria-label="Close search"
-              className="flex items-center justify-center w-10 h-10 rounded-[10px] transition-colors hover:bg-[var(--bg-hover)] shrink-0"
+              className="flex items-center justify-center w-10 h-10 rounded-[var(--radius-ui)] transition-colors hover:bg-[var(--bg-hover)] shrink-0"
               style={{ color: "var(--text-2)" }}
             >
               <ArrowLeft size={18} strokeWidth={1.75} />
             </button>
 
             <div
-              className="flex-1 flex items-center gap-2 h-10 px-3 rounded-[10px]"
+              className="flex-1 flex items-center gap-2 h-10 px-3 rounded-[var(--radius-ui)]"
               style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)" }}
             >
               <Search size={16} strokeWidth={1.75} className="shrink-0" style={{ color: "var(--text-5)" }} />

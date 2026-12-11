@@ -304,29 +304,21 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
 
           <div className={loading && isUUID ? "hidden" : undefined}>
 
-            {/* Museum layout: the work on a wall at left (it stays put while you
-                read), its label and the ways to buy at right, then more work. */}
+            {/* The work at its own size (the box is the image), its label beside
+                it, and more work filling the rest of the row on wide screens. */}
             <div className="px-4 md:px-8 pt-4 lg:pt-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-14 max-w-[1440px] mx-auto">
+              <div className="flex flex-col lg:flex-row lg:items-start gap-8 xl:gap-10">
 
                 {/* ── The work ── */}
-                <section className="lg:col-span-7 xl:col-span-8">
+                <section className="min-w-0 lg:w-fit lg:max-w-[52%] xl:max-w-[46%] lg:shrink-0">
                   <div className="lg:sticky lg:top-20">
-                    <div
-                      className="flex items-center justify-center p-4 sm:p-8 xl:p-12"
-                      style={{
-                        background: "var(--bg-raised)",
-                        border: "1px solid var(--border)",
-                        borderRadius: "var(--radius-art)",
-                        minHeight: "min(70svh, 720px)",
-                      }}
-                    >
+                    <div>
                       {isVideo ? (
-                        <video src={img} controls className="block max-w-full" style={{ background: "#000", maxHeight: "calc(100svh - 220px)" }} />
+                        <video src={img} controls className="block max-w-full" style={{ background: "#000", maxHeight: "calc(100svh - 160px)", borderRadius: "var(--radius-art)" }} />
                       ) : (
                         <button
                           type="button"
-                          className="cursor-zoom-in block"
+                          className="cursor-zoom-in block max-w-full"
                           onClick={() => setViewerOpen(true)}
                           onContextMenu={e => e.preventDefault()}
                           aria-label="View full size"
@@ -334,8 +326,8 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={img} alt={title}
-                            className="block max-w-full h-auto"
-                            style={{ maxHeight: "calc(100svh - 220px)", objectFit: "contain", boxShadow: "0 24px 40px -24px rgba(0,0,0,0.55)" }}
+                            className="block max-w-full h-auto w-auto"
+                            style={{ maxHeight: "calc(100svh - 160px)", borderRadius: "var(--radius-art)" }}
                             draggable={false}
                           />
                         </button>
@@ -391,7 +383,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                 </section>
 
                 {/* ── The label ── */}
-                <aside className="lg:col-span-5 xl:col-span-4 flex flex-col gap-8 min-w-0">
+                <aside className="lg:flex-1 lg:max-w-[560px] xl:flex-none xl:w-[340px] 2xl:w-[380px] xl:shrink-0 flex flex-col gap-8 min-w-0">
 
                   <header>
                     <p className="t-label" style={{ color: "var(--text-4)" }}>
@@ -570,17 +562,26 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                     )}
                   </section>
                 </aside>
+
+                {/* ── More work, beside the label on wide screens ── */}
+                <section className="hidden xl:block flex-1 min-w-0" aria-label="More work">
+                  <div className="flex items-baseline justify-between mb-4">
+                    <h2 className="t-label">More {cat ? <>in <span className="capitalize">{cat}</span></> : "like this"}</h2>
+                    <Link href="/feed" className="text-sm underline underline-offset-4 transition-opacity hover:opacity-70" style={{ color: "var(--text-3)", textDecorationColor: "var(--border-card)" }}>Browse all</Link>
+                  </div>
+                  <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2 2xl:columns-3" />
+                </section>
               </div>
 
-              {/* ── More work: one grid, full width ── */}
-              <section className="max-w-[1440px] mx-auto mt-16 lg:mt-24 pt-10" style={{ borderTop: "1px solid var(--border)" }}>
+              {/* ── More work below, on screens too narrow to sit it beside ── */}
+              <section className="xl:hidden mt-16 lg:mt-24 pt-10" style={{ borderTop: "1px solid var(--border)" }}>
                 <div className="flex items-baseline justify-between mb-6">
                   <h2 style={{ color: "var(--text-1)", fontSize: "clamp(22px, 2vw, 28px)", letterSpacing: "-0.02em", fontWeight: 450 }}>
                     More {cat ? <>in <span className="capitalize">{cat}</span></> : "like this"}
                   </h2>
                   <Link href="/feed" className="text-sm underline underline-offset-4 transition-opacity hover:opacity-70" style={{ color: "var(--text-3)", textDecorationColor: "var(--border-card)" }}>Browse all</Link>
                 </div>
-                <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2 sm:columns-3 lg:columns-4 xl:columns-5" />
+                <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2 sm:columns-3 lg:columns-4" />
               </section>
             </div>
           </div>

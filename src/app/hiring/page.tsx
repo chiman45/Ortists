@@ -240,8 +240,8 @@ function ArtistCard({ a, price, onHire }: { a: ArtistProfile; price: number; onH
         {/* Hire button — stops propagation so card link doesn't fire */}
         <button
           onClick={e => { e.preventDefault(); e.stopPropagation(); onHire(); }}
-          className="w-full py-1.5 rounded-xl text-xs font-semibold text-[var(--buy-text)] transition hover:opacity-90 active:scale-95"
-          style={{ background: "var(--buy-bg)" }}
+          className="w-full py-1.5 rounded-xl text-xs font-medium  transition hover:opacity-90 active:scale-95"
+          style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
         >
           Hire
         </button>
@@ -366,8 +366,8 @@ function BrowseArtistCard({ a, price, onHire }: { a: ArtistProfile; price: numbe
           </Link>
           <button
             onClick={onHire}
-            className="flex-1 py-2 rounded-xl text-xs font-semibold text-[var(--buy-text)] transition hover:opacity-90 active:scale-95"
-            style={{ background: "var(--buy-bg)" }}
+            className="flex-1 py-2 rounded-xl text-xs font-medium  transition hover:opacity-90 active:scale-95"
+            style={{ background: "var(--accent)", color: "var(--accent-ink)" }}
           >
             Hire
           </button>
@@ -1051,11 +1051,10 @@ function HiringPageInner() {
   }
 
   return (
+    // overflow-x: clip (not hidden) so the tab bar below can stay sticky
     <div
-      className="flex min-h-screen overflow-x-hidden"
-      style={{
-        background: "var(--bg-muted)",
-      }}
+      className="flex min-h-screen"
+      style={{ background: "var(--bg)", overflowX: "clip" }}
     >
       <Sidebar />
 
@@ -1134,13 +1133,11 @@ function HiringPageInner() {
               }}
             >
               {/* Headline */}
-              <h1 className="text-3xl md:text-4xl font-semibold mb-2 leading-tight">
-                <span style={{ color: "var(--text-1)" }}>Find your next </span>
-                <span style={{ color: "var(--text-1)" }}>
-                  creative collaborator
-                </span>
+              <p className="t-label mb-4" style={{ color: "var(--text-4)" }}>(Commission an artist)</p>
+              <h1 className="t-h1 mb-3 max-w-[16ch]" style={{ color: "var(--text-1)" }}>
+                Find your next creative <span className="t-serif">collaborator</span>
               </h1>
-              <p className="text-sm mb-6 max-w-md" style={{ color: "var(--text-5)" }}>
+              <p className="t-body mb-8 max-w-md" style={{ color: "var(--text-4)" }}>
                 Commission artists across every tradition, medium and discipline.
               </p>
 
@@ -1278,7 +1275,7 @@ function HiringPageInner() {
                     <section>
                       <div className="px-4 md:px-8 mb-4 flex items-end justify-between">
                         <div>
-                          <h2 className="text-xl font-semibold" style={{ color: "var(--text-1)" }}>Artists to Watch</h2>
+                          <h2 className="t-h2" style={{ color: "var(--text-1)" }}>Artists to watch</h2>
                           <p className="text-sm mt-0.5" style={{ color: "var(--text-5)" }}>Top-rated & available right now</p>
                         </div>
                         <span className="text-[11px] font-medium px-2.5 py-1 rounded-full" style={{ background: "rgba(16,185,129,0.12)", color: "var(--positive)" }}>
@@ -1302,7 +1299,7 @@ function HiringPageInner() {
                 ) : categoryGroups.map(({ category, description, artists: catArtists }) => (
                   <section key={category}>
                     <div className="px-4 md:px-8 mb-4">
-                      <h2 className="text-xl font-semibold" style={{ color: "var(--text-1)" }}>{category}</h2>
+                      <h2 className="t-h2" style={{ color: "var(--text-1)" }}>{category}</h2>
                       {description && <p className="text-sm mt-0.5" style={{ color: "var(--text-5)" }}>{description}</p>}
                     </div>
                     <div className="px-4 md:px-8 flex gap-3 overflow-x-auto pb-2" style={{ scrollbarWidth: "none" }}>
@@ -1328,7 +1325,7 @@ function HiringPageInner() {
                       {/* Section header */}
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                         <div>
-                          <h2 className="text-xl font-semibold" style={{ color: "var(--text-1)" }}>Browse All Artists</h2>
+                          <h2 className="t-h2" style={{ color: "var(--text-1)" }}>Browse all artists</h2>
                           <p className="text-sm mt-0.5" style={{ color: "var(--text-5)" }}>
                             {browseAll.length} artist{browseAll.length !== 1 ? "s" : ""} across all categories
                           </p>

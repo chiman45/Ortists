@@ -84,7 +84,7 @@ export default function BottomNav() {
         type="button"
         onClick={() => setCreateOpen(true)}
         aria-label="Create post"
-        className="shrink-0 mx-2 flex items-center justify-center w-12 h-12 rounded-[14px] transition-transform active:scale-95"
+        className="shrink-0 mx-2 flex items-center justify-center w-12 h-12 rounded-[var(--radius-card)] transition-transform active:scale-95"
         style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}
       >
         <CreateIcon size={24} />

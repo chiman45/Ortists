@@ -56,7 +56,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
     <div style={{ minHeight: "100vh", background: "var(--bg)", padding: "24px 16px" }}>
       <div style={{ maxWidth: 700, margin: "0 auto" }}>
         {[1,2,3].map(i => (
-          <div key={i} style={{ height: 120, borderRadius: 16, background: "var(--bg-card)", marginBottom: 12 }} className="skeleton-shimmer" />
+          <div key={i} style={{ height: 120, borderRadius: "var(--radius-card)", background: "var(--bg-card)", marginBottom: 12 }} className="skeleton-shimmer" />
         ))}
       </div>
     </div>
@@ -230,7 +230,7 @@ export default function OrderDetailPage({ params }: { params: Promise<{ id: stri
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div style={{
-      borderRadius: 16, border: "1px solid var(--border)",
+      borderRadius: "var(--radius-card)", border: "1px solid var(--border)",
       background: "var(--bg-card)", padding: "18px 20px", marginBottom: 14,
     }}>
       <div style={{ fontWeight: 600, fontSize: 12, color: "var(--text-4)", marginBottom: 16, textTransform: "uppercase" }}>
