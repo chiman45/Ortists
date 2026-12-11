@@ -6,7 +6,7 @@ import { firstImage } from "@/lib/imageUrl";
 import { useEffect, useRef, useState } from "react";
 import FeedCard from "./FeedCard";
 
-function toGridPost(p: DbPost): Post {
+export function toGridPost(p: DbPost): Post {
   return {
     id:          p.id,
     userId:      p.user_id,

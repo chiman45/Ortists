@@ -15,7 +15,7 @@ import AuthPromptModal from "@/components/ui/AuthPromptModal";
 import ReactionButton from "@/components/ui/ReactionButton";
 import { use, useEffect, useRef, useState } from "react";
 
-import MasonryGrid from "@/components/feed/MasonryGrid";
+import WrapMasonry from "@/components/feed/WrapMasonry";
 import ArtworkViewer from "@/components/ui/ArtworkViewer";
 import WallPreview from "@/components/ui/WallPreview";
 import { buyerPriceLabel } from "@/lib/pricing";
@@ -304,13 +304,19 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
 
           <div className={loading && isUUID ? "hidden" : undefined}>
 
-            {/* The work at its own size (the box is the image), its label beside
-                it, and more work filling the rest of the row on wide screens. */}
+            {/* The work at its own size (the box is the image) with its label
+                beside it; more work wraps around both, right side then below. */}
             <div className="px-4 md:px-8 pt-4 lg:pt-8">
+              <WrapMasonry posts={relatedPosts} heading={
+                <div className="flex items-baseline justify-between gap-4">
+                  <h2 className="t-label">More {cat ? <>in <span className="capitalize">{cat}</span></> : "like this"}</h2>
+                  <Link href="/feed" className="text-sm underline underline-offset-4 transition-opacity hover:opacity-70" style={{ color: "var(--text-3)", textDecorationColor: "var(--border-card)" }}>Browse all</Link>
+                </div>
+              }>
               <div className="flex flex-col lg:flex-row lg:items-start gap-8 xl:gap-10">
 
                 {/* ── The work ── */}
-                <section className="min-w-0 lg:w-fit lg:max-w-[52%] xl:max-w-[46%] lg:shrink-0">
+                <section data-lead-art className="min-w-0 lg:w-fit lg:self-stretch lg:max-w-[calc(100%-340px)]">
                   <div className="lg:sticky lg:top-20">
                     <div>
                       {isVideo ? (
@@ -383,7 +389,7 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                 </section>
 
                 {/* ── The label ── */}
-                <aside className="lg:flex-1 lg:max-w-[560px] xl:flex-none xl:w-[340px] 2xl:w-[380px] xl:shrink-0 flex flex-col gap-8 min-w-0">
+                <aside className="lg:flex-1 lg:min-w-[300px] flex flex-col gap-8 min-w-0">
 
                   <header>
                     <p className="t-label" style={{ color: "var(--text-4)" }}>
@@ -563,26 +569,8 @@ export default function FeedPostPage({ params }: { params: Promise<{ id: string 
                   </section>
                 </aside>
 
-                {/* ── More work, beside the label on wide screens ── */}
-                <section className="hidden xl:block flex-1 min-w-0" aria-label="More work">
-                  <div className="flex items-baseline justify-between mb-4">
-                    <h2 className="t-label">More {cat ? <>in <span className="capitalize">{cat}</span></> : "like this"}</h2>
-                    <Link href="/feed" className="text-sm underline underline-offset-4 transition-opacity hover:opacity-70" style={{ color: "var(--text-3)", textDecorationColor: "var(--border-card)" }}>Browse all</Link>
-                  </div>
-                  <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2 2xl:columns-3" />
-                </section>
               </div>
-
-              {/* ── More work below, on screens too narrow to sit it beside ── */}
-              <section className="xl:hidden mt-16 lg:mt-24 pt-10" style={{ borderTop: "1px solid var(--border)" }}>
-                <div className="flex items-baseline justify-between mb-6">
-                  <h2 style={{ color: "var(--text-1)", fontSize: "clamp(22px, 2vw, 28px)", letterSpacing: "-0.02em", fontWeight: 450 }}>
-                    More {cat ? <>in <span className="capitalize">{cat}</span></> : "like this"}
-                  </h2>
-                  <Link href="/feed" className="text-sm underline underline-offset-4 transition-opacity hover:opacity-70" style={{ color: "var(--text-3)", textDecorationColor: "var(--border-card)" }}>Browse all</Link>
-                </div>
-                <MasonryGrid posts={relatedPosts} loadFromDb={false} category={cat ?? undefined} columns="columns-2 sm:columns-3 lg:columns-4" />
-              </section>
+              </WrapMasonry>
             </div>
           </div>
         </main>
