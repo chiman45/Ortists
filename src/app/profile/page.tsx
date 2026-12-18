@@ -11,12 +11,7 @@ import SizePricingEditor from "@/components/profile/SizePricingEditor";
 import AddressEditor, { AddressSummary, useMyAddress } from "@/components/address/AddressEditor";
 import { shareLink } from "@/lib/shareLink";
 import { useUser } from "@clerk/nextjs";
-import {
-  Star, Heart, Bookmark, Users, LayoutGrid,
-  Store, Briefcase, UserCircle, Eye, MapPin, Pencil, Zap,
-  CheckCircle2, SlidersHorizontal, Plus, Pause, Copy, Trash2,
-  Clock, X, Check, Share2, Camera, Loader2, MoreVertical, Tag,
-} from "lucide-react";
+import { Bookmark, Briefcase, Camera, Check, CheckCircle2, Clock, Copy, Eye, Heart, ImageIcon, LayoutGrid, Loader2, MapPin, MoreVertical, Palette, Pause, Pencil, Plus, Share2, SlidersHorizontal, Star, Store, Tag, Trash2, UserCircle, Users, X, Zap } from "lucide-react";
 import { galleryListing } from "@/lib/pricing";
 import { firstImage } from "@/lib/imageUrl";
 const isVideoUrl = (u: string) => /\.(mp4|webm|mov|avi|mkv|ogv)(\?|$)/i.test(u);
@@ -343,7 +338,7 @@ export default function ProfilePage() {
   const recentActivity = dbPosts.slice(0, 3).map(p => ({
     text:  `Uploaded "${p.title}"`,
     time:  timeAgo(p.created_at),
-    color: "#9B7CF5",
+    color: "var(--text-1)",
   }));
 
   return (
@@ -369,28 +364,28 @@ export default function ProfilePage() {
             <div className="mb-6">
               {/* Banner — same crop on phone and desktop, editable in place */}
               <div className="relative h-28 sm:h-40 w-full rounded-2xl overflow-hidden mb-4"
-                style={{ background: "linear-gradient(135deg,#1a0a3a,#2d1b69)", border: "1px solid var(--border)" }}>
+                style={{ background: "var(--buy-bg)", border: "1px solid var(--border)" }}>
                 {banner && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={banner} alt="" className="absolute inset-0 w-full h-full object-cover" draggable={false} />
                 )}
                 {bannerUploading && !showEdit && (
                   <div className="absolute inset-0 flex items-center justify-center" style={{ background: "rgba(0,0,0,0.5)" }}>
-                    <Loader2 size={20} className="animate-spin text-white" />
+                    <Loader2 size={20} className="animate-spin text-[var(--buy-text)]" />
                   </div>
                 )}
                 <button
                   onClick={() => !bannerUploading && bannerInputRef.current?.click()}
                   disabled={bannerUploading}
                   aria-label="Change banner"
-                  className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold text-white transition-opacity hover:opacity-85 disabled:opacity-60"
+                  className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium text-[var(--buy-text)] transition-opacity hover:opacity-85 disabled:opacity-60"
                   style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.18)" }}>
                   <Camera size={14} />
                   <span className="hidden sm:inline">{banner ? "Change banner" : "Add banner"}</span>
                 </button>
               </div>
               {bannerError && (
-                <p className="text-xs mb-3" style={{ color: "#EF4444" }}>{bannerError}</p>
+                <p className="text-xs mb-3" style={{ color: "var(--danger)" }}>{bannerError}</p>
               )}
               <div className="flex items-start gap-4">
                 {/* Avatar — square rounded */}
@@ -398,10 +393,10 @@ export default function ProfilePage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={avatar} alt={name}
                     className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover"
-                    style={{ border: "2px solid rgba(124,91,245,0.3)" }} />
+                    style={{ border: "2px solid var(--border-card)" }} />
                   {available && (
                     <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2"
-                      style={{ background: "#10B981", borderColor: "var(--bg)" }} />
+                      style={{ background: "var(--positive)", borderColor: "var(--bg)" }} />
                   )}
                 </div>
 
@@ -410,25 +405,25 @@ export default function ProfilePage() {
                   {/* Name row + action buttons on same line for md+ */}
                   <div className="flex items-start justify-between gap-2 mb-1.5">
                     <div className="flex items-center gap-2 min-w-0">
-                      <h1 className="text-xl sm:text-2xl font-bold truncate" style={{ color: "var(--text-1)" }}>{name}</h1>
-                      {rating >= 4.0 && <CheckCircle2 size={18} className="shrink-0" style={{ color: "#7C5BF5" }} />}
+                      <h1 className="text-xl sm:text-2xl font-semibold truncate" style={{ color: "var(--text-1)" }}>{name}</h1>
+                      {rating >= 4.0 && <CheckCircle2 size={18} className="shrink-0" style={{ color: "var(--text-1)" }} />}
                     </div>
                     {/* Action buttons — icon-only on xs, text on sm+ */}
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button onClick={handleShareProfile}
                         title={shared ? "Link copied!" : "Share profile"}
-                        className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl text-sm font-semibold transition-opacity hover:opacity-70"
+                        className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl text-sm font-medium transition-opacity hover:opacity-70"
                         style={{
                           background: shared ? "rgba(16,185,129,0.12)" : "var(--bg-subtle)",
                           border: `1px solid ${shared ? "rgba(16,185,129,0.3)" : "var(--border)"}`,
-                          color: shared ? "#10B981" : "var(--text-3)",
+                          color: shared ? "var(--positive)" : "var(--text-3)",
                         }}>
                         {shared ? <Check size={15} /> : <Share2 size={15} />}
                         <span className="hidden sm:inline">{shared ? "Copied" : "Share"}</span>
                       </button>
                       <button onClick={() => openEdit("Basic Info")}
-                        className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl text-sm font-bold transition-opacity hover:opacity-90"
-                        style={{ background: "#7C5BF5", color: "#fff" }}>
+                        className="flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl text-sm font-semibold transition-opacity hover:opacity-90"
+                        style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
                         <Pencil size={14} />
                         <span className="hidden sm:inline">Edit Profile</span>
                       </button>
@@ -477,7 +472,7 @@ export default function ProfilePage() {
                     style={{ cursor: onClick ? "pointer" : "default", opacity: 1 }}
                     onMouseEnter={e => { if (onClick) (e.currentTarget as HTMLElement).style.opacity = "0.7"; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}>
-                    <p className="text-lg font-bold leading-none" style={{ color: "var(--text-1)" }}>{value}</p>
+                    <p className="text-lg font-semibold leading-none" style={{ color: "var(--text-1)" }}>{value}</p>
                     <p className="text-xs mt-0.5" style={{ color: "var(--text-5)" }}>{label}</p>
                   </button>
                 ))}
@@ -494,17 +489,17 @@ export default function ProfilePage() {
                 { tab: "About",       icon: UserCircle,  count: 0  },
               ] as const).map(({ tab, icon: Icon, count }) => (
                 <button key={tab} onClick={() => setActiveTab(tab as Tab)}
-                  className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all"
+                  className="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition"
                   style={{
-                    background: activeTab === tab ? "rgba(124,91,245,0.15)" : "transparent",
-                    color:      activeTab === tab ? "#9B7CF5" : "var(--text-4)",
-                    border:     activeTab === tab ? "1px solid rgba(124,91,245,0.3)" : "1px solid transparent",
+                    background: activeTab === tab ? "var(--bg-muted)" : "transparent",
+                    color:      activeTab === tab ? "var(--text-1)" : "var(--text-4)",
+                    border:     activeTab === tab ? "1px solid var(--border-card)" : "1px solid transparent",
                   }}>
                   <Icon size={13} strokeWidth={1.8} />
                   {tab}
                   {count > 0 && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-full font-bold"
-                      style={{ background: activeTab === tab ? "rgba(124,91,245,0.25)" : "var(--bg-subtle)", color: activeTab === tab ? "#9B7CF5" : "var(--text-5)" }}>
+                    <span className="text-[10px] px-1.5 py-0.5 rounded-full font-semibold"
+                      style={{ background: activeTab === tab ? "var(--bg-muted)" : "var(--bg-subtle)", color: activeTab === tab ? "var(--text-1)" : "var(--text-5)" }}>
                       {count}
                     </span>
                   )}
@@ -528,8 +523,8 @@ export default function ProfilePage() {
                         style={{ background: "var(--bg-subtle)" }}
                         onClick={() => { if (!menuOpen) setOpenPostModal(post); }}>
                         {listing && (
-                          <span className="absolute bottom-2 right-2 z-1 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold text-white pointer-events-none"
-                            style={{ background: "rgba(124,91,245,0.9)", backdropFilter: "blur(6px)" }}>
+                          <span className="absolute bottom-2 right-2 z-1 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white pointer-events-none"
+                            style={{ background: "var(--bg-muted)", backdropFilter: "blur(6px)" }}>
                             <Tag size={9} /> {listing.price ?? "For sale"}
                           </span>
                         )}
@@ -541,17 +536,17 @@ export default function ProfilePage() {
                         ) : (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={src} alt={post.title}
-                            className="w-full h-auto transition-transform duration-300 group-hover:scale-[1.04]" />
+                            className="w-full h-auto transition-transform duration-300" />
                         )}
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-200 flex flex-col items-start justify-end p-2.5 pointer-events-none">
-                          <p className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold text-white truncate w-full mb-1">{post.title}</p>
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition duration-200 flex flex-col items-start justify-end p-2.5 pointer-events-none">
+                          <p className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-medium text-white truncate w-full mb-1">{post.title}</p>
                           <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2">
                             <span className="flex items-center gap-1 text-[11px] text-white"><Heart size={11} /> {post.likes_count}</span>
                             <span className="flex items-center gap-1 text-[11px] text-white"><Bookmark size={11} /> {post.saves_count}</span>
                           </div>
                         </div>
                         {isVid && (
-                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold text-white pointer-events-none"
+                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white pointer-events-none"
                             style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}>▶</span>
                         )}
                         {/* Three-dot menu */}
@@ -572,7 +567,7 @@ export default function ProfilePage() {
                             <button
                               onClick={() => { setPostMenu(null); setDeleteConfirm(post.id); }}
                               className="flex items-center gap-2 w-full px-4 py-2.5 text-sm font-medium transition-colors text-left hover:bg-red-500/10"
-                              style={{ color: "#EF4444" }}
+                              style={{ color: "var(--danger)" }}
                             >
                               <Trash2 size={14} /> Delete post
                             </button>
@@ -584,8 +579,8 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <div className="flex flex-col items-center py-20 gap-3">
-                  <p className="text-4xl">🎨</p>
-                  <p className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>No posts yet</p>
+                  <Palette size={32} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
+                  <p className="text-sm font-medium" style={{ color: "var(--text-2)" }}>No posts yet</p>
                   <p className="text-xs" style={{ color: "var(--text-5)" }}>Upload your first artwork to get started</p>
                 </div>
               )
@@ -611,14 +606,14 @@ export default function ProfilePage() {
                         ) : (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={src} alt={post.title}
-                            className="w-full h-auto transition-transform duration-300 group-hover:scale-[1.04]" />
+                            className="w-full h-auto transition-transform duration-300" />
                         )}
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-200 flex flex-col items-start justify-end p-2.5">
-                          <p className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold text-white truncate w-full mb-1">{post.title}</p>
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition duration-200 flex flex-col items-start justify-end p-2.5">
+                          <p className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-medium text-white truncate w-full mb-1">{post.title}</p>
                           <span className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 text-[11px] text-white"><Heart size={11} /> {post.likes_count}</span>
                         </div>
                         {isVid && (
-                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold text-white"
+                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold text-white"
                             style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}>▶</span>
                         )}
                       </button>
@@ -627,8 +622,8 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <div className="flex flex-col items-center py-20 gap-3">
-                  <p className="text-4xl">🔖</p>
-                  <p className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>No saved posts yet</p>
+                  <Bookmark size={32} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
+                  <p className="text-sm font-medium" style={{ color: "var(--text-2)" }}>No saved posts yet</p>
                   <p className="text-xs" style={{ color: "var(--text-5)" }}>Posts you save will appear here</p>
                 </div>
               )
@@ -651,14 +646,14 @@ export default function ProfilePage() {
                     </div>
                     <div className="flex-1 p-6 flex flex-col">
                       <div className="flex items-center gap-3 mb-3">
-                        <span className="text-[11px] font-bold tracking-wider" style={{ color: "#9B7CF5" }}>FEATURED</span>
-                        <span className="flex items-center gap-1 text-[11px] font-semibold"
-                          style={{ color: "#10B981" }}>
-                          <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: "#10B981" }} />
+                        <span className="text-[11px] font-semibold" style={{ color: "var(--text-1)" }}>Featured</span>
+                        <span className="flex items-center gap-1 text-[11px] font-medium"
+                          style={{ color: "var(--positive)" }}>
+                          <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: "var(--positive)" }} />
                           Available
                         </span>
                       </div>
-                      <h3 className="text-xl font-bold mb-2" style={{ color: "var(--text-1)" }}>{featuredPost.title}</h3>
+                      <h3 className="text-xl font-semibold mb-2" style={{ color: "var(--text-1)" }}>{featuredPost.title}</h3>
                       <p className="text-sm mb-4 flex-1" style={{ color: "var(--text-4)" }}>
                         {featuredPost.category ?? "Original artwork commission"}
                       </p>
@@ -670,14 +665,14 @@ export default function ProfilePage() {
                                 style={{ color: "#F59E0B" }} />
                             ))}
                           </div>
-                          <span className="text-sm font-bold" style={{ color: "var(--text-1)" }}>{rating.toFixed(1)}</span>
+                          <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>{rating.toFixed(1)}</span>
                           <span className="text-xs" style={{ color: "var(--text-5)" }}>· {dbPosts.length} orders completed</span>
                         </div>
                       )}
                       <div className="flex items-end justify-between mt-auto">
                         <div>
                           <p className="text-xs mb-0.5" style={{ color: "var(--text-5)" }}>Starting at</p>
-                          <p className="text-2xl font-bold" style={{ color: "var(--text-1)" }}>
+                          <p className="text-2xl font-semibold" style={{ color: "var(--text-1)" }}>
                             ${Math.round((80 + (rating || 3) * 40) / 10) * 10}
                           </p>
                         </div>
@@ -686,8 +681,8 @@ export default function ProfilePage() {
                             <span className="flex items-center gap-1"><Clock size={12} /> 5–7 days</span>
                           </div>
                           <button onClick={() => openEdit("Services")}
-                            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-white transition-opacity hover:opacity-90"
-                            style={{ background: "#7C5BF5" }}>
+                            className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-90"
+                            style={{ background: "var(--buy-bg)" }}>
                             Request Service →
                           </button>
                         </div>
@@ -715,7 +710,7 @@ export default function ProfilePage() {
                     <div className="flex items-center gap-1 text-sm font-medium" style={{ color: "var(--text-5)" }}>
                       <span>Sort:</span>
                       {(["Popular", "Latest", "Price"] as const).map(s => (
-                        <button key={s} onClick={() => setServiceSort(s)} className="px-3 py-1.5 rounded-lg transition-all"
+                        <button key={s} onClick={() => setServiceSort(s)} className="px-3 py-1.5 rounded-lg transition"
                           style={{
                             background: serviceSort === s ? "var(--bg-subtle)" : "transparent",
                             color: serviceSort === s ? "var(--text-1)" : "var(--text-5)",
@@ -751,18 +746,18 @@ export default function ProfilePage() {
                             <div className="relative" style={{ height: 200 }}>
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img src={src} alt={post.title} className="w-full h-full object-cover" />
-                              <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold"
+                              <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold"
                                 style={{ background: "#F59E0B", color: "#000" }}>
                                 From ₹{price}
                               </span>
                             </div>
                             <div className="p-4">
                               <div className="flex items-center justify-between mb-1">
-                                <h4 className="font-bold text-sm" style={{ color: "var(--text-1)" }}>{post.title}</h4>
-                                <span className="text-[11px] font-semibold flex items-center gap-1"
-                                  style={{ color: available ? "#10B981" : "#EF4444" }}>
+                                <h4 className="font-semibold text-sm" style={{ color: "var(--text-1)" }}>{post.title}</h4>
+                                <span className="text-[11px] font-medium flex items-center gap-1"
+                                  style={{ color: available ? "var(--positive)" : "var(--danger)" }}>
                                   <span className="w-1.5 h-1.5 rounded-full inline-block"
-                                    style={{ background: available ? "#10B981" : "#EF4444" }} />
+                                    style={{ background: available ? "var(--positive)" : "var(--danger)" }} />
                                   {available ? "Available" : "Fully Booked"}
                                 </span>
                               </div>
@@ -788,16 +783,16 @@ export default function ProfilePage() {
                   ) : (
                     <div className="flex flex-col items-center py-16 gap-4">
                       <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
-                        style={{ background: "rgba(124,91,245,0.1)", border: "1px solid rgba(124,91,245,0.2)" }}>
-                        <Briefcase size={24} style={{ color: "#9B7CF5" }} />
+                        style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}>
+                        <Briefcase size={24} style={{ color: "var(--text-1)" }} />
                       </div>
                       <div className="text-center">
-                        <p className="font-semibold mb-1" style={{ color: "var(--text-2)" }}>No services yet</p>
+                        <p className="font-medium mb-1" style={{ color: "var(--text-2)" }}>No services yet</p>
                         <p className="text-sm" style={{ color: "var(--text-5)" }}>Add your first service to start getting hired</p>
                       </div>
                       <button onClick={() => openEdit("Services")}
-                        className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white"
-                        style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                        className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-[var(--buy-text)]"
+                        style={{ background: "var(--buy-bg)" }}>
                         <Plus size={15} /> Add Service
                       </button>
                     </div>
@@ -830,17 +825,17 @@ export default function ProfilePage() {
                           <video src={src} className="w-full object-cover" muted playsInline preload="metadata" />
                         ) : (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={src} alt={post.title} className="w-full h-auto transition-transform duration-300 group-hover:scale-[1.04]" />
+                          <img src={src} alt={post.title} className="w-full h-auto transition-transform duration-300" />
                         )}
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-200 flex flex-col items-start justify-end p-2.5 pointer-events-none">
-                          <p className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold text-white truncate w-full mb-0.5">{post.title}</p>
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition duration-200 flex flex-col items-start justify-end p-2.5 pointer-events-none">
+                          <p className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-medium text-white truncate w-full mb-0.5">{post.title}</p>
                           {price && (
-                            <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-bold" style={{ color: "#9B7CF5" }}>{price}</span>
+                            <span className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-semibold" style={{ color: "var(--text-1)" }}>{price}</span>
                           )}
                         </div>
                         {price && (
-                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold pointer-events-none"
-                            style={{ background: "rgba(124,91,245,0.85)", color: "#fff", backdropFilter: "blur(6px)" }}>
+                          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold pointer-events-none"
+                            style={{ background: "var(--bg-muted)", color: "var(--text-1)", backdropFilter: "blur(6px)" }}>
                             {price}
                           </span>
                         )}
@@ -862,7 +857,7 @@ export default function ProfilePage() {
                             <button
                               onClick={() => { setPostMenu(null); setDeleteConfirm(post.id); }}
                               className="flex items-center gap-2 w-full px-4 py-2.5 text-sm font-medium transition-colors text-left hover:bg-red-500/10"
-                              style={{ color: "#EF4444" }}
+                              style={{ color: "var(--danger)" }}
                             >
                               <Trash2 size={14} /> Delete post
                             </button>
@@ -874,8 +869,8 @@ export default function ProfilePage() {
                 </div>
               ) : (
                 <div className="flex flex-col items-center py-20 gap-3">
-                  <p className="text-4xl">🖼️</p>
-                  <p className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>No gallery posts yet</p>
+                  <ImageIcon size={32} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
+                  <p className="text-sm font-medium" style={{ color: "var(--text-2)" }}>No gallery posts yet</p>
                   <p className="text-xs" style={{ color: "var(--text-5)" }}>Posts with a price appear here automatically</p>
                 </div>
               );
@@ -894,22 +889,22 @@ export default function ProfilePage() {
                 ].map(({ label, value }) => (
                   <div key={label} className="flex justify-between items-center py-2"
                     style={{ borderBottom: "1px solid var(--border)" }}>
-                    <span className="text-xs font-semibold" style={{ color: "var(--text-5)" }}>{label}</span>
+                    <span className="text-xs font-medium" style={{ color: "var(--text-5)" }}>{label}</span>
                     <span className="text-sm" style={{ color: "var(--text-2)" }}>{value}</span>
                   </div>
                 ))}
                 {bio && (
                   <div>
-                    <p className="text-xs font-semibold mb-1" style={{ color: "var(--text-5)" }}>Bio</p>
+                    <p className="text-xs font-medium mb-1" style={{ color: "var(--text-5)" }}>Bio</p>
                     <p className="text-sm leading-relaxed" style={{ color: "var(--text-3)" }}>{bio}</p>
                   </div>
                 )}
                 {/* Address: private, used for courier pickup and delivery */}
                 <div className="pt-1">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-semibold" style={{ color: "var(--text-5)" }}>Address</p>
+                    <p className="text-xs font-medium" style={{ color: "var(--text-5)" }}>Address</p>
                     <button onClick={() => { setAddressEditing(!myAddress.address); openEdit("Address"); }}
-                      className="text-xs font-semibold transition-opacity hover:opacity-80" style={{ color: "#9B7CF5" }}>
+                      className="text-xs font-medium transition-opacity hover:opacity-80" style={{ color: "var(--text-1)" }}>
                       {myAddress.address ? "Edit" : "Add address"}
                     </button>
                   </div>
@@ -931,8 +926,8 @@ export default function ProfilePage() {
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-2 h-2 rounded-full"
-                  style={{ background: available ? "#10B981" : "#9CA3AF" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Availability Status</p>
+                  style={{ background: available ? "var(--positive)" : "#9CA3AF" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Availability Status</p>
               </div>
               <p className="text-xs mb-3" style={{ color: "var(--text-4)" }}>
                 {available ? "Available for new projects" : "Currently busy"}
@@ -943,7 +938,7 @@ export default function ProfilePage() {
               ].map(({ label, value }) => (
                 <div key={label} className="flex justify-between text-xs mb-1.5">
                   <span style={{ color: "var(--text-5)" }}>{label}</span>
-                  <span className="font-semibold" style={{ color: "var(--text-2)" }}>{value}</span>
+                  <span className="font-medium" style={{ color: "var(--text-2)" }}>{value}</span>
                 </div>
               ))}
             </div>
@@ -951,8 +946,8 @@ export default function ProfilePage() {
             {/* Recommended Artists */}
             <div className="rounded-2xl p-4" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
               <div className="flex items-center gap-2 mb-3">
-                <Users size={14} style={{ color: "#9B7CF5" }} />
-                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Recommended Artists</p>
+                <Users size={14} style={{ color: "var(--text-1)" }} />
+                <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Recommended Artists</p>
               </div>
               {recommended.length === 0 ? (
                 <p className="text-xs" style={{ color: "var(--text-5)" }}>No other artists yet</p>
@@ -967,7 +962,7 @@ export default function ProfilePage() {
                         className="w-8 h-8 rounded-full object-cover shrink-0" />
                       <div className="flex-1 min-w-0">
                         <Link href={`/u/${(p.username || p.clerk_id).replace(/^@+/, "")}`}>
-                          <p className="text-xs font-semibold truncate hover:underline"
+                          <p className="text-xs font-medium truncate hover:underline"
                             style={{ color: "var(--text-1)" }}>
                             {p.display_name ?? p.username}
                           </p>
@@ -976,7 +971,7 @@ export default function ProfilePage() {
                       </div>
                       <button
                         onClick={() => toggleFollow(p)}
-                        className="text-[10px] font-semibold px-2.5 py-1 rounded-full shrink-0 transition-all hover:opacity-80"
+                        className="text-[10px] font-medium px-2.5 py-1 rounded-full shrink-0 transition hover:opacity-80"
                         style={followStyle(followed.has(p.clerk_id))}>
                         {followed.has(p.clerk_id) ? "Following" : "Follow"}
                       </button>
@@ -1004,7 +999,7 @@ export default function ProfilePage() {
           <div className="w-full max-w-sm rounded-2xl overflow-hidden"
             style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "0 8px 40px rgba(0,0,0,0.5)" }}>
             <div className="flex items-center gap-3 px-5 py-4" style={{ borderBottom: "1px solid var(--border)" }}>
-              <h3 className="text-sm font-bold flex-1 capitalize" style={{ color: "var(--text-1)" }}>
+              <h3 className="text-sm font-semibold flex-1 capitalize" style={{ color: "var(--text-1)" }}>
                 {followModal?.type ?? "Loading…"}
               </h3>
               <button onClick={() => setFollowModal(null)} style={{ color: "var(--text-5)" }}>
@@ -1016,7 +1011,7 @@ export default function ProfilePage() {
               {followLoading && (
                 <div className="flex justify-center py-10">
                   <div className="w-6 h-6 rounded-full border-2 animate-spin"
-                    style={{ borderColor: "var(--bg-subtle)", borderTopColor: "#7C5BF5" }} />
+                    style={{ borderColor: "var(--bg-subtle)", borderTopColor: "var(--text-3)" }} />
                 </div>
               )}
 
@@ -1041,17 +1036,17 @@ export default function ProfilePage() {
                     src={u.avatar_url ?? `https://i.pravatar.cc/80?u=${u.clerk_id}`}
                     alt={u.display_name ?? "User"}
                     className="w-10 h-10 rounded-full object-cover shrink-0"
-                    style={{ border: "2px solid rgba(124,91,245,0.3)" }}
+                    style={{ border: "2px solid var(--border-card)" }}
                   />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold truncate" style={{ color: "var(--text-1)" }}>
+                    <p className="text-sm font-medium truncate" style={{ color: "var(--text-1)" }}>
                       {u.display_name ?? u.username}
                     </p>
                     <p className="text-xs" style={{ color: "var(--text-5)" }}>
                       @{u.username} · {u.tag}
                     </p>
                   </div>
-                  <span className="text-xs font-medium shrink-0" style={{ color: "#9B7CF5" }}>View →</span>
+                  <span className="text-xs font-medium shrink-0" style={{ color: "var(--text-1)" }}>View →</span>
                 </Link>
               ))}
             </div>
@@ -1072,7 +1067,7 @@ export default function ProfilePage() {
             <div className="md:hidden flex items-center justify-between px-4 py-3 shrink-0 order-1"
               style={{ borderBottom: "1px solid var(--border)", paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}>
               <div className="min-w-0">
-                <p className="text-base font-bold" style={{ color: "var(--text-1)" }}>Edit Profile</p>
+                <p className="text-base font-semibold" style={{ color: "var(--text-1)" }}>Edit Profile</p>
                 <p className="text-xs truncate" style={{ color: "var(--text-5)" }}>{name}</p>
               </div>
               <button onClick={() => { setShowEdit(false); setSaveError(null); }} aria-label="Close"
@@ -1084,10 +1079,10 @@ export default function ProfilePage() {
 
             {/* ── Left sidebar (top tab strip on phones) ── */}
             <div className="w-full md:w-52 shrink-0 flex flex-col order-2 md:order-1 border-b md:border-b-0 md:border-r"
-              style={{ background: "rgba(124,91,245,0.05)", borderColor: "var(--border)" }}>
+              style={{ background: "var(--bg-subtle)", borderColor: "var(--border)" }}>
               {/* Header */}
               <div className="hidden md:block px-5 py-5" style={{ borderBottom: "1px solid var(--border)" }}>
-                <p className="text-sm font-bold mb-0.5" style={{ color: "var(--text-1)" }}>Edit Profile</p>
+                <p className="text-sm font-semibold mb-0.5" style={{ color: "var(--text-1)" }}>Edit Profile</p>
                 <p className="text-xs truncate" style={{ color: "var(--text-5)" }}>{name}</p>
               </div>
 
@@ -1103,10 +1098,10 @@ export default function ProfilePage() {
                   { key: "Preferences",  icon: SlidersHorizontal },
                 ] as { key: EditSection; icon: React.ElementType }[]).map(({ key, icon: Icon }) => (
                   <button key={key} onClick={() => setEditSection(key)}
-                    className="flex items-center gap-2 md:gap-2.5 px-3 py-2 md:py-2.5 rounded-xl text-sm font-medium transition-all text-left shrink-0 whitespace-nowrap md:w-full"
+                    className="flex items-center gap-2 md:gap-2.5 px-3 py-2 md:py-2.5 rounded-xl text-sm font-medium transition text-left shrink-0 whitespace-nowrap md:w-full"
                     style={{
-                      background: editSection === key ? "rgba(124,91,245,0.15)" : "transparent",
-                      color:      editSection === key ? "#9B7CF5" : "var(--text-4)",
+                      background: editSection === key ? "var(--bg-muted)" : "transparent",
+                      color:      editSection === key ? "var(--text-1)" : "var(--text-4)",
                     }}>
                     <Icon size={15} strokeWidth={1.8} />
                     {key}
@@ -1120,7 +1115,7 @@ export default function ProfilePage() {
               {/* Panel header (desktop) */}
               <div className="hidden md:flex items-center justify-between px-6 py-4 shrink-0"
                 style={{ borderBottom: "1px solid var(--border)" }}>
-                <h2 className="text-base font-bold" style={{ color: "var(--text-1)" }}>{editSection}</h2>
+                <h2 className="text-base font-semibold" style={{ color: "var(--text-1)" }}>{editSection}</h2>
                 <button onClick={() => setShowEdit(false)}
                   className="transition-opacity hover:opacity-70" style={{ color: "var(--text-5)" }}>
                   <X size={18} />
@@ -1135,15 +1130,15 @@ export default function ProfilePage() {
                   <div className="flex flex-col gap-5">
                     {/* Banner */}
                     <div>
-                      <p className="text-xs font-semibold mb-3" style={{ color: "var(--text-5)" }}>Banner</p>
+                      <p className="text-xs font-medium mb-3" style={{ color: "var(--text-5)" }}>Banner</p>
                       <div className="relative h-24 sm:h-28 w-full rounded-xl overflow-hidden cursor-pointer"
-                        style={{ background: "linear-gradient(135deg,#1a0a3a,#2d1b69)", border: "1px solid var(--border)" }}
+                        style={{ background: "var(--buy-bg)", border: "1px solid var(--border)" }}
                         onClick={() => !bannerUploading && bannerInputRef.current?.click()}>
                         {(bannerPreview ?? banner) && (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={(bannerPreview ?? banner)!} alt="banner" className="absolute inset-0 w-full h-full object-cover" />
                         )}
-                        <div className="absolute inset-0 flex items-center justify-center gap-1.5 text-xs font-semibold text-white"
+                        <div className="absolute inset-0 flex items-center justify-center gap-1.5 text-xs font-medium text-[var(--buy-text)]"
                           style={{ background: "rgba(0,0,0,0.35)" }}>
                           {bannerUploading
                             ? <Loader2 size={16} className="animate-spin" />
@@ -1155,14 +1150,14 @@ export default function ProfilePage() {
 
                     {/* Profile photo row */}
                     <div>
-                      <p className="text-xs font-semibold mb-3" style={{ color: "var(--text-5)" }}>Profile Photo</p>
+                      <p className="text-xs font-medium mb-3" style={{ color: "var(--text-5)" }}>Profile Photo</p>
                       <div className="flex items-center gap-4">
                         <div className="relative cursor-pointer shrink-0"
                           onClick={() => !avatarUploading && avatarInputRef.current?.click()}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={avatarPreview ?? avatar} alt="avatar"
                             className="w-16 h-16 rounded-xl object-cover"
-                            style={{ border: "2px solid rgba(124,91,245,0.3)" }} />
+                            style={{ border: "2px solid var(--border-card)" }} />
                           {avatarUploading && (
                             <div className="absolute inset-0 rounded-xl flex items-center justify-center"
                               style={{ background: "rgba(0,0,0,0.5)" }}>
@@ -1172,7 +1167,7 @@ export default function ProfilePage() {
                         </div>
                         <div>
                           <button onClick={() => !avatarUploading && avatarInputRef.current?.click()}
-                            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-opacity hover:opacity-80 mb-1.5"
+                            className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium transition-opacity hover:opacity-80 mb-1.5"
                             style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-2)" }}>
                             <Camera size={13} /> Upload Photo
                           </button>
@@ -1185,7 +1180,7 @@ export default function ProfilePage() {
                     {/* Full Name + Username */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-semibold mb-1.5 block" style={{ color: "var(--text-5)" }}>Full Name</label>
+                        <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-5)" }}>Full Name</label>
                         <input value={editForm.display_name}
                           onChange={e => setEditForm(f => ({ ...f, display_name: e.target.value }))}
                           placeholder="Your full name"
@@ -1193,7 +1188,7 @@ export default function ProfilePage() {
                           style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-1)" }} />
                       </div>
                       <div>
-                        <label className="text-xs font-semibold mb-1.5 block" style={{ color: "var(--text-5)" }}>Username</label>
+                        <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-5)" }}>Username</label>
                         <input value={editForm.username}
                           onChange={e => setEditForm(f => ({ ...f, username: e.target.value }))}
                           placeholder="@yourhandle"
@@ -1205,9 +1200,9 @@ export default function ProfilePage() {
                     {/* Bio */}
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <label className="text-xs font-semibold" style={{ color: "var(--text-5)" }}>Bio</label>
-                        <button className="flex items-center gap-1 text-[11px] font-semibold transition-opacity hover:opacity-80"
-                          style={{ color: "#9B7CF5" }}>
+                        <label className="text-xs font-medium" style={{ color: "var(--text-5)" }}>Bio</label>
+                        <button className="flex items-center gap-1 text-[11px] font-medium transition-opacity hover:opacity-80"
+                          style={{ color: "var(--text-1)" }}>
                           <Zap size={11} /> Improve with AI
                         </button>
                       </div>
@@ -1224,7 +1219,7 @@ export default function ProfilePage() {
 
                     {/* Location */}
                     <div>
-                      <label className="text-xs font-semibold mb-1.5 block" style={{ color: "var(--text-5)" }}>Location</label>
+                      <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-5)" }}>Location</label>
                       <input value={editForm.location}
                         onChange={e => setEditForm(f => ({ ...f, location: e.target.value }))}
                         placeholder="City, Country"
@@ -1233,7 +1228,7 @@ export default function ProfilePage() {
                     </div>
 
                     {saveError && (
-                      <p className="text-xs text-center" style={{ color: "#EF4444" }}>{saveError}</p>
+                      <p className="text-xs text-center" style={{ color: "var(--danger)" }}>{saveError}</p>
                     )}
                   </div>
                 )}
@@ -1245,8 +1240,8 @@ export default function ProfilePage() {
                       <p className="text-xs" style={{ color: "var(--text-5)" }}>
                         {dbPosts.length > 0 ? `${dbPosts.length} active · 0 paused` : "No services yet"}
                       </p>
-                      <button className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white"
-                        style={{ background: "#7C5BF5" }}>
+                      <button className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-[var(--buy-text)]"
+                        style={{ background: "var(--buy-bg)" }}>
                         <Plus size={13} /> Add Service
                       </button>
                     </div>
@@ -1256,7 +1251,7 @@ export default function ProfilePage() {
                           <div key={post.id} className="flex items-center gap-3 px-4 py-3"
                             style={{ borderBottom: i < dbPosts.length - 1 ? "1px solid var(--border)" : "none" }}>
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm font-bold truncate" style={{ color: "var(--text-1)" }}>{post.title}</p>
+                              <p className="text-sm font-semibold truncate" style={{ color: "var(--text-1)" }}>{post.title}</p>
                               <div className="flex items-center gap-2 mt-0.5">
                                 {rating > 0 && (
                                   <span className="flex items-center gap-1 text-[11px]" style={{ color: "#F59E0B" }}>
@@ -1277,7 +1272,7 @@ export default function ProfilePage() {
                               ].map(({ icon: Icon, label }) => (
                                 <button key={label || "del"}
                                   className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs transition-opacity hover:opacity-70"
-                                  style={{ color: label === "" ? "#EF4444" : "var(--text-4)" }}>
+                                  style={{ color: label === "" ? "var(--danger)" : "var(--text-4)" }}>
                                   <Icon size={13} />
                                   {label && <span className="hidden sm:inline">{label}</span>}
                                 </button>
@@ -1301,18 +1296,18 @@ export default function ProfilePage() {
                     <div className="flex items-center justify-between p-4 rounded-xl"
                       style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)" }}>
                       <div>
-                        <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Available for projects</p>
+                        <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>Available for projects</p>
                         <p className="text-xs mt-0.5" style={{ color: "var(--text-5)" }}>Show as available to potential clients</p>
                       </div>
                       <button onClick={() => setEditForm(f => ({ ...f, available: !f.available }))}
-                        className="w-11 h-6 rounded-full flex items-center px-0.5 transition-all shrink-0"
-                        style={{ background: editForm.available ? "#7C5BF5" : "var(--bg-muted)" }}>
+                        className="w-11 h-6 rounded-full flex items-center px-0.5 transition shrink-0"
+                        style={{ background: editForm.available ? "var(--buy-bg)" : "var(--bg-muted)" }}>
                         <span className="w-5 h-5 rounded-full bg-white shadow transition-transform"
                           style={{ transform: editForm.available ? "translateX(20px)" : "translateX(0)" }} />
                       </button>
                     </div>
                     <div>
-                      <label className="text-xs font-semibold mb-1.5 block" style={{ color: "var(--text-5)" }}>Response Time</label>
+                      <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-5)" }}>Response Time</label>
                       <input value={editForm.response_time}
                         onChange={e => setEditForm(f => ({ ...f, response_time: e.target.value }))}
                         placeholder="e.g. Within 24 hours"
@@ -1320,7 +1315,7 @@ export default function ProfilePage() {
                         style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-1)" }} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold mb-1.5 block" style={{ color: "var(--text-5)" }}>Tag / Role</label>
+                      <label className="text-xs font-medium mb-1.5 block" style={{ color: "var(--text-5)" }}>Tag / Role</label>
                       <input value={editForm.tag}
                         onChange={e => setEditForm(f => ({ ...f, tag: e.target.value }))}
                         placeholder="e.g. Artist, Illustrator, UI/UX Designer"
@@ -1349,8 +1344,8 @@ export default function ProfilePage() {
                       <div className="rounded-xl p-4 flex flex-col gap-3" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
                         <AddressSummary address={myAddress.address} />
                         <button onClick={() => setAddressEditing(true)}
-                          className="self-start px-4 py-2 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80"
-                          style={{ background: "rgba(124,91,245,0.12)", color: "#9B7CF5", border: "1px solid rgba(124,91,245,0.3)" }}>
+                          className="self-start px-4 py-2 rounded-xl text-sm font-medium transition-opacity hover:opacity-80"
+                          style={{ background: "var(--bg-muted)", color: "var(--text-1)", border: "1px solid var(--border-card)" }}>
                           Edit address
                         </button>
                       </div>
@@ -1370,10 +1365,10 @@ export default function ProfilePage() {
                 {(editSection === "Portfolio" || editSection === "Preferences") && (
                   <div className="flex flex-col items-center justify-center py-16 gap-3">
                     <div className="w-14 h-14 rounded-2xl flex items-center justify-center"
-                      style={{ background: "rgba(124,91,245,0.1)", border: "1px solid rgba(124,91,245,0.2)" }}>
-                      <SlidersHorizontal size={22} style={{ color: "#9B7CF5" }} />
+                      style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}>
+                      <SlidersHorizontal size={22} style={{ color: "var(--text-1)" }} />
                     </div>
-                    <p className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>{editSection} settings</p>
+                    <p className="text-sm font-medium" style={{ color: "var(--text-2)" }}>{editSection} settings</p>
                     <p className="text-xs" style={{ color: "var(--text-5)" }}>Coming soon</p>
                   </div>
                 )}
@@ -1383,15 +1378,15 @@ export default function ProfilePage() {
               <div className="px-4 md:px-6 py-3 md:py-4 flex items-center justify-between gap-3 shrink-0"
                 style={{ borderTop: "1px solid var(--border)", paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
                 <button onClick={() => { setShowEdit(false); setSaveError(null); }}
-                  className="text-sm font-semibold transition-opacity hover:opacity-70"
+                  className="text-sm font-medium transition-opacity hover:opacity-70"
                   style={{ color: "var(--text-4)" }}>
                   Cancel
                 </button>
                 {/* The address has its own Save button above */}
                 {editSection !== "Address" && (
                 <button onClick={saveProfile} disabled={saving || avatarUploading}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
-                  style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                  style={{ background: "var(--buy-bg)" }}>
                   {saving ? "Saving…" : <><Check size={14} /> Save Changes</>}
                 </button>
                 )}
@@ -1430,10 +1425,10 @@ export default function ProfilePage() {
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
                 style={{ background: "rgba(239,68,68,0.15)", border: "1px solid rgba(239,68,68,0.3)" }}>
-                <Trash2 size={18} style={{ color: "#EF4444" }} />
+                <Trash2 size={18} style={{ color: "var(--danger)" }} />
               </div>
               <div>
-                <p className="font-bold text-sm" style={{ color: "var(--text-1)" }}>Delete post?</p>
+                <p className="font-semibold text-sm" style={{ color: "var(--text-1)" }}>Delete post?</p>
                 <p className="text-xs mt-0.5" style={{ color: "var(--text-5)" }}>This action cannot be undone.</p>
               </div>
             </div>
@@ -1441,7 +1436,7 @@ export default function ProfilePage() {
               <button
                 onClick={() => setDeleteConfirm(null)}
                 disabled={deleting}
-                className="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-70 disabled:opacity-50"
+                className="flex-1 py-2.5 rounded-xl text-sm font-medium transition-opacity hover:opacity-70 disabled:opacity-50"
                 style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-3)" }}
               >
                 Cancel
@@ -1449,8 +1444,8 @@ export default function ProfilePage() {
               <button
                 onClick={() => handleDeletePost(deleteConfirm)}
                 disabled={deleting}
-                className="flex-1 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-opacity hover:opacity-90 disabled:opacity-50"
-                style={{ background: "#EF4444", color: "#fff" }}
+                className="flex-1 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-opacity hover:opacity-90 disabled:opacity-50"
+                style={{ background: "var(--danger)", color: "var(--text-1)" }}
               >
                 {deleting ? <><Loader2 size={14} className="animate-spin" /> Deleting…</> : "Delete"}
               </button>

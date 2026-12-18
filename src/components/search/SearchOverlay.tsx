@@ -74,7 +74,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
         </div>
 
         {/* Section header */}
-        <p className="text-white/60 text-xs font-semibold uppercase tracking-widest mb-4">
+        <p className="text-white/60 text-xs font-medium mb-4">
           Browse by category
         </p>
 
@@ -96,7 +96,7 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
             <p className="text-white/70 text-sm">
               {selected.length} categor{selected.length === 1 ? "y" : "ies"} selected
             </p>
-            <button className="bg-white text-violet-700 font-semibold text-sm px-5 py-2.5 rounded-xl hover:bg-white/90 transition-colors shadow-lg">
+            <button className="bg-white text-[var(--text-1)] font-medium text-sm px-5 py-2.5 rounded-xl hover:bg-white/90 transition-colors shadow-lg">
               Explore →
             </button>
           </div>

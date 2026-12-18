@@ -28,18 +28,18 @@ export default function OnboardingPage() {
       <div className="max-w-2xl w-full">
         {/* Header */}
         <div className="text-center mb-10">
-          <span className="inline-block text-sm font-bold tracking-widest text-violet-500 uppercase mb-3">
+          <span className="inline-block text-sm font-semibold text-[var(--text-1)] mb-3">
             Step 1 of 2
           </span>
-          <h1 className="text-4xl font-bold text-gray-900 mb-3">
+          <h1 className="text-4xl font-semibold text-gray-900 mb-3">
             What's your{" "}
-            <span className="bg-linear-to-r from-violet-600 to-pink-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r to-pink-500  ">
               design vibe?
             </span>
           </h1>
           <p className="text-gray-500 text-base">
             Select at least{" "}
-            <span className="font-semibold text-gray-700">3 categories</span> you love — we'll
+            <span className="font-medium text-gray-700">3 categories</span> you love — we'll
             personalise your feed.
           </p>
         </div>
@@ -49,9 +49,9 @@ export default function OnboardingPage() {
           {CATEGORIES.map((cat) => (
             <div
               key={cat.id}
-              className={`h-1 rounded-full transition-all duration-300 ${
+              className={`h-1 rounded-full transition duration-300 ${
                 selected.includes(cat.id)
-                  ? "w-6 bg-linear-to-r from-violet-500 to-pink-400"
+                  ? "w-6 bg-linear-to-r  to-pink-400"
                   : "w-3 bg-gray-200"
               }`}
             />
@@ -75,8 +75,8 @@ export default function OnboardingPage() {
           {selected.length < 3 ? (
             <>Select {3 - selected.length} more to continue</>
           ) : (
-            <span className="text-violet-600 font-semibold">
-              ✦ Great picks! Ready to explore.
+            <span className="text-[var(--text-1)] font-medium">
+              Good picks. You're ready to explore
             </span>
           )}
         </p>
@@ -84,9 +84,9 @@ export default function OnboardingPage() {
         {/* CTA */}
         <Link
           href="/"
-          className={`w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-semibold text-base transition-all duration-200 ${
+          className={`w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-medium text-base transition duration-200 ${
             canContinue
-              ? "bg-linear-to-r from-violet-500 to-purple-600 text-white shadow-lg shadow-purple-200 hover:shadow-xl hover:shadow-purple-300 hover:scale-[1.01]"
+              ? "bg-linear-to-r   text-white shadow-lg shadow-purple-200 hover:shadow-xl hover:shadow-purple-300"
               : "bg-gray-100 text-gray-300 cursor-not-allowed"
           }`}
           onClick={(e) => !canContinue && e.preventDefault()}

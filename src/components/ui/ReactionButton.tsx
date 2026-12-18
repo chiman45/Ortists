@@ -82,7 +82,7 @@ export default function ReactionButton({ postId, userId, initialCount, onNeedLog
       aria-pressed={liked}
       title={liked ? "Unlike" : "Like"}
       className={isMd
-        ? "flex items-center gap-1.5 text-sm font-semibold px-3 py-2 rounded-full transition-all hover:opacity-90 select-none"
+        ? "flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-full transition hover:opacity-90 select-none"
         : "flex items-center gap-1 text-xs transition-colors shrink-0 select-none"}
       style={{
         touchAction: "manipulation",

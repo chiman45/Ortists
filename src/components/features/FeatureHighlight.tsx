@@ -16,21 +16,21 @@ function PortfolioMockup() {
     <div
       className="w-full rounded-2xl overflow-hidden p-4"
       style={{
-        background: "rgba(14,8,36,0.85)",
-        border: "1px solid rgba(124,91,245,0.18)",
+        background: "var(--bg-raised)",
+        border: "1px solid var(--border-card)",
         backdropFilter: "blur(20px)",
         boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
       }}
     >
       {/* Fake header */}
-      <div className="flex items-center gap-2 mb-4 pb-3" style={{ borderBottom: "1px solid rgba(124,91,245,0.12)" }}>
-        <div className="w-7 h-7 rounded-full" style={{ background: "rgba(124,91,245,0.3)" }} />
+      <div className="flex items-center gap-2 mb-4 pb-3" style={{ borderBottom: "1px solid var(--border-card)" }}>
+        <div className="w-7 h-7 rounded-full" style={{ background: "var(--bg-muted)" }} />
         <div>
           <div className="h-2.5 w-24 rounded-full mb-1" style={{ background: "rgba(255,255,255,0.15)" }} />
-          <div className="h-2 w-16 rounded-full" style={{ background: "rgba(255,255,255,0.07)" }} />
+          <div className="h-2 w-16 rounded-full" style={{ background: "var(--bg-subtle)" }} />
         </div>
         <div className="ml-auto flex gap-1.5">
-          {["rgba(124,91,245,0.5)", "rgba(245,158,11,0.4)", "rgba(239,68,68,0.3)"].map((c, i) => (
+          {["var(--bg-muted)", "rgba(245,158,11,0.4)", "rgba(239,68,68,0.3)"].map((c, i) => (
             <div key={i} className="h-2 w-10 rounded-full" style={{ background: c }} />
           ))}
         </div>
@@ -39,7 +39,7 @@ function PortfolioMockup() {
       {/* Masonry grid */}
       <div className="grid grid-cols-2 gap-2.5">
         {POSTS.map(({ seed, h }, i) => (
-          <div key={seed} className="rounded-xl overflow-hidden" style={{ height: h, background: "rgba(124,91,245,0.08)" }}>
+          <div key={seed} className="rounded-xl overflow-hidden" style={{ height: h, background: "var(--bg-subtle)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`https://picsum.photos/seed/hi${seed}/260/${h}`}
@@ -52,10 +52,10 @@ function PortfolioMockup() {
       </div>
 
       {/* Fake stat row */}
-      <div className="flex items-center gap-4 mt-4 pt-3" style={{ borderTop: "1px solid rgba(124,91,245,0.10)" }}>
+      <div className="flex items-center gap-4 mt-4 pt-3" style={{ borderTop: "1px solid var(--border-card)" }}>
         {[["2.4K", "Followers"], ["148", "Artworks"], ["$4.2K", "Earned"]].map(([v, l]) => (
           <div key={l} className="text-center flex-1">
-            <p className="text-sm font-black" style={{ color: "#9B7CF5" }}>{v}</p>
+            <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>{v}</p>
             <p className="text-[10px]" style={{ color: "var(--text-6)" }}>{l}</p>
           </div>
         ))}
@@ -72,35 +72,35 @@ function CommissionMockup() {
     { client: "James K.",  project: "Portrait Commission", budget: "$200–350", status: "review" },
   ];
   const STATUS_COLORS: Record<string, string> = {
-    new: "rgba(124,91,245,0.6)", active: "rgba(61,191,122,0.6)", review: "rgba(245,158,11,0.6)",
+    new: "var(--bg-muted)", active: "rgba(61,191,122,0.6)", review: "rgba(245,158,11,0.6)",
   };
   return (
     <div
       className="w-full rounded-2xl overflow-hidden p-4"
       style={{
-        background: "rgba(14,8,36,0.85)",
-        border: "1px solid rgba(124,91,245,0.18)",
+        background: "var(--bg-raised)",
+        border: "1px solid var(--border-card)",
         backdropFilter: "blur(20px)",
         boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
       }}
     >
-      <div className="flex items-center gap-2 mb-4 pb-3" style={{ borderBottom: "1px solid rgba(124,91,245,0.12)" }}>
-        <Briefcase size={16} color="#9B7CF5" />
-        <span className="text-sm font-bold" style={{ color: "var(--text-1)" }}>Commission Inbox</span>
-        <div className="ml-auto px-2 py-0.5 rounded-full text-[10px] font-semibold"
-          style={{ background: "rgba(124,91,245,0.25)", color: "#9B7CF5" }}>3 new</div>
+      <div className="flex items-center gap-2 mb-4 pb-3" style={{ borderBottom: "1px solid var(--border-card)" }}>
+        <Briefcase size={16} color="var(--text-1)" />
+        <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Commission Inbox</span>
+        <div className="ml-auto px-2 py-0.5 rounded-full text-[10px] font-medium"
+          style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>3 new</div>
       </div>
 
       <div className="flex flex-col gap-3">
         {REQUESTS.map(({ client, project, budget, status }) => (
           <div key={project} className="flex items-center gap-3 p-3 rounded-xl"
-            style={{ background: "rgba(124,91,245,0.06)", border: "1px solid rgba(124,91,245,0.10)" }}>
-            <div className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-bold"
-              style={{ background: "rgba(124,91,245,0.2)", color: "#9B7CF5" }}>
+            style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)" }}>
+            <div className="w-8 h-8 rounded-full shrink-0 flex items-center justify-center text-xs font-semibold"
+              style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
               {client[0]}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold truncate" style={{ color: "var(--text-1)" }}>{project}</p>
+              <p className="text-xs font-medium truncate" style={{ color: "var(--text-1)" }}>{project}</p>
               <p className="text-[10px]" style={{ color: "var(--text-5)" }}>{client} · {budget}</p>
             </div>
             <div className="h-2 w-2 rounded-full shrink-0" style={{ background: STATUS_COLORS[status] }} />
@@ -109,8 +109,8 @@ function CommissionMockup() {
       </div>
 
       {/* Accept button mock */}
-      <div className="mt-4 h-9 rounded-xl flex items-center justify-center text-xs font-semibold"
-        style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", color: "#fff" }}>
+      <div className="mt-4 h-9 rounded-xl flex items-center justify-center text-xs font-medium"
+        style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
         Review Requests
       </div>
     </div>
@@ -144,19 +144,16 @@ function HighlightRow({
         : "none",
     }}>
       {/* Badge */}
-      <div className="inline-flex items-center gap-2 mb-5 px-3.5 py-1.5 rounded-full text-xs font-semibold"
-        style={{ background: "rgba(54,30,123,0.30)", border: "1px solid rgba(124,91,245,0.30)", color: "rgba(255,255,255,0.7)" }}>
-        <span className="w-1.5 h-1.5 rounded-full" style={{ background: "#7C5BF5" }} />
+      <div className="inline-flex items-center gap-2 mb-5 px-3.5 py-1.5 rounded-full text-xs font-medium"
+        style={{ background: "var(--bg-muted)", border: "1px solid var(--border-card)", color: "var(--text-2)" }}>
+        <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--buy-bg)" }} />
         {badge}
       </div>
 
-      <h3 className="font-black leading-[1.1] mb-4" style={{ fontSize: "clamp(26px, 3.5vw, 48px)", color: "var(--text-1)" }}>
+      <h3 className="font-semibold leading-[1.1] mb-4" style={{ fontSize: "clamp(26px, 3.5vw, 48px)", color: "var(--text-1)" }}>
         {heading}{" "}
         <span style={{
-          background: "linear-gradient(135deg,#9B7CF5,#F59E0B)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}>
+          color: "var(--text-1)" }}>
           {headingAccent}
         </span>
       </h3>
@@ -166,7 +163,7 @@ function HighlightRow({
       <ul className="flex flex-col gap-2.5 mb-8">
         {bullets.map(b => (
           <li key={b} className="flex items-center gap-2.5 text-sm" style={{ color: "var(--text-3)" }}>
-            <CheckCircle2 size={15} color="#7C5BF5" className="shrink-0" />
+            <CheckCircle2 size={15} color="var(--text-1)" className="shrink-0" />
             {b}
           </li>
         ))}
@@ -174,8 +171,8 @@ function HighlightRow({
 
       <Link
         href={ctaHref}
-        className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-white text-sm font-semibold transition-all hover:opacity-90 hover:scale-[1.03] active:scale-[0.98]"
-        style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", boxShadow: "0 6px 24px rgba(54,30,123,0.4)" }}
+        className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-[var(--buy-text)] text-sm font-medium transition hover:opacity-90 active:scale-[0.98]"
+        style={{ background: "var(--buy-bg)", boxShadow: "none" }}
       >
         {ctaText}
         <ArrowRight size={15} />
@@ -207,7 +204,7 @@ export default function FeatureHighlight() {
   return (
     <section className="relative z-10 py-24 md:py-32 px-6 md:px-10 overflow-hidden">
       {/* Divider top */}
-      <div style={{ borderTop: "1px solid rgba(124,91,245,0.08)" }} />
+      <div style={{ borderTop: "1px solid var(--border-card)" }} />
 
       <div className="max-w-6xl mx-auto flex flex-col gap-28 md:gap-36">
         {/* Row 1: Portfolio */}
@@ -227,7 +224,7 @@ export default function FeatureHighlight() {
         />
 
         {/* Divider */}
-        <div style={{ borderTop: "1px solid rgba(124,91,245,0.06)" }} />
+        <div style={{ borderTop: "1px solid var(--border-card)" }} />
 
         {/* Row 2: Commissions (flipped) */}
         <HighlightRow

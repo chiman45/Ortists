@@ -18,7 +18,7 @@ const FILTERS: { name: string; css: string }[] = [
 ];
 
 const STICKERS = ["🔥", "✨", "❤️", "🎨", "🖌️", "😍", "👏", "🌟", "💯", "🎉", "😂", "👀"];
-const TEXT_COLORS = ["#ffffff", "#000000", "#F59E0B", "#F43F5E", "#7C5BF5", "#10B981"];
+const TEXT_COLORS = ["#ffffff", "#000000", "#F59E0B", "#F43F5E", "var(--text-1)", "var(--positive)"];
 
 const TRACKS = [
   { title: "Golden Hour", artist: "Ambient Loop" },
@@ -186,20 +186,20 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
     <div className="fixed inset-0 z-70 flex items-center justify-center p-3 md:p-4" style={{ background: "rgba(0,0,0,0.92)" }}>
       <div
         className="w-full flex flex-col rounded-2xl overflow-hidden"
-        style={{ width: "min(420px, 100vw)", height: "min(90vh, 860px)", background: "#111", border: "1px solid rgba(255,255,255,0.08)" }}
+        style={{ width: "min(420px, 100vw)", height: "min(90vh, 860px)", background: "#111", border: "1px solid var(--border)" }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-          <button onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "rgba(255,255,255,0.08)" }}>
+        <div className="flex items-center justify-between px-4 py-3" style={{ borderBottom: "1px solid var(--border)" }}>
+          <button onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
             <X size={15} color="#fff" />
           </button>
-          <p className="text-sm font-bold text-white">Create Story</p>
+          <p className="text-sm font-semibold text-white">Create Story</p>
           {imgUrl ? (
             <button
               onClick={handlePublish}
               disabled={publishing}
-              className="px-4 py-1.5 rounded-full text-xs font-bold text-white transition-opacity hover:opacity-85 disabled:opacity-50 flex items-center gap-1.5"
-              style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}
+              className="px-4 py-1.5 rounded-full text-xs font-semibold text-[var(--buy-text)] transition-opacity hover:opacity-85 disabled:opacity-50 flex items-center gap-1.5"
+              style={{ background: "var(--buy-bg)" }}
             >
               {publishing && <Loader2 size={12} className="animate-spin" />}
               {publishing ? "Sharing…" : "Share"}
@@ -216,11 +216,11 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
               onDrop={onDrop}
               className="w-full h-full flex flex-col items-center justify-center cursor-pointer gap-3"
             >
-              <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: "rgba(124,91,245,0.15)" }}>
-                <Upload size={24} style={{ color: "#9B7CF5" }} />
+              <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+                <Upload size={24} style={{ color: "var(--text-1)" }} />
               </div>
-              <p className="text-sm font-semibold text-white">Upload a photo</p>
-              <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>or drag and drop</p>
+              <p className="text-sm font-medium text-white">Upload a photo</p>
+              <p className="text-xs" style={{ color: "var(--text-4)" }}>or drag and drop</p>
             </div>
           ) : (
             <div
@@ -250,7 +250,7 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
                   {layer.kind === "text" ? (
                     <span
                       style={{
-                        color: layer.color, fontWeight: 700, fontSize: `${layer.size * 2.6}px`,
+                        color: layer.color, fontWeight: 600, fontSize: `${layer.size * 2.6}px`,
                         textShadow: "0 1px 6px rgba(0,0,0,0.55)", whiteSpace: "nowrap",
                       }}
                     >
@@ -264,7 +264,7 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
 
               {track && (
                 <div
-                  className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white"
+                  className="absolute left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white"
                   style={{ bottom: "6%", background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
                 >
                   <Music size={12} /> {track.title} · {track.artist}
@@ -289,7 +289,7 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
 
         {/* Tool panel */}
         {imgUrl && (
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+          <div style={{ borderTop: "1px solid var(--border)" }}>
             {tool === "filters" && (
               <div className="flex gap-2 overflow-x-auto px-3 py-3" style={{ scrollbarWidth: "none" }}>
                 {FILTERS.map(f => (
@@ -300,12 +300,12 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
                   >
                     <div
                       className="w-12 h-12 rounded-xl overflow-hidden"
-                      style={{ border: filter.name === f.name ? "2px solid #7C5BF5" : "2px solid transparent" }}
+                      style={{ border: filter.name === f.name ? "2px solid var(--text-3)" : "2px solid transparent" }}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={imgUrl} alt="" className="w-full h-full object-cover" style={{ filter: f.css }} />
                     </div>
-                    <span className="text-[10px]" style={{ color: filter.name === f.name ? "#fff" : "rgba(255,255,255,0.5)" }}>{f.name}</span>
+                    <span className="text-[10px]" style={{ color: filter.name === f.name ? "var(--text-1)" : "var(--text-3)" }}>{f.name}</span>
                   </button>
                 ))}
               </div>
@@ -321,9 +321,9 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
                     autoFocus
                     onKeyDown={e => { if (e.key === "Enter") addText(); }}
                     className="flex-1 px-3 py-2 rounded-xl text-sm outline-none"
-                    style={{ background: "rgba(255,255,255,0.08)", color: "#fff" }}
+                    style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}
                   />
-                  <button onClick={addText} className="px-4 rounded-xl text-xs font-bold text-white" style={{ background: "#7C5BF5" }}>Add</button>
+                  <button onClick={addText} className="px-4 rounded-xl text-xs font-semibold text-[var(--buy-text)]" style={{ background: "var(--buy-bg)" }}>Add</button>
                 </div>
                 <div className="flex gap-2">
                   {TEXT_COLORS.map(c => (
@@ -331,7 +331,7 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
                       key={c}
                       onClick={() => setDraftColor(c)}
                       className="w-6 h-6 rounded-full"
-                      style={{ background: c, border: draftColor === c ? "2px solid #7C5BF5" : "1px solid rgba(255,255,255,0.3)" }}
+                      style={{ background: c, border: draftColor === c ? "2px solid var(--text-3)" : "1px solid var(--text-6)" }}
                     />
                   ))}
                 </div>
@@ -355,12 +355,12 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
                     key={t.title}
                     onClick={() => setTrack(track?.title === t.title ? null : t)}
                     className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-left transition-colors"
-                    style={{ background: track?.title === t.title ? "rgba(124,91,245,0.2)" : "rgba(255,255,255,0.05)" }}
+                    style={{ background: track?.title === t.title ? "var(--bg-muted)" : "var(--bg-card)" }}
                   >
-                    <Music size={13} style={{ color: track?.title === t.title ? "#9B7CF5" : "rgba(255,255,255,0.5)" }} />
+                    <Music size={13} style={{ color: track?.title === t.title ? "var(--text-1)" : "var(--text-3)" }} />
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-white truncate">{t.title}</p>
-                      <p className="text-[10px] truncate" style={{ color: "rgba(255,255,255,0.4)" }}>{t.artist}</p>
+                      <p className="text-xs font-medium text-white truncate">{t.title}</p>
+                      <p className="text-[10px] truncate" style={{ color: "var(--text-4)" }}>{t.artist}</p>
                     </div>
                   </button>
                 ))}
@@ -368,7 +368,7 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
             )}
 
             {/* Tool selector row */}
-            <div className="flex items-center justify-around px-2 py-2.5" style={{ borderTop: tool ? "1px solid rgba(255,255,255,0.08)" : "none" }}>
+            <div className="flex items-center justify-around px-2 py-2.5" style={{ borderTop: tool ? "1px solid var(--border)" : "none" }}>
               {[
                 { id: "filters",  Icon: Palette, label: "Filters"  },
                 { id: "text",     Icon: Type,    label: "Text"     },
@@ -380,20 +380,20 @@ export default function StoryCreativeEditor({ onClose, onPublish }: Props) {
                   onClick={() => setTool(t => t === id ? null : (id as typeof tool))}
                   className="flex flex-col items-center gap-1 px-2 py-1"
                 >
-                  <Icon size={18} color={tool === id ? "#9B7CF5" : "rgba(255,255,255,0.6)"} />
-                  <span className="text-[9px] font-medium" style={{ color: tool === id ? "#9B7CF5" : "rgba(255,255,255,0.5)" }}>{label}</span>
+                  <Icon size={18} color={tool === id ? "var(--text-1)" : "rgba(255,255,255,0.6)"} />
+                  <span className="text-[10px] font-medium" style={{ color: tool === id ? "var(--text-1)" : "var(--text-3)" }}>{label}</span>
                 </button>
               ))}
               <button onClick={() => fileRef.current?.click()} className="flex flex-col items-center gap-1 px-2 py-1">
                 <Plus size={18} color="rgba(255,255,255,0.6)" />
-                <span className="text-[9px] font-medium" style={{ color: "rgba(255,255,255,0.5)" }}>Replace</span>
+                <span className="text-[10px] font-medium" style={{ color: "var(--text-3)" }}>Replace</span>
               </button>
             </div>
           </div>
         )}
 
         {error && (
-          <p className="text-xs text-center pb-2" style={{ color: "#EF4444" }}>{error}</p>
+          <p className="text-xs text-center pb-2" style={{ color: "var(--danger)" }}>{error}</p>
         )}
       </div>
     </div>

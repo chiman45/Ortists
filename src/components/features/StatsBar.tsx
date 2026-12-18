@@ -16,9 +16,9 @@ export default function StatsBar() {
     <section
       className="relative z-10 py-14 px-6 md:px-10"
       style={{
-        borderTop: "1px solid rgba(124,91,245,0.08)",
-        borderBottom: "1px solid rgba(124,91,245,0.08)",
-        background: "rgba(124,91,245,0.03)",
+        borderTop: "1px solid var(--border-card)",
+        borderBottom: "1px solid var(--border-card)",
+        background: "var(--bg-subtle)",
       }}
     >
       <div ref={ref} className="max-w-5xl mx-auto">
@@ -28,7 +28,7 @@ export default function StatsBar() {
               key={label}
               className="px-6 py-4 text-center"
               style={{
-                borderRight: i < STATS.length - 1 ? "1px solid rgba(124,91,245,0.12)" : "none",
+                borderRight: i < STATS.length - 1 ? "1px solid var(--border-card)" : "none",
                 opacity: revealed ? 1 : 0,
                 transform: revealed ? "translateY(0)" : "translateY(20px)",
                 transition: revealed
@@ -37,16 +37,13 @@ export default function StatsBar() {
               }}
             >
               <p
-                className="text-4xl md:text-5xl font-black mb-1"
+                className="text-4xl md:text-5xl font-semibold mb-1"
                 style={{
-                  background: "linear-gradient(135deg,#9B7CF5,#F59E0B)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
+                  color: "var(--text-1)" }}
               >
                 {num}
               </p>
-              <p className="text-sm font-semibold mb-0.5" style={{ color: "var(--text-2)" }}>{label}</p>
+              <p className="text-sm font-medium mb-0.5" style={{ color: "var(--text-2)" }}>{label}</p>
               <p className="text-xs" style={{ color: "var(--text-6)" }}>{sub}</p>
             </div>
           ))}

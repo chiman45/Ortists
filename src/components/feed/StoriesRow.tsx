@@ -1,7 +1,8 @@
 "use client";
 
 import { useUser } from "@clerk/nextjs";
-import { Loader2, Play, Plus, X } from "lucide-react";
+import { CreateIcon } from "@/components/ui/NavIcons";
+import { Loader2, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { StoryItem } from "./StoryViewer";
 import StoryViewer from "./StoryViewer";
@@ -155,18 +156,16 @@ export default function StoriesRow() {
 
   return (
     <>
-      <section className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold" style={{ color: "var(--text-1)" }}>Stories</h2>
+      <section className="mb-12">
+        <div className="flex items-end justify-between mb-4">
+          <h2 className="text-[22px] font-medium" style={{ color: "var(--text-1)" }}>Stories</h2>
           {stories.length > 0 && (
             <button
               onClick={() => openStory(0)}
-              className="flex items-center gap-1.5 text-sm font-medium transition-opacity hover:opacity-70"
-              style={{ color: "var(--text-5)" }}
+              className="flex items-center gap-2 h-8 px-2 -mr-2 rounded-lg text-sm transition-colors hover:bg-[var(--bg-hover)]"
+              style={{ color: "var(--text-4)" }}
             >
-              <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ background: "var(--bg-subtle)" }}>
-                <Play size={10} fill="currentColor" className="ml-0.5" />
-              </div>
+              <Play size={12} fill="currentColor" strokeWidth={0} />
               Watch all
             </button>
           )}
@@ -174,22 +173,21 @@ export default function StoriesRow() {
 
         <div className="flex gap-4 overflow-x-auto pb-1" style={{ scrollbarWidth: "none" }}>
           {/* Add story */}
-          <div className="flex flex-col items-center gap-2 shrink-0">
+          <div className="flex flex-col items-center gap-2 shrink-0" style={{ width: RING }}>
             <button
               onClick={() => setCreating(true)}
               disabled={uploading}
-              className="w-14 h-14 rounded-full border-2 border-dashed flex items-center justify-center transition-all"
-              style={{ borderColor: "rgba(124,91,245,0.4)" }}
-              onMouseEnter={e => { (e.currentTarget).style.background = "rgba(124,91,245,0.10)"; }}
-              onMouseLeave={e => { (e.currentTarget).style.background = "transparent"; }}
+              aria-label="Add a story"
+              className="flex items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-hover)]"
+              style={{ width: RING, height: RING, border: "1.5px dashed var(--text-6)", color: "var(--text-3)" }}
             >
               {uploading
-                ? <Loader2 size={20} className="animate-spin" style={{ color: "#9B7CF5" }} />
-                : <Plus size={20} style={{ color: "#9B7CF5" }} />
+                ? <Loader2 size={20} strokeWidth={1.75} className="animate-spin" />
+                : <CreateIcon size={22} />
               }
             </button>
-            <span className="text-[10px] font-medium" style={{ color: "var(--text-5)" }}>
-              {uploading ? "Adding…" : "Add"}
+            <span className="text-[11px]" style={{ color: "var(--text-4)" }}>
+              {uploading ? "Adding" : "Add"}
             </span>
           </div>
 
@@ -215,13 +213,13 @@ export default function StoriesRow() {
           ))}
 
           {stories.length === 0 && !uploading && (
-            <p className="text-xs self-center" style={{ color: "var(--text-5)" }}>
-              No stories yet — be the first!
+            <p className="text-sm self-center pb-6" style={{ color: "var(--text-5)" }}>
+              No stories in the last 24 hours
             </p>
           )}
         </div>
 
-        {error && <p className="text-xs mt-2" style={{ color: "#EF4444" }}>{error}</p>}
+        {error && <p className="text-xs mt-2" style={{ color: "#E5484D" }}>{error}</p>}
       </section>
 
       {viewingIdx !== null && (
@@ -255,6 +253,10 @@ export default function StoriesRow() {
   );
 }
 
+/** Story size: the painted ring from the Ortists logo marks a story you haven't seen yet */
+const RING = 64;
+const AVATAR = 42;
+
 function StoryBubble({
   story, viewed, onClick, canDelete, onDelete,
 }: {
@@ -265,24 +267,37 @@ function StoryBubble({
   onDelete?: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center gap-2 shrink-0 relative group">
+    <div className="flex flex-col items-center gap-2 shrink-0 relative group" style={{ width: RING }}>
       <button
         onClick={onClick}
-        className="w-14 h-14 rounded-full p-0.5 transition-all hover:scale-105"
-        style={{
-          background: viewed
-            ? "rgba(255,255,255,0.15)"
-            : "linear-gradient(135deg, #361E7B, #7C5BF5, #F59E0B)",
-          boxShadow: "0 0 0 2px var(--bg)",
-        }}
+        aria-label={`${story.displayName}'s story${viewed ? "" : ", new"}`}
+        className="relative flex items-center justify-center rounded-full overflow-hidden transition-transform active:scale-95"
+        style={{ width: RING, height: RING }}
       >
+        {viewed ? (
+          <span
+            className="absolute rounded-full"
+            style={{ inset: 7, boxShadow: "0 0 0 1.5px var(--text-6)" }}
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src="/login-image/ortists-badge.png"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-contain"
+          />
+        )}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={story.avatar}
-          alt={story.displayName}
-          className="w-full h-full rounded-full object-cover"
+          alt=""
+          className="relative rounded-full object-cover"
           style={{
-            border: "2px solid var(--bg)",
+            width: AVATAR,
+            height: AVATAR,
+            background: "var(--bg-muted)",
+            boxShadow: viewed ? undefined : "0 0 0 2px var(--bg)",
             opacity: viewed ? 0.7 : 1,
           }}
         />
@@ -291,14 +306,15 @@ function StoryBubble({
       {canDelete && onDelete && (
         <button
           onClick={e => { e.stopPropagation(); onDelete(); }}
-          className="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-          style={{ background: "#EF4444" }}
+          aria-label="Delete my story"
+          className="absolute top-0 right-0 w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+          style={{ background: "#E5484D", boxShadow: "0 0 0 2px var(--bg)" }}
         >
-          <X size={10} color="#fff" />
+          <X size={12} color="#fff" strokeWidth={2} />
         </button>
       )}
 
-      <span className="text-[10px] font-medium text-center" style={{ color: "var(--text-5)", maxWidth: 56 }}>
+      <span className="text-[11px] text-center truncate w-full" style={{ color: viewed ? "var(--text-5)" : "var(--text-3)" }}>
         {story.displayName.split(" ")[0]}
       </span>
     </div>

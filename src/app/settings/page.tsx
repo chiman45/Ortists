@@ -62,11 +62,11 @@ function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void 
   return (
     <button onClick={() => onChange(!on)} className="relative shrink-0" style={{ width: 44, height: 24 }}>
       <div
-        className="absolute inset-0 rounded-full transition-all duration-200"
-        style={{ background: on ? "#7C5BF5" : "rgba(255,255,255,0.1)", border: "1px solid", borderColor: on ? "#7C5BF5" : "rgba(255,255,255,0.15)" }}
+        className="absolute inset-0 rounded-full transition duration-200"
+        style={{ background: on ? "var(--buy-bg)" : "rgba(255,255,255,0.1)", border: "1px solid", borderColor: on ? "var(--text-3)" : "rgba(255,255,255,0.15)" }}
       />
       <div
-        className="absolute top-0.5 rounded-full transition-all duration-200"
+        className="absolute top-0.5 rounded-full transition duration-200"
         style={{ width: 20, height: 20, background: "#fff", left: on ? 22 : 2, boxShadow: "0 1px 4px rgba(0,0,0,0.35)" }}
       />
     </button>
@@ -77,7 +77,7 @@ function Row({ label, desc, children }: { label: string; desc?: string; children
   return (
     <div className="flex items-center justify-between gap-4 py-4" style={{ borderBottom: "1px solid var(--border)" }}>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>{label}</p>
+        <p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>{label}</p>
         {desc && <p className="text-xs mt-0.5" style={{ color: "var(--text-5)" }}>{desc}</p>}
       </div>
       {children}
@@ -94,7 +94,7 @@ function Card({ children }: { children: React.ReactNode }) {
 }
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-bold tracking-[0.14em] uppercase mb-4" style={{ color: "var(--text-5)" }}>{children}</p>;
+  return <p className="text-xs font-semibold mb-4" style={{ color: "var(--text-5)" }}>{children}</p>;
 }
 
 function StatBox({ icon: Icon, label, value, color }: { icon: React.ElementType; label: string; value: number; color: string }) {
@@ -104,7 +104,7 @@ function StatBox({ icon: Icon, label, value, color }: { icon: React.ElementType;
         <Icon size={18} style={{ color }} />
       </div>
       <div>
-        <p className="text-2xl font-bold tabular-nums" style={{ color: "var(--text-1)" }}>{value.toLocaleString()}</p>
+        <p className="text-2xl font-semibold tabular-nums" style={{ color: "var(--text-1)" }}>{value.toLocaleString()}</p>
         <p className="text-xs mt-0.5" style={{ color: "var(--text-5)" }}>{label}</p>
       </div>
     </div>
@@ -153,8 +153,8 @@ function SectionPanel({ id, s, stats, statsLoading, theme, setTheme, updatePriva
         <SectionTitle>Danger Zone</SectionTitle>
         <Row label="Delete Account" desc="Permanently remove your profile and all content">
           <button onClick={() => { setDeleteOpen(true); setDeleteInput(""); }}
-            className="px-4 py-1.5 rounded-xl text-xs font-semibold transition-opacity hover:opacity-80"
-            style={{ background: "rgba(239,68,68,0.12)", color: "#EF4444", border: "1px solid rgba(239,68,68,0.3)" }}>
+            className="px-4 py-1.5 rounded-xl text-xs font-medium transition-opacity hover:opacity-80"
+            style={{ background: "rgba(239,68,68,0.12)", color: "var(--danger)", border: "1px solid rgba(239,68,68,0.3)" }}>
             Delete
           </button>
         </Row>
@@ -188,8 +188,8 @@ function SectionPanel({ id, s, stats, statsLoading, theme, setTheme, updatePriva
           <div className="flex items-center gap-2">
             {THEMES.map(t => (
               <button key={t.id} title={t.label} onClick={(e) => setTheme(t.id, e)}
-                className="relative rounded-full transition-transform hover:scale-110 focus:outline-none"
-                style={{ width: 22, height: 22, background: t.swatch, boxShadow: theme === t.id ? `0 0 0 2px var(--bg-card), 0 0 0 4px #7C5BF5` : "none" }}>
+                className="relative rounded-full transition-transform focus:outline-none"
+                style={{ width: 22, height: 22, background: t.swatch, boxShadow: theme === t.id ? `0 0 0 2px var(--bg-card), 0 0 0 4px var(--text-2)` : "none" }}>
                 {theme === t.id && <span className="absolute inset-0 flex items-center justify-center"><Check size={10} color="#fff" strokeWidth={3} /></span>}
               </button>
             ))}
@@ -223,21 +223,21 @@ function SectionPanel({ id, s, stats, statsLoading, theme, setTheme, updatePriva
     <div className="flex flex-col gap-6">
       {statsLoading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 size={28} className="animate-spin" style={{ color: "#7C5BF5" }} />
+          <Loader2 size={28} className="animate-spin" style={{ color: "var(--text-1)" }} />
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-4">
-          <StatBox icon={Users}      label="Followers"   value={stats?.followers  ?? 0} color="#7C5BF5" />
+          <StatBox icon={Users}      label="Followers"   value={stats?.followers  ?? 0} color="var(--text-1)" />
           <StatBox icon={Heart}      label="Total Likes" value={stats?.totalLikes ?? 0} color="#f43f5e" />
-          <StatBox icon={TrendingUp} label="Posts"       value={stats?.posts      ?? 0} color="#10B981" />
+          <StatBox icon={TrendingUp} label="Posts"       value={stats?.posts      ?? 0} color="var(--positive)" />
           <StatBox icon={Bookmark}   label="Total Saves" value={stats?.totalSaves ?? 0} color="#F59E0B" />
         </div>
       )}
       <Card>
         <SectionTitle>Coming Soon</SectionTitle>
         <div className="flex flex-col items-center py-10 gap-3">
-          <BarChart2 size={36} style={{ color: "rgba(124,91,245,0.4)" }} />
-          <p className="text-sm font-semibold" style={{ color: "var(--text-2)" }}>Detailed Analytics</p>
+          <BarChart2 size={36} style={{ color: "var(--text-4)" }} />
+          <p className="text-sm font-medium" style={{ color: "var(--text-2)" }}>Detailed Analytics</p>
           <p className="text-xs text-center max-w-xs" style={{ color: "var(--text-5)" }}>Engagement charts, reach metrics, and audience insights are on the way.</p>
         </div>
       </Card>
@@ -248,20 +248,20 @@ function SectionPanel({ id, s, stats, statsLoading, theme, setTheme, updatePriva
   return (
     <div className="flex flex-col gap-3">
       {[
-        { icon: MessageSquare, color: "#9B7CF5", q: "How do I post artwork?", a: "Click the purple + Create Post button in the sidebar. You can upload an image and add a title, description, and category." },
-        { icon: FileText, color: "#10B981", q: "How do I get hired on Ortists?", a: "Keep your profile up to date, mark yourself as available, and post high-quality work. Clients can send you a Hire request directly from your posts or profile." },
+        { icon: MessageSquare, color: "var(--text-1)", q: "How do I post artwork?", a: "Click the purple + Create Post button in the sidebar. You can upload an image and add a title, description, and category." },
+        { icon: FileText, color: "var(--positive)", q: "How do I get hired on Ortists?", a: "Keep your profile up to date, mark yourself as available, and post high-quality work. Clients can send you a Hire request directly from your posts or profile." },
         { icon: Shield, color: "#F59E0B", q: "How do I delete my account?", a: "Go to Privacy in these settings and click Delete Account. Type DELETE to confirm. This action permanently removes all your data." },
         { icon: HelpCircle, color: "#f43f5e", q: "Why can't I see my story views?", a: "Story views are only visible to you as the owner. Tap the eye icon at the bottom of your story to see who has viewed it." },
         { icon: MessageSquare, color: "#60A5FA", q: "How do commissions work?", a: "Clients can hire you from your profile or any of your posts. You will receive their brief in the Hiring section and can accept or decline from there." },
       ].map(({ icon: Icon, color, q, a }, i) => (
         <div key={i} className="rounded-2xl p-5" style={{ background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-          <div className="flex items-center gap-2 mb-2"><Icon size={14} style={{ color }} /><p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>{q}</p></div>
+          <div className="flex items-center gap-2 mb-2"><Icon size={14} style={{ color }} /><p className="text-sm font-medium" style={{ color: "var(--text-1)" }}>{q}</p></div>
           <p className="text-xs leading-relaxed" style={{ color: "var(--text-4)" }}>{a}</p>
         </div>
       ))}
-      <div className="rounded-2xl p-5" style={{ background: "rgba(124,91,245,0.08)", border: "1px solid rgba(124,91,245,0.25)" }}>
-        <p className="text-sm font-semibold mb-1" style={{ color: "#9B7CF5" }}>Still need help?</p>
-        <p className="text-xs" style={{ color: "var(--text-4)" }}>Reach out at <a href="mailto:support@ortist.art" className="underline" style={{ color: "#9B7CF5" }}>support@ortist.art</a></p>
+      <div className="rounded-2xl p-5" style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)" }}>
+        <p className="text-sm font-medium mb-1" style={{ color: "var(--text-1)" }}>Still need help?</p>
+        <p className="text-xs" style={{ color: "var(--text-4)" }}>Reach out at <a href="mailto:support@ortist.art" className="underline" style={{ color: "var(--text-1)" }}>support@ortist.art</a></p>
       </div>
     </div>
   );
@@ -361,7 +361,7 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center" style={{ background: "var(--bg)" }}>
-        <Loader2 size={28} className="animate-spin" style={{ color: "#7C5BF5" }} />
+        <Loader2 size={28} className="animate-spin" style={{ color: "var(--text-1)" }} />
       </div>
     );
   }
@@ -378,9 +378,9 @@ export default function SettingsPage() {
           {/* Left nav — desktop */}
           <div className="hidden md:flex flex-col gap-1 px-4 py-6 shrink-0" style={{ width: 200, borderRight: "1px solid var(--border)" }}>
             <div className="flex items-center justify-between mb-3 px-2">
-              <p className="text-xs font-bold tracking-[0.14em] uppercase" style={{ color: "var(--text-5)" }}>Settings</p>
-              {saving  && <Loader2 size={12} className="animate-spin" style={{ color: "#7C5BF5" }} />}
-              {saved && !saving && <Check size={12} style={{ color: "#10B981" }} />}
+              <p className="text-xs font-semibold" style={{ color: "var(--text-5)" }}>Settings</p>
+              {saving  && <Loader2 size={12} className="animate-spin" style={{ color: "var(--text-1)" }} />}
+              {saved && !saving && <Check size={12} style={{ color: "var(--positive)" }} />}
             </div>
             {NAV.map(({ id, label, icon: Icon }) => {
               const isActive = active === id;
@@ -388,11 +388,11 @@ export default function SettingsPage() {
                 <button
                   key={id}
                   onClick={() => setActive(id)}
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-left w-full"
+                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition text-left w-full"
                   style={{
-                    background:   isActive ? "rgba(124,91,245,0.14)" : "transparent",
-                    color:        isActive ? "#9B7CF5" : "var(--text-4)",
-                    border:       isActive ? "1px solid rgba(124,91,245,0.3)" : "1px solid transparent",
+                    background:   isActive ? "var(--bg-muted)" : "transparent",
+                    color:        isActive ? "var(--text-1)" : "var(--text-4)",
+                    border:       isActive ? "1px solid var(--border-card)" : "1px solid transparent",
                   }}
                 >
                   <Icon size={15} strokeWidth={1.8} />
@@ -413,11 +413,11 @@ export default function SettingsPage() {
                     className="flex items-center gap-3 w-full py-4 text-left"
                   >
                     <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
-                      style={{ background: open ? "rgba(124,91,245,0.15)" : "var(--bg-subtle)" }}>
-                      <Icon size={15} style={{ color: open ? "#9B7CF5" : "var(--text-4)" }} />
+                      style={{ background: open ? "var(--bg-muted)" : "var(--bg-subtle)" }}>
+                      <Icon size={15} style={{ color: open ? "var(--text-1)" : "var(--text-4)" }} />
                     </div>
-                    <span className="flex-1 text-sm font-semibold"
-                      style={{ color: open ? "#9B7CF5" : "var(--text-2)" }}>{label}</span>
+                    <span className="flex-1 text-sm font-medium"
+                      style={{ color: open ? "var(--text-1)" : "var(--text-2)" }}>{label}</span>
                     <ChevronDown size={16} style={{
                       color: "var(--text-5)",
                       transform: open ? "rotate(180deg)" : "none",
@@ -443,7 +443,7 @@ export default function SettingsPage() {
           <div className="hidden md:block flex-1 min-w-0 px-8 py-6 overflow-y-auto">
             <div className="max-w-xl flex flex-col gap-6">
               <div>
-                <h2 className="text-lg font-bold mb-1" style={{ color: "var(--text-1)" }}>
+                <h2 className="text-lg font-semibold mb-1" style={{ color: "var(--text-1)" }}>
                   {NAV.find(n => n.id === active)?.label}
                 </h2>
               </div>
@@ -470,16 +470,16 @@ export default function SettingsPage() {
           <div className="w-full max-w-sm rounded-2xl p-6 flex flex-col gap-4" style={{ background: "var(--bg-card)", border: "1px solid rgba(239,68,68,0.35)" }}>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(239,68,68,0.12)" }}>
-                <AlertTriangle size={20} style={{ color: "#EF4444" }} />
+                <AlertTriangle size={20} style={{ color: "var(--danger)" }} />
               </div>
               <div>
-                <p className="text-sm font-bold" style={{ color: "var(--text-1)" }}>Delete Account</p>
+                <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>Delete Account</p>
                 <p className="text-xs" style={{ color: "var(--text-5)" }}>This action cannot be undone</p>
               </div>
             </div>
             <p className="text-xs leading-relaxed" style={{ color: "var(--text-3)" }}>
               Deleting your account will permanently remove your profile, all posts, and commission history.
-              Type <strong style={{ color: "#EF4444" }}>DELETE</strong> below to confirm.
+              Type <strong style={{ color: "var(--danger)" }}>Delete</strong> below to confirm.
             </p>
             <input
               autoFocus
@@ -493,7 +493,7 @@ export default function SettingsPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteOpen(false)}
-                className="flex-1 py-2.5 rounded-xl text-xs font-semibold"
+                className="flex-1 py-2.5 rounded-xl text-xs font-medium"
                 style={{ background: "var(--bg-subtle)", color: "var(--text-2)" }}
               >
                 Cancel
@@ -501,10 +501,10 @@ export default function SettingsPage() {
               <button
                 onClick={handleDelete}
                 disabled={deleteInput !== "DELETE" || deleting}
-                className="flex-1 py-2.5 rounded-xl text-xs font-semibold transition-opacity"
+                className="flex-1 py-2.5 rounded-xl text-xs font-medium transition-opacity"
                 style={{
                   background:  deleteInput === "DELETE" ? "rgba(239,68,68,0.15)" : "rgba(239,68,68,0.05)",
-                  color:       deleteInput === "DELETE" ? "#EF4444" : "rgba(239,68,68,0.3)",
+                  color:       deleteInput === "DELETE" ? "var(--danger)" : "rgba(239,68,68,0.3)",
                   border:      "1px solid rgba(239,68,68,0.3)",
                   cursor:      deleteInput !== "DELETE" ? "not-allowed" : "pointer",
                   opacity:     deleting ? 0.6 : 1,

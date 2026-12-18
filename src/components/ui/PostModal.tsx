@@ -332,7 +332,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
 
           {/* Counter badge */}
           {total > 1 && (
-            <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold pointer-events-none"
+            <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold pointer-events-none"
               style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)", color: "#fff" }}>
               {carouselIdx + 1} / {total}
             </div>
@@ -340,7 +340,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
 
           {/* Zoom badge */}
           {zoom > 1.05 && (
-            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-bold pointer-events-none"
+            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold pointer-events-none"
               style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(6px)", color: "rgba(255,255,255,0.75)" }}>
               {Math.round(zoom * 100)}%
             </div>
@@ -354,7 +354,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
               className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-80"
               style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.15)" }}
             >
-              <span className="text-white font-bold text-lg leading-none">‹</span>
+              <span className="text-white font-semibold text-lg leading-none">‹</span>
             </button>
           )}
 
@@ -366,7 +366,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
               className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-80"
               style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)", border: "1px solid rgba(255,255,255,0.15)" }}
             >
-              <span className="text-white font-bold text-lg leading-none">›</span>
+              <span className="text-white font-semibold text-lg leading-none">›</span>
             </button>
           )}
 
@@ -378,7 +378,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
                   key={i}
                   onClick={() => goTo(i)}
                   onPointerDown={e => e.stopPropagation()}
-                  className="rounded-full transition-all"
+                  className="rounded-full transition"
                   style={{
                     width: i === carouselIdx ? 16 : 6,
                     height: 6,
@@ -415,9 +415,9 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
             <div className="flex-1 min-w-0">
               {editing
                 ? <input value={editTitle} onChange={e => setEditTitle(e.target.value)} autoFocus
-                    className="w-full text-sm font-bold bg-transparent outline-none border-b"
-                    style={{ color: "var(--text-1)", borderColor: "#7C5BF5", paddingBottom: 2 }} />
-                : <p className="text-sm font-bold truncate" style={{ color: "var(--text-1)" }}>{post.title}</p>
+                    className="w-full text-sm font-semibold bg-transparent outline-none border-b"
+                    style={{ color: "var(--text-1)", borderColor: "var(--text-3)", paddingBottom: 2 }} />
+                : <p className="text-sm font-semibold truncate" style={{ color: "var(--text-1)" }}>{post.title}</p>
               }
             </div>
             <div className="flex items-center gap-0.5 shrink-0">
@@ -432,9 +432,9 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
                 <>
                   <button onClick={saveEdit} disabled={saving}
                     className="w-7 h-7 rounded-lg flex items-center justify-center transition-opacity hover:opacity-70 disabled:opacity-40"
-                    style={{ color: "#10B981" }}>
+                    style={{ color: "var(--positive)" }}>
                     {saving
-                      ? <div className="w-3.5 h-3.5 rounded-full border-2 animate-spin" style={{ borderColor: "transparent", borderTopColor: "#10B981" }} />
+                      ? <div className="w-3.5 h-3.5 rounded-full border-2 animate-spin" style={{ borderColor: "transparent", borderTopColor: "var(--positive)" }} />
                       : <Check size={13} />}
                   </button>
                   <button onClick={cancelEdit}
@@ -459,15 +459,15 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
             {/* Category */}
             {editing ? (
               <div>
-                <label className="text-[10px] font-semibold uppercase tracking-wider mb-1.5 block" style={{ color: "var(--text-5)" }}>Category</label>
+                <label className="text-[10px] font-medium mb-1.5 block" style={{ color: "var(--text-5)" }}>Category</label>
                 <input value={editCategory} onChange={e => setEditCategory(e.target.value)}
                   placeholder="e.g. Illustration, Photography"
                   className="w-full px-3 py-2 rounded-xl text-sm outline-none"
                   style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-1)" }} />
               </div>
             ) : post.category ? (
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold w-fit"
-                style={{ background: "rgba(124,91,245,0.12)", color: "#9B7CF5", border: "1px solid rgba(124,91,245,0.25)" }}>
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-medium w-fit"
+                style={{ background: "var(--bg-muted)", color: "var(--text-1)", border: "1px solid var(--border-card)" }}>
                 {post.category.replace(/^gallery:/, "")}
               </span>
             ) : null}
@@ -475,7 +475,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
             {/* Description */}
             {editing ? (
               <div>
-                <label className="text-[10px] font-semibold uppercase tracking-wider mb-1.5 block" style={{ color: "var(--text-5)" }}>Description</label>
+                <label className="text-[10px] font-medium mb-1.5 block" style={{ color: "var(--text-5)" }}>Description</label>
                 <textarea value={editDesc} onChange={e => setEditDesc(e.target.value)}
                   placeholder="Describe this piece..." rows={4}
                   className="w-full px-3 py-2.5 rounded-xl text-sm outline-none resize-none"
@@ -487,7 +487,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
             {editing && isGalleryPost ? (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[10px] font-semibold uppercase tracking-wider mb-1.5 block" style={{ color: "var(--text-5)" }}>Price</label>
+                  <label className="text-[10px] font-medium mb-1.5 block" style={{ color: "var(--text-5)" }}>Price</label>
                   <div className="flex gap-1.5">
                     <select value={editCurrency} onChange={e => setEditCurrency(e.target.value)}
                       className="px-2 py-2 rounded-xl text-sm outline-none appearance-none"
@@ -501,7 +501,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
                   </div>
                 </div>
                 <div>
-                  <label className="text-[10px] font-semibold uppercase tracking-wider mb-1.5 block" style={{ color: "var(--text-5)" }}>Size</label>
+                  <label className="text-[10px] font-medium mb-1.5 block" style={{ color: "var(--text-5)" }}>Size</label>
                   <input value={editDimensions} onChange={e => setEditDimensions(e.target.value)}
                     placeholder="40 × 60 cm"
                     className="w-full px-3 py-2 rounded-xl text-sm outline-none"
@@ -517,7 +517,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
               <div className="flex items-center gap-2 flex-wrap">
                 {/* The artist sees their own price; everyone else sees it with the platform fee included */}
                 {parsedDesc.price && (
-                  <span className="text-lg font-bold" style={{ color: "#9B7CF5" }}>
+                  <span className="text-lg font-semibold" style={{ color: "var(--text-1)" }}>
                     {isOwner ? parsedDesc.price : (buyerPriceLabel(parsedDesc.price) ?? parsedDesc.price)}
                   </span>
                 )}
@@ -527,7 +527,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
               </div>
             )}
 
-            {saveError && <p className="text-xs" style={{ color: "#EF4444" }}>{saveError}</p>}
+            {saveError && <p className="text-xs" style={{ color: "var(--danger)" }}>{saveError}</p>}
 
             {/* Stats */}
             <div className="flex items-center gap-3 py-3" style={{ borderTop: "1px solid var(--border)" }}>
@@ -541,21 +541,21 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
               <button
                 onClick={toggleSave}
                 disabled={!currentUserId}
-                className="flex items-center gap-1.5 text-sm transition-all hover:scale-110 active:scale-95 disabled:cursor-default"
+                className="flex items-center gap-1.5 text-sm transition active:scale-95 disabled:cursor-default"
                 title={currentUserId ? (saved ? "Unsave" : "Save") : "Sign in to save"}
               >
                 <Bookmark
                   size={16}
-                  fill={saved ? "#9B7CF5" : "none"}
-                  style={{ color: saved ? "#9B7CF5" : "var(--text-4)", transition: "color 0.15s, fill 0.15s" }}
+                  fill={saved ? "var(--text-1)" : "none"}
+                  style={{ color: saved ? "var(--text-1)" : "var(--text-4)", transition: "color 0.15s, fill 0.15s" }}
                 />
-                <span className="font-semibold" style={{ color: saved ? "#9B7CF5" : "var(--text-2)" }}>{post.saves_count}</span>
+                <span className="font-medium" style={{ color: saved ? "var(--text-1)" : "var(--text-2)" }}>{post.saves_count}</span>
               </button>
               <button onClick={() => commentInputRef.current?.focus()}
-                className="flex items-center gap-1.5 text-sm transition-all hover:scale-110 active:scale-95"
+                className="flex items-center gap-1.5 text-sm transition active:scale-95"
                 title="Comment" aria-label={`${comments.length} comments. Write a comment`}>
                 <MessageCircle size={16} style={{ color: "var(--text-4)" }} />
-                <span className="font-semibold" style={{ color: "var(--text-2)" }}>{comments.length}</span>
+                <span className="font-medium" style={{ color: "var(--text-2)" }}>{comments.length}</span>
               </button>
               <span className="text-[11px] ml-auto" style={{ color: "var(--text-5)" }}>
                 {new Date(post.created_at).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })}
@@ -585,7 +585,7 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
             {/* Comments */}
             {!editing && (
               <div className="pt-3" style={{ borderTop: "1px solid var(--border)" }}>
-                <p className="text-xs font-bold mb-3" style={{ color: "var(--text-2)" }}>
+                <p className="text-xs font-semibold mb-3" style={{ color: "var(--text-2)" }}>
                   Comments{comments.length ? ` (${comments.length})` : ""}
                 </p>
                 {comments.length === 0 ? (
@@ -598,14 +598,14 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={c.author_avatar} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" />
                         ) : (
-                          <span aria-hidden className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-[11px] font-bold"
-                            style={{ background: "rgba(124,91,245,0.18)", color: "#9B7CF5" }}>
+                          <span aria-hidden className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-[11px] font-semibold"
+                            style={{ background: "var(--bg-muted)", color: "var(--text-1)" }}>
                             {(c.author_name?.trim()[0] ?? "?").toUpperCase()}
                           </span>
                         )}
                         <div className="min-w-0">
                           <p className="text-xs">
-                            <span className="font-semibold" style={{ color: "var(--text-1)" }}>{c.author_name}</span>
+                            <span className="font-medium" style={{ color: "var(--text-1)" }}>{c.author_name}</span>
                             <span className="ml-2" style={{ color: "var(--text-6)" }}>
                               {new Date(c.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
                             </span>
@@ -632,16 +632,16 @@ export default function PostModal({ post: initialPost, isOwner, ownerId, current
                       className="flex-1 min-w-0 px-3.5 py-2.5 rounded-full text-base md:text-sm outline-none"
                       style={{ background: "var(--bg-subtle)", border: "1px solid var(--border)", color: "var(--text-1)" }} />
                     <button type="submit" disabled={!commentText.trim() || sending} aria-label="Post comment"
-                      className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-white transition-opacity hover:opacity-85 disabled:opacity-40"
-                      style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}>
+                      className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-[var(--buy-text)] transition-opacity hover:opacity-85 disabled:opacity-40"
+                      style={{ background: "var(--buy-bg)" }}>
                       <Send size={15} />
                     </button>
                   </form>
-                  {commentError && <p role="alert" className="text-xs mt-2" style={{ color: "#EF4444" }}>{commentError}</p>}
+                  {commentError && <p role="alert" className="text-xs mt-2" style={{ color: "var(--danger)" }}>{commentError}</p>}
                 </>
               ) : (
                 <p className="text-xs text-center" style={{ color: "var(--text-4)" }}>
-                  <Link href="/login" className="font-semibold underline underline-offset-4" style={{ color: "#9B7CF5" }}>Log in</Link> to comment.
+                  <Link href="/login" className="font-medium underline underline-offset-4" style={{ color: "var(--text-1)" }}>Log in</Link> to comment.
                 </p>
               )}
             </div>

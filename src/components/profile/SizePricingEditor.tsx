@@ -44,11 +44,11 @@ export default function SizePricingEditor({
               key={c.id}
               type="button"
               onClick={() => setCat(c.id)}
-              className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-all"
+              className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition"
               style={{
-                background: cat === c.id ? "#7C5BF5" : "var(--bg-subtle)",
-                color:      cat === c.id ? "#fff" : "var(--text-4)",
-                border:     `1px solid ${cat === c.id ? "#7C5BF5" : "var(--border)"}`,
+                background: cat === c.id ? "var(--buy-bg)" : "var(--bg-subtle)",
+                color:      cat === c.id ? "var(--buy-text)" : "var(--text-4)",
+                border:     `1px solid ${cat === c.id ? "var(--text-3)" : "var(--border)"}`,
               }}
             >
               {c.label}{n > 0 && <span className="ml-1 opacity-70">· {n}</span>}
@@ -59,9 +59,9 @@ export default function SizePricingEditor({
 
       {/* Size → price rows */}
       <div className="rounded-xl overflow-hidden" style={{ border: "1px solid var(--border)" }}>
-        <div className="grid grid-cols-2 gap-3 px-4 py-2 text-[10px] font-bold tracking-wider"
+        <div className="grid grid-cols-2 gap-3 px-4 py-2 text-[10px] font-semibold"
           style={{ background: "var(--bg-subtle)", color: "var(--text-5)" }}>
-          <span>SIZE</span><span>YOUR PRICE (₹)</span>
+          <span>Size</span><span>YOUR PRICE (₹)</span>
         </div>
         {category.sizes.map(s => {
           const key = sizeKey(cat, s.w, s.h);

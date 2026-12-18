@@ -1,6 +1,7 @@
 "use client";
 
 import { useClerk } from "@clerk/nextjs";
+import { Briefcase, Heart, MessageCircle, Palette } from "lucide-react";
 import Image from "next/image";
 import { createContext, useContext, useState, type ReactNode } from "react";
 
@@ -49,14 +50,14 @@ function LoginPromptModal({ onClose }: { onClose: () => void }) {
         className="relative w-full sm:max-w-100 sm:mx-4 rounded-t-4xl sm:rounded-4xl overflow-hidden flex flex-col items-center"
         style={{
           background: "linear-gradient(160deg, #1a1030 0%, #151515 60%)",
-          border: "1px solid rgba(124,91,245,0.25)",
+          border: "1px solid var(--border-card)",
           boxShadow: "0 0 0 1px rgba(255,255,255,0.04) inset, 0 32px 80px rgba(0,0,0,0.6)",
         }}
       >
         {/* Top glow bar */}
         <div
           className="absolute top-0 left-0 right-0 h-px"
-          style={{ background: "linear-gradient(90deg, transparent, rgba(124,91,245,0.8), rgba(245,158,11,0.5), transparent)" }}
+          style={{ background: "var(--bg-muted)" }}
         />
 
         {/* Background radial glow */}
@@ -64,7 +65,7 @@ function LoginPromptModal({ onClose }: { onClose: () => void }) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse 70% 40% at 50% 0%, rgba(124,91,245,0.18) 0%, transparent 70%)",
+              "var(--bg-muted)",
           }}
         />
 
@@ -73,7 +74,7 @@ function LoginPromptModal({ onClose }: { onClose: () => void }) {
           <div
             className="w-20 h-20 rounded-2xl overflow-hidden mb-5 shrink-0"
             style={{
-              boxShadow: "0 8px 32px rgba(124,91,245,0.5), 0 0 0 1px rgba(255,255,255,0.08)",
+              boxShadow: "0 8px 32px var(--text-2), 0 0 0 1px rgba(255,255,255,0.08)",
             }}
           >
             <Image
@@ -87,33 +88,33 @@ function LoginPromptModal({ onClose }: { onClose: () => void }) {
 
           {/* Heading */}
           <p
-            className="text-2xl font-bold text-center mb-1"
-            style={{ color: "#fff", letterSpacing: "-0.02em" }}
+            className="text-2xl font-semibold text-center mb-1"
+            style={{ color: "var(--text-1)", letterSpacing: "-0.02em" }}
           >
             Welcome to Ortists
           </p>
-          <p className="text-sm text-center mb-7 leading-snug" style={{ color: "rgba(255,255,255,0.45)" }}>
+          <p className="text-sm text-center mb-7 leading-snug" style={{ color: "var(--text-4)" }}>
             The creative space for artists and art lovers.
           </p>
 
           {/* Feature pills */}
           <div className="flex flex-wrap justify-center gap-2 mb-8">
             {[
-              { icon: "❤️", label: "Like artwork" },
-              { icon: "💬", label: "Comment" },
-              { icon: "🎨", label: "Share your work" },
-              { icon: "🤝", label: "Hire artists" },
+              { icon: <Heart size={16} strokeWidth={1.75} />, label: "Like artwork" },
+              { icon: <MessageCircle size={16} strokeWidth={1.75} />, label: "Comment" },
+              { icon: <Palette size={16} strokeWidth={1.75} />, label: "Share your work" },
+              { icon: <Briefcase size={16} strokeWidth={1.75} />, label: "Hire artists" },
             ].map(f => (
               <span
                 key={f.label}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium"
                 style={{
-                  background: "rgba(124,91,245,0.12)",
-                  border: "1px solid rgba(124,91,245,0.25)",
-                  color: "rgba(255,255,255,0.65)",
+                  background: "var(--bg-muted)",
+                  border: "1px solid var(--border-card)",
+                  color: "var(--text-3)",
                 }}
               >
-                <span>{f.icon}</span>
+                <span className="flex" style={{ color: "var(--text-3)" }}>{f.icon}</span>
                 {f.label}
               </span>
             ))}
@@ -123,21 +124,21 @@ function LoginPromptModal({ onClose }: { onClose: () => void }) {
           <div className="flex flex-col gap-3 w-full">
             <button
               onClick={handleSignIn}
-              className="w-full py-3.5 rounded-2xl text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98]"
+              className="w-full py-3.5 rounded-2xl text-sm font-medium text-[var(--buy-text)] transition hover:brightness-110 active:scale-[0.98]"
               style={{
-                background: "linear-gradient(135deg, #4c2db5 0%, #7C5BF5 50%, #9b73ff 100%)",
-                boxShadow: "0 4px 20px rgba(124,91,245,0.45)",
+                background: "var(--buy-bg)",
+                boxShadow: "none",
               }}
             >
               Log in
             </button>
             <button
               onClick={handleSignUp}
-              className="w-full py-3.5 rounded-2xl text-sm font-semibold transition-all hover:brightness-110 active:scale-[0.98]"
+              className="w-full py-3.5 rounded-2xl text-sm font-medium transition hover:brightness-110 active:scale-[0.98]"
               style={{
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.12)",
-                color: "rgba(255,255,255,0.85)",
+                background: "var(--bg-subtle)",
+                border: "1px solid var(--border-card)",
+                color: "var(--text-2)",
               }}
             >
               Create free account
@@ -148,7 +149,7 @@ function LoginPromptModal({ onClose }: { onClose: () => void }) {
           <button
             onClick={onClose}
             className="mt-5 text-xs transition-opacity hover:opacity-100 opacity-40"
-            style={{ color: "#fff" }}
+            style={{ color: "var(--text-1)" }}
           >
             Continue browsing as guest
           </button>

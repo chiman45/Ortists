@@ -3,7 +3,7 @@
 import BottomNav from "@/components/layout/BottomNav";
 import Sidebar from "@/components/layout/Sidebar";
 import MainHeader from "@/components/layout/MainHeader";
-import { Search, SlidersHorizontal, ArrowRight, Heart } from "lucide-react";
+import { ArrowRight, Heart, Palette, Search, SlidersHorizontal } from "lucide-react";
 import { parseImageUrls } from "@/lib/imageUrl";
 import { buyerPriceAmount, buyerPriceLabel } from "@/lib/pricing";
 import Link from "next/link";
@@ -56,7 +56,7 @@ const postTime     = (post: RealPost) => new Date(post.created_at ?? 0).getTime(
 function PricePill({ label }: { label: string }) {
   return (
     <span
-      className="text-xs font-bold px-2.5 py-1 rounded-lg shrink-0"
+      className="text-xs font-semibold px-2.5 py-1 rounded-lg shrink-0"
       style={{ background: "rgba(0,0,0,0.60)", color: "#fff", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.1)" }}
     >
       {label}
@@ -73,8 +73,8 @@ function Avatar({ post, size }: { post: RealPost; size: number }) {
   }
   return (
     <span
-      className="rounded-full flex items-center justify-center font-black shrink-0"
-      style={{ width: size, height: size, fontSize: size * 0.5, background: "linear-gradient(135deg,#361E7B,#7C5BF5)", color: "#fff" }}
+      className="rounded-full flex items-center justify-center font-semibold shrink-0"
+      style={{ width: size, height: size, fontSize: size * 0.5, background: "var(--buy-bg)", color: "var(--buy-text)" }}
     >
       {(post.author_name || "A")[0].toUpperCase()}
     </span>
@@ -83,7 +83,7 @@ function Avatar({ post, size }: { post: RealPost; size: number }) {
 
 function LikeRow({ count }: { count: number }) {
   return (
-    <div className="flex items-center gap-1" style={{ color: "rgba(255,255,255,0.45)", fontSize: 11 }}>
+    <div className="flex items-center gap-1" style={{ color: "var(--text-4)", fontSize: 11 }}>
       <Heart size={9} />
       <span>{count}</span>
     </div>
@@ -102,7 +102,7 @@ function PostCard({ post }: { post: RealPost }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={postCover(post)} alt={post.title}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500"
           draggable={false} onContextMenu={e => e.preventDefault()}
         />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%)" }} />
@@ -112,16 +112,16 @@ function PostCard({ post }: { post: RealPost }) {
           </div>
         )}
         {count > 1 && (
-          <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold" style={{ background: "rgba(0,0,0,0.6)", color: "#fff", backdropFilter: "blur(6px)" }}>
+          <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold" style={{ background: "rgba(0,0,0,0.6)", color: "#fff", backdropFilter: "blur(6px)" }}>
             ⊞ {count}
           </div>
         )}
       </div>
       <div className="mt-2.5 px-0.5">
-        <p className="text-sm font-semibold leading-tight truncate" style={{ color: "var(--text-1)" }}>{post.title}</p>
+        <p className="text-sm font-medium leading-tight truncate" style={{ color: "var(--text-1)" }}>{post.title}</p>
         <div className="flex items-center gap-1.5 mt-0.5 mb-1">
           <Avatar post={post} size={16} />
-          <span className="text-[11px] truncate" style={{ color: "rgba(255,255,255,0.5)" }}>{post.author_name}</span>
+          <span className="text-[11px] truncate" style={{ color: "var(--text-3)" }}>{post.author_name}</span>
         </div>
         <LikeRow count={post.likes_count} />
       </div>
@@ -137,16 +137,16 @@ function FeatureCard({ post, className = "", large = false }: { post: RealPost; 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={postCover(post)} alt={post.title}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500"
         draggable={false} onContextMenu={e => e.preventDefault()}
       />
       <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.78) 0%, transparent 55%)" }} />
       <div className={`absolute ${large ? "bottom-4 left-4 right-4" : "bottom-3 left-3 right-3"}`}>
         <div className="flex items-end justify-between mb-1">
-          <p className={`${large ? "text-sm" : "text-xs"} font-bold text-white leading-tight truncate pr-2`}>{post.title}</p>
+          <p className={`${large ? "text-sm" : "text-xs"} font-semibold text-white leading-tight truncate pr-2`}>{post.title}</p>
           {price && <PricePill label={price} />}
         </div>
-        <p className={`${large ? "text-[11px]" : "text-[10px]"} mb-1 truncate`} style={{ color: "rgba(255,255,255,0.6)" }}>
+        <p className={`${large ? "text-[11px]" : "text-[10px]"} mb-1 truncate`} style={{ color: "var(--text-3)" }}>
           {post.author_name}
         </p>
         <LikeRow count={post.likes_count} />
@@ -247,10 +247,10 @@ export default function GalleryPage() {
             const active = activeCategory === cat;
             return (
               <button key={cat} onClick={() => setActiveCategory(cat)}
-                className="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all"
+                className="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition"
                 style={{
-                  background: active ? "linear-gradient(135deg,#361E7B,#7C5BF5)" : "transparent",
-                  color: active ? "#fff" : "var(--text-4)",
+                  background: active ? "var(--buy-bg)" : "transparent",
+                  color: active ? "var(--buy-text)" : "var(--text-4)",
                   border: "1px solid transparent",
                 }}>
                 {cat}
@@ -262,9 +262,9 @@ export default function GalleryPage() {
               onClick={() => setShowFilters(v => !v)}
               className="w-8 h-8 rounded-xl flex items-center justify-center transition-opacity hover:opacity-70"
               style={{
-                background: sortBy !== "featured" ? "rgba(124,91,245,0.18)" : "var(--bg-subtle)",
-                border: `1px solid ${sortBy !== "featured" ? "rgba(124,91,245,0.4)" : "var(--border)"}`,
-                color: sortBy !== "featured" ? "#9B7CF5" : "var(--text-4)",
+                background: sortBy !== "featured" ? "var(--bg-muted)" : "var(--bg-subtle)",
+                border: `1px solid ${sortBy !== "featured" ? "var(--border-card)" : "var(--border)"}`,
+                color: sortBy !== "featured" ? "var(--text-1)" : "var(--text-4)",
               }}>
               <SlidersHorizontal size={14} />
             </button>
@@ -275,15 +275,15 @@ export default function GalleryPage() {
                   className="absolute right-0 top-10 z-20 w-52 rounded-xl overflow-hidden py-1.5"
                   style={{ background: "var(--bg-card)", border: "1px solid var(--border)", boxShadow: "0 12px 32px rgba(0,0,0,0.35)" }}
                 >
-                  <p className="px-3 pt-1.5 pb-1 text-[10px] font-bold tracking-widest" style={{ color: "var(--text-5)" }}>SORT BY</p>
+                  <p className="px-3 pt-1.5 pb-1 text-[10px] font-semibold" style={{ color: "var(--text-5)" }}>Sort by</p>
                   {SORT_OPTIONS.map(opt => (
                     <button
                       key={opt.id}
                       onClick={() => { setSortBy(opt.id); setShowFilters(false); }}
                       className="w-full text-left px-3 py-2 text-xs font-medium transition-colors"
                       style={{
-                        background: sortBy === opt.id ? "rgba(124,91,245,0.12)" : "transparent",
-                        color: sortBy === opt.id ? "#9B7CF5" : "var(--text-2)",
+                        background: sortBy === opt.id ? "var(--bg-muted)" : "transparent",
+                        color: sortBy === opt.id ? "var(--text-1)" : "var(--text-2)",
                       }}
                     >
                       {opt.label}
@@ -308,8 +308,8 @@ export default function GalleryPage() {
           ) : posts.length === 0 ? (
             /* ── Nothing listed yet ── */
             <div className="text-center py-24 px-4">
-              <p className="text-3xl mb-3">🎨</p>
-              <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-2)" }}>No artworks listed yet</p>
+              <Palette size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
+              <p className="text-sm font-medium mb-1" style={{ color: "var(--text-2)" }}>No artworks listed yet</p>
               <p className="text-xs" style={{ color: "var(--text-5)" }}>Gallery posts from artists will appear here.</p>
             </div>
           ) : isFiltered ? (
@@ -322,15 +322,15 @@ export default function GalleryPage() {
                   {activeCategory !== "All" ? ` in ${activeCategory}` : ""}
                 </p>
                 {sortBy !== "featured" && (
-                  <p className="text-xs font-medium" style={{ color: "#9B7CF5" }}>
+                  <p className="text-xs font-medium" style={{ color: "var(--text-1)" }}>
                     Sorted by {SORT_OPTIONS.find(o => o.id === sortBy)?.label}
                   </p>
                 )}
               </div>
               {sortedFiltered.length === 0 ? (
                 <div className="text-center py-24">
-                  <p className="text-3xl mb-3">🎨</p>
-                  <p className="text-sm font-semibold mb-1" style={{ color: "var(--text-2)" }}>No artworks found</p>
+                  <Palette size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: "var(--text-5)" }} />
+                  <p className="text-sm font-medium mb-1" style={{ color: "var(--text-2)" }}>No artworks found</p>
                   <p className="text-xs" style={{ color: "var(--text-5)" }}>Try a different search or category</p>
                 </div>
               ) : (
@@ -346,7 +346,7 @@ export default function GalleryPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={postCover(hero)} alt={hero.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover transition-transform duration-700"
                   style={{ position: "absolute", inset: 0 }}
                   draggable={false} onContextMenu={e => e.preventDefault()}
                 />
@@ -354,15 +354,15 @@ export default function GalleryPage() {
                 <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(0,0,0,0.4) 0%, transparent 55%)" }} />
 
                 <div className="absolute top-5 left-5">
-                  <span className="text-[9px] font-black tracking-[0.25em]" style={{ color: "rgba(255,255,255,0.5)" }}>FEATURED WORK</span>
+                  <span className="text-[10px] font-semibold" style={{ color: "var(--text-3)" }}>Featured work</span>
                 </div>
 
                 {/* Bottom-left: title + artist */}
                 <div className="absolute bottom-6 left-5" style={{ maxWidth: "55%" }}>
-                  <p className="text-3xl font-black text-white leading-tight mb-1.5">{hero.title}</p>
+                  <p className="text-3xl font-semibold text-white leading-tight mb-1.5">{hero.title}</p>
                   <div className="flex items-center gap-2 mb-1.5">
                     <Avatar post={hero} size={20} />
-                    <span className="text-sm font-semibold truncate" style={{ color: "rgba(255,255,255,0.85)" }}>
+                    <span className="text-sm font-medium truncate" style={{ color: "var(--text-2)" }}>
                       {hero.author_name}
                     </span>
                   </div>
@@ -371,13 +371,13 @@ export default function GalleryPage() {
 
                 {/* Bottom-right: price + category + CTA */}
                 <div className="absolute bottom-6 right-5 flex flex-col items-end gap-2">
-                  {heroPrice && <span className="text-2xl font-black text-white">{heroPrice}</span>}
+                  {heroPrice && <span className="text-2xl font-semibold text-white">{heroPrice}</span>}
                   {postCategory(hero) && (
-                    <span className="text-[11px]" style={{ color: "rgba(255,255,255,0.45)" }}>{postCategory(hero)}</span>
+                    <span className="text-[11px]" style={{ color: "var(--text-4)" }}>{postCategory(hero)}</span>
                   )}
                   <span
-                    className="flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-all hover:opacity-90"
-                    style={{ background: "rgba(255,255,255,0.12)", color: "#fff", border: "1px solid rgba(255,255,255,0.22)", backdropFilter: "blur(8px)" }}
+                    className="flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-full transition hover:opacity-90"
+                    style={{ background: "var(--bg-muted)", color: "var(--text-1)", border: "1px solid var(--text-6)", backdropFilter: "blur(8px)" }}
                   >
                     View Work <ArrowRight size={11} />
                   </span>
@@ -401,7 +401,7 @@ export default function GalleryPage() {
               {/* ── 3. Recently Listed grid ── */}
               {rest.length > 0 && (
                 <section className="px-4 md:px-6 pt-8">
-                  <p className="text-[10px] font-black tracking-[0.2em] mb-5" style={{ color: "rgba(255,255,255,0.35)" }}>RECENTLY LISTED</p>
+                  <p className="text-[10px] font-semibold mb-5" style={{ color: "var(--text-5)" }}>Recently listed</p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-7">
                     {rest.map(post => <PostCard key={post.id} post={post} />)}
                   </div>
@@ -411,7 +411,7 @@ export default function GalleryPage() {
               {/* ── 4. Artists to Watch — real accounts ── */}
               {realArtists.length > 0 && (
                 <section className="px-4 md:px-6 pt-10 pb-10">
-                  <p className="text-[10px] font-black tracking-[0.2em] mb-5" style={{ color: "rgba(255,255,255,0.35)" }}>ARTISTS TO WATCH</p>
+                  <p className="text-[10px] font-semibold mb-5" style={{ color: "var(--text-5)" }}>Artists to watch</p>
                   <div className="flex gap-6 overflow-x-auto pb-2" style={{ scrollbarWidth: "none" }}>
                     {realArtists.slice(0, 12).map(a => (
                       <Link
@@ -424,36 +424,36 @@ export default function GalleryPage() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
                             src={a.avatar_url} alt={a.display_name ?? "Artist"}
-                            className="w-16 h-16 rounded-full object-cover transition-all group-hover:scale-[1.06]"
-                            style={{ border: "2px solid rgba(124,91,245,0.4)" }}
+                            className="w-16 h-16 rounded-full object-cover transition"
+                            style={{ border: "2px solid var(--border-card)" }}
                           />
                         ) : (
                           <div
-                            className="w-16 h-16 rounded-full flex items-center justify-center text-lg font-black transition-all group-hover:scale-[1.06]"
-                            style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", color: "#fff", border: "2px solid rgba(124,91,245,0.4)" }}
+                            className="w-16 h-16 rounded-full flex items-center justify-center text-lg font-semibold transition"
+                            style={{ background: "var(--buy-bg)", color: "var(--buy-text)", border: "2px solid var(--border-card)" }}
                           >
                             {(a.display_name ?? a.username ?? "A")[0].toUpperCase()}
                           </div>
                         )}
                         <div className="text-center w-full">
-                          <p className="text-xs font-bold leading-tight truncate" style={{ color: "var(--text-1)" }}>
+                          <p className="text-xs font-semibold leading-tight truncate" style={{ color: "var(--text-1)" }}>
                             {a.display_name ?? a.username ?? "Artist"}
                           </p>
                           {a.location && (
-                            <p className="text-[10px] truncate mt-0.5" style={{ color: "rgba(255,255,255,0.4)" }}>{a.location}</p>
+                            <p className="text-[10px] truncate mt-0.5" style={{ color: "var(--text-4)" }}>{a.location}</p>
                           )}
                           {a.tag && (
-                            <p className="text-[10px] truncate mt-0.5" style={{ color: "rgba(124,91,245,0.7)" }}>{a.tag}</p>
+                            <p className="text-[10px] truncate mt-0.5" style={{ color: "var(--text-1)" }}>{a.tag}</p>
                           )}
-                          <div className="flex items-center justify-center gap-1 mt-1" style={{ color: "rgba(255,255,255,0.4)", fontSize: 10 }}>
+                          <div className="flex items-center justify-center gap-1 mt-1" style={{ color: "var(--text-4)", fontSize: 10 }}>
                             <span>{a.followers_count.toLocaleString()} followers</span>
                           </div>
                           {a.available && (
-                            <span className="inline-block mt-1 text-[9px] font-semibold px-2 py-0.5 rounded-full" style={{ background: "rgba(34,197,94,0.15)", color: "#4ade80" }}>
+                            <span className="inline-block mt-1 text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ background: "rgba(34,197,94,0.15)", color: "#4ade80" }}>
                               Available
                             </span>
                           )}
-                          <p className="mt-1.5 text-[10px] font-semibold group-hover:opacity-80 transition-opacity" style={{ color: "#9B7CF5" }}>
+                          <p className="mt-1.5 text-[10px] font-medium group-hover:opacity-80 transition-opacity" style={{ color: "var(--text-1)" }}>
                             View Profile →
                           </p>
                         </div>

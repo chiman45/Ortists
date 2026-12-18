@@ -13,7 +13,7 @@ export default function InterestCard({ category, selected, onToggle }: InterestC
   return (
     <button
       onClick={onToggle}
-      className={`relative overflow-hidden rounded-3xl p-6 text-left w-full transition-all duration-200 ${
+      className={`relative overflow-hidden rounded-3xl p-6 text-left w-full transition duration-200 ${
         selected ? "scale-[1.03] shadow-xl" : "hover:scale-[1.01] shadow-sm hover:shadow-md"
       }`}
     >
@@ -24,7 +24,7 @@ export default function InterestCard({ category, selected, onToggle }: InterestC
 
       {/* Glass surface */}
       <div
-        className={`absolute inset-0 backdrop-blur-xl ${category.glassColor} border-2 rounded-3xl transition-all ${
+        className={`absolute inset-0 backdrop-blur-xl ${category.glassColor} border-2 rounded-3xl transition ${
           selected ? "border-white/80 shadow-inner" : "border-white/40"
         }`}
       />
@@ -38,17 +38,17 @@ export default function InterestCard({ category, selected, onToggle }: InterestC
 
       {/* Content */}
       <div className="relative z-10">
-        <div className="text-2xl mb-2 font-bold">{category.emoji}</div>
-        <p className={`font-bold text-base ${category.textColor}`}>{category.name}</p>
+        <div className="text-2xl mb-2 font-semibold">{category.emoji}</div>
+        <p className={`font-semibold text-base ${category.textColor}`}>{category.name}</p>
         <p className="text-xs text-gray-500 mt-0.5 font-medium">{category.description}</p>
       </div>
 
       {/* Check indicator */}
       <div
-        className={`absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 ${
+        className={`absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center transition duration-200 ${
           selected
             ? `bg-linear-to-br ${category.gradient} text-white shadow-md`
-            : "bg-white/60 text-transparent"
+            : "bg-white/60 "
         }`}
       >
         <Check size={14} strokeWidth={3} />

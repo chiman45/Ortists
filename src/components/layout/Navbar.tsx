@@ -13,7 +13,7 @@ export default function Navbar({ onSearchClick }: NavbarProps) {
       <div className="flex items-center justify-between h-full px-4 max-w-screen-2xl mx-auto">
         {/* Logo */}
         <div className="w-36 shrink-0">
-          <span className="text-xl font-bold bg-linear-to-r from-violet-600 to-purple-500 bg-clip-text text-transparent tracking-tight">
+          <span className="text-xl font-semibold bg-linear-to-r tracking-tight">
             Ortists
           </span>
         </div>
@@ -34,7 +34,7 @@ export default function Navbar({ onSearchClick }: NavbarProps) {
             className="relative p-2 text-gray-500 hover:text-gray-800 rounded-xl hover:bg-gray-100 transition-colors"
           >
             <Bell size={20} />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-violet-500 rounded-full" />
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[var(--bg-muted)] rounded-full" />
           </button>
           <button
             aria-label="Messages"
@@ -44,7 +44,7 @@ export default function Navbar({ onSearchClick }: NavbarProps) {
           </button>
           <Link
             href="/upload"
-            className="ml-1 bg-linear-to-br from-violet-500 to-purple-600 text-white rounded-xl p-2 hover:shadow-lg hover:shadow-purple-200 transition-all hover:scale-105 flex items-center"
+            className="ml-1 bg-linear-to-br text-white rounded-xl p-2 hover:shadow-lg hover:shadow-purple-200 transition flex items-center"
             aria-label="Upload work"
           >
             <Plus size={20} />

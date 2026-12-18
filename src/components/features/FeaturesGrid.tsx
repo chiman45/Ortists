@@ -55,7 +55,7 @@ function SectionHeading({ revealed }: { revealed: boolean }) {
 
   return (
     <div className="text-center mb-14">
-      <h2 className="font-black leading-[1.08]" style={{ fontSize: "clamp(28px, 4.5vw, 60px)", color: "var(--text-1)" }}>
+      <h2 className="font-semibold leading-[1.08]" style={{ fontSize: "clamp(28px, 4.5vw, 60px)", color: "var(--text-1)" }}>
         <span className="block mb-1">
           {words1.map((w, i) => (
             <span key={i} className="word-clip">
@@ -69,10 +69,7 @@ function SectionHeading({ revealed }: { revealed: boolean }) {
           ))}
         </span>
         <span className="block" style={{
-          background: "linear-gradient(135deg,#9B7CF5 0%,#F59E0B 100%)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}>
+          color: "var(--text-1)" }}>
           {words2.map((w, i) => (
             <span key={i} className="word-clip">
               <span style={{
@@ -99,7 +96,7 @@ function PortfolioMockup() {
         <div
           key={s}
           className="flex-1 rounded-lg overflow-hidden shrink-0"
-          style={{ height: HEIGHTS[i], background: "rgba(124,91,245,0.1)", border: "1px solid rgba(124,91,245,0.15)" }}
+          style={{ height: HEIGHTS[i], background: "var(--bg-muted)", border: "1px solid var(--border-card)" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -121,7 +118,7 @@ export default function FeaturesGrid() {
     <section className="relative z-10 py-24 md:py-32 px-6 md:px-10 overflow-hidden">
       {/* Subtle glow */}
       <div className="absolute inset-0 pointer-events-none" style={{
-        background: "radial-gradient(ellipse 60% 50% at 50% 60%, rgba(54,30,123,0.10) 0%, transparent 70%)",
+        background: "var(--bg-muted)",
       }} />
 
       <div ref={ref} className="relative max-w-6xl mx-auto">

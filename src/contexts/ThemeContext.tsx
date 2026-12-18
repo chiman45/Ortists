@@ -5,12 +5,12 @@ import { createContext, useContext, useEffect, useState } from "react";
 export type Theme = "dark" | "light" | "midnight" | "forest" | "rose" | "ocean";
 
 export const THEMES: { id: Theme; label: string; swatch: string }[] = [
-  { id: "dark",     label: "Dark",     swatch: "#151515" },
-  { id: "light",    label: "Light",    swatch: "#EEE9FB" },
-  { id: "midnight", label: "Midnight", swatch: "#0C0F1E" },
-  { id: "forest",   label: "Forest",   swatch: "#0A1410" },
-  { id: "rose",     label: "Rose",     swatch: "#180D12" },
-  { id: "ocean",    label: "Ocean",    swatch: "#071419" },
+  { id: "dark",     label: "Dark",     swatch: "#161513" },
+  { id: "light",    label: "Light",    swatch: "#F7F4EE" },
+  { id: "midnight", label: "Midnight", swatch: "#0E1018" },
+  { id: "forest",   label: "Forest",   swatch: "#0F1310" },
+  { id: "rose",     label: "Rose",     swatch: "#151012" },
+  { id: "ocean",    label: "Ocean",    swatch: "#0D1315" },
 ];
 
 const Ctx = createContext<{

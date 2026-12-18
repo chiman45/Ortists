@@ -7,8 +7,8 @@ export const REACTIONS = [
   { key: "fire",    emoji: "🔥", label: "Fire",      color: "#F97316" },
   { key: "funny",   emoji: "😂", label: "Funny",     color: "#F59E0B" },
   { key: "wow",     emoji: "😮", label: "Wow",       color: "#EAB308" },
-  { key: "clap",    emoji: "👏", label: "Applause",  color: "#10B981" },
-  { key: "inspire", emoji: "🎨", label: "Inspiring", color: "#9B7CF5" },
+  { key: "clap",    emoji: "👏", label: "Applause",  color: "var(--positive)" },
+  { key: "inspire", emoji: "🎨", label: "Inspiring", color: "var(--text-1)" },
 ] as const;
 
 export type ReactionKey = (typeof REACTIONS)[number]["key"];

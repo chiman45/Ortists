@@ -24,8 +24,8 @@ const INTENDED_USE_OPTIONS = [
 function SectionLabel({ label, optional }: { label: string; optional?: boolean }) {
   return (
     <div className="flex items-center gap-2">
-      <p className="text-[10px] font-bold tracking-widest" style={{ color: "rgba(255,255,255,0.45)" }}>{label}</p>
-      {optional && <span className="text-[10px]" style={{ color: "rgba(255,255,255,0.22)" }}>optional</span>}
+      <p className="text-[10px] font-semibold" style={{ color: "var(--text-4)" }}>{label}</p>
+      {optional && <span className="text-[10px]" style={{ color: "var(--text-6)" }}>optional</span>}
     </div>
   );
 }
@@ -34,10 +34,10 @@ function Field({ innerLabel, hint, children }: { innerLabel?: string; hint?: str
   return (
     <div className="hire-field px-4 py-3 flex flex-col gap-1.5">
       {innerLabel && (
-        <p className="text-[10px] font-semibold tracking-wider" style={{ color: "rgba(255,255,255,0.32)" }}>{innerLabel}</p>
+        <p className="text-[10px] font-medium" style={{ color: "var(--text-5)" }}>{innerLabel}</p>
       )}
       {children}
-      {hint && <p className="text-[11px] mt-0.5" style={{ color: "rgba(255,255,255,0.22)" }}>{hint}</p>}
+      {hint && <p className="text-[11px] mt-0.5" style={{ color: "var(--text-6)" }}>{hint}</p>}
     </div>
   );
 }
@@ -222,10 +222,10 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
       {/* ── Left panel: Artist profile ── */}
       <div
         className="hidden lg:flex flex-col overflow-y-auto shrink-0"
-        style={{ width: 500, background: "#080413", scrollbarWidth: "none" }}
+        style={{ width: 500, background: "var(--bg-raised)", scrollbarWidth: "none" }}
       >
         {/* Hero artwork */}
-        <div className="relative shrink-0" style={{ height: 340, background: "linear-gradient(135deg,#1a0a3a,#2d1b69)" }}>
+        <div className="relative shrink-0" style={{ height: 340, background: "var(--buy-bg)" }}>
           {heroImg && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={heroImg} alt={artist.name} className="w-full h-full object-cover" draggable={false} />
@@ -234,15 +234,15 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
 
           {/* Available badge */}
           <div
-            className="absolute top-5 left-5 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold"
+            className="absolute top-5 left-5 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium"
             style={{
               background:     artist.available ? "rgba(16,185,129,0.18)" : "rgba(245,158,11,0.18)",
-              color:          artist.available ? "#10B981" : "#F59E0B",
+              color:          artist.available ? "var(--positive)" : "#F59E0B",
               border:         `1px solid ${artist.available ? "rgba(16,185,129,0.35)" : "rgba(245,158,11,0.35)"}`,
               backdropFilter: "blur(8px)",
             }}
           >
-            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: artist.available ? "#10B981" : "#F59E0B" }} />
+            <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: artist.available ? "var(--positive)" : "#F59E0B" }} />
             {artist.available ? "Available now" : "Busy"}
           </div>
 
@@ -253,12 +253,12 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
               src={artist.avatar}
               alt={artist.name}
               className="w-12 h-12 rounded-full object-cover"
-              style={{ border: "2px solid rgba(255,255,255,0.18)" }}
+              style={{ border: "2px solid var(--border-card)" }}
             />
-            <h2 className="text-2xl font-bold text-white leading-tight">{artist.name}</h2>
-            <p className="text-sm" style={{ color: "rgba(255,255,255,0.5)" }}>
+            <h2 className="text-2xl font-semibold text-[var(--buy-text)] leading-tight">{artist.name}</h2>
+            <p className="text-sm" style={{ color: "var(--text-3)" }}>
               {artist.location}
-              {artist.price ? <> · <span style={{ color: "#10B981" }}>From ₹{artist.price.toLocaleString()}</span></> : ""}
+              {artist.price ? <> · <span style={{ color: "var(--positive)" }}>From ₹{artist.price.toLocaleString()}</span></> : ""}
             </p>
           </div>
         </div>
@@ -268,13 +268,13 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
 
           {/* Bio */}
           {artist.bio && (
-            <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.52)" }}>{artist.bio}</p>
+            <p className="text-sm leading-relaxed" style={{ color: "var(--text-3)" }}>{artist.bio}</p>
           )}
 
           {/* Stats grid */}
           <div
             className="grid grid-cols-3 rounded-2xl overflow-hidden"
-            style={{ border: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.03)" }}
+            style={{ border: "1px solid var(--border)", background: "var(--bg-card)" }}
           >
             {[
               { value: projectCount,                    label: "Projects"             },
@@ -284,24 +284,24 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
               <div
                 key={i}
                 className="p-4 text-center"
-                style={{ borderRight: i < 2 ? "1px solid rgba(255,255,255,0.07)" : "none" }}
+                style={{ borderRight: i < 2 ? "1px solid var(--border)" : "none" }}
               >
-                <p className="text-lg font-bold text-white">{s.value}</p>
-                <p className="text-[11px] mt-0.5" style={{ color: "rgba(255,255,255,0.35)" }}>{s.label}</p>
+                <p className="text-lg font-semibold text-white">{s.value}</p>
+                <p className="text-[11px] mt-0.5" style={{ color: "var(--text-5)" }}>{s.label}</p>
               </div>
             ))}
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+          <div className="flex gap-0" style={{ borderBottom: "1px solid var(--border)" }}>
             {(["portfolio", "reviews"] as const).map(t => (
               <button
                 key={t}
                 onClick={() => setActiveTab(t)}
-                className="px-4 pb-2.5 pt-1 text-sm font-semibold uppercase tracking-wide transition-all"
+                className="px-4 pb-2.5 pt-1 text-sm font-medium transition"
                 style={{
-                  color:        activeTab === t ? "#fff" : "rgba(255,255,255,0.35)",
-                  borderBottom: activeTab === t ? "2px solid #7C5BF5" : "2px solid transparent",
+                  color:        activeTab === t ? "var(--text-1)" : "var(--text-5)",
+                  borderBottom: activeTab === t ? "2px solid var(--text-3)" : "2px solid transparent",
                   marginBottom: -1,
                 }}
               >
@@ -315,7 +315,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
             worksLoading ? (
               <div className="grid grid-cols-2 gap-2 pb-4">
                 {Array.from({ length: 4 }, (_, i) => (
-                  <div key={i} className="w-full rounded-xl animate-pulse" style={{ height: 148, background: "rgba(255,255,255,0.05)" }} />
+                  <div key={i} className="w-full rounded-xl animate-pulse" style={{ height: 148, background: "var(--bg-card)" }} />
                 ))}
               </div>
             ) : portfolio.length > 0 ? (
@@ -335,12 +335,12 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-center py-8" style={{ color: "rgba(255,255,255,0.3)" }}>No works posted yet</p>
+              <p className="text-sm text-center py-8" style={{ color: "var(--text-5)" }}>No works posted yet</p>
             )
           )}
 
           {activeTab === "reviews" && (
-            <p className="text-sm text-center py-8" style={{ color: "rgba(255,255,255,0.3)" }}>No reviews yet</p>
+            <p className="text-sm text-center py-8" style={{ color: "var(--text-5)" }}>No reviews yet</p>
           )}
         </div>
       </div>
@@ -348,13 +348,13 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
       {/* ── Right panel: Commission form ── */}
       <div
         className="flex-1 flex flex-col min-w-0 overflow-y-auto relative"
-        style={{ background: "#06030f", borderLeft: "1px solid rgba(255,255,255,0.05)", scrollbarWidth: "none" }}
+        style={{ background: "var(--bg-raised)", borderLeft: "1px solid var(--border)", scrollbarWidth: "none" }}
       >
         {/* Close button */}
         <button
           onClick={onClose}
           className="absolute top-5 right-5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-opacity hover:opacity-70"
-          style={{ background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.55)" }}
+          style={{ background: "var(--bg-subtle)", color: "var(--text-3)" }}
         >
           <X size={15} />
         </button>
@@ -364,12 +364,12 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
 
           {/* Heading */}
           <div className="flex flex-col gap-2">
-            <p className="text-[10px] font-bold tracking-widest" style={{ color: "#7C5BF5" }}>HIRE REQUEST</p>
-            <h1 className="text-4xl font-bold leading-snug" style={{ color: "var(--text-1)" }}>
+            <p className="text-[10px] font-semibold" style={{ color: "var(--text-1)" }}>Hire request</p>
+            <h1 className="text-4xl font-semibold leading-snug" style={{ color: "var(--text-1)" }}>
               Commission<br />
-              <em style={{ color: "#7C5BF5", fontStyle: "italic" }}>{artist.name}</em>
+              <em style={{ color: "var(--text-1)", fontStyle: "italic" }}>{artist.name}</em>
             </h1>
-            <p className="text-sm" style={{ color: "rgba(255,255,255,0.38)" }}>
+            <p className="text-sm" style={{ color: "var(--text-5)" }}>
               I want a beautiful mountain landscape with a river, trees and a sunset. The artwork should have a peaceful and natural feel.
             </p>
           </div>
@@ -384,7 +384,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                 placeholder="e.g. Album cover illustration, dark fantasy style"
                 rows={2}
                 className="w-full bg-transparent text-sm outline-none resize-none"
-                style={{ color: "rgba(255,255,255,0.82)", caretColor: "#7C5BF5" }}
+                style={{ color: "var(--text-2)", caretColor: "var(--text-1)" }}
               />
             </Field>
             <Field innerLabel="DETAILS" hint="The more context you give, the better the proposal">
@@ -394,7 +394,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                 placeholder="Describe the style, mood, references, and any specific requirements..."
                 rows={4}
                 className="w-full bg-transparent text-sm outline-none resize-none"
-                style={{ color: "rgba(255,255,255,0.82)", caretColor: "#7C5BF5" }}
+                style={{ color: "var(--text-2)", caretColor: "var(--text-1)" }}
               />
             </Field>
           </div>
@@ -409,7 +409,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                 placeholder="What should the artist deliver?"
                 rows={2}
                 className="w-full bg-transparent text-sm outline-none resize-none"
-                style={{ color: "rgba(255,255,255,0.82)", caretColor: "#7C5BF5" }}
+                style={{ color: "var(--text-2)", caretColor: "var(--text-1)" }}
               />
             </Field>
           </div>
@@ -419,15 +419,15 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
             <SectionLabel label="DEADLINE" />
             <div className="hire-field px-4 py-3 flex flex-col gap-3">
               <div className="flex items-center gap-3 flex-wrap">
-                <div className="flex rounded-xl overflow-hidden shrink-0" style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
+                <div className="flex rounded-xl overflow-hidden shrink-0" style={{ border: "1px solid var(--border-card)" }}>
                   {(["specific", "flexible"] as const).map(t => (
                     <button
                       key={t}
                       onClick={() => setDeadlineType(t)}
-                      className="px-4 py-2 text-xs font-semibold transition-all"
+                      className="px-4 py-2 text-xs font-medium transition"
                       style={{
-                        background: deadlineType === t ? "#7C5BF5" : "transparent",
-                        color:      deadlineType === t ? "#fff"    : "rgba(255,255,255,0.4)",
+                        background: deadlineType === t ? "var(--buy-bg)" : "transparent",
+                        color:      deadlineType === t ? "var(--buy-text)"    : "rgba(255,255,255,0.4)",
                       }}
                     >
                       {t === "specific" ? "Specific date" : "Flexible"}
@@ -435,7 +435,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                   ))}
                 </div>
                 {deadlineType === "flexible" && (
-                  <p className="text-xs" style={{ color: "rgba(255,255,255,0.35)" }}>The artist will suggest a timeline</p>
+                  <p className="text-xs" style={{ color: "var(--text-5)" }}>The artist will suggest a timeline</p>
                 )}
               </div>
               {deadlineType === "specific" && (
@@ -446,7 +446,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                   onChange={e => setDeadline(e.target.value)}
                   className="bg-transparent text-sm outline-none w-full"
                   style={{
-                    color:       deadline ? "rgba(255,255,255,0.82)" : "rgba(255,255,255,0.3)",
+                    color:       deadline ? "var(--text-2)" : "var(--text-5)",
                     colorScheme: "dark",
                   }}
                 />
@@ -464,11 +464,11 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                   <button
                     key={u}
                     onClick={() => toggleUse(u)}
-                    className="px-4 py-2 rounded-full text-xs font-medium transition-all hover:opacity-80"
+                    className="px-4 py-2 rounded-full text-xs font-medium transition hover:opacity-80"
                     style={{
-                      background: active ? "rgba(124,91,245,0.18)" : "rgba(255,255,255,0.04)",
-                      border:     `1px solid ${active ? "rgba(124,91,245,0.5)" : "rgba(255,255,255,0.1)"}`,
-                      color:      active ? "#9B7CF5" : "rgba(255,255,255,0.55)",
+                      background: active ? "var(--bg-muted)" : "var(--bg-card)",
+                      border:     `1px solid ${active ? "var(--border-card)" : "var(--border-card)"}`,
+                      color:      active ? "var(--text-1)" : "var(--text-3)",
                     }}
                   >
                     {u}
@@ -489,9 +489,9 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
             const isListed = picked && sizes.some(s => s.w === sizeW && s.h === sizeH);
             const estimate = fixedPrice;
             const pill = (active: boolean) => ({
-              background: active ? "rgba(124,91,245,0.18)" : "rgba(255,255,255,0.04)",
-              border:     `1px solid ${active ? "rgba(124,91,245,0.5)" : "rgba(255,255,255,0.1)"}`,
-              color:      active ? "#9B7CF5" : "rgba(255,255,255,0.55)",
+              background: active ? "var(--bg-muted)" : "rgba(255,255,255,0.04)",
+              border:     `1px solid ${active ? "var(--bg-muted)" : "rgba(255,255,255,0.1)"}`,
+              color:      active ? "var(--text-1)" : "rgba(255,255,255,0.55)",
             });
             const selectStyle = {
               background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)",
@@ -499,7 +499,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
             };
             // Native <option>s don't inherit the select's colours — without this the
             // browser paints them white-on-white in the popup list.
-            const optStyle = { background: "#120c2a", color: "#ffffff" };
+            const optStyle = { background: "var(--bg-raised)", color: "#ffffff" };
             return (
               <div className="flex flex-col gap-3">
                 <SectionLabel label="CANVAS SIZE" />
@@ -510,11 +510,11 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                       <button
                         key={c.id}
                         onClick={() => { setSizeCat(c.id); setSizeW(null); setSizeH(null); }}
-                        className="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all"
+                        className="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-semibold transition"
                         style={{
-                          background: sizeCat === c.id ? "#7C5BF5" : "rgba(255,255,255,0.04)",
-                          color:      sizeCat === c.id ? "#fff" : "rgba(255,255,255,0.5)",
-                          border:     `1px solid ${sizeCat === c.id ? "#7C5BF5" : "rgba(255,255,255,0.08)"}`,
+                          background: sizeCat === c.id ? "var(--buy-bg)" : "rgba(255,255,255,0.04)",
+                          color:      sizeCat === c.id ? "var(--buy-text)" : "rgba(255,255,255,0.5)",
+                          border:     `1px solid ${sizeCat === c.id ? "var(--text-3)" : "rgba(255,255,255,0.08)"}`,
                         }}
                       >
                         {c.label}
@@ -522,7 +522,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                     ))}
                   </div>
                   {!cat.frameable && (
-                    <p className="text-[11px] -mt-1" style={{ color: "rgba(255,255,255,0.35)" }}>
+                    <p className="text-[11px] -mt-1" style={{ color: "var(--text-5)" }}>
                       {cat.label} canvases are sold without a frame.
                     </p>
                   )}
@@ -531,7 +531,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                       <button
                         key={`${s.w}x${s.h}`}
                         onClick={() => { setSizeW(s.w); setSizeH(s.h); }}
-                        className="px-4 py-2 rounded-full text-xs font-medium transition-all hover:opacity-80"
+                        className="px-4 py-2 rounded-full text-xs font-medium transition hover:opacity-80"
                         style={pill(isPicked(s.w, s.h))}
                         title={s.note}
                       >
@@ -539,7 +539,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                         {(() => {
                           const p = artistSizePrice(sizePrices, sizeCat, s.w, s.h);
                           return (
-                            <span className="block text-[10px] font-semibold mt-0.5" style={{ color: p ? "#10B981" : "rgba(255,255,255,0.3)" }}>
+                            <span className="block text-[10px] font-medium mt-0.5" style={{ color: p ? "var(--positive)" : "var(--text-5)" }}>
                               {p ? `₹${withPlatformFee(p).toLocaleString("en-IN")}` : "Quote"}
                             </span>
                           );
@@ -550,20 +550,20 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
 
                   {/* Custom size */}
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-semibold" style={{ color: "rgba(255,255,255,0.45)" }}>Custom:</span>
+                    <span className="text-xs font-medium" style={{ color: "var(--text-4)" }}>Custom:</span>
                     <select value={sizeW ?? ""} onChange={e => setSizeW(Number(e.target.value) || null)}
                       className="px-3 py-1.5 rounded-full text-xs outline-none" style={selectStyle}>
                       <option value="" style={optStyle}>W</option>
                       {CUSTOM_INCHES.map(n => <option key={n} value={n} style={optStyle}>{n}&quot;</option>)}
                     </select>
-                    <span className="text-xs" style={{ color: "rgba(255,255,255,0.35)" }}>×</span>
+                    <span className="text-xs" style={{ color: "var(--text-5)" }}>×</span>
                     <select value={sizeH ?? ""} onChange={e => setSizeH(Number(e.target.value) || null)}
                       className="px-3 py-1.5 rounded-full text-xs outline-none" style={selectStyle}>
                       <option value="" style={optStyle}>H</option>
                       {CUSTOM_INCHES.map(n => <option key={n} value={n} style={optStyle}>{n}&quot;</option>)}
                     </select>
                     {sizeW && sizeH && (
-                      <button onClick={() => { setSizeW(null); setSizeH(null); }} className="text-[11px]" style={{ color: "rgba(255,255,255,0.3)" }}>
+                      <button onClick={() => { setSizeW(null); setSizeH(null); }} className="text-[11px]" style={{ color: "var(--text-5)" }}>
                         Clear
                       </button>
                     )}
@@ -571,47 +571,47 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
 
                   {/* Price for the chosen size */}
                   {sizeW && sizeH && (
-                    <div className="flex flex-col gap-2 pt-2" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
+                    <div className="flex flex-col gap-2 pt-2" style={{ borderTop: "1px solid var(--border)" }}>
                       <div className="flex items-center justify-between text-xs">
-                        <span style={{ color: "rgba(255,255,255,0.45)" }}>Artwork · {sizeLabel(sizeW, sizeH)}</span>
-                        <span className="font-semibold text-white">
+                        <span style={{ color: "var(--text-4)" }}>Artwork · {sizeLabel(sizeW, sizeH)}</span>
+                        <span className="font-medium text-white">
                           {clientArtPrice !== null ? `₹${clientArtPrice.toLocaleString("en-IN")}` : "Quote"}
                         </span>
                       </div>
                       {/* Floating frame is optional — untick to get the artwork only */}
                       {frame ? (<>
                       <label className="flex items-center justify-between text-xs cursor-pointer select-none">
-                        <span className="flex items-center gap-2" style={{ color: "rgba(255,255,255,0.45)" }}>
+                        <span className="flex items-center gap-2" style={{ color: "var(--text-4)" }}>
                           <input
                             type="checkbox"
                             checked={withFrame}
                             onChange={e => setWithFrame(e.target.checked)}
-                            className="w-3.5 h-3.5 rounded accent-[#7C5BF5]"
+                            className="w-3.5 h-3.5 rounded accent-[var(--text-1)]"
                           />
                           Floating frame · {sizeLabel(sizeW, sizeH)}{frame.exact ? "" : " (approx.)"}
                         </span>
-                        <span className="font-semibold" style={{ color: withFrame ? "#fff" : "rgba(255,255,255,0.3)", textDecoration: withFrame ? "none" : "line-through" }}>
+                        <span className="font-medium" style={{ color: withFrame ? "var(--text-1)" : "var(--text-5)", textDecoration: withFrame ? "none" : "line-through" }}>
                           ₹{frame.price.toLocaleString("en-IN")}
                         </span>
                       </label>
                       {!withFrame && (
-                        <p className="text-[11px] -mt-1" style={{ color: "rgba(255,255,255,0.3)" }}>
+                        <p className="text-[11px] -mt-1" style={{ color: "var(--text-5)" }}>
                           Artwork only — no frame included.
                         </p>
                       )}
                       </>) : (
                         <div className="flex items-center justify-between text-xs">
-                          <span style={{ color: "rgba(255,255,255,0.45)" }}>Frame</span>
-                          <span style={{ color: "rgba(255,255,255,0.35)" }}>Not available for {cat.label.toLowerCase()} canvas</span>
+                          <span style={{ color: "var(--text-4)" }}>Frame</span>
+                          <span style={{ color: "var(--text-5)" }}>Not available for {cat.label.toLowerCase()} canvas</span>
                         </div>
                       )}
                       {estimate !== null ? (
                         <div className="flex items-center justify-between text-sm pt-1">
-                          <span className="font-semibold" style={{ color: "rgba(255,255,255,0.7)" }}>Price</span>
-                          <span className="font-bold" style={{ color: "#10B981" }}>₹{estimate.toLocaleString("en-IN")}</span>
+                          <span className="font-medium" style={{ color: "var(--text-2)" }}>Price</span>
+                          <span className="font-semibold" style={{ color: "var(--positive)" }}>₹{estimate.toLocaleString("en-IN")}</span>
                         </div>
                       ) : (
-                        <p className="text-[11px]" style={{ color: "rgba(255,255,255,0.4)" }}>
+                        <p className="text-[11px]" style={{ color: "var(--text-4)" }}>
                           {isListed
                             ? "The artist hasn't set a price for this size yet — enter your budget below and they'll send a quote."
                             : "Custom size — enter your budget below; the artist will send a quote."}
@@ -640,12 +640,12 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                   onKeyDown={e => e.key === "Enter" && (e.preventDefault(), addRef())}
                   placeholder="https://..."
                   className="flex-1 min-w-0 bg-transparent text-sm outline-none"
-                  style={{ color: "rgba(255,255,255,0.82)", caretColor: "#7C5BF5" }}
+                  style={{ color: "var(--text-2)", caretColor: "var(--text-1)" }}
                 />
                 <button
                   onClick={addRef}
-                  className="text-xs font-bold shrink-0 px-3 py-1.5 rounded-lg transition-all hover:opacity-80"
-                  style={{ background: "rgba(124,91,245,0.15)", color: "#9B7CF5", border: "1px solid rgba(124,91,245,0.3)" }}
+                  className="text-xs font-semibold shrink-0 px-3 py-1.5 rounded-lg transition hover:opacity-80"
+                  style={{ background: "var(--bg-muted)", color: "var(--text-1)", border: "1px solid var(--border-card)" }}
                 >
                   + Add
                 </button>
@@ -663,8 +663,8 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                   onClick={() => refFileInput.current?.click()}
                   disabled={uploadingRefs}
                   title="Upload reference images"
-                  className="flex items-center gap-1.5 text-xs font-bold shrink-0 px-3 py-1.5 rounded-lg transition-all hover:opacity-80 disabled:opacity-50"
-                  style={{ background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.7)", border: "1px solid rgba(255,255,255,0.12)" }}
+                  className="flex items-center gap-1.5 text-xs font-semibold shrink-0 px-3 py-1.5 rounded-lg transition hover:opacity-80 disabled:opacity-50"
+                  style={{ background: "var(--bg-card)", color: "var(--text-2)", border: "1px solid var(--border-card)" }}
                 >
                   {uploadingRefs ? <Loader2 size={13} className="animate-spin" /> : <ImagePlus size={13} />}
                   {uploadingRefs ? "Uploading…" : "Upload"}
@@ -677,7 +677,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                   {references.some(isImageRef) && (
                     <div className="flex flex-wrap gap-2">
                       {references.map((r, i) => isImageRef(r) && (
-                        <div key={i} className="relative group w-16 h-16 rounded-lg overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
+                        <div key={i} className="relative group w-16 h-16 rounded-lg overflow-hidden" style={{ border: "1px solid var(--border-card)" }}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={r} alt={`Reference ${i + 1}`} className="w-full h-full object-cover" />
                           <button
@@ -695,9 +695,9 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                   )}
                   {/* Link references */}
                   {references.map((r, i) => !isImageRef(r) && (
-                    <div key={i} className="flex items-center gap-2 text-xs" style={{ color: "#9B7CF5" }}>
+                    <div key={i} className="flex items-center gap-2 text-xs" style={{ color: "var(--text-1)" }}>
                       <span className="flex-1 truncate">{r}</span>
-                      <button onClick={() => setReferences(prev => prev.filter((_, j) => j !== i))} style={{ color: "rgba(255,255,255,0.3)" }}>
+                      <button onClick={() => setReferences(prev => prev.filter((_, j) => j !== i))} style={{ color: "var(--text-5)" }}>
                         <X size={11} />
                       </button>
                     </div>
@@ -713,14 +713,14 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
             <SectionLabel label="BUDGET" />
             <Field hint="Your budget for this custom size — the artist replies with a quote">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-medium" style={{ color: "rgba(255,255,255,0.35)" }}>₹</span>
+                <span className="text-sm font-medium" style={{ color: "var(--text-5)" }}>₹</span>
                 <input
                   type="number"
                   value={budget}
                   onChange={e => setBudget(e.target.value)}
                   placeholder="Enter your budget"
                   className="flex-1 bg-transparent text-sm outline-none"
-                  style={{ color: "rgba(255,255,255,0.82)", caretColor: "#7C5BF5" }}
+                  style={{ color: "var(--text-2)", caretColor: "var(--text-1)" }}
                 />
               </div>
             </Field>
@@ -732,12 +732,12 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
         <div
           className="sticky bottom-0 px-8 py-4 flex items-center justify-between gap-4"
           style={{
-            background:    "rgba(6,3,15,0.96)",
-            borderTop:     "1px solid rgba(255,255,255,0.06)",
+            background:    "var(--bg-raised)",
+            borderTop:     "1px solid var(--border)",
             backdropFilter: "blur(12px)",
           }}
         >
-          <p className="text-xs" style={{ color: "rgba(255,255,255,0.28)" }}>
+          <p className="text-xs" style={{ color: "var(--text-6)" }}>
             No payment yet. The artist responds with a proposal.
           </p>
           <div className="flex flex-col items-end gap-1.5 shrink-0">
@@ -745,8 +745,8 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
             <button
               onClick={handleSubmit}
               disabled={loading}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-50"
-              style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)" }}
+              className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-[var(--buy-text)] transition hover:opacity-90 active:scale-95 disabled:opacity-50"
+              style={{ background: "var(--buy-bg)" }}
             >
               {loading ? "Sending…" : "Send hire request"}
               {!loading && <ChevronRight size={15} />}

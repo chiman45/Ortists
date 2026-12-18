@@ -29,14 +29,14 @@ export default function AgreementConsent({
     <div
       className="relative overflow-hidden rounded-2xl"
       style={{
-        background: "linear-gradient(160deg, rgba(54,30,123,0.35) 0%, rgba(20,14,40,0.9) 45%, rgba(12,10,20,0.95) 100%)",
-        border: "1px solid rgba(155,124,245,0.28)",
-        boxShadow: "0 12px 40px rgba(54,30,123,0.25), inset 0 1px 0 rgba(255,255,255,0.06)",
+        background: "var(--bg-muted)",
+        border: "1px solid var(--border-card)",
+        boxShadow: "none",
       }}
     >
       {/* soft glow */}
       <div aria-hidden className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full"
-        style={{ background: "radial-gradient(circle, rgba(124,91,245,0.35), transparent 70%)" }} />
+        style={{ background: "var(--bg-muted)" }} />
 
       {/* Header — logo + title + progress */}
       <div className="relative flex items-center gap-3 px-4 pt-4 pb-3">
@@ -45,22 +45,22 @@ export default function AgreementConsent({
           src="/login-image/ortists-badge.png"
           alt="ORTISTS"
           className="w-11 h-11 object-contain shrink-0"
-          style={{ filter: "drop-shadow(0 0 10px rgba(124,91,245,0.55))" }}
+          style={{ filter: "drop-shadow(0 0 10px var(--bg-muted))" }}
         />
         <div className="flex-1 min-w-0">
-          <p className="text-[10px] font-bold tracking-[0.22em] uppercase" style={{ color: "#C4B5FD" }}>
+          <p className="text-[10px] font-semibold" style={{ color: "var(--text-1)" }}>
             ORTISTS {role === "artist" ? "Artist" : "Client"} Agreement
           </p>
-          <p className="text-[13px] font-semibold text-white leading-tight mt-0.5">
+          <p className="text-[13px] font-medium text-white leading-tight mt-0.5">
             {role === "artist" ? "Before you start creating with us" : "Before you start hiring & buying"}
           </p>
         </div>
         <div
-          className="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors"
+          className="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors"
           style={{
-            background: complete ? "rgba(16,185,129,0.15)" : "rgba(255,255,255,0.06)",
-            border: `1px solid ${complete ? "rgba(16,185,129,0.4)" : "rgba(255,255,255,0.1)"}`,
-            color: complete ? "#34D399" : "rgba(255,255,255,0.6)",
+            background: complete ? "rgba(16,185,129,0.15)" : "var(--bg-subtle)",
+            border: `1px solid ${complete ? "rgba(16,185,129,0.4)" : "var(--border-card)"}`,
+            color: complete ? "var(--positive)" : "var(--text-3)",
           }}
         >
           {complete ? <ShieldCheck size={12} /> : null}
@@ -69,9 +69,9 @@ export default function AgreementConsent({
       </div>
 
       {/* progress bar */}
-      <div className="relative mx-4 h-1 rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.08)" }}>
-        <div className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${(done / docs.length) * 100}%`, background: complete ? "#10B981" : "linear-gradient(90deg,#7C5BF5,#C4B5FD)" }} />
+      <div className="relative mx-4 h-1 rounded-full overflow-hidden" style={{ background: "var(--bg-muted)" }}>
+        <div className="h-full rounded-full transition duration-500"
+          style={{ width: `${(done / docs.length) * 100}%`, background: complete ? "var(--positive)" : "var(--buy-bg)" }} />
       </div>
 
       <div className="relative flex flex-col gap-3 p-4">
@@ -79,13 +79,13 @@ export default function AgreementConsent({
         {docs.filter(k => accepted[k]).map(key => (
           <div key={key} className="flex items-center gap-2.5 px-3 py-2 rounded-xl"
             style={{ background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.3)" }}>
-            <span className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: "#10B981" }}>
+            <span className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center" style={{ background: "var(--positive)" }}>
               <Check size={12} color="#fff" strokeWidth={3} />
             </span>
-            <span className="flex-1 min-w-0 text-[12.5px] font-semibold text-white truncate">{AGREEMENTS[key].title}</span>
-            <span className="text-[11px] font-semibold" style={{ color: "#34D399" }}>Accepted</span>
+            <span className="flex-1 min-w-0 text-[12.5px] font-medium text-white truncate">{AGREEMENTS[key].title}</span>
+            <span className="text-[11px] font-medium" style={{ color: "var(--positive)" }}>Accepted</span>
             <a href={AGREEMENT_ROUTES[key]} target="_blank" rel="noopener noreferrer" title="Open full document"
-              className="shrink-0 transition-opacity hover:opacity-70" style={{ color: "rgba(255,255,255,0.45)" }}>
+              className="shrink-0 transition-opacity hover:opacity-70" style={{ color: "var(--text-4)" }}>
               <ExternalLink size={13} />
             </a>
           </div>
@@ -97,38 +97,38 @@ export default function AgreementConsent({
           const step = docs.indexOf(current) + 1;
           return (
             <div key={current} className="rounded-xl"
-              style={{ background: "rgba(0,0,0,0.28)", border: "1px solid rgba(155,124,245,0.35)" }}>
+              style={{ background: "rgba(0,0,0,0.28)", border: "1px solid var(--border-card)" }}>
               <div className="flex items-center gap-3 px-3.5 pt-3.5 pb-3">
-                <div className="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center" style={{ background: "rgba(124,91,245,0.18)" }}>
-                  <FileText size={16} style={{ color: "#C4B5FD" }} />
+                <div className="w-9 h-9 shrink-0 rounded-lg flex items-center justify-center" style={{ background: "var(--bg-muted)" }}>
+                  <FileText size={16} style={{ color: "var(--text-1)" }} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] font-bold tracking-[0.18em] uppercase" style={{ color: "rgba(196,181,253,0.8)" }}>
+                  <p className="text-[10px] font-semibold" style={{ color: "var(--text-1)" }}>
                     Step {step} of {docs.length}
                   </p>
-                  <p className="text-[14px] font-bold text-white leading-tight">{doc.title}</p>
+                  <p className="text-[14px] font-semibold text-white leading-tight">{doc.title}</p>
                 </div>
                 <a href={AGREEMENT_ROUTES[current]} target="_blank" rel="noopener noreferrer" title="Open full document"
                   className="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center transition-opacity hover:opacity-70"
-                  style={{ background: "rgba(255,255,255,0.05)", color: "rgba(255,255,255,0.55)" }}>
+                  style={{ background: "var(--bg-card)", color: "var(--text-3)" }}>
                   <ExternalLink size={13} />
                 </a>
               </div>
 
               {/* Artist Agreement step: the 10 acknowledgement points */}
               {role === "artist" && current === "artistAgreement" && (
-                <div className="mx-3.5 mb-3 rounded-lg p-3" style={{ background: "rgba(124,91,245,0.08)", border: "1px solid rgba(124,91,245,0.2)" }}>
-                  <p className="text-[12px] font-bold mb-2.5" style={{ color: "rgba(255,255,255,0.85)" }}>
+                <div className="mx-3.5 mb-3 rounded-lg p-3" style={{ background: "var(--bg-subtle)", border: "1px solid var(--border-card)" }}>
+                  <p className="text-[12px] font-semibold mb-2.5" style={{ color: "var(--text-2)" }}>
                     By joining as an artist, you confirm that:
                   </p>
                   <ol className="grid gap-2">
                     {ARTIST_ACKNOWLEDGEMENTS.map((p, i) => (
                       <li key={p} className="flex items-start gap-2.5">
-                        <span className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold"
-                          style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", color: "#fff" }}>
+                        <span className="shrink-0 w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-semibold"
+                          style={{ background: "var(--buy-bg)", color: "var(--buy-text)" }}>
                           {i + 1}
                         </span>
-                        <span className="text-[12px] leading-snug pt-0.5" style={{ color: "rgba(255,255,255,0.68)" }}>{p}</span>
+                        <span className="text-[12px] leading-snug pt-0.5" style={{ color: "var(--text-3)" }}>{p}</span>
                       </li>
                     ))}
                   </ol>
@@ -140,8 +140,8 @@ export default function AgreementConsent({
                 style={{ background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.05)", scrollbarWidth: "thin" }}>
                 {doc.sections.map(s => (
                   <div key={s.title}>
-                    <p className="text-[12px] font-bold mb-1" style={{ color: "#C4B5FD" }}>{s.title}</p>
-                    <p className="text-[11.5px] leading-relaxed whitespace-pre-line" style={{ color: "rgba(255,255,255,0.6)" }}>{s.content}</p>
+                    <p className="text-[12px] font-semibold mb-1" style={{ color: "var(--text-1)" }}>{s.title}</p>
+                    <p className="text-[11.5px] leading-relaxed whitespace-pre-line" style={{ color: "var(--text-3)" }}>{s.content}</p>
                   </div>
                 ))}
               </div>
@@ -150,8 +150,8 @@ export default function AgreementConsent({
                 <button
                   type="button"
                   onClick={() => onChange({ ...accepted, [current]: true })}
-                  className="w-full py-2.5 rounded-xl text-[13px] font-bold text-white flex items-center justify-center gap-2 transition-all hover:opacity-90 active:scale-[0.99]"
-                  style={{ background: "linear-gradient(135deg,#361E7B,#7C5BF5)", boxShadow: "0 6px 20px rgba(124,91,245,0.35)" }}
+                  className="w-full py-2.5 rounded-xl text-[13px] font-semibold text-[var(--buy-text)] flex items-center justify-center gap-2 transition hover:opacity-90 active:scale-[0.99]"
+                  style={{ background: "var(--buy-bg)", boxShadow: "none" }}
                 >
                   <Check size={15} strokeWidth={3} />
                   I have read and agree
@@ -162,7 +162,7 @@ export default function AgreementConsent({
         })()}
 
         {complete && (
-          <p className="flex items-center justify-center gap-1.5 text-[12px] font-semibold py-1" style={{ color: "#34D399" }}>
+          <p className="flex items-center justify-center gap-1.5 text-[12px] font-medium py-1" style={{ color: "var(--positive)" }}>
             <ShieldCheck size={14} /> All agreements accepted
           </p>
         )}
