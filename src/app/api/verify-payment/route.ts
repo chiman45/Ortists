@@ -1,7 +1,8 @@
 import crypto from "crypto";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/apiAuth";
 import { adminDb } from "@/utils/supabase/admin";
+import { shipPaidOrders } from "@/lib/shipping";
 
 export async function POST(req: NextRequest) {
   const me = await requireUser();
@@ -29,13 +30,20 @@ export async function POST(req: NextRequest) {
     }
 
     // Payment is genuine: mark this buyer's order rows as paid
-    const { data: paid, error } = await adminDb
+    const { error: updErr } = await adminDb
       .from("orders")
       .update({ status: "paid", razorpay_payment_id })
       .eq("razorpay_order_id", razorpay_order_id)
       .eq("buyer_clerk_id", me.userId)
-      .in("status", ["pending", "failed", "paid"])
-      .select("id, post_id");
+      .in("status", ["pending", "failed"]);
+    // Rows may already be paid (or booked with the courier) via the webhook
+    const { data: paid, error: selErr } = await adminDb
+      .from("orders")
+      .select("id, post_id")
+      .eq("razorpay_order_id", razorpay_order_id)
+      .eq("buyer_clerk_id", me.userId)
+      .in("status", ["paid", "processing", "shipped", "delivered"]);
+    const error = updErr ?? selErr;
     if (error || !paid?.length) {
       // Money was taken but the order is not recorded — needs a person to look at it
       console.error("[verify-payment] PAID BUT ORDER NOT UPDATED", razorpay_order_id, razorpay_payment_id, error?.message);
@@ -46,6 +54,9 @@ export async function POST(req: NextRequest) {
     await adminDb.from("cart_items").delete()
       .eq("clerk_id", me.userId)
       .in("post_id", paid.map(o => o.post_id));
+
+    // Book the courier pickup with Shiprocket once the buyer has their answer
+    after(() => shipPaidOrders(razorpay_order_id));
 
     return NextResponse.json({ ok: true, payment_id: razorpay_payment_id, orders: paid.map(o => o.id), recorded: true });
   } catch (err) {

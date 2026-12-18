@@ -1,6 +1,7 @@
 import crypto from "crypto";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/utils/supabase/admin";
+import { shipPaidOrders } from "@/lib/shipping";
 
 // Razorpay sends the raw JSON body — we must read it as text for HMAC verification.
 export async function POST(req: NextRequest) {
@@ -45,6 +46,7 @@ export async function POST(req: NextRequest) {
           .eq("razorpay_order_id", p.order_id)
           .in("status", ["pending", "failed"]);
         if (error) console.error("[webhook] could not mark order paid:", error.message);
+        else after(() => shipPaidOrders(p.order_id));
       }
       break;
     }

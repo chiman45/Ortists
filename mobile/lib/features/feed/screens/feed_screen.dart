@@ -48,7 +48,8 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     final feed = ref.watch(feedProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ORTISTS', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1.2)),
+        // The Ortists word mark, as in the website header
+        title: Image.asset('assets/images/ortists_wordmark.png', height: 30, semanticLabel: 'Ortists'),
         centerTitle: false,
         actions: [
           IconButton(

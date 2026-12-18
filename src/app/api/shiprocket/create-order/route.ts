@@ -1,23 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
-import { auth }                      from "@clerk/nextjs/server";
-import { createOrder, ShiprocketOrderInput } from "@/lib/shiprocket";
+import { NextResponse } from "next/server";
 
-export async function POST(req: NextRequest) {
-  const { userId } = await auth();
-  if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
-  try {
-    const input = await req.json() as ShiprocketOrderInput;
-
-    if (!input.order_id || !input.order_items?.length || !input.billing_phone) {
-      return NextResponse.json({ error: "Missing required order fields" }, { status: 400 });
-    }
-
-    const result = await createOrder(input);
-    return NextResponse.json(result);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Shiprocket order failed";
-    console.error("[shiprocket/create-order]", message);
-    return NextResponse.json({ error: message }, { status: 500 });
-  }
+// Shipments are booked by the server after payment is confirmed (see src/lib/shipping.ts).
+// This route used to let any signed-in user book any shipment on the company
+// Shiprocket account, so it is closed.
+export async function POST() {
+  return NextResponse.json({ error: "Shipments are booked automatically after payment." }, { status: 410 });
 }

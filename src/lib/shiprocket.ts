@@ -59,6 +59,7 @@ export interface ShiprocketOrderInput {
   }>;
 
   payment_method: "Prepaid" | "COD";
+  shipping_charges?: number;
   sub_total:      number;
   length:         number;
   breadth:        number;
@@ -85,6 +86,44 @@ export async function createOrder(input: ShiprocketOrderInput): Promise<Shiprock
   const data = await res.json();
   if (!res.ok) throw new Error(`Shiprocket createOrder failed: ${JSON.stringify(data)}`);
   return data as ShiprocketOrderResponse;
+}
+
+export interface PickupAddress {
+  pickup_location: string; // short unique nickname, used on every order from this address
+  name:     string;
+  email:    string;
+  phone:    string;
+  address:  string;
+  city:     string;
+  state:    string;
+  country:  string;
+  pin_code: string;
+}
+
+/** Nicknames of the pickup addresses already saved in the Shiprocket account. */
+export async function listPickupLocations(): Promise<string[]> {
+  const token = await getToken();
+  const res = await fetch(`${BASE}/settings/company/pickup`, {
+    headers: { "Authorization": `Bearer ${token}` },
+    cache: "no-store",
+  });
+  const data = await res.json().catch(() => null) as {
+    data?: { shipping_address?: Array<{ pickup_location?: string }> };
+  } | null;
+  if (!res.ok) throw new Error(`Shiprocket pickup list failed: ${JSON.stringify(data)}`);
+  return (data?.data?.shipping_address ?? []).map(a => a.pickup_location ?? "").filter(Boolean);
+}
+
+/** Saves a new pickup address in the Shiprocket account. */
+export async function addPickupLocation(input: PickupAddress): Promise<void> {
+  const token = await getToken();
+  const res = await fetch(`${BASE}/settings/company/addpickup`, {
+    method:  "POST",
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+    body: JSON.stringify(input),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Shiprocket addPickup failed: ${JSON.stringify(data)}`);
 }
 
 export async function trackByShipmentId(shipmentId: string | number): Promise<unknown> {
