@@ -4,11 +4,10 @@
 import crypto from "crypto";
 import { clerkClient } from "@clerk/nextjs/server";
 import { adminDb } from "@/utils/supabase/admin";
-import { DEFAULT_WEIGHT_KG } from "@/lib/checkout";
-import { addPickupLocation, createOrder, listPickupLocations } from "@/lib/shiprocket";
-
-/** Packed parcel size (cm) assumed for one artwork until listings carry their own. */
-const PARCEL = { length: 40, breadth: 5, height: 40 };
+import { parcelFor } from "@/lib/parcel";
+import {
+  addPickupLocation, assignAwb, checkServiceability, createOrder, generatePickup, listPickupLocations,
+} from "@/lib/shiprocket";
 
 interface OrderRow {
   id: string; seller_clerk_id: string | null; post_id: string | null; item_title: string | null;
@@ -39,7 +38,7 @@ function shiprocketDate(iso: string): string {
  * The artist's default address, saved as a pickup address in Shiprocket
  * (added the first time it is needed). Returns its nickname, or throws.
  */
-async function pickupFor(sellerId: string, known: Set<string>): Promise<string> {
+async function pickupFor(sellerId: string, known: Set<string>): Promise<{ nickname: string; pincode: string }> {
   const { data: addr } = await adminDb
     .from("address_book")
     .select("id, name, phone, address_line, city, state, pincode, country")
@@ -53,7 +52,7 @@ async function pickupFor(sellerId: string, known: Set<string>): Promise<string> 
   // A new nickname per address version, so an edited address is added again
   const fingerprint = [addr.id, addr.address_line, addr.city, addr.pincode, addr.phone].join("|");
   const nickname = `ORT${crypto.createHash("sha1").update(fingerprint).digest("hex").slice(0, 10)}`;
-  if (known.has(nickname)) return nickname;
+  if (known.has(nickname)) return { nickname, pincode: addr.pincode };
 
   await addPickupLocation({
     pickup_location: nickname,
@@ -67,7 +66,51 @@ async function pickupFor(sellerId: string, known: Set<string>): Promise<string> 
     pin_code: addr.pincode,
   });
   known.add(nickname);
-  return nickname;
+  return { nickname, pincode: addr.pincode };
+}
+
+/** Listing size text for each artwork, used to size its parcel. */
+async function dimensionsOf(postIds: string[]): Promise<Map<string, string | null>> {
+  const out = new Map<string, string | null>();
+  if (!postIds.length) return out;
+  const { data } = await adminDb.from("posts").select("id, description").in("id", postIds);
+  for (const p of data ?? []) {
+    let dims: string | null = null;
+    try { dims = JSON.parse(p.description ?? "")._dimensions || null; } catch { /* plain text */ }
+    out.set(p.id, dims);
+  }
+  return out;
+}
+
+/**
+ * Picks the cheapest courier for this parcel, gets the AWB (tracking number)
+ * and books the pickup. Problems are logged; the order stays booked in
+ * Shiprocket so it can be shipped from the dashboard instead.
+ */
+async function dispatch(orderId: string, shipmentId: number, pickupPin: string, deliveryPin: string, weight: number) {
+  let awb: { awb_code: string; courier_name: string | null };
+  try {
+    const best = await checkServiceability({ pickup_postcode: pickupPin, delivery_postcode: deliveryPin, weight })
+      .catch(() => null);
+    awb = await assignAwb(shipmentId, best?.courier_id);
+  } catch (e) {
+    console.error(`[shipping] order ${orderId}: courier not assigned (ship it from the Shiprocket dashboard):`,
+      e instanceof Error ? e.message : e);
+    return;
+  }
+
+  await adminDb.from("orders").update({
+    awb_code:     awb.awb_code,
+    courier_name: awb.courier_name,
+    tracking_url: `https://shiprocket.co/tracking/${encodeURIComponent(awb.awb_code)}`,
+  }).eq("id", orderId);
+
+  try {
+    await generatePickup(shipmentId);
+  } catch (e) {
+    console.error(`[shipping] order ${orderId}: pickup not booked (request it from the Shiprocket dashboard):`,
+      e instanceof Error ? e.message : e);
+  }
 }
 
 /** Books shipments for this Razorpay order's paid artworks that are not booked yet. */
@@ -93,18 +136,21 @@ export async function shipPaidOrders(razorpayOrderId: string): Promise<void> {
   }
 
   const buyerEmail = await emailOf((rows[0] as OrderRow).buyer_clerk_id);
+  const dims = await dimensionsOf((rows as OrderRow[]).map(r => r.post_id).filter((id): id is string => !!id));
 
   for (const r of rows as OrderRow[]) {
+    let booked: { shipmentId: number; pickupPin: string; weight: number } | null = null;
     try {
       if (!r.seller_clerk_id) throw new Error("order has no artist");
       const pickup = await pickupFor(r.seller_clerk_id, known);
+      const { length, breadth, height, weight } = parcelFor(r.post_id ? dims.get(r.post_id) : null);
       const itemRupees = (r.item_paise ?? r.amount_paise - (r.shipping_paise ?? 0)) / 100;
       const shipRupees = (r.shipping_paise ?? 0) / 100;
 
       const result = await createOrder({
         order_id:        r.id,
         order_date:      shiprocketDate(r.created_at),
-        pickup_location: pickup,
+        pickup_location: pickup.nickname,
         billing_customer_name: r.shipping_name ?? "Customer",
         billing_address: r.shipping_address ?? "",
         billing_city:    r.shipping_city ?? "",
@@ -123,8 +169,7 @@ export async function shipPaidOrders(razorpayOrderId: string): Promise<void> {
         payment_method:   "Prepaid",
         shipping_charges: shipRupees,
         sub_total:        itemRupees,
-        ...PARCEL,
-        weight: DEFAULT_WEIGHT_KG,
+        length, breadth, height, weight,
       });
 
       await adminDb.from("orders").update({
@@ -133,10 +178,16 @@ export async function shipPaidOrders(razorpayOrderId: string): Promise<void> {
         awb_code:               result.awb_code || null,
         courier_name:           result.courier_name || null,
       }).eq("id", r.id);
+      if (!result.awb_code) booked = { shipmentId: result.shipment_id, pickupPin: pickup.pincode, weight };
     } catch (e) {
       // Leave it as "paid" so the next confirmation (or a person) can retry it
       console.error(`[shipping] could not book order ${r.id}:`, e instanceof Error ? e.message : e);
       await adminDb.from("orders").update({ status: "paid" }).eq("id", r.id);
+    }
+
+    // Order is in Shiprocket: now get a courier to collect it
+    if (booked && r.shipping_pincode) {
+      await dispatch(r.id, booked.shipmentId, booked.pickupPin, r.shipping_pincode, booked.weight);
     }
   }
 }

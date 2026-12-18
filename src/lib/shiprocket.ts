@@ -126,6 +126,51 @@ export async function addPickupLocation(input: PickupAddress): Promise<void> {
   if (!res.ok) throw new Error(`Shiprocket addPickup failed: ${JSON.stringify(data)}`);
 }
 
+export interface AwbResult {
+  awb_code:     string;
+  courier_name: string | null;
+}
+
+/**
+ * Assigns a courier to a shipment and gets its AWB (tracking number).
+ * The courier's charge is taken from the Shiprocket wallet at this point.
+ * Without courierId, Shiprocket picks one using the account's courier rules.
+ */
+export async function assignAwb(shipmentId: number, courierId?: number | null): Promise<AwbResult> {
+  const token = await getToken();
+  const res = await fetch(`${BASE}/courier/assign/awb`, {
+    method:  "POST",
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+    body: JSON.stringify(courierId ? { shipment_id: shipmentId, courier_id: courierId } : { shipment_id: shipmentId }),
+  });
+  const data = await res.json().catch(() => ({})) as {
+    awb_assign_status?: number;
+    response?: { data?: { awb_code?: string; courier_name?: string } };
+    message?: string;
+  };
+  const awb = data.response?.data?.awb_code;
+  if (!res.ok || data.awb_assign_status !== 1 || !awb) {
+    throw new Error(`Shiprocket assignAwb failed: ${JSON.stringify(data)}`);
+  }
+  return { awb_code: awb, courier_name: data.response?.data?.courier_name ?? null };
+}
+
+/** Asks the assigned courier to collect the parcel. Returns the pickup date if Shiprocket gives one. */
+export async function generatePickup(shipmentId: number): Promise<string | null> {
+  const token = await getToken();
+  const res = await fetch(`${BASE}/courier/generate/pickup`, {
+    method:  "POST",
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+    body: JSON.stringify({ shipment_id: [shipmentId] }),
+  });
+  const data = await res.json().catch(() => ({})) as {
+    pickup_status?: number;
+    response?: { pickup_scheduled_date?: string };
+  };
+  if (!res.ok || data.pickup_status !== 1) throw new Error(`Shiprocket generatePickup failed: ${JSON.stringify(data)}`);
+  return data.response?.pickup_scheduled_date ?? null;
+}
+
 export async function trackByShipmentId(shipmentId: string | number): Promise<unknown> {
   const token = await getToken();
   const res   = await fetch(`${BASE}/courier/track/shipment/${shipmentId}`, {
@@ -179,6 +224,7 @@ export async function getRates(params: {
 export interface Serviceability {
   serviceable:    boolean;
   rate:           number | null; // cheapest courier, ₹
+  courier_id:     number | null;
   courier_name:   string | null;
   delivery_days:  number | null;
 }
@@ -193,7 +239,7 @@ export async function checkServiceability(params: {
   delivery_postcode: string;
   weight:            number; // kg
 }): Promise<Serviceability> {
-  const none: Serviceability = { serviceable: false, rate: null, courier_name: null, delivery_days: null };
+  const none: Serviceability = { serviceable: false, rate: null, courier_id: null, courier_name: null, delivery_days: null };
   const token = await getToken();
   const q = new URLSearchParams({
     pickup_postcode:   params.pickup_postcode,
@@ -216,6 +262,7 @@ export async function checkServiceability(params: {
   const priced = couriers
     .map(c => ({
       rate: Number(c.rate ?? c.freight_charge),
+      id:   Number(c.courier_company_id),
       name: typeof c.courier_name === "string" ? c.courier_name : null,
       days: parseInt(String(c.estimated_delivery_days ?? ""), 10),
     }))
@@ -227,6 +274,7 @@ export async function checkServiceability(params: {
   return {
     serviceable:   true,
     rate:          best.rate,
+    courier_id:    Number.isFinite(best.id) && best.id > 0 ? best.id : null,
     courier_name:  best.name,
     delivery_days: Number.isFinite(best.days) ? best.days : null,
   };

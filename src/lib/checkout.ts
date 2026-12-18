@@ -4,9 +4,8 @@ import { adminDb } from "@/utils/supabase/admin";
 import { buyerPriceAmount, galleryListing } from "@/lib/pricing";
 import { firstImage } from "@/lib/imageUrl";
 import { checkServiceability, ShiprocketNotConfigured } from "@/lib/shiprocket";
+import { parcelFor } from "@/lib/parcel";
 
-/** Packed weight assumed for one artwork until listings carry their own. */
-export const DEFAULT_WEIGHT_KG = 1;
 export const MAX_ITEMS = 20;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -160,12 +159,19 @@ export async function checkPincode(buyerId: string, postIds: string[], pincode: 
   const buyable = items.filter(i => !i.unavailable);
   const pickups = await pickupPincodes([...new Set(buyable.map(i => i.seller_clerk_id))]);
 
-  // One Shiprocket check per pickup pincode (each artwork is its own parcel)
+  // Each artwork is its own parcel, sized from the listing. One Shiprocket
+  // check per distinct (pickup pincode, parcel weight).
+  const keyOf = (i: CheckoutItem) => `${pickups.get(i.seller_clerk_id)}|${parcelFor(i.dimensions).weight}`;
   const checks = new Map<string, Awaited<ReturnType<typeof checkServiceability>>>();
+  const toCheck = new Map<string, { pin: string; weight: number }>();
+  for (const i of buyable) {
+    const pin = pickups.get(i.seller_clerk_id);
+    if (pin) toCheck.set(keyOf(i), { pin, weight: parcelFor(i.dimensions).weight });
+  }
   try {
-    await Promise.all([...new Set(pickups.values())].map(async pin => {
-      checks.set(pin, await checkServiceability({
-        pickup_postcode: pin, delivery_postcode: address.pincode, weight: DEFAULT_WEIGHT_KG,
+    await Promise.all([...toCheck].map(async ([key, { pin, weight }]) => {
+      checks.set(key, await checkServiceability({
+        pickup_postcode: pin, delivery_postcode: address.pincode, weight,
       }));
     }));
   } catch (e) {
@@ -183,7 +189,7 @@ export async function checkPincode(buyerId: string, postIds: string[], pincode: 
     if (i.unavailable) return { ...i, ...blank, delivery_note: i.unavailable };
     const pin = pickups.get(i.seller_clerk_id);
     if (!pin) return { ...i, ...blank, delivery_note: "This artwork can't be shipped yet because its pickup address has not been set up. Please try again later." };
-    const c = checks.get(pin);
+    const c = checks.get(keyOf(i));
     if (!c?.serviceable || c.rate == null) {
       return { ...i, ...blank, pincode_issue: true, delivery_note: `Can't be delivered to pincode ${address.pincode}.` };
     }
