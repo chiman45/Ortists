@@ -4,6 +4,7 @@ import { useSignUp } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { normalizePhone } from "@/lib/phone";
+import { AUTH, fieldClass, fieldStyle, primaryClass, primaryStyle, quietClass, quietStyle } from "./authStyle";
 
 /**
  * Sign-up with email + phone + password on one form.
@@ -14,11 +15,6 @@ import { normalizePhone } from "@/lib/phone";
  * to profiles.phone (unique per account). Login itself is unchanged — email
  * only, via Clerk's <SignIn>.
  */
-const inputStyle = {
-  background: "rgba(255,255,255,0.06)",
-  border: "1px solid rgba(255,255,255,0.12)",
-  color: "#fff",
-} as const;
 
 type ClerkErr = { longMessage?: string; message?: string } | null;
 const msg = (e: ClerkErr, fallback: string) => e?.longMessage ?? e?.message ?? fallback;
@@ -139,10 +135,10 @@ export default function SignUpForm() {
   if (step === "verify") {
     return (
       <div className="flex flex-col gap-4">
-        <div className="text-center">
-          <h2 className="text-lg font-semibold text-white">Check your email</h2>
-          <p className="text-sm mt-1" style={{ color: "rgba(239,233,222,0.54)" }}>
-            We sent a 6-digit code to <span className="text-white">{email}</span>
+        <div>
+          <h2 className="t-h3" style={{ color: AUTH.ink }}>Check your email</h2>
+          <p className="text-[14px] mt-1" style={{ color: AUTH.muted }}>
+            We sent a 6-digit code to <span style={{ color: AUTH.ink }}>{email}</span>
           </p>
         </div>
         <input
@@ -152,19 +148,19 @@ export default function SignUpForm() {
           onChange={e => setCode(e.target.value)}
           onKeyDown={e => { if (e.key === "Enter") verify(); }}
           placeholder="Enter code"
-          className="w-full px-4 py-3 rounded-xl text-center text-lg outline-none"
-          style={inputStyle}
+          className={`${fieldClass} text-center tracking-[0.3em] tabular-nums`}
+          style={fieldStyle}
         />
-        {error && <p className="text-xs" style={{ color: "#F87171" }}>{error}</p>}
+        {error && <p className="text-[13px]" role="alert" style={{ color: AUTH.error }}>{error}</p>}
         <button
           onClick={verify}
           disabled={working || code.trim().length < 4}
-          className="w-full py-3 rounded-xl text-sm font-semibold text-[#161513] transition-opacity hover:opacity-85 disabled:opacity-50"
-          style={{ background: "#EFE9DE" }}
+          className={primaryClass}
+          style={primaryStyle}
         >
           {working ? "Verifying…" : "Verify & continue"}
         </button>
-        <button onClick={startOver} className="text-xs" style={{ color: "rgba(239,233,222,0.54)" }}>
+        <button onClick={startOver} className="text-[13px] underline underline-offset-4" style={{ color: AUTH.muted, textDecorationColor: AUTH.line }}>
           Use a different email
         </button>
       </div>
@@ -173,20 +169,16 @@ export default function SignUpForm() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="text-center">
-        <h2 className="text-lg font-semibold text-white">Create your account</h2>
-        <p className="text-sm mt-1" style={{ color: "rgba(239,233,222,0.54)" }}>Welcome! Please fill in the details to get started.</p>
-      </div>
 
 
       <button
         onClick={google}
         disabled={working || googleBusy || !signUp}
-        className="w-full py-2.5 rounded-xl text-sm font-medium text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-85 disabled:opacity-50"
-        style={inputStyle}
+        className={quietClass}
+        style={quietStyle}
       >
         {googleBusy ? (
-          <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" aria-hidden />
+          <span className="w-4 h-4 rounded-full border-2 border-[rgba(242,236,226,0.3)] border-t-[#F2ECE2] animate-spin" aria-hidden />
         ) : (
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden>
           <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4Z" />
@@ -199,33 +191,33 @@ export default function SignUpForm() {
       </button>
 
       <div className="flex items-center gap-3">
-        <div className="flex-1 h-px" style={{ background: "rgba(239,233,222,0.09)" }} />
-        <span className="text-xs" style={{ color: "rgba(239,233,222,0.47)" }}>or</span>
-        <div className="flex-1 h-px" style={{ background: "rgba(239,233,222,0.09)" }} />
+        <div className="flex-1 h-px" style={{ background: AUTH.line }} />
+        <span className="text-[13px]" style={{ color: AUTH.faint }}>or</span>
+        <div className="flex-1 h-px" style={{ background: AUTH.line }} />
       </div>
 
-      <label className="flex flex-col gap-1.5 text-sm" style={{ color: "rgba(239,233,222,0.62)" }}>
+      <label className="flex flex-col gap-1.5 text-[13px]" style={{ color: AUTH.muted }}>
         Email address
         <input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)}
-          className="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style={inputStyle} />
+          className={fieldClass} style={fieldStyle} />
       </label>
 
-      <label className="flex flex-col gap-1.5 text-sm" style={{ color: "rgba(239,233,222,0.62)" }}>
+      <label className="flex flex-col gap-1.5 text-[13px]" style={{ color: AUTH.muted }}>
         Phone number
         <input type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)}
           placeholder="+91 98765 43210"
-          className="w-full px-4 py-2.5 rounded-xl text-sm outline-none" style={inputStyle} />
+          className={fieldClass} style={fieldStyle} />
       </label>
 
-      <label className="flex flex-col gap-1.5 text-sm" style={{ color: "rgba(239,233,222,0.62)" }}>
+      <label className="flex flex-col gap-1.5 text-[13px]" style={{ color: AUTH.muted }}>
         Password
         <div className="relative">
           <input type={showPw ? "text" : "password"} autoComplete="new-password" value={password}
             onChange={e => setPassword(e.target.value)}
             onKeyDown={e => { if (e.key === "Enter") submit(); }}
-            className="w-full px-4 py-2.5 pr-16 rounded-xl text-sm outline-none" style={inputStyle} />
+            className={`${fieldClass} pr-16`} style={fieldStyle} />
           <button type="button" onClick={() => setShowPw(v => !v)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: "rgba(239,233,222,0.54)" }}>
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-[13px]" style={{ color: AUTH.muted }}>
             {showPw ? "Hide" : "Show"}
           </button>
         </div>
@@ -234,15 +226,15 @@ export default function SignUpForm() {
       {/* Clerk renders its bot-protection widget here when enabled */}
       <div id="clerk-captcha" />
 
-      {error && <p className="text-xs" style={{ color: "#F87171" }}>{error}</p>}
+      {error && <p className="text-[13px]" role="alert" style={{ color: AUTH.error }}>{error}</p>}
 
       <button
         onClick={submit}
         disabled={working || !signUp}
-        className="w-full py-3 rounded-xl text-sm font-semibold text-[#161513] transition-opacity hover:opacity-85 disabled:opacity-50"
-        style={{ background: "#EFE9DE" }}
+        className={primaryClass}
+        style={primaryStyle}
       >
-        {working ? "Creating account…" : "Continue"}
+        {working ? "Creating account…" : <>Create account <span aria-hidden>→</span></>}
       </button>
     </div>
   );

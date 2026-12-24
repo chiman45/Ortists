@@ -36,6 +36,13 @@ export const ART = {
   cavalier:    wiki("cavalier", "Frans_Hals_–_The_Laughing_Cavalier.jpg", 524, 640, "Frans Hals", "The Laughing Cavalier", "1624", "The Wallace Collection, London"),
   castiglione: wiki("castiglione", "Baldassare_Castiglione,_by_Raffaello_Sanzio,_from_C2RMF_retouched.jpg", 514, 640, "Raphael", "Portrait of Baldassare Castiglione", "ca. 1514–15", "Musée du Louvre, Paris"),
   nightWatch:  wiki("nightwatch", "The_Night_Watch_-_HD.jpg", 640, 536, "Rembrandt", "The Night Watch", "1642", "Rijksmuseum, Amsterdam"),
+  starryNight: wiki("starrynight", "Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg", 640, 506, "Vincent van Gogh", "The Starry Night", "1889", "The Museum of Modern Art, New York"),
+  scream:      wiki("scream", "Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg", 516, 640, "Edvard Munch", "The Scream", "1893", "National Museum, Oslo"),
+  kiss:        wiki("kiss", "The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg", 638, 640, "Gustav Klimt", "The Kiss", "1907–08", "Belvedere, Vienna"),
+  ermine:      wiki("ermine", "Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg", 476, 640, "Leonardo da Vinci", "Lady with an Ermine", "ca. 1489–91", "Czartoryski Museum, Kraków"),
+  meninas:     wiki("meninas", "Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg", 556, 640, "Diego Velázquez", "Las Meninas", "1656", "Museo del Prado, Madrid"),
+  vanGogh1889: wiki("vangogh1889", "Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg", 506, 640, "Vincent van Gogh", "Self-Portrait", "1889", "Musée d'Orsay, Paris"),
+  parasol:     wiki("parasol", "Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg", 515, 640, "Claude Monet", "Woman with a Parasol", "1875", "National Gallery of Art, Washington"),
   durer:       wiki("durer", "Albrecht_Dürer_-_1500_self-portrait_(High_resolution_and_detail).jpg", 463, 640, "Albrecht Dürer", "Self-Portrait", "1500", "Alte Pinakothek, Munich"),
 
   vanGoghHat:  met(436532, 514, 640, "Vincent van Gogh", "Self-Portrait with a Straw Hat", "1887"),
@@ -76,5 +83,8 @@ export const FEATURE = {
   profile: ART.durer,
 };
 
-/** Crowd hero: the first hangs on the wall, the rest wait as thumbnails. */
-export const HERO_PAINTINGS = [ART.pearl, ART.rembrandt, ART.milkmaid, ART.cavalier];
+/** Scene hero: hung in the frame one after another as the visitor scrolls. */
+export const HERO_PAINTINGS = [
+  ART.pearl, ART.monaLisa, ART.starryNight, ART.scream, ART.kiss,
+  ART.ermine, ART.vanGogh1889, ART.meninas, ART.parasol, ART.milkmaid,
+];

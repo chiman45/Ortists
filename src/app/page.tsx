@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import { useEffect } from "react";
 import SceneHero from "@/components/landing/SceneHero";
+import LandingCursor from "@/components/landing/LandingCursor";
 import FlipStack from "@/components/landing/FlipStack";
 import AssembleGrid, { type Tile } from "@/components/landing/AssembleGrid";
 import HireSearch from "@/components/landing/HireSearch";
@@ -93,7 +94,8 @@ export default function LandingPage() {
   }, [isLoaded, isSignedIn, router]);
 
   return (
-    <div style={{ background: BG, color: INK, overflowX: "clip" }}>
+    <div className="custom-cursor" style={{ background: BG, color: INK, overflowX: "clip" }}>
+      <LandingCursor />
 
       {/* ═══════════ HERO: our gallery scene, a painting in its frame, the title ═══════════ */}
       {/* The previous hero (GalleryHall, commit 6e75ce2) is kept in components/landing */}
