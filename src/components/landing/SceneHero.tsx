@@ -11,9 +11,11 @@ import type { Painting } from "@/lib/landingArt";
  * hung inside the empty frame. The scene is scaled like object-fit: cover by
  * hand, so the painting stays locked to the frame at every screen size.
  *
- * The collection waits as small thumbnails, five each side of the frame.
- * Hovering one (or tapping, or tabbing to it) hangs it: it fades in over the
- * last one in under half a second, and stays until another is picked.
+ * The collection waits as small thumbnails scattered either side of the
+ * frame, like prints pinned up in a studio. Hovering one (or tapping, or
+ * tabbing to it) hangs it: it fades in over the last one in under half a
+ * second, stays until another is picked, and a small card names the work
+ * with one true line about it.
  */
 
 const INK = "#F2ECE2";
@@ -25,6 +27,61 @@ const OPENING = { x: 707, y: 259, w: 263, h: 283 };
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 const pad = (n: number) => String(n).padStart(2, "0");
 const EDGE = "clamp(16px,2.4vw,32px)";
+
+// Hand-placed "random" spots, clear of the frame, the intro and the label.
+// size is px at a 1440px-wide screen; it scales with the viewport.
+type Spot = { side: "left" | "right"; x: number; y: number; size: number; rot: number; card: "above" | "below" };
+const SPOTS: Spot[] = [
+  { side: "left",  x: 3,  y: 20, size: 64, rot: -2,   card: "below" },
+  { side: "left",  x: 17, y: 25, size: 48, rot: 3,    card: "below" },
+  { side: "left",  x: 6,  y: 50, size: 84, rot: 1.5,  card: "below" },
+  { side: "left",  x: 22, y: 47, size: 56, rot: -3,   card: "below" },
+  { side: "left",  x: 14, y: 63, size: 46, rot: 2,    card: "above" },
+  { side: "right", x: 20, y: 19, size: 52, rot: 2,    card: "below" },
+  { side: "right", x: 4,  y: 24, size: 72, rot: -1.5, card: "below" },
+  { side: "right", x: 16, y: 33, size: 88, rot: -2.5, card: "below" },
+  { side: "right", x: 3,  y: 44, size: 54, rot: 3,    card: "below" },
+  { side: "right", x: 24, y: 56, size: 46, rot: -2,   card: "above" },
+];
+const scale = (px: number) => `clamp(${Math.round(px * 0.75)}px, ${(px / 14.4).toFixed(2)}vw, ${Math.round(px * 1.25)}px)`;
+
+function Exhibit({ p, i, spot, active, onPick, delay }: {
+  p: Painting; i: number; spot: Spot; active: boolean; onPick: (i: number) => void; delay: number;
+}) {
+  const s = scale(spot.size);
+  return (
+    <div className="exhibit thumb-in absolute z-30 hover:z-40 focus-within:z-40"
+      style={{ [spot.side]: `${spot.x}%`, top: `${spot.y}%`, width: s, height: s, animationDelay: `${delay}ms` }}>
+      <button type="button" aria-label={`Hang ${p.title} by ${p.artist}`} aria-pressed={active}
+        onMouseEnter={() => onPick(i)} onFocus={() => onPick(i)} onClick={() => onPick(i)}
+        className="thumb block w-full h-full overflow-hidden"
+        style={{
+          borderRadius: "var(--radius-art)", ["--rot" as string]: `${spot.rot}deg`,
+          outline: active ? `1px solid ${INK}` : "1px solid transparent", outlineOffset: 3,
+          boxShadow: "0 10px 24px -12px rgba(0,0,0,0.8)",
+        }}>
+        <img src={p.src} alt="" width={p.w} height={p.h} decoding="async" draggable={false}
+          className="w-full h-full object-cover"
+          style={{ filter: active ? "none" : "grayscale(1) contrast(1.05) brightness(0.8)", transition: "filter 0.3s ease" }} />
+      </button>
+
+      {/* A museum label in miniature, only while hovered or focused */}
+      <div role="tooltip" className="exhibit-card pointer-events-none absolute w-[230px] px-3.5 py-3"
+        style={{
+          [spot.side]: 0,
+          ...(spot.card === "below" ? { top: "calc(100% + 12px)" } : { bottom: "calc(100% + 12px)" }),
+          textAlign: spot.side,
+          background: "rgba(14,11,9,0.92)", border: "1px solid rgba(242,236,226,0.12)",
+          borderRadius: "var(--radius-ui)", color: SOFT,
+        }}>
+        <p className="italic leading-tight" style={{ color: INK, fontFamily: "var(--font-serif), Georgia, serif", fontSize: 15 }}>{p.title}</p>
+        <p className="text-[11px] mt-0.5">{p.artist}, {p.date}</p>
+        {p.note && <p className="text-[12px] leading-[1.4] mt-2" style={{ color: INK }}>{p.note}</p>}
+        <p className="text-[10px] mt-2 tracking-wide" style={{ color: "rgba(242,236,226,0.45)" }}>{p.museum}</p>
+      </div>
+    </div>
+  );
+}
 
 function Thumbs({ items, active, onPick, className, style }: {
   items: { p: Painting; i: number }[];
@@ -44,14 +101,14 @@ function Thumbs({ items, active, onPick, className, style }: {
               className="thumb block overflow-hidden"
               style={{
                 width: "var(--thumb)", height: "var(--thumb)", borderRadius: "var(--radius-art)",
+                ["--rot" as string]: `${SPOTS[i % SPOTS.length].rot}deg`,
                 outline: on ? `1px solid ${INK}` : "1px solid transparent", outlineOffset: 2,
-                transition: "outline-color 0.25s ease",
               }}>
               <img src={p.src} alt="" width={p.w} height={p.h} decoding="async" draggable={false}
                 className="w-full h-full object-cover"
                 style={{
                   filter: on ? "none" : "grayscale(1) contrast(1.05) brightness(0.8)",
-                  transition: "filter 0.3s ease, transform 0.3s ease",
+                  transition: "filter 0.3s ease",
                 }} />
             </button>
           </li>
@@ -75,7 +132,6 @@ export default function SceneHero({ paintings }: { paintings: Painting[] }) {
   };
 
   const all = paintings.map((p, i) => ({ p, i }));
-  const half = Math.ceil(N / 2);
   const label = paintings[cur];
 
   return (
@@ -86,7 +142,11 @@ export default function SceneHero({ paintings }: { paintings: Painting[] }) {
         .hero-label { right: ${EDGE}; top: 61%; text-align: right; }
         .hero-title { font-size: clamp(44px, 10.4vw, 230px); white-space: nowrap; }
         .hero-thumbs { --thumb: clamp(40px, 3.3vw, 56px); }
-        .thumb:hover img, .thumb:focus-visible img { filter: none !important; transform: scale(1.06); }
+        .thumb { transform: rotate(var(--rot, 0deg)); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), outline-color 0.25s ease; }
+        .thumb:hover, .thumb:focus-visible { transform: rotate(0deg) scale(1.08); }
+        .thumb:hover img, .thumb:focus-visible img { filter: none !important; }
+        .exhibit-card { opacity: 0; transform: translateY(4px); transition: opacity 0.18s ease, transform 0.18s ease; }
+        .exhibit:hover .exhibit-card, .exhibit:focus-within .exhibit-card { opacity: 1; transform: none; }
         /* The thumbnails arrive one by one as the page opens */
         @keyframes thumb-in {
           from { opacity: 0; transform: translateY(12px); filter: blur(6px); }
@@ -158,12 +218,12 @@ export default function SceneHero({ paintings }: { paintings: Painting[] }) {
         A gallery for living artists. Show your work, sell your originals and get hired by people who want art made by hand.
       </p>
 
-      {/* The collection, five each side of the frame (desktop) */}
-      <div className="hero-thumbs hidden md:block">
-        <Thumbs items={all.slice(0, half)} active={cur} onPick={hang}
-          className="absolute z-30" style={{ left: EDGE, top: "51%" }} />
-        <Thumbs items={all.slice(half)} active={cur} onPick={hang}
-          className="absolute z-30" style={{ right: EDGE, top: "49%" }} />
+      {/* The collection, scattered either side of the frame (desktop) */}
+      <div className="hidden md:block">
+        {all.map(({ p, i }) => (
+          <Exhibit key={p.key} p={p} i={i} spot={SPOTS[i % SPOTS.length]} active={i === cur} onPick={hang}
+            delay={300 + ((i * 7) % 10) * 55} />
+        ))}
       </div>
 
       {/* The wall label for what's hanging now (with the whole row of thumbnails on phones) */}
@@ -173,6 +233,7 @@ export default function SceneHero({ paintings }: { paintings: Painting[] }) {
         <p className="tabular-nums" style={{ color: INK }}>{pad(cur + 1)} / {pad(N)}</p>
         <p className="mt-1 italic" style={{ color: INK, fontFamily: "var(--font-serif), Georgia, serif", fontSize: 13 }}>{label.title}</p>
         <p>{label.artist}, {label.date}</p>
+        {label.note && <p className="md:hidden mt-1.5 max-w-[34ch]" style={{ color: INK }}>{label.note}</p>}
         {!touched && (
           <p className="mt-2">
             <span className="hidden md:inline">Hover a painting to hang it</span>

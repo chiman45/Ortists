@@ -17,6 +17,8 @@ export type Painting = {
   date: string;
   museum: string;
   url: string;
+  /** One short, true line about the work, shown on hover in the hero. */
+  note?: string;
 };
 
 const met = (id: number, w: number, h: number, artist: string, title: string, date: string): Painting => ({
@@ -83,8 +85,18 @@ export const FEATURE = {
   profile: ART.durer,
 };
 
-/** Scene hero: hung in the frame one after another as the visitor scrolls. */
+const withNote = (p: Painting, note: string): Painting => ({ ...p, note });
+
+/** Scene hero: the collection beside the frame; hovering one hangs it. */
 export const HERO_PAINTINGS = [
-  ART.pearl, ART.monaLisa, ART.starryNight, ART.scream, ART.kiss,
-  ART.ermine, ART.vanGogh1889, ART.meninas, ART.parasol, ART.milkmaid,
+  withNote(ART.pearl, "Not a portrait: a tronie, Dutch for a study of a face in costume."),
+  withNote(ART.monaLisa, "Stolen from the Louvre in 1911 and missing for two years."),
+  withNote(ART.starryNight, "Painted by day, from memory of the view from his asylum window."),
+  withNote(ART.scream, "Munch made four versions, two in paint and two in pastel."),
+  withNote(ART.kiss, "Real gold leaf is laid into the paint."),
+  withNote(ART.ermine, "One of only four portraits of women Leonardo painted."),
+  withNote(ART.vanGogh1889, "One of his last self-portraits, made at Saint-Rémy."),
+  withNote(ART.meninas, "Velázquez put himself in it, brush in hand, at the left."),
+  withNote(ART.parasol, "Monet's wife Camille and their son Jean, painted outdoors."),
+  withNote(ART.milkmaid, "X-rays show Vermeer painted over a map on the back wall."),
 ];
