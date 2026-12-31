@@ -171,6 +171,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     _finish();
   });
 
+  /// Google's account picker, then the login service. Closing the picker is not an error.
+  Future<void> _google() => _run(() async {
+    if (await _auth.signInWithGoogle()) _finish();
+  });
+
   /// Signed in: go back to where the user was. Unfinished account steps
   /// (agreements, phone) are handled by the router.
   void _finish() {
@@ -235,6 +240,31 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         style: TextStyle(color: c.text4, fontSize: 14),
       ),
       const SizedBox(height: Insets.xl),
+      OutlinedButton(
+        key: const Key('google'),
+        onPressed: _busy ? null : _google,
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const _GoogleMark(),
+            const SizedBox(width: Insets.sm),
+            Text(signUp ? 'Sign up with Google' : 'Continue with Google'),
+          ],
+        ),
+      ),
+      const SizedBox(height: Insets.lg),
+      Row(
+        children: [
+          Expanded(child: Divider(color: c.border)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Insets.md),
+            child: Text('or use your email', style: TextStyle(color: c.text5, fontSize: 13)),
+          ),
+          Expanded(child: Divider(color: c.border)),
+        ],
+      ),
+      const SizedBox(height: Insets.lg),
       TextField(
         key: const Key('email'),
         controller: _email,
@@ -536,4 +566,41 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       child: const Text('Use a different email'),
     ),
   ];
+}
+
+/// Google's multi-colour "G", drawn so no image asset is needed.
+class _GoogleMark extends StatelessWidget {
+  const _GoogleMark();
+
+  @override
+  Widget build(BuildContext context) =>
+      const SizedBox.square(dimension: 18, child: CustomPaint(painter: _GooglePainter()));
+}
+
+class _GooglePainter extends CustomPainter {
+  const _GooglePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width;
+    final stroke = s * 0.2;
+    final rect = Rect.fromLTWH(stroke / 2, stroke / 2, s - stroke, s - stroke);
+    Paint arc(Color color) => Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke;
+    const deg = 3.14159265 / 180;
+    canvas
+      ..drawArc(rect, -40 * deg, -100 * deg, false, arc(const Color(0xFFEA4335))) // red, top
+      ..drawArc(rect, -140 * deg, -90 * deg, false, arc(const Color(0xFFFBBC05))) // yellow, left
+      ..drawArc(rect, -230 * deg, -95 * deg, false, arc(const Color(0xFF34A853))) // green, bottom
+      ..drawArc(rect, 35 * deg, -35 * deg, false, arc(const Color(0xFF4285F4))) // blue, right
+      ..drawRect(
+        Rect.fromLTWH(s / 2, s / 2 - stroke / 2, s / 2 - stroke / 4, stroke),
+        Paint()..color = const Color(0xFF4285F4),
+      );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

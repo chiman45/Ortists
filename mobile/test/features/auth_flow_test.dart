@@ -48,6 +48,7 @@ void main() {
   }
 
   Future<void> submit(WidgetTester tester) async {
+    await tester.ensureVisible(find.byKey(const Key('submit')));
     await tester.tap(find.byKey(const Key('submit')));
     await tester.pumpAndSettle();
   }
@@ -136,6 +137,23 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(auth.calls.last, 'verifySignInCode 654321');
+      expect(find.byKey(const Key('profile-menu')), findsOneWidget);
+    });
+
+    testWidgets('continue with Google logs in; closing the picker is not an error', (tester) async {
+      await pumpApp(tester, profile: _ready);
+      await openLogin(tester);
+
+      auth.googlePicks = false;
+      await tester.tap(find.byKey(const Key('google')));
+      await tester.pumpAndSettle();
+      expect(auth.calls, ['signInWithGoogle']);
+      expect(errorText(tester), isNull);
+      expect(find.byKey(const Key('google')), findsOneWidget); // still on the login page
+
+      auth.googlePicks = true;
+      await tester.tap(find.byKey(const Key('google')));
+      await tester.pumpAndSettle();
       expect(find.byKey(const Key('profile-menu')), findsOneWidget);
     });
 
@@ -231,6 +249,7 @@ void main() {
   group('sign up', () {
     Future<void> openSignUp(WidgetTester tester) async {
       await openLogin(tester);
+      await tester.ensureVisible(find.byKey(const Key('switch-mode')));
       await tester.tap(find.byKey(const Key('switch-mode')));
       await tester.pumpAndSettle();
     }

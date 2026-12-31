@@ -2,6 +2,10 @@ import 'dart:async';
 
 import 'package:clerk_auth/clerk_auth.dart' as clerk;
 import 'package:clerk_flutter/clerk_flutter.dart';
+import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+
+import '../config/env.dart';
 
 import 'auth_repository.dart';
 import 'auth_user.dart';
@@ -142,6 +146,54 @@ class ClerkAuthRepository implements AuthRepository {
     }
   });
 
+  Future<void>? _googleReady;
+
+  @override
+  Future<bool> signInWithGoogle() async {
+    if (Env.googleWebClientId.isEmpty) {
+      throw const AuthException('Google sign-in is not set up in this build (missing GOOGLE_WEB_CLIENT_ID).');
+    }
+    final google = GoogleSignIn.instance;
+    try {
+      await (_googleReady ??= google.initialize(serverClientId: Env.googleWebClientId));
+    } catch (e) {
+      _googleReady = null;
+      debugPrint('[google] initialize failed: $e');
+      throw const AuthException("Couldn't start Google sign-in. Please try again.");
+    }
+
+    final String? idToken;
+    try {
+      final account = await google.authenticate();
+      idToken = account.authentication.idToken;
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled || e.code == GoogleSignInExceptionCode.interrupted) {
+        return false;
+      }
+      // clientConfigurationError = the Android OAuth client (package + SHA-1) is missing in Google Cloud
+      debugPrint('[google] authenticate failed: ${e.code} ${e.description}');
+      throw AuthException(
+        e.code == GoogleSignInExceptionCode.clientConfigurationError ||
+                e.code == GoogleSignInExceptionCode.providerConfigurationError
+            ? 'Google sign-in is not set up for this app yet.'
+            : "Couldn't sign in with Google. Please try again.",
+      );
+    }
+    if (idToken == null) throw const AuthException("Google didn't return an ID token. Please try again.");
+
+    await _guard((auth) async {
+      if (auth.signUp != null || auth.signIn != null) await auth.resetClient();
+      // Signs in, or signs up when no account has this Google email yet
+      await auth.idTokenSignIn(provider: clerk.IdTokenProvider.google, token: idToken);
+      if (!auth.isSignedIn) {
+        final missing = auth.signUp?.missingFields ?? const [];
+        debugPrint('[google] not signed in; sign-up missing: $missing');
+        throw const AuthException("Couldn't finish signing in with Google. Try logging in with an email code.");
+      }
+    });
+    return true;
+  }
+
   @override
   Future<String?> sessionToken() async {
     final auth = _clerk;
@@ -154,7 +206,11 @@ class ClerkAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> signOut() => _guard((auth) => auth.signOut());
+  Future<void> signOut() async {
+    await _guard((auth) => auth.signOut());
+    // So the account picker shows again next time
+    if (_googleReady != null) unawaited(GoogleSignIn.instance.signOut().catchError((Object _) {}));
+  }
 
   @override
   void dispose() {
@@ -198,6 +254,8 @@ class UnconfiguredAuthRepository implements AuthRepository {
   Future<SignInResult> signIn({required String email, required String password}) => throw _error;
   @override
   Future<void> sendSignInCode(String email) => throw _error;
+  @override
+  Future<bool> signInWithGoogle() => throw _error;
   @override
   Future<void> verifySignInCode(String code) => throw _error;
   @override

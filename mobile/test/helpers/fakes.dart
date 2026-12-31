@@ -77,6 +77,18 @@ class FakeAuthRepository implements AuthRepository {
     if (signInError != null) throw AuthException(signInError!);
   }
 
+  /// Set to false to act as if the user closed Google's account picker.
+  bool googlePicks = true;
+
+  @override
+  Future<bool> signInWithGoogle() async {
+    calls.add('signInWithGoogle');
+    if (signInError != null) throw AuthException(signInError!);
+    if (!googlePicks) return false;
+    _set(testUser);
+    return true;
+  }
+
   @override
   Future<void> sendPasswordResetCode(String email) async {
     calls.add('sendPasswordResetCode $email');

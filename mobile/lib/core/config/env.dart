@@ -12,6 +12,10 @@ abstract final class Env {
   /// Clerk publishable key (pk_test_… / pk_live_…). Public by design.
   static const clerkPublishableKey = String.fromEnvironment('CLERK_PUBLISHABLE_KEY');
 
+  /// Google OAuth **Web** client ID (the one in Clerk's Google custom credentials).
+  /// Android's Google sign-in issues an ID token for it, which Clerk accepts. Public by design.
+  static const googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+
   /// The public website. Shared links always point here (never at a dev server),
   /// so they open for anyone: `https://ortist.art/feed/{id}`, `/u/{username}`.
   static const siteUrl = 'https://ortist.art';

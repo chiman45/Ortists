@@ -35,6 +35,11 @@ abstract interface class AuthRepository {
   /// Forgot password, step 2: sets the new password; the user is signed in afterwards.
   Future<void> resetPassword({required String code, required String newPassword});
 
+  /// "Continue with Google": Android's account picker, then the login service.
+  /// Logs in, or creates the account the first time (same as the website).
+  /// Returns false when the user closed the picker.
+  Future<bool> signInWithGoogle();
+
   /// A fresh session token for `Authorization: Bearer …`, or null for guests.
   Future<String?> sessionToken();
 
