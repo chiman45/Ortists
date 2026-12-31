@@ -1,6 +1,7 @@
 import { adminDb } from "@/utils/supabase/admin";
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/apiAuth";
+import { notify } from "@/lib/notify";
 
 // GET /api/comments?postId=
 export async function GET(req: NextRequest) {
@@ -50,7 +51,7 @@ export async function POST(req: NextRequest) {
       .eq("id", body.post_id);
     // Notify owner (skip self-comments)
     if (post.user_id && post.user_id !== body.user_id) {
-      await adminDb.from("notifications").insert({
+      await notify({
         user_id:      post.user_id,
         actor_name:   body.author_name,
         actor_avatar: body.author_avatar,

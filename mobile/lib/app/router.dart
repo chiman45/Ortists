@@ -69,6 +69,13 @@ String? gateRedirect(Session? session, String location) {
   return null;
 }
 
+/// Shared website links can end in "/" (`ortist.art/u/asha/`): drop it so they match.
+String? trailingSlashRedirect(Uri uri) {
+  final path = uri.path;
+  if (path.length <= 1 || !path.endsWith('/')) return null;
+  return uri.replace(path: path.replaceFirst(RegExp(r'/+$'), '')).toString();
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
   // Re-run the redirect whenever the session changes
   final refresh = ValueNotifier(0);
@@ -78,7 +85,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: Routes.feed,
     refreshListenable: refresh,
-    redirect: (context, state) => gateRedirect(ref.read(sessionProvider).value, state.matchedLocation),
+    redirect: (context, state) =>
+        trailingSlashRedirect(state.uri) ?? gateRedirect(ref.read(sessionProvider).value, state.matchedLocation),
+    // A website link the app has no screen for (e.g. ortist.art/hiring/…/x): open the feed instead of an error
+    onException: (_, _, router) => router.go(Routes.feed),
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),

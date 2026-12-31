@@ -1,6 +1,6 @@
 "use client";
 
-import { useUser } from "@clerk/nextjs";
+import { useClerk, useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useCallback } from "react";
 import { useTheme, THEMES, type Theme } from "@/contexts/ThemeContext";
@@ -271,6 +271,7 @@ function SectionPanel({ id, s, stats, statsLoading, theme, setTheme, updatePriva
 
 export default function SettingsPage() {
   const { user } = useUser();
+  const { signOut } = useClerk();
   const router   = useRouter();
   const { theme, setTheme } = useTheme();
 
@@ -347,14 +348,18 @@ export default function SettingsPage() {
   async function handleDelete() {
     if (!user?.id || deleteInput !== "DELETE") return;
     setDeleting(true);
-    // 1. Wipe Supabase data
-    await fetch("/api/settings", {
+    // The server deletes the data and the Clerk login; then end the session here
+    const res = await fetch("/api/settings", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ userId: user.id }),
     });
-    // 2. Delete Clerk account and sign out
-    await user.delete();
+    if (!res.ok) {
+      setDeleting(false);
+      alert((await res.json().catch(() => null))?.error ?? "Could not delete your account. Please try again.");
+      return;
+    }
+    await signOut().catch(() => {});
     router.push("/");
   }
 

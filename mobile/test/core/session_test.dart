@@ -82,4 +82,11 @@ void main() {
       expect(gateRedirect(null, Routes.login), isNull);
     });
   });
+
+  test('shared links with a trailing slash still match', () {
+    expect(trailingSlashRedirect(Uri.parse('/u/asha/')), '/u/asha');
+    expect(trailingSlashRedirect(Uri.parse('/feed/p1/?ref=share')), '/feed/p1?ref=share');
+    expect(trailingSlashRedirect(Uri.parse('/feed/p1')), isNull);
+    expect(trailingSlashRedirect(Uri.parse('/')), isNull);
+  });
 }

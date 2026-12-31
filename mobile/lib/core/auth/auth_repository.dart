@@ -22,7 +22,18 @@ abstract interface class AuthRepository {
   /// wants a code it just emailed (new device); finish with [verifySignInCode].
   Future<SignInResult> signIn({required String email, required String password});
 
+  /// Password-free sign-in: emails a 6-digit code to an existing account
+  /// (also works for accounts made with Google on the website, which have no
+  /// password). Finish with [verifySignInCode].
+  Future<void> sendSignInCode(String email);
+
   Future<void> verifySignInCode(String code);
+
+  /// Forgot password, step 1: emails a 6-digit reset code. Finish with [resetPassword].
+  Future<void> sendPasswordResetCode(String email);
+
+  /// Forgot password, step 2: sets the new password; the user is signed in afterwards.
+  Future<void> resetPassword({required String code, required String newPassword});
 
   /// A fresh session token for `Authorization: Bearer …`, or null for guests.
   Future<String?> sessionToken();

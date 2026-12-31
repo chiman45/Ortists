@@ -27,8 +27,8 @@
 - [ ] **P0-5** BLOCKED: needs the Android signing SHA-256 and Apple Team ID (P8-2). Serve `/.well-known/assetlinks.json` and `/.well-known/apple-app-site-association` for deep links.
 - [ ] **P0-6** BLOCKED: user must create the Clerk **production** instance (DNS, Google OAuth client, 30-day sessions). Then: user-ID migration script (old dev IDs → new prod IDs across all tables).
 - [x] **P0-7** (2026-11-20: `create-order` removed. Use `POST /api/checkout/quote` and `POST /api/checkout/pay` with `{postIds, addressId}`; cart is `GET/POST/DELETE /api/cart`. Needs migration 020.) `create-order` took the amount from the client.
-- [ ] **P0-8** Several routes insert notifications with `post_id` set to a non-post id (follows, hire requests, messages), which breaks the FK and silently drops them. Add `target_id`/`link` columns or stop setting `post_id`.
-- [ ] **P0-9** `/api/signed-url` for the `deliverables` bucket only checks login, not project membership.
+- [x] **P0-8** Several routes insert notifications with `post_id` set to a non-post id (follows, hire requests, messages), which breaks the FK and silently drops them. Add `target_id`/`link` columns or stop setting `post_id`.
+- [x] **P0-9** `/api/signed-url` for the `deliverables` bucket only checks login, not project membership.
 - [x] **P0-10** Middleware answers 404 (not 401) for signed-out calls to protected API routes. Make API routes return JSON 401 so the app can show "please sign in".
 
 ## Phase 1: Project setup
@@ -50,7 +50,7 @@
 - [x] **P2-6** (`requireLogin(context, ref)` in `features/auth/widgets/login_prompt.dart` — call it before every like/follow/comment/buy/post.) Guest mode: browsing allowed, login sheet on any action.
 - [x] **P2-7** Profile sync on first login (`POST /api/profile/sync`).
 - [x] **P2-9** Device test of the whole login flow. Run: `flutter run --dart-define=CLERK_PUBLISHABLE_KEY=pk_…` with `npm run dev` running. Needs **Native API** enabled in the Clerk dashboard. The local `Pixel_9` emulator hung at Vulkan init on 2026-11-16 (try `-gpu swiftshader_indirect` or a real phone).
-- [ ] **P2-10** Forgot password (Clerk `reset_password_email_code`).
+- [x] **P2-10** Forgot password (Clerk `reset_password_email_code`).
 - [ ] **P2-8** BLOCKED: Firebase project (user). Then add FCM, register the device token after login, remove it on logout.
 
 ## Phase 3: Core: feed & posts
@@ -59,7 +59,7 @@
 - [x] **P3-2** Feed: masonry grid, Latest/Popular, pull to refresh, infinite scroll (`limit=24`).
 - [ ] **P3-3** DEFERRED until the user answers PRD §12 (stories in v1?). Stories row (read only) — or skip if stories are out of v1 (PRD §12).
 - [x] **P3-4** (Price is shown; the Buy button comes with checkout in P6-2. Tapping the artist opens their profile in P5-2.) Post detail: image zoom, artist row, title/meta, price block, related posts.
-- [x] **P3-5** Reactions button: tap ❤️, long-press picker (6 reactions), optimistic + revert.
+- [x] **P3-5** Like button: tap to like / un-like, optimistic + revert. (The emoji picker was removed 2026-12-31 to match the website.)
 - [x] **P3-6** Save, share (`share_plus` with an `ortist.art/feed/{id}` link), comments list + add comment.
 - [x] **P3-7** (`FollowChip(userId:)` in `post_detail_screen.dart`; used on posts and search results. Reuse it on profiles.) Follow button (yellow) everywhere, optimistic.
 - [x] **P3-8** Search: posts + accounts.
@@ -91,8 +91,8 @@
 
 - [~] **P7-1** (built, not device-tested) Notifications screen.
 - [ ] **P7-2** Push handling: tap opens the right screen (foreground, background, terminated).
-- [ ] **P7-3** Deep links: `/feed/{id}`, `/u/{username}`.
-- [ ] **P7-4** Settings: account, notification prefs, logout, delete account.
+- [x] **P7-3** Deep links: `/feed/{id}`, `/u/{username}`. (Android asks "open with" until P0-5 serves assetlinks.json.)
+- [x] **P7-4** Settings: account, notification prefs, logout, delete account.
 - [ ] **P7-5** Empty, loading and error states pass on every screen; accessibility pass.
 - [ ] **P7-6** Crashlytics; performance check (cold start, feed fps).
 
@@ -138,3 +138,7 @@
 - 2026-11-16 — Web: `/api/profiles` no longer returns `phone`/`settings`/`agreements_accepted_at` to anyone but the owner; added public `GET /api/agreements`.
 - 2026-11-16 — P2-1: clerk_flutter researched; decisions recorded. Next: P2-2 (sign-up screen).
 - 2026-11-16 — Created PRD.md and PROGRESS.md. Figma wireframes with brand colours: https://www.figma.com/design/SuQmCBh7381vjPBGrQpJun
+- 2026-12-31 — Password-free login: "Log in with an email code" on the login screen (`AuthRepository.sendSignInCode` → Clerk `email_code` first factor, then the existing `verifySignInCode`), with "Send a new code". Needed because website accounts made with Google have no password, so app login was impossible. Widget test added; 41 tests pass. Google sign-in still blocked on Google Cloud OAuth clients (P2-3).
+- 2026-12-31 — Likes only: `ReactionButton` is a plain heart toggle (no emoji picker, same as the website); old reactions count as a like. P2-10 forgot password: "Forgot password?" opens its own email page, then code + new password (Clerk `reset_password_email_code`), signed in after. P7-4 Settings (profile ⚙ menu → Settings): email, orders, address, five notification switches (`/api/settings` `notifs`, same keys as the website), log out, delete account (type DELETE). 44 tests pass, analyze clean.
+- 2026-12-31 — Web: P0-9 `/api/signed-url` for private buckets now needs the caller to be on that project and the file to have been sent in that conversation. P0-8 was already fixed (`notify()` + `link` column). `notify()` now skips a notification whose switch is off in Settings (likes and comments now go through `notify()` too). Account deletion moved to `src/lib/accountDeletion.ts` (shared by admin and `DELETE /api/settings`): removes likes, saves, ratings, cart, addresses, devices too, and deletes the Clerk login on the server; the website signs out after.
+- 2026-12-31 — Banner upload in Edit profile (3:1 preview, saved as `banner_url` with the form). Crop when posting: crop button on each photo (`image_cropper` 14.1.0, `UCropActivity` in the manifest); a cropped photo is re-prepared and re-uploaded. P7-3 deep links: Android intent filter for `https://ortist.art` + `www` on `/feed/` and `/u/`; trailing slashes are dropped and unknown links open the feed. Checked on the phone: `adb am start -d https://ortist.art/u/test/` opened the profile screen. Ratings (P6-6) not built: the website has no ratings UI, so it waits for a decision. Chat already polls every 5 s only while visible; typing/online would need realtime. 45 tests pass, analyze clean, debug APK builds.

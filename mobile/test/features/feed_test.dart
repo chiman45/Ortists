@@ -176,7 +176,7 @@ void main() {
       expect(count(tester), '2');
     });
 
-    testWidgets('tap loves and un-loves; hold to pick another reaction', (tester) async {
+    testWidgets('tap likes and un-likes; there is no emoji picker', (tester) async {
       await pumpApp(tester, signedIn: true);
       await openPost(tester, 'Artwork 2');
 
@@ -187,12 +187,12 @@ void main() {
 
       await tester.longPress(find.byKey(const Key('reaction-button')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('reaction-picker')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('react-funny')));
-      await tester.pumpAndSettle();
       expect(find.byKey(const Key('reaction-picker')), findsNothing);
-      expect(posts.myReactions['p2'], 'funny');
-      expect(count(tester), '3'); // switching doesn't change the total
+      expect(count(tester), '2'); // a long press is just a tap: un-likes
+
+      await tester.tap(find.byKey(const Key('reaction-button')));
+      await tester.pumpAndSettle();
+      expect(count(tester), '3');
 
       await tester.tap(find.byKey(const Key('reaction-button')));
       await tester.pumpAndSettle();

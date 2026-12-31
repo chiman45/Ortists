@@ -10,6 +10,7 @@ import 'package:ortists/data/models/profile.dart';
 import 'package:ortists/data/models/reaction.dart';
 import 'package:ortists/data/repositories/post_repository.dart';
 import 'package:ortists/data/repositories/profile_repository.dart';
+import 'package:ortists/data/repositories/settings_repository.dart';
 
 const testUser = AuthUser(id: 'user_1', name: 'Asha Rao', email: 'asha@example.com');
 
@@ -68,6 +69,25 @@ class FakeAuthRepository implements AuthRepository {
     if (signInError != null) throw AuthException(signInError!);
     if (signInResult == SignInResult.signedIn) _set(testUser);
     return signInResult;
+  }
+
+  @override
+  Future<void> sendSignInCode(String email) async {
+    calls.add('sendSignInCode $email');
+    if (signInError != null) throw AuthException(signInError!);
+  }
+
+  @override
+  Future<void> sendPasswordResetCode(String email) async {
+    calls.add('sendPasswordResetCode $email');
+    if (signInError != null) throw AuthException(signInError!);
+  }
+
+  @override
+  Future<void> resetPassword({required String code, required String newPassword}) async {
+    calls.add('resetPassword $code');
+    if (codeError != null) throw AuthException(codeError!);
+    _set(testUser);
   }
 
   @override
@@ -265,5 +285,28 @@ class FakePostRepository implements PostRepository {
     calls.add('search $query');
     _check();
     return searchResults;
+  }
+}
+
+/// In-memory `/api/settings`. Set [error] to make calls fail.
+class FakeSettingsRepository implements SettingsRepository {
+  Map<String, bool> prefs = Map.of(NotifPref.defaults);
+  final calls = <String>[];
+  String? error;
+
+  @override
+  Future<Map<String, bool>> notificationPrefs() async => Map.of(prefs);
+
+  @override
+  Future<void> saveNotificationPrefs(Map<String, bool> next) async {
+    calls.add('save');
+    if (error != null) throw ApiException(error!);
+    prefs = Map.of(next);
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    calls.add('delete');
+    if (error != null) throw ApiException(error!);
   }
 }

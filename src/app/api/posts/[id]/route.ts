@@ -1,6 +1,7 @@
 import { adminDb } from "@/utils/supabase/admin";
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser, viewerId } from "@/lib/apiAuth";
+import { notify } from "@/lib/notify";
 import { DEFAULT_REACTION, isReaction, reactionMeta, type ReactionCounts } from "@/lib/reactions";
 
 // Until migration 018 adds likes.reaction, fall back to plain likes.
@@ -164,7 +165,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (post?.user_id && post.user_id !== userId) {
       const { data: liker } = await adminDb
         .from("profiles").select("display_name, avatar_url").eq("clerk_id", userId).maybeSingle();
-      await adminDb.from("notifications").insert({
+      await notify({
         user_id:      post.user_id,
         actor_name:   liker?.display_name ?? null,
         actor_avatar: liker?.avatar_url ?? null,

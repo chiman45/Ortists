@@ -19,6 +19,7 @@ import '../../feed/widgets/post_card.dart';
 import '../providers/profile_providers.dart';
 import '../widgets/address_form.dart';
 import 'address_screen.dart';
+import 'settings_screen.dart';
 import 'edit_profile_screen.dart';
 import 'follow_list_screen.dart';
 
@@ -264,10 +265,11 @@ class _ProfileViewState extends ConsumerState<_ProfileView> {
     if (!widget.fromSession && widget.handle != null) ref.invalidate(profileByHandleProvider(widget.handle!));
   }
 
-  void _openAddress() => Navigator.of(
-    context,
-    rootNavigator: true,
-  ).push(MaterialPageRoute<void>(builder: (_) => const AddressScreen()));
+  void _openAddress() =>
+      Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(builder: (_) => const AddressScreen()));
+
+  void _openSettings() =>
+      Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
 
   void _openFollowList({required bool followers}) => Navigator.of(context).push(
     MaterialPageRoute<void>(builder: (_) => FollowListScreen(userId: _id, followers: followers)),
@@ -338,6 +340,7 @@ class _ProfileViewState extends ConsumerState<_ProfileView> {
               onSelected: (v) => switch (v) {
                 'edit' => _openEdit(),
                 'address' => _openAddress(),
+                'settings' => _openSettings(),
                 _ => _logout(),
               },
               itemBuilder: (_) => [
@@ -348,6 +351,11 @@ class _ProfileViewState extends ConsumerState<_ProfileView> {
                 const PopupMenuItem(
                   value: 'address',
                   child: _MenuRow(icon: Icons.place_outlined, label: 'My address'),
+                ),
+                const PopupMenuItem(
+                  key: Key('open-settings'),
+                  value: 'settings',
+                  child: _MenuRow(icon: Icons.tune_rounded, label: 'Settings'),
                 ),
                 PopupMenuItem(
                   key: const Key('logout'),

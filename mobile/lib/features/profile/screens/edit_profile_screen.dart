@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -57,7 +58,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   String _category = canvasCategories.first.id;
 
   String? _newAvatarUrl; // uploaded, saved with the rest of the form
-  bool _uploading = false;
+  String? _newBannerUrl;
+  bool _uploading = false; // avatar
+  bool _uploadingBanner = false;
+
+  bool get _busyUploading => _uploading || _uploadingBanner;
   bool _saving = false;
   String? _error;
 
@@ -98,8 +103,13 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     }
   }
 
-  Future<void> _changeAvatar() async {
-    if (_uploading || _saving) return;
+  Future<void> _changeAvatar() => _pickAndUpload(banner: false);
+
+  Future<void> _changeBanner() => _pickAndUpload(banner: true);
+
+  /// Picks a photo, re-encodes it and uploads it. Saved with the rest of the form.
+  Future<void> _pickAndUpload({required bool banner}) async {
+    if (_busyUploading || _saving) return;
     final XFile? picked;
     try {
       // Fits the photo inside 2560 × 2560 without changing its shape
@@ -110,8 +120,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     }
     if (picked == null || !mounted) return;
 
+    void busy(bool on) => banner ? _uploadingBanner = on : _uploading = on;
     setState(() {
-      _uploading = true;
+      busy(true);
       _error = null;
     });
     try {
@@ -136,14 +147,14 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
           .uploadImage(
             data,
             bucket: 'avatars',
-            name: compressed ? 'avatar.jpg' : 'avatar.$ext',
+            name: '${banner ? 'banner' : 'avatar'}.${compressed ? 'jpg' : ext}',
             contentType: compressed ? 'image/jpeg' : (picked.mimeType ?? _mimeFor(ext)),
           );
-      if (mounted) setState(() => _newAvatarUrl = url);
+      if (mounted) setState(() => banner ? _newBannerUrl = url : _newAvatarUrl = url);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _uploading = false);
+      if (mounted) setState(() => busy(false));
     }
   }
 
@@ -161,7 +172,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   });
 
   Future<void> _save() async {
-    if (_saving || _uploading) return;
+    if (_saving || _busyUploading) return;
     final name = _name.text.trim();
     final username = _username.text.trim().replaceFirst(RegExp(r'^@+'), '');
     final bio = _bio.text.trim();
@@ -195,6 +206,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         'response_time': responseTime.isEmpty ? 'Within 24 hours' : responseTime,
         'size_prices': ?_prices,
         'avatar_url': ?_newAvatarUrl,
+        'banner_url': ?_newBannerUrl,
       });
       ref.invalidate(profileByHandleProvider);
       await ref.read(sessionProvider.notifier).refresh();
@@ -288,7 +300,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     label: _saving ? 'Saving…' : 'Save changes',
                     loading: _saving,
                     expand: true,
-                    onPressed: _uploading ? null : _save,
+                    onPressed: _busyUploading ? null : _save,
                   ),
                 ],
               ),
@@ -307,11 +319,72 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     ),
   );
 
+  /// The wide image at the top of the profile (3 : 1, like the website).
+  Widget _bannerPicker(Profile profile) {
+    final c = context.colors;
+    final url = _newBannerUrl ?? profile.bannerUrl;
+    final has = url != null && url.isNotEmpty;
+    final fg = has ? Colors.white : c.text3;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _label('Banner'),
+        Semantics(
+          button: true,
+          label: has ? 'Change banner' : 'Upload banner',
+          excludeSemantics: true,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(Radii.card),
+            child: Material(
+              color: c.subtle,
+              child: InkWell(
+                key: const Key('edit-banner'),
+                onTap: _busyUploading || _saving ? null : _changeBanner,
+                child: AspectRatio(
+                  aspectRatio: 3,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      if (has) CachedNetworkImage(imageUrl: url, fit: BoxFit.cover),
+                      if (has) ColoredBox(color: Colors.black.withValues(alpha: 0.35)),
+                      Center(
+                        child: _uploadingBanner
+                            ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))
+                            : Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.photo_camera_outlined, size: 18, color: fg),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    has ? 'Change banner' : 'Upload banner',
+                                    style: TextStyle(color: fg, fontWeight: FontWeight.w600),
+                                  ),
+                                ],
+                              ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (_newBannerUrl != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text('New banner ready. Save changes to use it.', style: TextStyle(color: c.success, fontSize: 12)),
+          ),
+      ],
+    );
+  }
+
   Widget _basic(Profile profile) {
     final c = context.colors;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _bannerPicker(profile),
+        const SizedBox(height: Insets.lg),
         Row(
           children: [
             Stack(
@@ -338,7 +411,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     key: const Key('edit-avatar'),
                     label: _uploading ? 'Uploading…' : 'Change photo',
                     icon: Icons.photo_camera_outlined,
-                    onPressed: _uploading || _saving ? null : _changeAvatar,
+                    onPressed: _busyUploading || _saving ? null : _changeAvatar,
                   ),
                   if (_newAvatarUrl != null)
                     Padding(

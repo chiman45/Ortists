@@ -14,6 +14,20 @@ export interface NotifyInput {
   link?:         string | null;
 }
 
+/** Notification type → the switch in Settings › Notifications (`profiles.settings.notifs`). */
+const PREF_FOR_TYPE: Record<string, string> = {
+  like: "likes", comment: "comments", follow: "follows", message: "messages", commission: "projectUpdates",
+};
+
+/** False only when the user has switched this kind of notification off. Types without a switch always go through. */
+async function wantsNotification(userId: string, type: string): Promise<boolean> {
+  const pref = PREF_FOR_TYPE[type];
+  if (!pref) return true;
+  const { data } = await adminDb.from("profiles").select("settings").eq("clerk_id", userId).maybeSingle();
+  const notifs = (data?.settings as { notifs?: Record<string, unknown> } | null)?.notifs;
+  return notifs?.[pref] !== false;
+}
+
 /**
  * `notifications.post_id` is a foreign key to posts, so putting a hire-request
  * or user id there made the database reject the row — those notifications were
@@ -22,6 +36,7 @@ export interface NotifyInput {
  */
 export async function notify(n: NotifyInput): Promise<void> {
   try {
+    if (!(await wantsNotification(n.user_id, n.type))) return;
     const row: Record<string, string | null> = {
       user_id: n.user_id, type: n.type, text: n.text, sub_text: n.sub_text ?? null,
       actor_name: n.actor_name ?? null, actor_avatar: n.actor_avatar ?? null, post_id: n.post_id ?? null,

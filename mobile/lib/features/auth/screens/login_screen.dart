@@ -13,7 +13,8 @@ import '../../../data/repositories/profile_repository.dart';
 
 enum _Mode { signIn, signUp }
 
-enum _Step { form, signUpCode, signInCode }
+/// [codeEmail]: its own page that asks only for the email for an emailed-code login.
+enum _Step { form, codeEmail, signUpCode, signInCode, resetEmail, resetCode }
 
 /// Log in / create account with email + password (+ phone on sign-up),
 /// then the emailed code. Same fields and rules as the website's sign-up form.
@@ -33,8 +34,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _phone = TextEditingController();
   final _password = TextEditingController();
   final _code = TextEditingController();
+
+  /// Email typed on the emailed-code page (kept apart from the password form).
+  final _codeEmail = TextEditingController();
+
+  /// Forgot password: its own email field, then the code + new password.
+  final _resetEmail = TextEditingController();
+  final _newPassword = TextEditingController();
   bool _showPassword = false;
   bool _busy = false;
+
+  /// The code step was reached without a password (emailed-code login).
+  bool _codeLogin = false;
   String? _error;
 
   @override
@@ -43,6 +54,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     _phone.dispose();
     _password.dispose();
     _code.dispose();
+    _codeEmail.dispose();
+    _resetEmail.dispose();
+    _newPassword.dispose();
     super.dispose();
   }
 
@@ -98,6 +112,50 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
   }
 
+  /// Password-free login: email a code (works for accounts made with Google on the website).
+  Future<void> _sendCode() async {
+    final email = _codeEmail.text.trim();
+    if (!email.contains('@')) return _fail('Enter your email address.');
+    return _run(() async {
+      await _auth.sendSignInCode(email);
+      if (_auth.currentUser != null) return _finish();
+      if (mounted) {
+        setState(() {
+          _codeLogin = true;
+          _step = _Step.signInCode;
+        });
+      }
+    });
+  }
+
+  /// Forgot password, step 1: email a reset code.
+  Future<void> _sendResetCode() async {
+    final email = _resetEmail.text.trim();
+    if (!email.contains('@')) return _fail('Enter your email address.');
+    return _run(() async {
+      await _auth.sendPasswordResetCode(email);
+      if (mounted) {
+        setState(() {
+          _code.clear();
+          _newPassword.clear();
+          _step = _Step.resetCode;
+        });
+      }
+    });
+  }
+
+  /// Forgot password, step 2: code + new password, then signed in.
+  Future<void> _submitReset() async {
+    final code = _code.text.trim();
+    final password = _newPassword.text;
+    if (code.length < 6) return _fail('Enter the 6-digit code from the email.');
+    if (password.length < 8) return _fail('Password must be at least 8 characters.');
+    return _run(() async {
+      await _auth.resetPassword(code: code, newPassword: password);
+      _finish();
+    });
+  }
+
   Future<void> _submitCode() => _run(() async {
     final code = _code.text.trim();
     if (_step == _Step.signUpCode) {
@@ -138,7 +196,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  ..._step == _Step.form ? _form(c) : _codeStep(c),
+                  ...switch (_step) {
+                    _Step.form => _form(c),
+                    _Step.codeEmail => _codeEmailStep(c),
+                    _Step.signUpCode || _Step.signInCode => _codeStep(c),
+                    _Step.resetEmail => _resetEmailStep(c),
+                    _Step.resetCode => _resetCodeStep(c),
+                  },
                   if (_error != null) ...[
                     const SizedBox(height: Insets.md),
                     Text(
@@ -206,7 +270,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
         ),
       ),
-      const SizedBox(height: Insets.xl),
+      if (!signUp)
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            key: const Key('forgot-password'),
+            onPressed: _busy
+                ? null
+                : () => setState(() {
+                    _step = _Step.resetEmail;
+                    _resetEmail.clear();
+                    _error = null;
+                  }),
+            child: const Text('Forgot password?'),
+          ),
+        )
+      else
+        const SizedBox(height: Insets.md),
+      const SizedBox(height: Insets.md),
       PrimaryButton(
         key: const Key('submit'),
         label: signUp ? 'Continue' : 'Log in',
@@ -214,6 +295,34 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         expand: true,
         onPressed: _submitForm,
       ),
+      if (!signUp) ...[
+        const SizedBox(height: Insets.lg),
+        Row(
+          children: [
+            Expanded(child: Divider(color: c.border)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Insets.md),
+              child: Text('or', style: TextStyle(color: c.text5, fontSize: 13)),
+            ),
+            Expanded(child: Divider(color: c.border)),
+          ],
+        ),
+        const SizedBox(height: Insets.lg),
+        OutlinedButton.icon(
+          key: const Key('email-code'),
+          // Opens its own page; nothing typed on this page is used
+          onPressed: _busy
+              ? null
+              : () => setState(() {
+                  _step = _Step.codeEmail;
+                  _codeEmail.clear();
+                  _error = null;
+                }),
+          icon: const Icon(Icons.mail_outline, size: 18),
+          label: const Text('Log in with an email code'),
+          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+        ),
+      ],
       const SizedBox(height: Insets.md),
       TextButton(
         key: const Key('switch-mode'),
@@ -228,6 +337,152 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     ];
   }
 
+  /// Emailed-code login, page 1: just the email.
+  List<Widget> _codeEmailStep(OrtistsColors c) => [
+    const Text(
+      'Log in with an email code',
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+    ),
+    const SizedBox(height: Insets.xs),
+    Text(
+      'No password needed. Enter the email of your Ortists account (also if you signed up with Google) and we’ll send you a 6-digit code.',
+      textAlign: TextAlign.center,
+      style: TextStyle(color: c.text4, fontSize: 14),
+    ),
+    const SizedBox(height: Insets.xl),
+    TextField(
+      key: const Key('code-email'),
+      controller: _codeEmail,
+      autofocus: true,
+      keyboardType: TextInputType.emailAddress,
+      autofillHints: const [AutofillHints.email],
+      textInputAction: TextInputAction.send,
+      onSubmitted: (_) => _sendCode(),
+      decoration: const InputDecoration(labelText: 'Email address'),
+    ),
+    const SizedBox(height: Insets.xl),
+    PrimaryButton(key: const Key('send-code'), label: 'Send code', loading: _busy, expand: true, onPressed: _sendCode),
+    const SizedBox(height: Insets.md),
+    TextButton(
+      key: const Key('back-to-password'),
+      onPressed: _busy
+          ? null
+          : () => setState(() {
+              _step = _Step.form;
+              _error = null;
+            }),
+      child: const Text('Log in with a password instead'),
+    ),
+  ];
+
+  /// Forgot password, page 1: just the email.
+  List<Widget> _resetEmailStep(OrtistsColors c) => [
+    const Text(
+      'Reset your password',
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+    ),
+    const SizedBox(height: Insets.xs),
+    Text(
+      'Enter the email of your Ortists account and we’ll send you a code to set a new password.',
+      textAlign: TextAlign.center,
+      style: TextStyle(color: c.text4, fontSize: 14),
+    ),
+    const SizedBox(height: Insets.xl),
+    TextField(
+      key: const Key('reset-email'),
+      controller: _resetEmail,
+      autofocus: true,
+      keyboardType: TextInputType.emailAddress,
+      autofillHints: const [AutofillHints.email],
+      textInputAction: TextInputAction.send,
+      onSubmitted: (_) => _sendResetCode(),
+      decoration: const InputDecoration(labelText: 'Email address'),
+    ),
+    const SizedBox(height: Insets.xl),
+    PrimaryButton(
+      key: const Key('send-reset'),
+      label: 'Send reset code',
+      loading: _busy,
+      expand: true,
+      onPressed: _sendResetCode,
+    ),
+    const SizedBox(height: Insets.md),
+    TextButton(
+      onPressed: _busy
+          ? null
+          : () => setState(() {
+              _step = _Step.form;
+              _error = null;
+            }),
+      child: const Text('Back to log in'),
+    ),
+  ];
+
+  /// Forgot password, page 2: code + new password.
+  List<Widget> _resetCodeStep(OrtistsColors c) => [
+    const Text(
+      'Set a new password',
+      textAlign: TextAlign.center,
+      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+    ),
+    const SizedBox(height: Insets.xs),
+    Text(
+      'We sent a 6-digit code to ${_resetEmail.text.trim()}',
+      textAlign: TextAlign.center,
+      style: TextStyle(color: c.text4, fontSize: 14),
+    ),
+    const SizedBox(height: Insets.xl),
+    TextField(
+      key: const Key('reset-code'),
+      controller: _code,
+      autofocus: true,
+      keyboardType: TextInputType.number,
+      autofillHints: const [AutofillHints.oneTimeCode],
+      textAlign: TextAlign.center,
+      maxLength: 6,
+      style: const TextStyle(fontSize: 20, letterSpacing: 8),
+      textInputAction: TextInputAction.next,
+      decoration: const InputDecoration(hintText: '······', counterText: ''),
+    ),
+    const SizedBox(height: Insets.md),
+    TextField(
+      key: const Key('new-password'),
+      controller: _newPassword,
+      obscureText: !_showPassword,
+      autofillHints: const [AutofillHints.newPassword],
+      onSubmitted: (_) => _submitReset(),
+      decoration: InputDecoration(
+        labelText: 'New password (at least 8 characters)',
+        suffixIcon: IconButton(
+          tooltip: _showPassword ? 'Hide password' : 'Show password',
+          icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 20),
+          onPressed: () => setState(() => _showPassword = !_showPassword),
+        ),
+      ),
+    ),
+    const SizedBox(height: Insets.xl),
+    PrimaryButton(
+      key: const Key('save-password'),
+      label: 'Save password & log in',
+      loading: _busy,
+      expand: true,
+      onPressed: _submitReset,
+    ),
+    const SizedBox(height: Insets.md),
+    TextButton(onPressed: _busy ? null : _sendResetCode, child: const Text('Send a new code')),
+    TextButton(
+      onPressed: _busy
+          ? null
+          : () => setState(() {
+              _step = _Step.resetEmail;
+              _error = null;
+            }),
+      child: const Text('Use a different email'),
+    ),
+  ];
+
   List<Widget> _codeStep(OrtistsColors c) => [
     const Text(
       'Check your email',
@@ -236,7 +491,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     ),
     const SizedBox(height: Insets.xs),
     Text(
-      'We sent a 6-digit code to ${_email.text.trim()}',
+      'We sent a 6-digit code to ${(_codeLogin ? _codeEmail : _email).text.trim()}',
       textAlign: TextAlign.center,
       style: TextStyle(color: c.text4, fontSize: 14),
     ),
@@ -263,11 +518,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       onPressed: _code.text.trim().length < 6 ? null : _submitCode,
     ),
     const SizedBox(height: Insets.md),
+    if (_codeLogin)
+      TextButton(
+        key: const Key('resend-code'),
+        onPressed: _busy ? null : _sendCode,
+        child: const Text('Send a new code'),
+      ),
     TextButton(
       onPressed: _busy
           ? null
           : () => setState(() {
-              _step = _Step.form;
+              // Back to the page where this email was typed
+              _step = _codeLogin ? _Step.codeEmail : _Step.form;
               _code.clear();
               _error = null;
             }),

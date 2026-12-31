@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../app/router.dart';
@@ -25,7 +26,8 @@ const _addressRoute = '/profile/address';
 class _Photo {
   _Photo(this.file);
 
-  final XFile file;
+  /// Replaced by the cropped copy when the user crops it.
+  XFile file;
   PreparedImage? prepared;
   double progress = 0;
 
@@ -163,6 +165,52 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                   ? 'Ortists needs access to your photos. Allow it in your phone settings and try again.'
                   : "Couldn't open your photos. Please try again.");
       });
+    } finally {
+      if (mounted) setState(() => _picking = false);
+    }
+  }
+
+  /// Opens the crop screen for one photo; the cropped copy replaces it.
+  Future<void> _cropPhoto(_Photo p) async {
+    if (_picking || _publishing) return;
+    final c = context.colors;
+    setState(() => _picking = true);
+    try {
+      final cropped = await ImageCropper().cropImage(
+        sourcePath: p.file.path,
+        compressQuality: 95,
+        uiSettings: [
+          AndroidUiSettings(
+            toolbarTitle: 'Crop photo',
+            toolbarColor: c.bg,
+            statusBarLight: false,
+            toolbarWidgetColor: c.text1,
+            backgroundColor: c.bg,
+            activeControlsWidgetColor: c.accent,
+            lockAspectRatio: false,
+            aspectRatioPresets: const [
+              CropAspectRatioPreset.original,
+              CropAspectRatioPreset.square,
+              CropAspectRatioPreset.ratio4x3,
+              CropAspectRatioPreset.ratio3x2,
+              CropAspectRatioPreset.ratio16x9,
+            ],
+          ),
+          IOSUiSettings(title: 'Crop photo'),
+        ],
+      );
+      if (cropped == null || !mounted) return;
+      setState(() {
+        // A new image: forget anything prepared or uploaded for the old one
+        p
+          ..file = XFile(cropped.path, mimeType: 'image/jpeg')
+          ..prepared = null
+          ..url = null
+          ..progress = 0
+          ..failed = false;
+      });
+    } on PlatformException {
+      if (mounted) setState(() => _problem = "Couldn't open the crop screen. Please try again.");
     } finally {
       if (mounted) setState(() => _picking = false);
     }
@@ -573,6 +621,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                   isCover: i == 0,
                   index: i,
                   onRemove: _publishing ? null : () => _removePhoto(p),
+                  onCrop: _publishing ? null : () => _cropPhoto(p),
                 ),
               );
             },
@@ -580,7 +629,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
         ),
         const SizedBox(height: Insets.sm),
         Text(
-          '${_photos.length} of $maxPhotos · the first photo is the cover. Hold and drag to reorder.',
+          '${_photos.length} of $maxPhotos · the first photo is the cover. Tap the crop button to crop, hold and drag to reorder.',
           style: TextStyle(color: c.text5, fontSize: 11),
         ),
         if (_photos.length < maxPhotos) ...[const SizedBox(height: Insets.md), _pickButtons()],
@@ -794,12 +843,13 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
 
 /// A square thumbnail with its upload progress and a remove button.
 class _PhotoTile extends StatelessWidget {
-  const _PhotoTile({required this.photo, required this.isCover, required this.index, this.onRemove});
+  const _PhotoTile({required this.photo, required this.isCover, required this.index, this.onRemove, this.onCrop});
 
   final _Photo photo;
   final bool isCover;
   final int index;
   final VoidCallback? onRemove;
+  final VoidCallback? onCrop;
 
   @override
   Widget build(BuildContext context) {
@@ -866,6 +916,37 @@ class _PhotoTile extends StatelessWidget {
                   minHeight: 4,
                   backgroundColor: c.bg.withValues(alpha: 0.6),
                   color: c.accent,
+                ),
+              ),
+            if (onCrop != null)
+              Positioned(
+                top: 0,
+                left: 0,
+                child: Semantics(
+                  button: true,
+                  label: 'Crop photo ${index + 1}',
+                  child: GestureDetector(
+                    key: Key('crop-photo-$index'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onCrop,
+                    // 44px tap area around a small round button
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: Align(
+                        alignment: const Alignment(-0.6, -0.6),
+                        child: Container(
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            color: c.bg.withValues(alpha: 0.75),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(Icons.crop_rounded, size: 14, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             if (onRemove != null)

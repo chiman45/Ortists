@@ -104,8 +104,39 @@ class ClerkAuthRepository implements AuthRepository {
   });
 
   @override
+  Future<void> sendSignInCode(String email) => _guard((auth) async {
+    if (auth.signUp != null || auth.signIn != null) await auth.resetClient();
+    // Creates the sign-in for this email and asks Clerk to email a code
+    await auth.attemptSignIn(strategy: clerk.Strategy.emailCode, identifier: email);
+    if (auth.isSignedIn) return;
+    if (auth.signIn == null) {
+      throw const AuthException("We couldn't find an account with that email.");
+    }
+  });
+
+  @override
   Future<void> verifySignInCode(String code) => _guard((auth) async {
     await auth.attemptSignIn(strategy: clerk.Strategy.emailCode, code: code);
+    if (!auth.isSignedIn) {
+      throw const AuthException("That code didn't work. Please check it and try again.");
+    }
+  });
+
+  @override
+  Future<void> sendPasswordResetCode(String email) => _guard((auth) async {
+    if (auth.signUp != null || auth.signIn != null) await auth.resetClient();
+    await auth.attemptSignIn(strategy: clerk.Strategy.resetPasswordEmailCode, identifier: email);
+    if (auth.signIn == null) {
+      throw const AuthException("We couldn't find an account with that email.");
+    }
+  });
+
+  @override
+  Future<void> resetPassword({required String code, required String newPassword}) => _guard((auth) async {
+    if (auth.signIn == null) {
+      throw const AuthException('This reset code has expired. Please ask for a new one.');
+    }
+    await auth.attemptSignIn(strategy: clerk.Strategy.resetPasswordEmailCode, code: code, password: newPassword);
     if (!auth.isSignedIn) {
       throw const AuthException("That code didn't work. Please check it and try again.");
     }
@@ -166,7 +197,13 @@ class UnconfiguredAuthRepository implements AuthRepository {
   @override
   Future<SignInResult> signIn({required String email, required String password}) => throw _error;
   @override
+  Future<void> sendSignInCode(String email) => throw _error;
+  @override
   Future<void> verifySignInCode(String code) => throw _error;
+  @override
+  Future<void> sendPasswordResetCode(String email) => throw _error;
+  @override
+  Future<void> resetPassword({required String code, required String newPassword}) => throw _error;
   @override
   Future<String?> sessionToken() async => null;
   @override

@@ -1,6 +1,7 @@
 import { adminDb } from "@/utils/supabase/admin";
 import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/apiAuth";
+import { deleteAccount } from "@/lib/accountDeletion";
 
 // GET /api/settings?userId=... — fetch user settings object
 export async function GET(req: NextRequest) {
@@ -41,28 +42,16 @@ export async function PATCH(req: NextRequest) {
   return NextResponse.json({ ok: true, settings: merged });
 }
 
-// DELETE /api/settings — {userId} — wipes all user data from Supabase
-// Clerk account deletion is handled client-side via user.delete()
+// DELETE /api/settings — {userId} — deletes the account: all user data and the
+// Clerk login (server-side, so the website and the app work the same way).
 export async function DELETE(req: NextRequest) {
   const { userId: claimed } = await req.json().catch(() => ({}));
   const me = await requireUser(claimed);
   if (me.error) return me.error;
-  const userId = me.userId;
-
-  // Delete posts first — cascades to likes, saves, comments via FK
-  await adminDb.from("posts").delete().eq("user_id", userId);
-
-  // Delete follow relationships
-  await adminDb.from("follows").delete().or(`follower_id.eq.${userId},following_id.eq.${userId}`);
-
-  // Delete notifications
-  await adminDb.from("notifications").delete().eq("user_id", userId);
-
-  // Delete stories
-  await adminDb.from("stories").delete().eq("user_id", userId);
-
-  // Delete profile last
-  await adminDb.from("profiles").delete().eq("clerk_id", userId);
-
+  try {
+    await deleteAccount(me.userId);
+  } catch (e) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : "Could not delete the account" }, { status: 500 });
+  }
   return NextResponse.json({ ok: true });
 }

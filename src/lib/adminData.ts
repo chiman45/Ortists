@@ -6,6 +6,7 @@ import { galleryListing } from "@/lib/pricing";
 import { firstImage } from "@/lib/imageUrl";
 import { shipPaidOrders } from "@/lib/shipping";
 import { logAdminAction, type AdminIdentity } from "@/lib/admin";
+import { deleteAccount, removePost as removeSharedPost, removeUserContent } from "@/lib/accountDeletion";
 
 export const PAGE_SIZE = 25;
 
@@ -299,15 +300,7 @@ async function notify(userId: string, text: string, sub?: string) {
 
 /** Removes a post and everything hanging off it. */
 async function removePost(id: string) {
-  await Promise.all([
-    adminDb.from("likes").delete().eq("post_id", id),
-    adminDb.from("saves").delete().eq("post_id", id),
-    adminDb.from("user_interactions").delete().eq("post_id", id),
-    adminDb.from("comments").delete().eq("post_id", id),
-    adminDb.from("cart_items").delete().eq("post_id", id),
-  ]);
-  const { error } = await adminDb.from("posts").delete().eq("id", id);
-  if (error) throw new AdminError(error.message, 500);
+  try { await removeSharedPost(id); } catch (e) { throw new AdminError(e instanceof Error ? e.message : String(e), 500); }
 }
 
 export async function postAction(admin: AdminIdentity, id: string, action: string, reason: string | null) {
@@ -439,48 +432,22 @@ export async function userAction(admin: AdminIdentity, clerkId: string, action: 
     return { ok: true };
   }
 
-  if (action === "delete_content" || action === "delete") {
-    // Everything the user published; orders and hire requests stay as records
-    const { data: posts } = await adminDb.from("posts").select("id").eq("user_id", clerkId);
-    for (const p of posts ?? []) await removePost(p.id);
-    const { data: commented } = await adminDb.from("comments").select("post_id").eq("user_id", clerkId);
-    await Promise.all([
-      adminDb.from("comments").delete().eq("user_id", clerkId),
-      adminDb.from("stories").delete().eq("user_id", clerkId),
-    ]);
-    for (const postId of new Set((commented ?? []).map(c => c.post_id))) {
-      const n = await count("comments", q => q.eq("post_id", postId));
-      await adminDb.from("posts").update({ comments_count: n }).eq("id", postId);
-    }
+  if (action === "delete_content") {
+    const posts = await removeUserContent(clerkId);
+    await logAdminAction(admin, { action: "delete_user_content", target_type: "user", target_id: clerkId,
+      summary: `Deleted all posts, comments and stories of ${label}`, details: { posts, reason } });
+    return { ok: true };
+  }
 
-    if (action === "delete_content") {
-      await logAdminAction(admin, { action: "delete_user_content", target_type: "user", target_id: clerkId,
-        summary: `Deleted all posts, comments and stories of ${label}`, details: { posts: posts?.length ?? 0, reason } });
-      return { ok: true };
-    }
-
-    // Full account removal
-    await Promise.all([
-      adminDb.from("likes").delete().eq("user_id", clerkId),
-      adminDb.from("saves").delete().eq("user_id", clerkId),
-      adminDb.from("user_interactions").delete().eq("user_id", clerkId),
-      adminDb.from("follows").delete().eq("follower_id", clerkId),
-      adminDb.from("follows").delete().eq("following_id", clerkId),
-      adminDb.from("cart_items").delete().eq("clerk_id", clerkId),
-      adminDb.from("address_book").delete().eq("clerk_id", clerkId),
-      adminDb.from("device_tokens").delete().eq("user_id", clerkId),
-      adminDb.from("notifications").delete().eq("user_id", clerkId),
-    ]);
-    await adminDb.from("profiles").delete().eq("clerk_id", clerkId);
+  if (action === "delete") {
+    let posts: number;
     try {
-      await clerk.users.deleteUser(clerkId);
+      ({ posts } = await deleteAccount(clerkId));
     } catch (e) {
-      // Already gone from Clerk is fine; anything else is reported
-      const msg = e instanceof Error ? e.message : String(e);
-      if (!/not.?found|404/i.test(msg)) throw new AdminError(`Data removed, but Clerk refused to delete the login: ${msg}`, 502);
+      throw new AdminError(e instanceof Error ? e.message : String(e), 502);
     }
     await logAdminAction(admin, { action: "delete_user", target_type: "user", target_id: clerkId,
-      summary: `Deleted the account of ${label}`, details: { posts: posts?.length ?? 0, reason } });
+      summary: `Deleted the account of ${label}`, details: { posts, reason } });
     return { ok: true };
   }
   throw new AdminError("Unknown action.");

@@ -26,7 +26,25 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Website links open in the app: ortist.art/feed/{id} and /u/{username}.
+                 Opens without asking once /.well-known/assetlinks.json is served (P0-5);
+                 until then Android offers the app as a choice. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https"/>
+                <data android:host="ortist.art"/>
+                <data android:host="www.ortist.art"/>
+                <data android:pathPrefix="/feed/"/>
+                <data android:pathPrefix="/u/"/>
+            </intent-filter>
         </activity>
+        <!-- Crop screen used when posting (image_cropper) -->
+        <activity
+            android:name="com.yalantis.ucrop.UCropActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.AppCompat.NoActionBar"/>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

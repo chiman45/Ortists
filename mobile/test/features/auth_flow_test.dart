@@ -7,6 +7,7 @@ import 'package:ortists/core/auth/session.dart';
 import 'package:ortists/core/theme/tokens.dart';
 import 'package:ortists/data/models/profile.dart';
 import 'package:ortists/data/repositories/post_repository.dart';
+import 'package:ortists/data/repositories/settings_repository.dart';
 import 'package:ortists/data/repositories/profile_repository.dart';
 import 'package:ortists/features/auth/screens/phone_screen.dart';
 import 'package:ortists/features/auth/screens/welcome_screen.dart';
@@ -19,16 +20,19 @@ const _ready = Profile(clerkId: 'user_1', agreementVersion: 'v2', phone: '987654
 void main() {
   late FakeAuthRepository auth;
   late FakeProfileRepository profiles;
+  late FakeSettingsRepository settings;
 
   Future<void> pumpApp(WidgetTester tester, {Profile? profile, bool signedIn = false}) async {
     auth = FakeAuthRepository(user: signedIn ? testUser : null);
     profiles = FakeProfileRepository(profile: profile);
+    settings = FakeSettingsRepository();
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           authRepositoryProvider.overrideWithValue(auth),
           profileRepositoryProvider.overrideWithValue(profiles),
           postRepositoryProvider.overrideWithValue(FakePostRepository()),
+          settingsRepositoryProvider.overrideWithValue(settings),
         ],
         child: const OrtistsApp(googleFonts: false),
       ),
@@ -100,6 +104,70 @@ void main() {
       expect(find.byKey(const Key('profile-menu')), findsOneWidget);
     });
 
+    testWidgets('logs in without a password using an emailed code', (tester) async {
+      await pumpApp(tester, profile: _ready);
+      await openLogin(tester);
+
+      // Something typed on the password page is NOT used for the code login
+      await tester.enterText(find.byKey(const Key('email')), 'other@example.com');
+      await tester.ensureVisible(find.byKey(const Key('email-code')));
+      await tester.tap(find.byKey(const Key('email-code')));
+      await tester.pumpAndSettle();
+
+      // Its own page: only an email field, no password
+      expect(find.text('Log in with an email code'), findsOneWidget);
+      expect(find.byKey(const Key('password')), findsNothing);
+      expect(find.byKey(const Key('email')), findsNothing);
+      await tester.tap(find.byKey(const Key('send-code')));
+      await tester.pumpAndSettle();
+      expect(errorText(tester), 'Enter your email address.');
+      expect(auth.calls, isEmpty);
+
+      await tester.enterText(find.byKey(const Key('code-email')), 'asha@gmail.com');
+      await tester.tap(find.byKey(const Key('send-code')));
+      await tester.pumpAndSettle();
+      expect(auth.calls.last, 'sendSignInCode asha@gmail.com');
+      expect(find.text('Check your email'), findsOneWidget);
+      expect(find.byKey(const Key('resend-code')), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('code')), '654321');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('verify')));
+      await tester.pumpAndSettle();
+
+      expect(auth.calls.last, 'verifySignInCode 654321');
+      expect(find.byKey(const Key('profile-menu')), findsOneWidget);
+    });
+
+    testWidgets('forgot password: email a code, set a new password, signed in', (tester) async {
+      await pumpApp(tester, profile: _ready);
+      await openLogin(tester);
+
+      await tester.tap(find.byKey(const Key('forgot-password')));
+      await tester.pumpAndSettle();
+      expect(find.text('Reset your password'), findsOneWidget);
+      expect(find.byKey(const Key('password')), findsNothing);
+
+      await tester.enterText(find.byKey(const Key('reset-email')), 'asha@gmail.com');
+      await tester.tap(find.byKey(const Key('send-reset')));
+      await tester.pumpAndSettle();
+      expect(auth.calls.last, 'sendPasswordResetCode asha@gmail.com');
+      expect(find.text('Set a new password'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('reset-code')), '123456');
+      await tester.enterText(find.byKey(const Key('new-password')), 'short');
+      await tester.ensureVisible(find.byKey(const Key('save-password')));
+      await tester.tap(find.byKey(const Key('save-password')));
+      await tester.pumpAndSettle();
+      expect(errorText(tester), 'Password must be at least 8 characters.');
+
+      await tester.enterText(find.byKey(const Key('new-password')), 'a-long-password');
+      await tester.tap(find.byKey(const Key('save-password')));
+      await tester.pumpAndSettle();
+      expect(auth.calls.last, 'resetPassword 123456');
+      expect(find.byKey(const Key('profile-menu')), findsOneWidget);
+    });
+
     testWidgets('log out returns to the guest view', (tester) async {
       await pumpApp(tester, profile: _ready, signedIn: true);
       await tester.tap(find.byIcon(Icons.person_outline_rounded));
@@ -111,6 +179,51 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('logout-confirm')));
       await tester.pumpAndSettle();
+      expect(find.byKey(const Key('account-login')), findsOneWidget);
+    });
+
+    Future<void> openSettings(WidgetTester tester) async {
+      await tester.tap(find.byIcon(Icons.person_outline_rounded));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('profile-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('open-settings')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('settings: notification switches save, and a failed save is put back', (tester) async {
+      await pumpApp(tester, profile: _ready, signedIn: true);
+      await openSettings(tester);
+      expect(find.text('asha@example.com'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('notif-likes')));
+      await tester.pumpAndSettle();
+      expect(settings.prefs['likes'], isFalse);
+      expect(settings.prefs['marketing'], isFalse); // the website's email switches are kept
+
+      settings.error = 'Network down';
+      await tester.tap(find.byKey(const Key('notif-comments')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(find.byKey(const Key('notif-comments'))).value, isTrue);
+      expect(find.text('Network down'), findsOneWidget);
+    });
+
+    testWidgets('settings: delete account needs DELETE typed, then signs out', (tester) async {
+      await pumpApp(tester, profile: _ready, signedIn: true);
+      await openSettings(tester);
+
+      await tester.scrollUntilVisible(find.byKey(const Key('delete-account')), 200);
+      await tester.tap(find.byKey(const Key('delete-account')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextButton>(find.byKey(const Key('delete-confirm'))).onPressed, isNull);
+
+      await tester.enterText(find.byKey(const Key('delete-confirm-input')), 'DELETE');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('delete-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(settings.calls, ['delete']);
+      expect(auth.calls.last, 'signOut');
       expect(find.byKey(const Key('account-login')), findsOneWidget);
     });
   });
