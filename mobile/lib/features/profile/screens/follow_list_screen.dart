@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../feed/widgets/post_card.dart';
@@ -43,7 +44,7 @@ class FollowListScreen extends ConsumerWidget {
         onRefresh: () => ref.refresh(followListProvider(args).future),
         child: list.when(
           skipLoadingOnRefresh: true,
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const ListSkeleton(trailing: true),
           error: (e, _) => message(
             e is ApiException ? e.message : 'Could not load this list.',
             action: SecondaryButton(

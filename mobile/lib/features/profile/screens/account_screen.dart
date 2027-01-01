@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/auth/session.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 
@@ -20,7 +21,7 @@ class AccountScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: session.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const FormSkeleton(),
         error: (_, _) => Center(
           child: SecondaryButton(label: 'Try again', onPressed: () => ref.invalidate(sessionProvider)),
         ),

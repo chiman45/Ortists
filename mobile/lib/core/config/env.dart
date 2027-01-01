@@ -18,7 +18,8 @@ abstract final class Env {
 
   /// The public website. Shared links always point here (never at a dev server),
   /// so they open for anyone: `https://ortist.art/feed/{id}`, `/u/{username}`.
-  static const siteUrl = 'https://ortist.art';
+  /// Override with `--dart-define=SITE_URL=…` while ortist.art is not live (test builds).
+  static const siteUrl = String.fromEnvironment('SITE_URL', defaultValue: 'https://ortist.art');
 
   static bool get isProd => apiBaseUrl.startsWith('https://ortist.art');
 }

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/commerce.dart';
@@ -58,20 +59,7 @@ class OrdersScreen extends ConsumerWidget {
                     : 'Something went wrong. Please try again.',
                 action: SecondaryButton(label: 'Try again', onPressed: refresh),
               )
-            : ListView(
-                padding: const EdgeInsets.all(Insets.lg),
-                children: [
-                  for (var i = 0; i < 3; i++)
-                    Container(
-                      height: 88,
-                      margin: const EdgeInsets.only(bottom: Insets.md),
-                      decoration: BoxDecoration(
-                        color: c.card,
-                        borderRadius: BorderRadius.circular(Radii.card),
-                      ),
-                    ),
-                ],
-              );
+            : const CardsSkeleton(heights: [88, 88, 88]);
       } else {
         body = RefreshIndicator(
           onRefresh: refresh,

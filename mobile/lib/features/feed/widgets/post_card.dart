@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../gallery/utils/money.dart';
 
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../data/models/post.dart';
 
@@ -106,7 +107,8 @@ class ArtworkImage extends StatelessWidget {
       width: double.infinity,
       fit: BoxFit.fitWidth,
       fadeInDuration: const Duration(milliseconds: 150),
-      placeholder: (_, _) => box(null),
+      // Shimmers while the picture downloads
+      placeholder: (_, _) => Shimmer(child: Bone(height: placeholderHeight, width: double.infinity, radius: 0)),
       errorWidget: (_, _, _) => box(Icon(Icons.broken_image_outlined, color: c.text6)),
     );
   }

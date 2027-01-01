@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/auth/session.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../data/repositories/settings_repository.dart';
 import '../../gallery/screens/orders_screen.dart';
@@ -164,10 +165,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ),
               )
             else
-              const Padding(
-                padding: EdgeInsets.all(Insets.lg),
-                child: Center(child: CircularProgressIndicator()),
-              ),
+              const ListSkeleton(count: 5, avatarSize: 0, trailing: true, scrollable: false),
 
             header('Session'),
             ListTile(

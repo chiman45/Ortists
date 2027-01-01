@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/app_notification.dart';
@@ -148,7 +149,7 @@ class NotificationsScreen extends ConsumerWidget {
               actionLabel: 'Try again',
               onAction: () => ref.invalidate(notificationsProvider),
             )
-          : const Center(child: CircularProgressIndicator());
+          : const ListSkeleton();
     } else {
       body = RefreshIndicator(
         onRefresh: () => _reload(context, ref),

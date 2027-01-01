@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/repositories/post_repository.dart';
@@ -101,7 +102,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     return ref
         .watch(searchProvider(_query))
         .when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const FeedSkeleton(header: false),
           error: (e, _) => hint(e is ApiException ? e.message : 'Search failed. Please try again.'),
           data: (r) {
             if (r.posts.isEmpty && r.accounts.isEmpty) return hint('Nothing found for "$_query".');

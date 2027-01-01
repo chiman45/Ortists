@@ -6,6 +6,7 @@ import 'package:razorpay_flutter/razorpay_flutter.dart';
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/auth/session.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/address.dart';
@@ -518,7 +519,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         action: SecondaryButton(label: 'Try again', onPressed: _loadOrder),
       );
     } else if (ids == null) {
-      body = Center(child: CircularProgressIndicator(color: c.accent));
+      body = const CardsSkeleton(heights: [96, 160, 120]);
     } else if (ids.isEmpty) {
       body = PageMessage(
         title: 'Nothing to check out',
@@ -616,9 +617,9 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
           child: ErrorBanner(_addressError!, action: TextLink('Try again', onTap: _loadAddresses)),
         )
       else if (addresses == null)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: Insets.xxl),
-          child: Center(child: CircularProgressIndicator(color: c.accent)),
+        const Padding(
+          padding: EdgeInsets.only(top: Insets.lg),
+          child: CardsSkeleton(heights: [76, 76], scrollable: false),
         )
       else ...[
         for (final a in addresses)

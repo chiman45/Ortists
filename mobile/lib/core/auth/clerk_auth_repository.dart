@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
 
 import 'package:clerk_auth/clerk_auth.dart' as clerk;
 import 'package:clerk_flutter/clerk_flutter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:google_sign_in_platform_interface/google_sign_in_platform_interface.dart';
 
 import '../config/env.dart';
 
@@ -164,6 +167,12 @@ class ClerkAuthRepository implements AuthRepository {
 
     final String? idToken;
     try {
+      // Clerk refuses a Google token it has seen before (403 authorization_invalid), telling
+      // tokens apart by their nonce. google_sign_in only takes a nonce at initialize(), so set a
+      // fresh one for every attempt (on Android, init() just stores these settings).
+      await GoogleSignInPlatform.instance.init(
+        InitParameters(serverClientId: Env.googleWebClientId, nonce: _newNonce()),
+      );
       final account = await google.authenticate();
       idToken = account.authentication.idToken;
     } on GoogleSignInException catch (e) {
@@ -192,6 +201,11 @@ class ClerkAuthRepository implements AuthRepository {
       }
     });
     return true;
+  }
+
+  static String _newNonce() {
+    final random = Random.secure();
+    return base64UrlEncode(List<int>.generate(32, (_) => random.nextInt(256))).replaceAll('=', '');
   }
 
   @override
@@ -228,6 +242,10 @@ class ClerkAuthRepository implements AuthRepository {
   static AuthException _toAuthException(Object e) {
     if (e is AuthException) return e;
     if (e is clerk.ClerkError) {
+      // Clerk's error codes, for diagnosing login problems (debug builds only)
+      if (kDebugMode) {
+        debugPrint('[clerk] ${e.errors?.errors?.map((x) => '${x.code}: ${x.fullMessage}').join('; ') ?? e.message}');
+      }
       final msg = e.errors?.errorMessage ?? e.argument ?? e.message;
       return AuthException(msg.isEmpty ? 'Something went wrong. Please try again.' : msg);
     }

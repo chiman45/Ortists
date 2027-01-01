@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../data/models/hiring.dart';
 import '../hiring_format.dart';
@@ -177,7 +178,7 @@ class _ConversationPanelState extends State<ConversationPanel> {
   Widget _list(OrtistsColors c) {
     final messages = widget.messages;
     if (messages.isEmpty) {
-      if (widget.loading) return const Center(child: CircularProgressIndicator());
+      if (widget.loading) return const ChatSkeleton();
       if (widget.error != null) {
         return StateMessage(
           icon: Icons.cloud_off_rounded,

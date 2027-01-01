@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/post.dart';
@@ -80,7 +81,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
       ),
       body: feed.when(
         skipLoadingOnRefresh: true,
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const FeedSkeleton(),
         error: (e, _) => _Message(
           icon: Icons.cloud_off_rounded,
           text: e is ApiException ? e.message : 'Could not load the feed.',

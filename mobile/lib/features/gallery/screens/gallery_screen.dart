@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/post.dart';
@@ -738,20 +739,14 @@ class _LoadingGrid extends StatelessWidget {
   const _LoadingGrid();
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return GridView.count(
+  Widget build(BuildContext context) => Shimmer(
+    child: GridView.count(
       padding: const EdgeInsets.all(Insets.lg),
       crossAxisCount: 2,
       crossAxisSpacing: Insets.lg,
       mainAxisSpacing: Insets.xl,
       childAspectRatio: 3 / 4,
-      children: [
-        for (var i = 0; i < 6; i++)
-          DecoratedBox(
-            decoration: BoxDecoration(color: c.card, borderRadius: BorderRadius.circular(12)),
-          ),
-      ],
-    );
-  }
+      children: [for (var i = 0; i < 6; i++) const Bone(height: double.infinity, radius: 12)],
+    ),
+  );
 }

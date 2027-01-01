@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/auth/session.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../feed/providers/feed_providers.dart';
@@ -44,7 +45,7 @@ class AddressScreen extends ConsumerWidget {
             ])
           : address.when(
               skipLoadingOnReload: true,
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => const FormSkeleton(fields: 6),
               error: (e, _) => centered([
                 Text(
                   e is ApiException ? e.message : 'Could not load your address.',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/profile.dart';
@@ -284,7 +285,7 @@ class _HiringScreenState extends ConsumerState<HiringScreen> {
                       actionLabel: 'Try again',
                       onAction: () => ref.invalidate(artistsProvider),
                     )
-                  : const Center(child: CircularProgressIndicator()),
+                  : const ListSkeleton(count: 6, trailing: true, scrollable: false),
             )
           else if (shown.isEmpty)
             SliverFillRemaining(

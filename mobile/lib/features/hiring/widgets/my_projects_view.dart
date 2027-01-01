@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/hiring.dart';
@@ -148,7 +149,7 @@ class _MyProjectsViewState extends ConsumerState<MyProjectsView> {
           onAction: () => ref.invalidate(commissionsProvider),
         );
       }
-      return const Center(child: CircularProgressIndicator());
+      return const ListSkeleton(count: 5);
     }
 
     final rows = [

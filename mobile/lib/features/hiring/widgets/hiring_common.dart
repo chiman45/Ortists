@@ -6,6 +6,9 @@ import '../../../core/api/api_exception.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 
+// The picture viewer used to live here; hiring screens still import it from this file
+export '../../../core/widgets/image_viewer.dart' show openImageViewer, openImageGallery;
+
 /// Status tints (the website's amber / soft red), used for pills and warnings.
 abstract final class HiringTints {
   static const amber = Color(0xFFF59E0B);
@@ -218,63 +221,6 @@ class StateMessage extends StatelessWidget {
               PrimaryButton(label: actionLabel!, onPressed: onAction),
             ],
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Shows a picture full screen (pinch to zoom). [onDownload] adds a download button.
-void openImageViewer(BuildContext context, String url, {String? title, VoidCallback? onDownload}) {
-  Navigator.of(context, rootNavigator: true).push(
-    MaterialPageRoute<void>(
-      fullscreenDialog: true,
-      builder: (_) => _ImageViewer(url: url, title: title, onDownload: onDownload),
-    ),
-  );
-}
-
-class _ImageViewer extends StatelessWidget {
-  const _ImageViewer({required this.url, this.title, this.onDownload});
-
-  final String url;
-  final String? title;
-  final VoidCallback? onDownload;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        title: title == null ? null : Text(title!, style: const TextStyle(fontSize: 14)),
-        leading: IconButton(
-          tooltip: 'Close',
-          icon: const Icon(Icons.close_rounded),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        actions: [
-          if (onDownload != null)
-            IconButton(tooltip: 'Download', icon: const Icon(Icons.download_rounded), onPressed: onDownload),
-        ],
-      ),
-      body: InteractiveViewer(
-        maxScale: 5,
-        child: Center(
-          child: CachedNetworkImage(
-            imageUrl: url,
-            fit: BoxFit.contain,
-            placeholder: (_, _) => const Center(child: CircularProgressIndicator()),
-            errorWidget: (_, _, _) => Padding(
-              padding: const EdgeInsets.all(Insets.xl),
-              child: Text(
-                'This image could not be loaded.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: c.text4),
-              ),
-            ),
-          ),
         ),
       ),
     );

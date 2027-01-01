@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/commerce.dart';
@@ -528,18 +529,5 @@ class _Loading extends StatelessWidget {
   const _Loading();
 
   @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return ListView(
-      padding: const EdgeInsets.all(Insets.lg),
-      children: [
-        for (var i = 0; i < 2; i++)
-          Container(
-            height: 132,
-            margin: const EdgeInsets.only(bottom: Insets.lg),
-            decoration: BoxDecoration(color: c.card, borderRadius: BorderRadius.circular(Radii.card)),
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => const CardsSkeleton(heights: [132, 132]);
 }

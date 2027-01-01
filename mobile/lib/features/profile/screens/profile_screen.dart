@@ -9,6 +9,7 @@ import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/auth/session.dart';
 import '../../../core/config/env.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/post.dart';
@@ -114,10 +115,10 @@ class _StatusPage extends StatelessWidget {
     final c = context.colors;
     return Scaffold(
       appBar: AppBar(title: Text(title)),
-      body: Center(
-        child: loading
-            ? const CircularProgressIndicator()
-            : Padding(
+      body: loading
+          ? const ProfileSkeleton()
+          : Center(
+              child: Padding(
                 padding: const EdgeInsets.all(Insets.xl),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -614,7 +615,12 @@ class _ProfileViewState extends ConsumerState<_ProfileView> {
 
     final list = posts.value;
     if (list == null) {
-      if (posts.isLoading) return box(const CircularProgressIndicator());
+      if (posts.isLoading) {
+        return const SliverPadding(
+          padding: EdgeInsets.symmetric(horizontal: Insets.md),
+          sliver: PostGridSkeleton(count: 4),
+        );
+      }
       final e = posts.error;
       return box(
         Column(

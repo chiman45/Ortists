@@ -9,8 +9,10 @@ import '../../gallery/widgets/buy_block.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/config/env.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
+import '../../../core/widgets/image_viewer.dart';
 import '../../../data/models/comment.dart';
 import '../../../data/models/post.dart';
 import '../../../data/repositories/post_repository.dart';
@@ -103,7 +105,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
       ),
       body: detail.when(
         skipLoadingOnReload: true,
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const PostDetailSkeleton(),
         error: (e, _) => Center(
           child: Padding(
             padding: const EdgeInsets.all(Insets.xl),
@@ -145,9 +147,18 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Pinch to zoom
-              for (final url in post.images)
-                InteractiveViewer(maxScale: 4, child: ArtworkImage(url: url, placeholderHeight: 320)),
+              // Tap a picture to see it full screen (pinch or double-tap to zoom there).
+              // Zooming inside the scrolling page fought with the scroll, so it lives in the viewer.
+              for (final (i, url) in post.images.indexed)
+                Semantics(
+                  button: true,
+                  label: 'View picture ${i + 1} full screen',
+                  child: GestureDetector(
+                    key: Key('post-image-$i'),
+                    onTap: () => openImageGallery(context, post.images, initialIndex: i, title: post.title),
+                    child: ArtworkImage(url: url, placeholderHeight: 320),
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.all(Insets.lg),
                 child: Column(
@@ -247,11 +258,9 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
           ),
         ),
         related.when(
-          loading: () => const SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.all(Insets.xl),
-              child: Center(child: CircularProgressIndicator()),
-            ),
+          loading: () => const SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: Insets.md),
+            sliver: PostGridSkeleton(count: 4),
           ),
           error: (_, _) => const SliverToBoxAdapter(child: SizedBox.shrink()),
           data: (posts) => SliverPadding(
@@ -301,12 +310,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
         ),
         const SizedBox(height: Insets.md),
         comments.when(
-          loading: () => const Padding(
-            padding: EdgeInsets.all(Insets.lg),
-            child: Center(
-              child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)),
-            ),
-          ),
+          loading: () => const ListSkeleton(count: 3, avatarSize: 32, scrollable: false),
           error: (_, _) => TextButton(
             onPressed: () => ref.invalidate(commentsProvider(post.id)),
             child: const Text('Could not load comments. Try again'),

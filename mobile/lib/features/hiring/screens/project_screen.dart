@@ -9,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/auth/session.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/hiring.dart';
@@ -456,7 +457,7 @@ class _ProjectScreenState extends ConsumerState<ProjectScreen> with WidgetsBindi
           onAction: () => requireLogin(context, ref, action: 'see this project'),
         );
       } else if (error == null) {
-        body = const Center(child: CircularProgressIndicator());
+        body = const CardsSkeleton(heights: [110, 200, 140]);
       } else if (error.isNotFound) {
         body = StateMessage(
           icon: Icons.search_off_rounded,

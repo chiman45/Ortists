@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/commerce.dart';
@@ -52,7 +53,7 @@ class OrderDetailScreen extends ConsumerWidget {
               body: error is ApiException && !error.isNotFound ? error.message : null,
               action: SecondaryButton(label: 'Try again', onPressed: refresh),
             )
-          : Center(child: CircularProgressIndicator(color: c.accent));
+          : const CardsSkeleton(heights: [120, 180, 100]);
     } else {
       body = RefreshIndicator(
         onRefresh: refresh,

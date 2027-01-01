@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
+import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 import '../../../data/models/post.dart';
@@ -211,7 +212,7 @@ class _EditPostScreenState extends ConsumerState<EditPostScreen> {
       appBar: AppBar(title: const Text('Edit post')),
       body: detail.when(
         skipLoadingOnReload: true,
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => const FormSkeleton(fields: 5),
         error: (e, _) => _Message(
           icon: Icons.error_outline_rounded,
           text: e is ApiException ? e.message : "Couldn't load this post.",
