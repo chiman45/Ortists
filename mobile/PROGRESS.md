@@ -126,6 +126,7 @@
 
 ## Log
 
+- 2027-01-02 — Polish check against the owner's list: search opens profiles, website palette, optimistic comments/cart, custom sizes, response-time picker and transitions were already in (1da0b95). Added: last purple colours removed (order status, file chip, Inspiring reaction = website `--text-1`); Archivo bundled in `assets/fonts` (no `google_fonts`, no download at launch); Android build tools raised for Flutter 3.50 (Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20). 57 tests pass, analyze clean.
 - 2026-12-09 — Phases 4–7 built in one pass: create/edit/delete post (`features/create`), profiles + edit + follow lists + address form with Shiprocket pincode check (`features/profile`), gallery + cart + checkout + orders (`features/gallery`), hiring + commissions + project chat (`features/hiring`), notifications list + bell badge (`features/notifications`). Router wired; post detail has `BuyBlock`, edit button and artist → profile. `Post.fromJson` now unwraps `image_url` JSON arrays (multi-image posts showed broken images). Web: `/api/checkout/pay` also returns the public Razorpay `key`. Uploads derive the Supabase signed-upload URL from the public URL and send no `apikey`: check this first on a device. 40 tests pass; no new widget tests.
 - 2026-12-09 — P2-9: app ran on a real phone (Redmi, Android 11) over wireless adb with `adb reverse tcp:3000` and `API_BASE_URL=http://localhost:3000`; user confirmed login and feed work.
 

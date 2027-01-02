@@ -16,7 +16,7 @@ import '../widgets/buy_style.dart';
 /// Label and colour of an order status (website `STATUS_META`).
 ({String label, Color color}) orderStatusMeta(String status) => switch (status) {
   'paid' => (label: 'Payment Done', color: const Color(0xFF60A5FA)),
-  'processing' => (label: 'Preparing', color: const Color(0xFFA78BFA)),
+  'processing' => (label: 'Preparing', color: const Color(0xFFE0A84A)), // --warn, was purple
   'shipped' => (label: 'Shipped', color: const Color(0xFF34D399)),
   'delivered' => (label: 'Delivered', color: const Color(0xFF34D399)),
   'failed' => (label: 'Failed', color: const Color(0xFFF87171)),

@@ -34,7 +34,7 @@ void main() {
           postRepositoryProvider.overrideWithValue(FakePostRepository()),
           settingsRepositoryProvider.overrideWithValue(settings),
         ],
-        child: const OrtistsApp(googleFonts: false),
+        child: const OrtistsApp(),
       ),
     );
     await tester.pumpAndSettle();

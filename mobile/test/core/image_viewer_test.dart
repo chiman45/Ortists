@@ -4,7 +4,7 @@ import 'package:ortists/core/theme/app_theme.dart';
 import 'package:ortists/core/theme/skeleton.dart';
 import 'package:ortists/core/widgets/image_viewer.dart';
 
-Widget _app(Widget child) => MaterialApp(theme: buildAppTheme(googleFonts: false), home: child);
+Widget _app(Widget child) => MaterialApp(theme: buildAppTheme(), home: child);
 
 // Network pictures never finish loading in tests, so step frames instead of settling
 Future<void> _frames(WidgetTester tester) async {

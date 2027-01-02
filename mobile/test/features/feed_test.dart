@@ -117,7 +117,7 @@ void main() {
             profileRepositoryProvider.overrideWithValue(FakeProfileRepository(profile: _ready)),
             postRepositoryProvider.overrideWithValue(posts),
           ],
-          child: const OrtistsApp(googleFonts: false),
+          child: const OrtistsApp(),
         ),
       );
       await tester.pumpAndSettle();
@@ -152,7 +152,7 @@ void main() {
             authRepositoryProvider.overrideWithValue(auth),
             postRepositoryProvider.overrideWithValue(posts),
           ],
-          child: const OrtistsApp(googleFonts: false),
+          child: const OrtistsApp(),
         ),
       );
       await tester.pumpAndSettle();

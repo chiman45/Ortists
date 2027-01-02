@@ -17,7 +17,7 @@ Color _fileTint(ChatFile f) {
     'pdf' => const Color(0xFFEF4444),
     'psd' || 'ai' => const Color(0xFF3B82F6),
     'zip' || 'rar' => const Color(0xFFF59E0B),
-    _ => const Color(0xFF8B5CF6),
+    _ => const Color(0xFF9CA3AF), // neutral, was purple
   };
 }
 
