@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Ortist navigation icons — dark and white versions</title>
+  <desc id="desc">Two editable vector sets of four rounded outline icons: Feed, Marketplace, Profile, and Hiring. The first set is dark green on warm off-white; the second is white on black.</desc>
+  <defs>
+    <style>
+      .green-icon { fill: none; stroke: #002b18; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+      .white-icon { fill: none; stroke: #ffffff; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+      .label { fill: #333333; font-family: Arial, Helvetica, sans-serif; font-size: 28px; font-weight: 700; letter-spacing: .5px; text-anchor: middle; }
+    </style>
+    <g id="feed-icon">
+      <path d="M-75 -34 L-16 -82 Q0 -95 16 -82 L75 -34 Q88 -24 88 -7 V49 Q88 72 65 72 H-65 Q-88 72 -88 49 V-7 Q-88 -24 -75 -34 Z"/>
+      <path d="M-42 8 Q0 43 42 8"/>
+    </g>
+    <g id="marketplace-icon">
+      <path d="M-86 -14 L-62 -63 Q-54 -80 -35 -80 H35 Q54 -80 62 -63 L86 -14 Q89 5 68 11 Q48 17 34 -2 Q18 18 0 18 Q-18 18 -34 -2 Q-48 17 -68 11 Q-89 5 -86 -14 Z"/>
+      <path d="M-67 10 V54 Q-67 72 -49 72 H49 Q67 72 67 54 V10"/>
+    </g>
+    <g id="profile-icon">
+      <circle cx="0" cy="-47" r="59"/>
+      <path d="M-104 68 Q-104 8 -48 0 Q0 -7 48 0 Q104 8 104 68 Q104 79 91 79 H-91 Q-104 79 -104 68 Z"/>
+    </g>
+    <g id="hiring-icon">
+      <path d="M-46 -48 V-67 Q-46 -91 -22 -91 H22 Q46 -91 46 -67 V-48"/>
+      <path d="M-78 -48 H78 Q101 -48 101 -25 V55 Q101 78 78 78 H-78 Q-101 78 -101 55 V-25 Q-101 -48 -78 -48 Z"/>
+      <path d="M-100 9 Q0 18 100 9"/>
+      <path d="M0 -1 V29"/>
+    </g>
+  </defs>
+
+  <!-- Dark-green set on warm off-white -->
+  <rect x="0" y="0" width="1600" height="520" fill="#e9e9e1"/>
+  <g class="green-icon" transform="translate(200 230)"><use href="#feed-icon"/></g>
+  <g class="green-icon" transform="translate(600 230)"><use href="#marketplace-icon"/></g>
+  <g class="green-icon" transform="translate(1000 230)"><use href="#profile-icon"/></g>
+  <g class="green-icon" transform="translate(1400 230)"><use href="#hiring-icon"/></g>
+  <g class="label">
+    <text x="200" y="390">FEED</text>
+    <text x="600" y="390">MARKETPLACE</text>
+    <text x="600" y="424" font-size="22" font-weight="400">(ORTIST GALLERY)</text>
+    <text x="1000" y="390">PROFILE</text>
+    <text x="1400" y="390">HIRING</text>
+  </g>
+
+  <!-- White set on black -->
+  <rect x="0" y="520" width="1600" height="520" fill="#000000"/>
+  <g class="white-icon" transform="translate(200 780)"><use href="#feed-icon"/></g>
+  <g class="white-icon" transform="translate(600 780)"><use href="#marketplace-icon"/></g>
+  <g class="white-icon" transform="translate(1000 780)"><use href="#profile-icon"/></g>
+  <g class="white-icon" transform="translate(1400 780)"><use href="#hiring-icon"/></g>
+</svg>

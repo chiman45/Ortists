@@ -29,6 +29,13 @@ android {
         versionName = flutter.versionName
     }
 
+    // Android lint (AGP 9.3) needs Java 21 to run; on a Java 17 machine its release
+    // check crashes inside the plugins (List.removeLast). It only reports, so skip it
+    // in release builds; run `./gradlew lint` on Java 21 to see its findings.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

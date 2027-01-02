@@ -18,7 +18,7 @@ class Reaction {
     Reaction('funny', '😂', 'Funny', Color(0xFFF59E0B)),
     Reaction('wow', '😮', 'Wow', Color(0xFFEAB308)),
     Reaction('clap', '👏', 'Applause', Color(0xFF10B981)),
-    Reaction('inspire', '🎨', 'Inspiring', Color(0xFF9B7CF5)),
+    Reaction('inspire', '🎨', 'Inspiring', Color(0xFFEFE9DE)), // website: --text-1
   ];
 
   /// Unknown keys count as a plain like, as on the server.

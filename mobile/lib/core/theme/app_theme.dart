@@ -1,17 +1,18 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
+import 'ort_icons.dart';
 import 'tokens.dart';
 
 /// Dark theme only in v1 (matches the website default).
 /// Archivo for everything, like the website (`DESIGN.md`: one grotesk, no serif in the UI).
-/// [googleFonts] is off in tests, which can't download the font.
-ThemeData buildAppTheme({bool googleFonts = true}) {
+/// Archivo is bundled (pubspec `fonts:`), so text never waits for a download.
+ThemeData buildAppTheme() {
   const c = OrtistsColors.dark;
   final base = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
+    fontFamily: 'Archivo',
     scaffoldBackgroundColor: c.bg,
     // Material widgets (switches, spinners, selection) take the neutral ink, not a colour
     colorScheme: ColorScheme.dark(
@@ -28,8 +29,7 @@ ThemeData buildAppTheme({bool googleFonts = true}) {
     extensions: const [c],
   );
 
-  final TextTheme raw = googleFonts ? GoogleFonts.archivoTextTheme(base.textTheme) : base.textTheme;
-  final text = raw.apply(bodyColor: c.text1, displayColor: c.text1);
+  final text = base.textTheme.apply(fontFamily: 'Archivo', bodyColor: c.text1, displayColor: c.text1);
 
   final inputBorder = OutlineInputBorder(
     borderRadius: BorderRadius.circular(Radii.input),
@@ -46,6 +46,11 @@ ThemeData buildAppTheme({bool googleFonts = true}) {
       titleTextStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w500, letterSpacing: -0.1),
     ),
     dividerColor: c.border,
+    // Every top bar's Back and Close use the Ortists icons
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => const OrtIcon(OrtGlyph.back),
+      closeButtonIconBuilder: (_) => const OrtIcon(OrtGlyph.close),
+    ),
     // Pages slide in a short way while fading, and the page underneath eases
     // back, so moving between screens reads as one continuous surface.
     pageTransitionsTheme: const PageTransitionsTheme(

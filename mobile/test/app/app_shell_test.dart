@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ortists/app/app.dart';
 import 'package:ortists/core/auth/session.dart';
+import 'package:ortists/core/theme/ort_icons.dart';
 import 'package:ortists/data/repositories/post_repository.dart';
 
 import '../helpers/fakes.dart';
@@ -15,7 +16,7 @@ void main() {
           authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
           postRepositoryProvider.overrideWithValue(FakePostRepository()),
         ],
-        child: const OrtistsApp(googleFonts: false),
+        child: const OrtistsApp(),
       ),
     );
     await tester.pumpAndSettle();
@@ -33,11 +34,11 @@ void main() {
   testWidgets('switching tabs shows that screen', (tester) async {
     await pumpApp(tester);
 
-    await tester.tap(find.byIcon(Icons.storefront_outlined));
+    await tester.tap(find.byKey(const ValueKey(OrtGlyph.gallery)));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Gallery'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.person_outline_rounded));
+    await tester.tap(find.byKey(const ValueKey(OrtGlyph.profile)));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Profile'), findsOneWidget);
   });

@@ -15,11 +15,15 @@ class PostSlides extends StatefulWidget {
     required this.rooms,
     required this.onOpen,
     this.dimensions,
+    this.radius = 0,
   });
 
   final List<String> images;
   final List<Room> rooms;
   final String? dimensions;
+
+  /// Corner radius of the square (the dots below are not clipped).
+  final double radius;
   final ValueChanged<int> onOpen;
 
   @override
@@ -53,7 +57,9 @@ class _PostSlidesState extends State<PostSlides> {
 
     return Column(
       children: [
-        AspectRatio(
+        ClipRRect(
+          borderRadius: BorderRadius.circular(widget.radius),
+          child: AspectRatio(
           aspectRatio: 1,
           child: ColoredBox(
             color: c.raised,
@@ -74,6 +80,7 @@ class _PostSlidesState extends State<PostSlides> {
                           : 'The artwork on the wall in the ${room!.label.toLowerCase()}, open full screen',
                       child: GestureDetector(
                         key: Key(isPicture ? 'post-image-$i' : 'post-room-${i - images.length}'),
+                        behavior: HitTestBehavior.opaque, // the empty band around a picture opens it too
                         onTap: () => widget.onOpen(i),
                         child: isPicture
                             ? _Picture(url: images[i])
@@ -105,6 +112,7 @@ class _PostSlidesState extends State<PostSlides> {
                   ),
               ],
             ),
+          ),
           ),
         ),
         if (count > 1)

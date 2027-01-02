@@ -19,6 +19,7 @@ import '../../feed/providers/feed_providers.dart';
 import '../post_form.dart';
 import '../providers/create_providers.dart';
 import '../widgets/form_widgets.dart';
+import '../../../app/navigation.dart';
 
 /// Where the address screen lives (owned by the profile feature).
 const _addressRoute = '/profile/address';
@@ -329,7 +330,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       ref.invalidate(feedProvider);
       if (!mounted) return;
       _reset();
-      context.go(Routes.post(post.id));
+      context.showNewPost(post.id);
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (_) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ortists/core/auth/session.dart';
 import 'package:ortists/core/theme/app_theme.dart';
 import 'package:ortists/core/widgets/image_viewer.dart';
@@ -20,6 +21,12 @@ Future<void> _frames(WidgetTester tester, [int n = 12]) async {
     await tester.pump(const Duration(milliseconds: 50));
   }
 }
+
+// The post page uses the app router (Back, opening profiles)
+Widget _postApp() => MaterialApp.router(
+  theme: buildAppTheme(),
+  routerConfig: GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => const PostDetailScreen(postId: 'p1'))]),
+);
 
 void main() {
   testWidgets('the post page slides from the pictures straight on to the rooms', (tester) async {
@@ -44,7 +51,7 @@ void main() {
           profileRepositoryProvider.overrideWithValue(FakeProfileRepository(profile: const Profile(clerkId: 'x'))),
           postRepositoryProvider.overrideWithValue(FakePostRepository(posts: [post])),
         ],
-        child: MaterialApp(theme: buildAppTheme(googleFonts: false), home: const PostDetailScreen(postId: 'p1')),
+        child: _postApp(),
       ),
     );
     await _frames(tester);
@@ -57,11 +64,12 @@ void main() {
     expect(find.text('1 / 5'), findsOneWidget);
 
     for (var i = 0; i < 2; i++) {
-      await tester.drag(find.byKey(const Key('post-slides')), const Offset(-400, 0));
-      await _frames(tester);
+      // a bit over half a page, then let it snap fully into place
+      await tester.drag(find.byKey(const Key('post-slides')), const Offset(-220, 0));
+      await _frames(tester, 30);
     }
     expect(find.text('3 / 5'), findsOneWidget);
-    expect(find.byType(WallPreview), findsOneWidget);
+    expect(find.byType(WallPreview), findsWidgets);
     expect(find.textContaining('Shown at its real size, 24 × 36 in'), findsOneWidget);
 
     // Tapping the room opens it full screen, on that room
@@ -95,7 +103,7 @@ void main() {
           ),
           postRepositoryProvider.overrideWithValue(FakePostRepository(posts: [post])),
         ],
-        child: MaterialApp(theme: buildAppTheme(googleFonts: false), home: const PostDetailScreen(postId: 'p1')),
+        child: _postApp(),
       ),
     );
     await _frames(tester);

@@ -12,6 +12,7 @@ import '../../feed/providers/feed_providers.dart';
 import '../providers/cart_providers.dart';
 import '../utils/money.dart';
 import '../widgets/buy_style.dart';
+import '../../../app/navigation.dart';
 
 /// The buyer's cart (website `/cart`): artworks, order summary, and more
 /// for-sale works that can be added on the spot.
@@ -198,7 +199,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
             _ItemRow(
               item: i,
               removing: _removing == i.postId,
-              onOpen: () => context.push(Routes.post(i.postId)),
+              onOpen: () => context.openOnce(Routes.post(i.postId)),
               onRemove: () => _remove(i.postId),
             ),
           const SizedBox(height: Insets.xl),
@@ -287,7 +288,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                   suggestion: s,
                   adding: _adding == s.id,
                   enabled: _adding == null,
-                  onOpen: () => context.push(Routes.post(s.id)),
+                  onOpen: () => context.openOnce(Routes.post(s.id)),
                   onAdd: () => _add(s),
                 );
               },

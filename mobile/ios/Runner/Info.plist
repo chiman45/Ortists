@@ -28,6 +28,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Ortists uses the camera so you can take photos of your artwork to post.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Ortists connects to a development server on your local network while testing.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Ortists needs access to your photos so you can choose artwork images to post.</string>
 	<key>UIApplicationSceneManifest</key>

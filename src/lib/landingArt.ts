@@ -17,6 +17,8 @@ export type Painting = {
   date: string;
   museum: string;
   url: string;
+  /** One short, true line about the work, shown on hover in the hero. */
+  note?: string;
 };
 
 const met = (id: number, w: number, h: number, artist: string, title: string, date: string): Painting => ({
@@ -36,6 +38,13 @@ export const ART = {
   cavalier:    wiki("cavalier", "Frans_Hals_–_The_Laughing_Cavalier.jpg", 524, 640, "Frans Hals", "The Laughing Cavalier", "1624", "The Wallace Collection, London"),
   castiglione: wiki("castiglione", "Baldassare_Castiglione,_by_Raffaello_Sanzio,_from_C2RMF_retouched.jpg", 514, 640, "Raphael", "Portrait of Baldassare Castiglione", "ca. 1514–15", "Musée du Louvre, Paris"),
   nightWatch:  wiki("nightwatch", "The_Night_Watch_-_HD.jpg", 640, 536, "Rembrandt", "The Night Watch", "1642", "Rijksmuseum, Amsterdam"),
+  starryNight: wiki("starrynight", "Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg", 640, 506, "Vincent van Gogh", "The Starry Night", "1889", "The Museum of Modern Art, New York"),
+  scream:      wiki("scream", "Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg", 516, 640, "Edvard Munch", "The Scream", "1893", "National Museum, Oslo"),
+  kiss:        wiki("kiss", "The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg", 638, 640, "Gustav Klimt", "The Kiss", "1907–08", "Belvedere, Vienna"),
+  ermine:      wiki("ermine", "Lady_with_an_Ermine_-_Leonardo_da_Vinci_-_Google_Art_Project.jpg", 476, 640, "Leonardo da Vinci", "Lady with an Ermine", "ca. 1489–91", "Czartoryski Museum, Kraków"),
+  meninas:     wiki("meninas", "Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg", 556, 640, "Diego Velázquez", "Las Meninas", "1656", "Museo del Prado, Madrid"),
+  vanGogh1889: wiki("vangogh1889", "Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg", 506, 640, "Vincent van Gogh", "Self-Portrait", "1889", "Musée d'Orsay, Paris"),
+  parasol:     wiki("parasol", "Claude_Monet_-_Woman_with_a_Parasol_-_Madame_Monet_and_Her_Son_-_Google_Art_Project.jpg", 515, 640, "Claude Monet", "Woman with a Parasol", "1875", "National Gallery of Art, Washington"),
   durer:       wiki("durer", "Albrecht_Dürer_-_1500_self-portrait_(High_resolution_and_detail).jpg", 463, 640, "Albrecht Dürer", "Self-Portrait", "1500", "Alte Pinakothek, Munich"),
 
   vanGoghHat:  met(436532, 514, 640, "Vincent van Gogh", "Self-Portrait with a Straw Hat", "1887"),
@@ -76,5 +85,18 @@ export const FEATURE = {
   profile: ART.durer,
 };
 
-/** Crowd hero: the first hangs on the wall, the rest wait as thumbnails. */
-export const HERO_PAINTINGS = [ART.pearl, ART.rembrandt, ART.milkmaid, ART.cavalier];
+const withNote = (p: Painting, note: string): Painting => ({ ...p, note });
+
+/** Scene hero: the collection beside the frame; hovering one hangs it. */
+export const HERO_PAINTINGS = [
+  withNote(ART.pearl, "Not a portrait: a tronie, Dutch for a study of a face in costume."),
+  withNote(ART.monaLisa, "Stolen from the Louvre in 1911 and missing for two years."),
+  withNote(ART.starryNight, "Painted by day, from memory of the view from his asylum window."),
+  withNote(ART.scream, "Munch made four versions, two in paint and two in pastel."),
+  withNote(ART.kiss, "Real gold leaf is laid into the paint."),
+  withNote(ART.ermine, "One of only four portraits of women Leonardo painted."),
+  withNote(ART.vanGogh1889, "One of his last self-portraits, made at Saint-Rémy."),
+  withNote(ART.meninas, "Velázquez put himself in it, brush in hand, at the left."),
+  withNote(ART.parasol, "Monet's wife Camille and their son Jean, painted outdoors."),
+  withNote(ART.milkmaid, "X-rays show Vermeer painted over a map on the back wall."),
+];
