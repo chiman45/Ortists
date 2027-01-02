@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
@@ -14,6 +13,8 @@ import '../../feed/widgets/post_card.dart' show Avatar;
 import '../providers/cart_providers.dart';
 import '../utils/money.dart';
 import '../widgets/buy_style.dart';
+import '../../../app/navigation.dart';
+import '../../../core/theme/ort_icons.dart';
 
 enum _Sort {
   featured('Featured'),
@@ -42,11 +43,11 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
   String _category = _all;
   _Sort _sort = _Sort.featured;
 
-  void _open(Post p) => context.push(Routes.post(p.id));
+  void _open(Post p) => context.openOnce(Routes.post(p.id));
 
   void _openCart() {
     if (!requireLogin(context, ref, action: 'see your cart')) return;
-    context.push('/cart');
+    context.openOnce(Routes.cart);
   }
 
   Future<void> _refresh() async {
@@ -284,7 +285,7 @@ class _CartButton extends StatelessWidget {
         backgroundColor: c.accent,
         textColor: c.accentInk,
         label: Text('$count'),
-        child: const Icon(Icons.shopping_cart_outlined),
+        child: const OrtIcon(OrtGlyph.bag),
       ),
     );
   }
@@ -433,7 +434,7 @@ class _Likes extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.favorite_border_rounded, size: 11, color: col),
+        OrtIcon(OrtGlyph.heart, size: 11, color: col),
         const SizedBox(width: 4),
         Text('$count', style: TextStyle(color: col, fontSize: 11)),
       ],

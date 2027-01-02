@@ -13,6 +13,8 @@ import '../../feed/providers/feed_providers.dart';
 import '../providers/cart_providers.dart';
 import '../utils/money.dart';
 import 'buy_style.dart';
+import '../../../app/navigation.dart';
+import '../../../app/router.dart';
 
 /// The price panel of a for-sale post (website: "Price & Buy" on `/feed/{id}`):
 /// buyer price, then Add to Cart and Buy Now. Renders nothing when the post
@@ -33,7 +35,7 @@ class _BuyBlockState extends ConsumerState<BuyBlock> {
   Future<void> _addToCart(bool inCart) async {
     if (!requireLogin(context, ref, action: 'buy this artwork')) return;
     if (inCart) {
-      unawaited(context.push('/cart'));
+      context.openOnce(Routes.cart);
       return;
     }
     if (_busy) return;

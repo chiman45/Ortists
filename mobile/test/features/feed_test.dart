@@ -117,7 +117,7 @@ void main() {
             profileRepositoryProvider.overrideWithValue(FakeProfileRepository(profile: _ready)),
             postRepositoryProvider.overrideWithValue(posts),
           ],
-          child: const OrtistsApp(googleFonts: false),
+          child: const OrtistsApp(),
         ),
       );
       await tester.pumpAndSettle();
@@ -152,7 +152,7 @@ void main() {
             authRepositoryProvider.overrideWithValue(auth),
             postRepositoryProvider.overrideWithValue(posts),
           ],
-          child: const OrtistsApp(googleFonts: false),
+          child: const OrtistsApp(),
         ),
       );
       await tester.pumpAndSettle();
@@ -253,7 +253,9 @@ void main() {
       expect(find.byKey(const Key('follow-button')), findsNothing);
       expect(find.text('₹15,600'), findsWidgets);
       expect(find.text('Oil'), findsOneWidget);
+      expect(find.byKey(const Key('wall-preview')), findsNothing); // no size listed: no mockup
     });
+
 
     testWidgets('search finds artists and artwork after typing pauses', (tester) async {
       await pumpApp(tester);

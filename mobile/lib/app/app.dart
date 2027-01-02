@@ -6,10 +6,7 @@ import 'router.dart';
 import 'splash.dart';
 
 class OrtistsApp extends ConsumerWidget {
-  const OrtistsApp({super.key, this.googleFonts = true, this.splash = true});
-
-  /// Off in widget tests (no network for font downloads).
-  final bool googleFonts;
+  const OrtistsApp({super.key, this.splash = true});
 
   /// The opening logo animation on a cold start.
   final bool splash;
@@ -19,8 +16,8 @@ class OrtistsApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Ortists',
       debugShowCheckedModeBanner: false,
-      theme: buildAppTheme(googleFonts: googleFonts),
-      darkTheme: buildAppTheme(googleFonts: googleFonts),
+      theme: buildAppTheme(),
+      darkTheme: buildAppTheme(),
       themeMode: ThemeMode.dark,
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) => SplashOverlay(enabled: splash, child: child ?? const SizedBox.shrink()),

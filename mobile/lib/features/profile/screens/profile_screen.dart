@@ -23,6 +23,8 @@ import 'address_screen.dart';
 import 'settings_screen.dart';
 import 'edit_profile_screen.dart';
 import 'follow_list_screen.dart';
+import '../../../app/navigation.dart';
+import '../../../core/theme/ort_icons.dart';
 
 /// A profile page. [username] == null is the signed-in user's own profile
 /// (the Profile tab); otherwise a public profile looked up by username or
@@ -331,7 +333,7 @@ class _ProfileViewState extends ConsumerState<_ProfileView> {
             key: const Key('profile-share'),
             tooltip: 'Share profile',
             onPressed: _share,
-            icon: const Icon(Icons.ios_share_rounded, size: 20),
+            icon: const OrtIcon(OrtGlyph.share, size: 20),
           ),
           if (widget.isMine)
             PopupMenuButton<String>(
@@ -666,7 +668,7 @@ class _ProfileViewState extends ConsumerState<_ProfileView> {
           // Visitors pay the artist's price plus the platform fee, so only the
           // artist sees their own figure here
           showPrice: widget.isMine && list[i].userId == _id,
-          onTap: () => context.push(Routes.post(list[i].id)),
+          onTap: () => context.openOnce(Routes.post(list[i].id)),
         ),
       ),
     );
@@ -963,7 +965,7 @@ class _PostTile extends StatelessWidget {
                     style: TextStyle(color: c.text2, fontSize: 12, fontWeight: FontWeight.w500),
                   ),
                 ),
-                Icon(Icons.favorite_border_rounded, size: 13, color: c.text5),
+                OrtIcon(OrtGlyph.heart, size: 13, color: c.text5),
                 const SizedBox(width: 3),
                 Text(compactCount(post.likesCount), style: TextStyle(color: c.text5, fontSize: 12)),
               ],

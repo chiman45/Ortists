@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/router.dart';
@@ -13,6 +12,7 @@ import '../providers/cart_providers.dart';
 import '../utils/money.dart';
 import '../widgets/buy_style.dart';
 import 'orders_screen.dart' show StatusChip;
+import '../../../app/navigation.dart';
 
 const _timeline = <({String key, String label, IconData icon})>[
   (key: 'paid', label: 'Order Placed', icon: Icons.inventory_2_outlined),
@@ -120,7 +120,7 @@ class _OrderBody extends StatelessWidget {
                 button: postId != null,
                 label: postId != null ? 'Open ${o.itemTitle}' : null,
                 child: GestureDetector(
-                  onTap: postId == null ? null : () => context.push(Routes.post(postId)),
+                  onTap: postId == null ? null : () => context.openOnce(Routes.post(postId)),
                   child: ArtThumb(url: image, width: 72, height: 88),
                 ),
               ),

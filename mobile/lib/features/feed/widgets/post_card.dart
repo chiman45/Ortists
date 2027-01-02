@@ -6,6 +6,7 @@ import '../../gallery/utils/money.dart';
 import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../data/models/post.dart';
+import '../../../core/theme/ort_icons.dart';
 
 /// Short count for likes and followers: 950, 1.2k, 34k, 1.5M.
 String compactCount(int n) {
@@ -77,7 +78,7 @@ class PostCard extends StatelessWidget {
                     style: TextStyle(color: c.text2, fontSize: 12, fontWeight: FontWeight.w500),
                   ),
                 ),
-                Icon(Icons.favorite_border_rounded, size: 13, color: c.text5),
+                OrtIcon(OrtGlyph.heart, size: 13, color: c.text5),
                 const SizedBox(width: 3),
                 Text(compactCount(post.likesCount), style: TextStyle(color: c.text5, fontSize: 12)),
               ],

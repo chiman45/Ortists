@@ -1,4 +1,7 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
@@ -6,9 +9,11 @@ import 'package:share_plus/share_plus.dart';
 import '../../../app/router.dart';
 import '../../create/screens/edit_post_screen.dart';
 import '../../gallery/widgets/buy_block.dart';
+import '../../gallery/widgets/wall_preview.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/config/env.dart';
+import '../../../core/theme/ort_icons.dart';
 import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
@@ -21,6 +26,7 @@ import '../providers/feed_providers.dart';
 import '../widgets/post_card.dart';
 import '../widgets/reaction_button.dart';
 import 'feed_screen.dart';
+import '../../../app/navigation.dart';
 
 /// One artwork: image, reactions, save, share, the artist with Follow,
 /// details, comments, and "More like this". Guests can read everything.
@@ -89,52 +95,73 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
     final c = context.colors;
     final detail = ref.watch(postDetailProvider(widget.postId));
     final mine = detail.value != null && detail.value!.post.userId == ref.watch(viewerIdProvider);
-    return Scaffold(
-      appBar: AppBar(
-        actions: [
-          if (mine)
-            IconButton(
-              tooltip: 'Edit post',
-              icon: const Icon(Icons.edit_outlined),
-              onPressed: () async {
-                final result = await context.push<EditPostResult>(Routes.editPost(widget.postId));
-                // The post is gone: leave its page too
-                if (result == EditPostResult.deleted && context.mounted) context.pop();
-              },
-            ),
-        ],
+    final top = MediaQuery.paddingOf(context).top;
+    // No top bar: the artwork runs up to the status bar and Back floats over it (like Pinterest)
+    final page = detail.when(
+      skipLoadingOnReload: true,
+      loading: () => Padding(
+        padding: EdgeInsets.only(top: top + 56),
+        child: const PostDetailSkeleton(),
       ),
-      body: detail.when(
-        skipLoadingOnReload: true,
-        loading: () => const PostDetailSkeleton(),
-        error: (e, _) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(Insets.xl),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  e is ApiException && e.isNotFound
-                      ? 'This artwork is no longer available.'
-                      : (e is ApiException ? e.message : 'Could not load this artwork.'),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: c.text3),
-                ),
-                const SizedBox(height: Insets.lg),
-                SecondaryButton(
-                  label: 'Try again',
-                  onPressed: () => ref.invalidate(postDetailProvider(widget.postId)),
-                ),
-              ],
-            ),
+      error: (e, _) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(Insets.xl),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                e is ApiException && e.isNotFound
+                    ? 'This artwork is no longer available.'
+                    : (e is ApiException ? e.message : 'Could not load this artwork.'),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: c.text3),
+              ),
+              const SizedBox(height: Insets.lg),
+              SecondaryButton(label: 'Try again', onPressed: () => ref.invalidate(postDetailProvider(widget.postId))),
+            ],
           ),
         ),
-        data: (d) => _body(d),
+      ),
+      data: (d) => _body(d, mine: mine),
+    );
+    return PopScope(
+      // Opened from a link or after publishing with nothing underneath: Back goes to the feed
+      canPop: context.canPop(),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) context.go(Routes.feed);
+      },
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: Scaffold(
+          body: Stack(
+            children: [
+              Positioned.fill(child: page),
+              Positioned(
+                // 8 in from the artwork's top and left edges, so its circle sits
+                // concentric with the artwork's corner (Radii.artwork = 21 + 8)
+                top: top + Insets.xs + Insets.sm,
+                left: Insets.sm + Insets.sm,
+                child: _FloatingButton(
+                  key: const Key('post-back'),
+                  glyph: OrtGlyph.back,
+                  tooltip: 'Back',
+                  onTap: () => context.canPop() ? context.pop() : context.go(Routes.feed),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
 
-  Widget _body(PostDetail d) {
+  Future<void> _edit() async {
+    final result = await context.push<EditPostResult>(Routes.editPost(widget.postId));
+    // The post is gone: leave its page too
+    if (result == EditPostResult.deleted && mounted) context.pop();
+  }
+
+  Widget _body(PostDetail d, {required bool mine}) {
     final c = context.colors;
     final post = d.post;
     final saved = _saved ?? d.saved;
@@ -150,14 +177,23 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
             children: [
               // Tap a picture to see it full screen (pinch or double-tap to zoom there).
               // Zooming inside the scrolling page fought with the scroll, so it lives in the viewer.
+              // With no picture, the details start below the floating Back button
+              SizedBox(height: MediaQuery.paddingOf(context).top + (post.images.isEmpty ? 58 : Insets.xs)),
               for (final (i, url) in post.images.indexed)
-                Semantics(
-                  button: true,
-                  label: 'View picture ${i + 1} full screen',
-                  child: GestureDetector(
-                    key: Key('post-image-$i'),
-                    onTap: () => openImageGallery(context, post.images, initialIndex: i, title: post.title),
-                    child: ArtworkImage(url: url, placeholderHeight: 320),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(Insets.sm, i == 0 ? 0 : Insets.sm, Insets.sm, 0),
+                  child: Semantics(
+                    button: true,
+                    label: 'View picture ${i + 1} full screen',
+                    child: GestureDetector(
+                      key: Key('post-image-$i'),
+                      onTap: () => openImageGallery(context, post.images, initialIndex: i, title: post.title),
+                      // Rounded all round, like a pin, instead of a hard-edged box
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(Radii.artwork),
+                        child: ArtworkImage(url: url, placeholderHeight: 320),
+                      ),
+                    ),
                   ),
                 ),
               Padding(
@@ -171,20 +207,25 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                         const SizedBox(width: Insets.sm),
                         _RoundIcon(
                           key: const Key('comment-button'),
-                          icon: Icons.mode_comment_outlined,
+                          glyph: OrtGlyph.comment,
                           tooltip: 'Comment',
                           onTap: _commentFocus.requestFocus,
                         ),
                         const SizedBox(width: Insets.sm),
-                        _RoundIcon(
-                          icon: Icons.ios_share_rounded,
-                          tooltip: 'Share',
-                          onTap: () => _share(post),
-                        ),
+                        _RoundIcon(glyph: OrtGlyph.share, tooltip: 'Share', onTap: () => _share(post)),
+                        if (mine) ...[
+                          const SizedBox(width: Insets.sm),
+                          _RoundIcon(
+                            key: const Key('edit-post'),
+                            glyph: OrtGlyph.edit,
+                            tooltip: 'Edit post',
+                            onTap: _edit,
+                          ),
+                        ],
                         const Spacer(),
                         _RoundIcon(
                           key: const Key('save-button'),
-                          icon: saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                          glyph: saved ? OrtGlyph.bookmarkFilled : OrtGlyph.bookmark,
                           tooltip: saved ? 'Saved' : 'Save',
                           color: saved ? c.accentText : null,
                           onTap: () => _toggleSave(saved),
@@ -197,14 +238,14 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                         // Tapping the artist opens their profile
                         InkWell(
                           customBorder: const CircleBorder(),
-                          onTap: () => context.push(Routes.user(post.userId)),
+                          onTap: () => context.openOnce(Routes.user(post.userId)),
                           child: Avatar(url: post.authorAvatar, size: 40),
                         ),
                         const SizedBox(width: Insets.md),
                         Expanded(
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
-                            onTap: () => context.push(Routes.user(post.userId)),
+                            onTap: () => context.openOnce(Routes.user(post.userId)),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -244,6 +285,8 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                     if (post.price != null) ...[
                       const SizedBox(height: Insets.lg),
                       BuyBlock(post: post), // buyer price, Add to Cart, Buy Now
+                      // See it on a wall, drawn to scale from the listed size (as on the website)
+                      WallPreview(imageUrl: post.imageUrl, dimensions: post.dimensions),
                     ],
                     const SizedBox(height: Insets.xl),
                     if (post.allowComments)
@@ -303,7 +346,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
               key: const Key('comment-send'),
               tooltip: 'Post comment',
               onPressed: _comment.text.trim().isEmpty ? null : _sendComment,
-              icon: const Icon(Icons.send_rounded, size: 18),
+              icon: const OrtIcon(OrtGlyph.send, size: 18),
             ),
           ],
         ),
@@ -381,9 +424,9 @@ class _CommentTile extends StatelessWidget {
 }
 
 class _RoundIcon extends StatelessWidget {
-  const _RoundIcon({super.key, required this.icon, required this.tooltip, required this.onTap, this.color});
+  const _RoundIcon({super.key, required this.glyph, required this.tooltip, required this.onTap, this.color});
 
-  final IconData icon;
+  final OrtGlyph glyph;
   final String tooltip;
   final VoidCallback onTap;
   final Color? color;
@@ -394,7 +437,7 @@ class _RoundIcon extends StatelessWidget {
     return IconButton(
       tooltip: tooltip,
       onPressed: onTap,
-      icon: Icon(icon, size: 20, color: color ?? c.text2),
+      icon: OrtIcon(glyph, size: 20, color: color ?? c.text2),
       style: IconButton.styleFrom(
         backgroundColor: c.subtle,
         minimumSize: const Size(44, 44),
@@ -402,4 +445,37 @@ class _RoundIcon extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A round, frosted button that floats over the artwork (Back).
+class _FloatingButton extends StatelessWidget {
+  const _FloatingButton({super.key, required this.glyph, required this.tooltip, required this.onTap});
+
+  final OrtGlyph glyph;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: tooltip,
+    child: Semantics(
+      button: true,
+      label: tooltip,
+      child: ClipOval(
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          child: Material(
+            color: Colors.black.withValues(alpha: 0.38),
+            child: InkWell(
+              onTap: onTap,
+              child: SizedBox.square(
+                dimension: 42,
+                child: Center(child: OrtIcon(glyph, size: 20, color: Colors.white)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }

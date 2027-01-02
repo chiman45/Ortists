@@ -19,6 +19,7 @@ import '../../profile/widgets/address_form.dart';
 import '../providers/cart_providers.dart';
 import '../utils/money.dart';
 import '../widgets/buy_style.dart';
+import '../../../core/theme/ort_icons.dart';
 
 // Checkout, in the order a buyer expects (same as the website's /checkout):
 //   1. Delivery address  → checked with the courier for this pincode
@@ -546,7 +547,7 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
           leading: _done != null
               ? const SizedBox.shrink()
               : IconButton(
-                  icon: const Icon(Icons.arrow_back_rounded),
+                  icon: const OrtIcon(OrtGlyph.back),
                   tooltip: !inFlow || _step == 1
                       ? 'Back'
                       : _step == 2

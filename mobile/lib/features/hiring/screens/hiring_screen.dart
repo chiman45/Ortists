@@ -14,6 +14,7 @@ import '../providers/hiring_providers.dart';
 import '../widgets/hiring_common.dart';
 import '../widgets/my_projects_view.dart';
 import 'hire_form_screen.dart';
+import '../../../core/theme/ort_icons.dart';
 
 enum _Tab { hire, projects }
 
@@ -216,7 +217,7 @@ class _HiringScreenState extends ConsumerState<HiringScreen> {
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       hintText: 'Search artists, styles or locations',
-                      prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                      prefixIcon: const OrtIcon(OrtGlyph.search, size: 20),
                       suffixIcon: _search.text.isEmpty
                           ? null
                           : IconButton(

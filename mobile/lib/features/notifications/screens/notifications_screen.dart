@@ -13,6 +13,7 @@ import '../../auth/widgets/login_prompt.dart';
 import '../../feed/providers/feed_providers.dart';
 import '../../hiring/providers/hiring_providers.dart';
 import '../providers/notification_providers.dart';
+import '../../../app/navigation.dart';
 
 /// Where a notification opens, as a website path — a port of `notifLink` in
 /// the website's `MainHeader.tsx`.
@@ -78,7 +79,7 @@ class NotificationsScreen extends ConsumerWidget {
     if (seg.isEmpty) return false;
     switch (seg.first) {
       case 'feed':
-        seg.length > 1 ? context.push(Routes.post(seg[1])) : context.go(Routes.feed);
+        seg.length > 1 ? context.openOnce(Routes.post(seg[1])) : context.go(Routes.feed);
         return true;
       case 'u' when seg.length > 1:
         context.push('/u/${seg[1]}');

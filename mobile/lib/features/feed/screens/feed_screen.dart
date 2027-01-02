@@ -13,6 +13,8 @@ import '../../gallery/providers/cart_providers.dart';
 import '../../notifications/providers/notification_providers.dart';
 import '../providers/feed_providers.dart';
 import '../widgets/post_card.dart';
+import '../../../app/navigation.dart';
+import '../../../core/theme/ort_icons.dart';
 
 enum _Tab { latest, popular }
 
@@ -56,7 +58,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
           IconButton(
             key: const Key('open-search'),
             tooltip: 'Search',
-            icon: const Icon(Icons.search_rounded),
+            icon: const OrtIcon(OrtGlyph.search),
             onPressed: () => context.push(Routes.search),
           ),
           IconButton(
@@ -64,16 +66,16 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             icon: Badge.count(
               count: ref.watch(cartCountProvider),
               isLabelVisible: ref.watch(cartCountProvider) > 0,
-              child: const Icon(Icons.shopping_bag_outlined),
+              child: const OrtIcon(OrtGlyph.bag),
             ),
-            onPressed: () => context.push(Routes.cart),
+            onPressed: () => context.openOnce(Routes.cart),
           ),
           IconButton(
             tooltip: 'Notifications',
             icon: Badge.count(
               count: ref.watch(unreadNotificationsProvider),
               isLabelVisible: ref.watch(unreadNotificationsProvider) > 0,
-              child: const Icon(Icons.notifications_none_rounded),
+              child: const OrtIcon(OrtGlyph.bell),
             ),
             onPressed: () => context.push(Routes.notifications),
           ),
@@ -206,7 +208,7 @@ class PostGrid extends StatelessWidget {
     itemBuilder: (context, i) => PostCard(
       key: ValueKey(posts[i].id),
       post: posts[i],
-      onTap: () => context.push(Routes.post(posts[i].id)),
+      onTap: () => context.openOnce(Routes.post(posts[i].id)),
     ),
   );
 }
