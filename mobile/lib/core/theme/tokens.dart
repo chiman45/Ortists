@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Ortists colours — mirror of the website's dark theme (`src/app/globals.css`)
 /// and the "Ortists colors" variables in the Figma wireframes.

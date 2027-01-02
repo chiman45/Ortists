@@ -126,6 +126,7 @@
 
 ## Log
 
+- 2027-01-02 — Flutter 3.50 deprecates `package:flutter/material.dart`: all imports moved to `package:material_ui/material_ui.dart` (direct dependency). `GoogleFonts.interTextTheme` still takes the old TextTheme, so `app_theme.dart` sets Inter per style (`_inter`). Analyze clean, 40 tests pass.
 - 2026-11-16 — P0-1: added `src/lib/apiAuth.ts` (`requireUser`, `viewerId`); 25 route handlers now use the signed-in user instead of client-sent ids, whitelist writable fields, and check ownership/participation. Curl: guest writes blocked, guest browsing still 200.
 - 2026-11-16 — P0-3: migration `019_device_tokens.sql` (user must run it) + `POST/DELETE /api/devices`.
 - 2026-11-16 — P1-1…P1-6: Flutter 3.47.6 project in `mobile/`, packages, theme tokens + buttons, dio client with Bearer interceptor and error mapping, bottom-tab router with placeholders, README. `flutter analyze` clean, 8 tests pass, debug APK builds.
