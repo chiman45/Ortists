@@ -85,11 +85,13 @@ abstract final class Insets {
   static const xs = 4.0, sm = 8.0, md = 12.0, lg = 16.0, xl = 24.0, xxl = 32.0;
 }
 
-/// Corners: artwork tiles 14 and the big artwork on its own page 22, rounded
-/// like pins (the owner asked for this in the app, instead of the website's
-/// square art); buttons and inputs 10, cards and panels 14. Pills stay round.
+/// Corners: artwork tiles 14, rounded like pins (the owner asked for this in
+/// the app, instead of the website's square art). The big artwork on its own
+/// page is 29: the floating Back button (42 round) sits 8 in from its corner,
+/// so 21 + 8 keeps the two curves concentric. Buttons and inputs 10, cards and
+/// panels 14. Pills stay round.
 abstract final class Radii {
-  static const art = 14.0, artwork = 22.0, button = 10.0, input = 10.0, card = 14.0, sheet = 14.0, pill = 999.0;
+  static const art = 14.0, artwork = 29.0, button = 10.0, input = 10.0, card = 14.0, sheet = 14.0, pill = 999.0;
 }
 
 extension OrtistsThemeX on BuildContext {

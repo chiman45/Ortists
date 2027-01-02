@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../app/router.dart';
 import '../../create/screens/edit_post_screen.dart';
 import '../../gallery/widgets/buy_block.dart';
+import '../../gallery/widgets/wall_preview.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/config/env.dart';
@@ -136,8 +137,10 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
             children: [
               Positioned.fill(child: page),
               Positioned(
-                top: top + Insets.sm,
-                left: Insets.lg,
+                // 8 in from the artwork's top and left edges, so its circle sits
+                // concentric with the artwork's corner (Radii.artwork = 21 + 8)
+                top: top + Insets.xs + Insets.sm,
+                left: Insets.sm + Insets.sm,
                 child: _FloatingButton(
                   key: const Key('post-back'),
                   glyph: OrtGlyph.back,
@@ -282,6 +285,8 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                     if (post.price != null) ...[
                       const SizedBox(height: Insets.lg),
                       BuyBlock(post: post), // buyer price, Add to Cart, Buy Now
+                      // See it on a wall, drawn to scale from the listed size (as on the website)
+                      WallPreview(imageUrl: post.imageUrl, dimensions: post.dimensions),
                     ],
                     const SizedBox(height: Insets.xl),
                     if (post.allowComments)
