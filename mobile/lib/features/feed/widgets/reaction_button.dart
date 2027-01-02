@@ -88,16 +88,16 @@ class _ReactionButtonState extends ConsumerState<ReactionButton> {
                 _picker.show();
               },
               child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 44),
+                constraints: const BoxConstraints(minHeight: 40),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding: const EdgeInsets.symmetric(horizontal: Insets.md),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (mine != null)
                         Text(mine.emoji, style: const TextStyle(fontSize: 16))
                       else
-                        Icon(Icons.favorite_border_rounded, size: 18, color: color),
+                        Icon(Icons.favorite_border_rounded, size: 16, color: color),
                       for (final r in top.where((r) => r.key != mine?.key))
                         Padding(
                           padding: const EdgeInsets.only(left: 2),
@@ -107,7 +107,12 @@ class _ReactionButtonState extends ConsumerState<ReactionButton> {
                       Text(
                         compactCount(_state.count),
                         key: const Key('reaction-count'),
-                        style: TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: 14),
+                        style: OrtistsType.small.copyWith(
+                          color: color,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 14,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                       ),
                     ],
                   ),
@@ -146,8 +151,9 @@ class _Picker extends StatelessWidget {
           offset: const Offset(0, -8),
           child: Material(
             key: const Key('reaction-picker'),
-            color: const Color(0xFF1C1C1C),
+            color: c.raised,
             elevation: 12,
+            shadowColor: c.shadow,
             shape: StadiumBorder(side: BorderSide(color: c.border)),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),

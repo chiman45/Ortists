@@ -17,8 +17,8 @@ class Reaction {
     Reaction('fire', '🔥', 'Fire', Color(0xFFF97316)),
     Reaction('funny', '😂', 'Funny', Color(0xFFF59E0B)),
     Reaction('wow', '😮', 'Wow', Color(0xFFEAB308)),
-    Reaction('clap', '👏', 'Applause', Color(0xFF10B981)),
-    Reaction('inspire', '🎨', 'Inspiring', Color(0xFF9B7CF5)),
+    Reaction('clap', '👏', 'Applause', Color(0xFF4CC38A)), // --positive
+    Reaction('inspire', '🎨', 'Inspiring', Color(0xFFEFE9DE)), // --text-1
   ];
 
   /// Unknown keys count as a plain like, as on the server.

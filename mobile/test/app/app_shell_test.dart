@@ -15,7 +15,7 @@ void main() {
           authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
           postRepositoryProvider.overrideWithValue(FakePostRepository()),
         ],
-        child: const OrtistsApp(googleFonts: false),
+        child: const OrtistsApp(),
       ),
     );
     await tester.pumpAndSettle();
@@ -33,11 +33,11 @@ void main() {
   testWidgets('switching tabs shows that screen', (tester) async {
     await pumpApp(tester);
 
-    await tester.tap(find.byIcon(Icons.storefront_outlined));
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Gallery')));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Gallery'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.person_outline_rounded));
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Profile')));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Profile'), findsOneWidget);
   });
@@ -45,6 +45,6 @@ void main() {
   testWidgets('uses the dark Ortists background', (tester) async {
     await pumpApp(tester);
     final theme = Theme.of(tester.element(find.byType(NavigationBar)));
-    expect(theme.scaffoldBackgroundColor, const Color(0xFF151515));
+    expect(theme.scaffoldBackgroundColor, const Color(0xFF161513));
   });
 }

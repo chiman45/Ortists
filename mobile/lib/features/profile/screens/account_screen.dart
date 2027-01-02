@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/auth/session.dart';
+import '../../../core/theme/nav_icons.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/theme/widgets.dart';
 
@@ -33,17 +34,14 @@ class AccountScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.person_outline_rounded, size: 44, color: c.accentText),
-                    const SizedBox(height: Insets.md),
-                    const Text(
-                      'Your profile lives here',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: Insets.xs),
+                    NavIcon(NavGlyph.profile, size: 36, color: c.text5),
+                    const SizedBox(height: Insets.lg),
+                    const Text('Your profile lives here', textAlign: TextAlign.center, style: OrtistsType.h2),
+                    const SizedBox(height: Insets.sm),
                     Text(
                       'Log in to post your work, follow artists and track orders.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: c.text4),
+                      style: OrtistsType.body.copyWith(color: c.text3),
                     ),
                     const SizedBox(height: Insets.xl),
                     PrimaryButton(
@@ -78,12 +76,9 @@ class AccountScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          s.profile?.displayName ?? user.name,
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                        ),
+                        Text(s.profile?.displayName ?? user.name, style: OrtistsType.h3),
                         if (user.email != null)
-                          Text(user.email!, style: TextStyle(color: c.text4, fontSize: 13)),
+                          Text(user.email!, style: OrtistsType.small.copyWith(color: c.text4)),
                       ],
                     ),
                   ),
@@ -95,7 +90,7 @@ class AccountScreen extends ConsumerWidget {
                   child: Row(
                     children: [
                       Expanded(
-                        child: Text(s.syncError!, style: TextStyle(color: c.danger, fontSize: 13)),
+                        child: Text(s.syncError!, style: OrtistsType.small.copyWith(color: c.danger)),
                       ),
                       TextButton(
                         onPressed: () => ref.read(sessionProvider.notifier).refresh(),

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/theme/widgets.dart';
 import '../../../data/models/profile.dart';
 import '../../../data/repositories/post_repository.dart';
 import '../../feed/screens/feed_screen.dart';
@@ -90,7 +91,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         child: Text(
           text,
           textAlign: TextAlign.center,
-          style: TextStyle(color: c.text4),
+          style: OrtistsType.body.copyWith(color: c.text4),
         ),
       ),
     );
@@ -118,7 +119,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 if (r.posts.isNotEmpty) ...[
                   const SliverToBoxAdapter(child: _Heading('Artwork')),
                   SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: Insets.md),
+                    padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
                     sliver: PostGrid(posts: r.posts),
                   ),
                 ],
@@ -136,8 +137,8 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.lg, Insets.lg, Insets.sm),
-    child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+    padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.xl, Insets.lg, Insets.md),
+    child: WallLabel(text),
   );
 }
 
@@ -156,7 +157,7 @@ class _AccountTile extends StatelessWidget {
         profile.displayName ?? handle,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontWeight: FontWeight.w600),
+        style: OrtistsType.body.copyWith(fontWeight: FontWeight.w500, height: 1.3),
       ),
       subtitle: sub.isEmpty
           ? null
@@ -164,7 +165,7 @@ class _AccountTile extends StatelessWidget {
               sub,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: c.text4, fontSize: 12),
+              style: OrtistsType.small.copyWith(color: c.text5),
             ),
       trailing: FollowChip(userId: profile.clerkId),
     );

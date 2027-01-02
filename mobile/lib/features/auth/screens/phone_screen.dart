@@ -71,7 +71,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
               Text(
                 'Add your phone number to finish setting up your account. We use it for order and '
                 "commission updates — it's never shown publicly.",
-                style: TextStyle(color: c.text3, fontSize: 14, height: 1.4),
+                style: OrtistsType.body.copyWith(color: c.text3),
               ),
               const SizedBox(height: Insets.xl),
               TextField(
@@ -92,6 +92,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
               PrimaryButton(
                 key: const Key('save-phone'),
                 label: 'Continue',
+                expand: true,
                 loading: _saving,
                 onPressed: _save,
               ),

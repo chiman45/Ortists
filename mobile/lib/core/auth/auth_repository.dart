@@ -18,9 +18,10 @@ abstract interface class AuthRepository {
   /// Completes sign-up with the emailed code; the user is signed in afterwards.
   Future<void> verifyEmailCode(String code);
 
-  /// Signs in. Returns [SignInResult.needsEmailCode] when the login service
-  /// wants a code it just emailed (new device); finish with [verifySignInCode].
-  Future<SignInResult> signIn({required String email, required String password});
+  /// Starts a log-in by emailing a 6-digit code; finish with [verifySignInCode].
+  /// The login service signs people in by email code (or Google), so this works
+  /// for every account, including ones made with Google that have no password.
+  Future<void> sendSignInCode(String email);
 
   Future<void> verifySignInCode(String code);
 
@@ -31,8 +32,6 @@ abstract interface class AuthRepository {
 
   void dispose();
 }
-
-enum SignInResult { signedIn, needsEmailCode }
 
 /// A login failure with a message that can be shown to the user as-is.
 class AuthException implements Exception {

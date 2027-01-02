@@ -19,6 +19,23 @@ const _ready = Profile(clerkId: 'user_1', agreementVersion: 'v2', phone: '987654
 
 void main() {
   group('Post', () {
+    test('image_url as a JSON array string gives each URL, cover first', () {
+      final p = Post.fromJson({
+        'id': 'p1',
+        'image_url': '["https://x/1.jpg","https://x/2.jpg"]',
+        'gallery_urls': <String>[],
+      });
+      expect(p.imageUrls, ['https://x/1.jpg', 'https://x/2.jpg']);
+      expect(p.cover, 'https://x/1.jpg');
+      expect(p.images, ['https://x/1.jpg', 'https://x/2.jpg']);
+    });
+
+    test('image_url as a plain URL or empty still works', () {
+      expect(Post.fromJson({'id': 'p1', 'image_url': 'https://x/1.jpg'}).cover, 'https://x/1.jpg');
+      expect(Post.fromJson({'id': 'p2', 'image_url': ''}).cover, '');
+      expect(Post.fromJson({'id': 'p3', 'image_url': '[not json'}).imageUrls, ['[not json']);
+    });
+
     test('for-sale posts keep price and size inside the description', () {
       final p = Post.fromJson({
         'id': 'p1',
@@ -116,7 +133,7 @@ void main() {
             profileRepositoryProvider.overrideWithValue(FakeProfileRepository(profile: _ready)),
             postRepositoryProvider.overrideWithValue(posts),
           ],
-          child: const OrtistsApp(googleFonts: false),
+          child: const OrtistsApp(),
         ),
       );
       await tester.pumpAndSettle();
@@ -151,7 +168,7 @@ void main() {
             authRepositoryProvider.overrideWithValue(auth),
             postRepositoryProvider.overrideWithValue(posts),
           ],
-          child: const OrtistsApp(googleFonts: false),
+          child: const OrtistsApp(),
         ),
       );
       await tester.pumpAndSettle();
@@ -225,13 +242,14 @@ void main() {
       expect(posts.following, {'artist_1'});
       expect(find.text('Following'), findsOneWidget);
 
-      expect(find.text('Comments (0)'), findsOneWidget);
+      expect(find.text('Comments'), findsOneWidget);
+      expect(find.byKey(const Key('comments-count')), findsNothing);
       await tester.enterText(find.byKey(const Key('comment-input')), 'Beautiful colours!');
       await tester.pump();
       await tester.tap(find.byKey(const Key('comment-send')));
       await tester.pumpAndSettle();
       expect(find.text('Beautiful colours!'), findsOneWidget);
-      expect(find.text('Comments (1)'), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(const Key('comments-count'))).data, '1');
       expect(find.text('Asha Rao'), findsOneWidget);
     });
 

@@ -1,88 +1,148 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'tokens.dart';
 
-/// Dark theme only in v1 (matches the website default).
-/// [googleFonts] is off in tests, which can't download the Inter font.
-ThemeData buildAppTheme({bool googleFonts = true}) {
+/// Dark theme only in v1: the website's default warm studio near-black.
+/// Archivo everywhere (bundled, see pubspec); sizes follow [OrtistsType].
+ThemeData buildAppTheme() {
   const c = OrtistsColors.dark;
-  final base = ThemeData(
+
+  final text = TextTheme(
+    displayLarge: OrtistsType.display,
+    displayMedium: OrtistsType.h1,
+    displaySmall: OrtistsType.h1,
+    headlineLarge: OrtistsType.h1,
+    headlineMedium: OrtistsType.h2,
+    headlineSmall: OrtistsType.h2,
+    titleLarge: OrtistsType.h3,
+    titleMedium: OrtistsType.body.copyWith(fontWeight: FontWeight.w500, height: 1.4),
+    titleSmall: OrtistsType.small.copyWith(fontWeight: FontWeight.w500),
+    bodyLarge: OrtistsType.body,
+    bodyMedium: OrtistsType.body,
+    bodySmall: OrtistsType.small,
+    labelLarge: OrtistsType.body.copyWith(fontWeight: FontWeight.w500, height: 1.2),
+    labelMedium: OrtistsType.small.copyWith(fontWeight: FontWeight.w500),
+    labelSmall: const TextStyle(fontSize: 11, height: 1.3, fontWeight: FontWeight.w500),
+  ).apply(fontFamily: OrtistsType.family, bodyColor: c.text1, displayColor: c.text1);
+
+  OutlineInputBorder field(Color color) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(Radii.ui),
+    borderSide: BorderSide(color: color),
+  );
+  const uiShape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.ui)));
+
+  return ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
+    fontFamily: OrtistsType.family,
+    textTheme: text,
     scaffoldBackgroundColor: c.bg,
+    canvasColor: c.bg,
+    dividerColor: c.border,
+    splashFactory: NoSplash.splashFactory,
+    highlightColor: c.hover,
     colorScheme: ColorScheme.dark(
-      primary: c.accent,
-      secondary: c.pink,
+      // No colour accent in the chrome: selection and focus use the ink.
+      primary: c.text1,
+      onPrimary: c.bg,
+      secondary: c.text2,
+      onSecondary: c.bg,
       surface: c.bg,
-      error: c.danger,
-      onPrimary: Colors.white,
       onSurface: c.text1,
+      onSurfaceVariant: c.text3,
+      surfaceContainerLowest: c.bg,
+      surfaceContainerLow: c.raised,
+      surfaceContainer: c.raised,
+      surfaceContainerHigh: c.raised,
+      surfaceContainerHighest: c.raised,
+      outline: c.borderCard,
+      outlineVariant: c.border,
+      error: c.danger,
+      onError: c.text1,
     ),
     extensions: const [c],
-  );
-
-  final TextTheme raw = googleFonts ? _inter(base.textTheme) : base.textTheme;
-  final text = raw.apply(bodyColor: c.text1, displayColor: c.text1);
-
-  final inputBorder = OutlineInputBorder(
-    borderRadius: BorderRadius.circular(Radii.input),
-    borderSide: BorderSide(color: c.border),
-  );
-
-  return base.copyWith(
-    textTheme: text,
+    iconTheme: IconThemeData(color: c.icon, size: 22),
     appBarTheme: AppBarTheme(
       backgroundColor: c.bg,
       foregroundColor: c.text1,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+      centerTitle: false,
+      titleTextStyle: text.titleLarge,
     ),
-    dividerColor: c.border,
+    dividerTheme: DividerThemeData(color: c.border, thickness: 1, space: 1),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: c.input,
-      hintStyle: TextStyle(color: c.text5),
-      labelStyle: TextStyle(color: c.text4),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      border: inputBorder,
-      enabledBorder: inputBorder,
-      focusedBorder: inputBorder.copyWith(borderSide: BorderSide(color: c.accent)),
-      errorBorder: inputBorder.copyWith(borderSide: BorderSide(color: c.danger)),
+      hintStyle: OrtistsType.body.copyWith(color: c.text6),
+      labelStyle: OrtistsType.body.copyWith(color: c.text4),
+      floatingLabelStyle: OrtistsType.small.copyWith(color: c.text3),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      border: field(c.borderCard),
+      enabledBorder: field(c.borderCard),
+      focusedBorder: field(c.text4),
+      errorBorder: field(c.danger),
+      focusedErrorBorder: field(c.danger),
     ),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: c.text1,
+      selectionColor: c.muted,
+      selectionHandleColor: c.text1,
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: c.text2,
+        textStyle: OrtistsType.small.copyWith(fontWeight: FontWeight.w500),
+        shape: uiShape,
+      ),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: c.text2, linearTrackColor: c.muted),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: c.bg,
-      indicatorColor: c.accent.withValues(alpha: 0.18),
-      labelTextStyle: WidgetStatePropertyAll(text.labelSmall),
+      surfaceTintColor: Colors.transparent,
+      indicatorColor: Colors.transparent,
+      height: 64,
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (s) => text.labelSmall!.copyWith(color: s.contains(WidgetState.selected) ? c.text1 : c.text5),
+      ),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (s) => IconThemeData(size: 24, color: s.contains(WidgetState.selected) ? c.text1 : c.text5),
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: c.raised,
+      surfaceTintColor: Colors.transparent,
+      dragHandleColor: c.muted,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.card))),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: c.raised,
+      surfaceTintColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Radii.card))),
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: c.raised,
+      surfaceTintColor: Colors.transparent,
+      shape: uiShape,
+      textStyle: OrtistsType.small.copyWith(color: c.text1),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      backgroundColor: const Color(0xFF242424),
-      contentTextStyle: TextStyle(color: c.text1),
+      backgroundColor: c.raised,
+      contentTextStyle: OrtistsType.small.copyWith(color: c.text1),
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(Radii.ui)),
+        side: BorderSide(color: c.borderCard),
+      ),
     ),
-  );
-}
-
-/// Inter on every style. `GoogleFonts.interTextTheme` still takes the old
-/// `package:flutter/material.dart` TextTheme, so each style is set directly.
-TextTheme _inter(TextTheme t) {
-  TextStyle? f(TextStyle? s) => s == null ? null : GoogleFonts.inter(textStyle: s);
-  return t.copyWith(
-    displayLarge: f(t.displayLarge),
-    displayMedium: f(t.displayMedium),
-    displaySmall: f(t.displaySmall),
-    headlineLarge: f(t.headlineLarge),
-    headlineMedium: f(t.headlineMedium),
-    headlineSmall: f(t.headlineSmall),
-    titleLarge: f(t.titleLarge),
-    titleMedium: f(t.titleMedium),
-    titleSmall: f(t.titleSmall),
-    bodyLarge: f(t.bodyLarge),
-    bodyMedium: f(t.bodyMedium),
-    bodySmall: f(t.bodySmall),
-    labelLarge: f(t.labelLarge),
-    labelMedium: f(t.labelMedium),
-    labelSmall: f(t.labelSmall),
+    chipTheme: ChipThemeData(
+      backgroundColor: c.subtle,
+      selectedColor: c.buyBg,
+      side: BorderSide(color: c.border),
+      shape: uiShape,
+      labelStyle: OrtistsType.small.copyWith(color: c.text2, fontWeight: FontWeight.w500),
+      secondaryLabelStyle: OrtistsType.small.copyWith(color: c.buyText, fontWeight: FontWeight.w500),
+      showCheckmark: false,
+    ),
   );
 }

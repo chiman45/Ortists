@@ -36,7 +36,7 @@
 - [x] **P1-1** `flutter create` in `mobile/` with org `art.ortist` (confirm IDs first: PRD §12). Android + iOS only.
 - [x] **P1-2** Add packages from PRD §3; strict lints; `dev` / `prod` flavors with `--dart-define` for the API base URL.
 - [x] **P1-3** Folder structure (PRD §4), dio client + error mapping, auth interceptor stub.
-- [x] **P1-4** Theme: tokens from PRD §8 as `ThemeExtension`, Inter font, primary gradient button, yellow Follow button, inputs, chips, cards.
+- [x] **P1-4** Theme: tokens as `ThemeExtension` (2027-01-02: replaced by the website's DESIGN.md look: Archivo/Newsreader, off-white primary, neutral Follow, gilt for acquire).
 - [x] **P1-5** go_router with bottom nav shell (Feed · Gallery · Create · Hiring · Profile) and placeholder screens.
 - [x] **P1-6** CI-ready scripts: `flutter analyze`, `flutter test`, format check.
 
@@ -44,7 +44,7 @@
 
 - [x] **P2-1** Spike (see Decisions): does `clerk_flutter` support email+password + email code, Google OAuth, session JWT, sign-out? Write the result in Decisions.
 - [~] **P2-2** (Built + widget-tested with fakes. NOT yet run against real Clerk on a device.) Implement sign-up (email, phone, password; phone uniqueness check via `/api/profile/phone`; email code).
-- [~] **P2-3** Email sign-in built (incl. emailed-code second step), same caveat as P2-2. **Google sign-in BLOCKED:** needs Google Cloud OAuth clients (Web + Android + iOS), part of the Clerk production setup.
+- [~] **P2-3** Email sign-in built: email, then emailed code (2027-01-02: no password, because the Clerk instance's sign-in factor is `email_code`, and Google-made accounts have no password). **Google sign-in BLOCKED:** needs Google Cloud OAuth clients (Web + Android + iOS), part of the Clerk production setup.
 - [~] **P2-4** (Done in code: Clerk persists the session, `tokenGetterProvider` sends the Bearer token, logout on the Profile tab. Real Bearer call against the API still unverified: finishes P0-2.) Session: secure storage, token refresh in the interceptor, logout.
 - [x] **P2-5** Post-login gates: agreements (`agreement_version`) and phone required.
 - [x] **P2-6** (`requireLogin(context, ref)` in `features/auth/widgets/login_prompt.dart` — call it before every like/follow/comment/buy/post.) Guest mode: browsing allowed, login sheet on any action.
@@ -117,6 +117,7 @@
 | 2026-11-16 | Plain Riverpod 3 providers, no codegen (yet) | Less build_runner churn; can add `riverpod_annotation` later |
 | 2026-11-16 | `google_fonts` pinned to 8.x | 9.x depends on `material_ui`, whose `TextTheme` clashes with `flutter/material` |
 | 2026-11-16 | Auth: `clerk_flutter` 0.0.18-beta with **custom UI** (`ClerkAuth.of(context)`: `attemptSignUp`, `attemptSignIn`, `sessionToken().jwt`, `signOut`) | Supports email+password+code, Google, session JWT. Beta + community-maintained: pin the exact version, wrap it behind our own `AuthRepository` so it can be swapped |
+| 2027-01-02 | Log in = email + emailed code (`sendSignInCode` → `verifySignInCode`); sign-up keeps email + phone + password + code | The Clerk instance signs in by `email_code` or Google only; password log-in failed with "verification strategy is not valid" for Google-made accounts |
 | 2026-11-16 | Google sign-in on Android uses native `google_sign_in` → `auth.idTokenSignIn(provider: google)`; WebView `ssoSignIn` only on iOS | Google blocks OAuth in in-app browsers. Needs Google Cloud OAuth clients (Web + Android + iOS), done with the Clerk production setup |
 | 2026-11-16 | Phone goes in Clerk `unsafeMetadata` (`attemptSignUp(metadata:)`, found in the SDK source) **and** in `POST /api/profile/sync` right after the code is verified | Same as the website; the sync call means the phone step is skipped for app sign-ups |
 | 2026-11-16 | Agreement version comes from new public `GET /api/agreements`, not a constant in the app | Old app versions must still re-ask when the documents change |
@@ -126,6 +127,8 @@
 
 ## Log
 
+- 2027-01-02 — Design match with the website (DESIGN.md): warm dark tokens, Archivo + Newsreader bundled (static cuts in `assets/fonts`, `google_fonts` removed), `OrtistsType` scale = web `t-*`, radii 2/10/14, gilt only for acquire (`GiltButton`, price), neutral Follow, website nav icons (`nav_icons.dart`, flutter_svg), login/feed/post/search/account/welcome restyled like their web pages. 41 tests pass, analyze clean.
+- 2027-01-02 — First run on a real phone (Android, wireless adb): feed loads. Fixed: images were broken because `image_url` can be a JSON array string; `Post.imageUrls`/`cover` mirror `src/lib/imageUrl.ts`. Log in switched to email code. 41 tests pass, analyze clean.
 - 2027-01-02 — Flutter 3.50 deprecates `package:flutter/material.dart`: all imports moved to `package:material_ui/material_ui.dart` (direct dependency). `GoogleFonts.interTextTheme` still takes the old TextTheme, so `app_theme.dart` sets Inter per style (`_inter`). Analyze clean, 40 tests pass. Android build tools raised to what Flutter 3.50 requires: Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20.
 - 2026-11-16 — P0-1: added `src/lib/apiAuth.ts` (`requireUser`, `viewerId`); 25 route handlers now use the signed-in user instead of client-sent ids, whitelist writable fields, and check ownership/participation. Curl: guest writes blocked, guest browsing still 200.
 - 2026-11-16 — P0-3: migration `019_device_tokens.sql` (user must run it) + `POST/DELETE /api/devices`.

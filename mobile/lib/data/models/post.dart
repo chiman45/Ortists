@@ -67,6 +67,31 @@ abstract class Post with _$Post {
     return (text ?? '').trim().isEmpty ? null : text!.trim();
   }
 
-  /// All images: the cover first, then any extra gallery images.
-  List<String> get images => [if (imageUrl.isNotEmpty) imageUrl, ...galleryUrls.where((u) => u != imageUrl)];
+  /// `image_url` is either a plain URL or a JSON array string
+  /// (`'["url1","url2"]'`, multi-image posts). Mirrors `src/lib/imageUrl.ts`;
+  /// never read [imageUrl] raw.
+  List<String> get imageUrls {
+    final s = imageUrl.trim();
+    if (s.startsWith('[')) {
+      try {
+        final v = jsonDecode(s);
+        if (v is List) return v.whereType<String>().where((u) => u.isNotEmpty).toList();
+      } on FormatException {
+        // Not JSON after all: fall through and treat it as one URL.
+      }
+    }
+    return s.isEmpty ? const [] : [s];
+  }
+
+  /// First (cover) image, or '' when the post has none.
+  String get cover {
+    final urls = imageUrls;
+    return urls.isEmpty ? '' : urls.first;
+  }
+
+  /// All images: those in `image_url` first, then any extra gallery images.
+  List<String> get images {
+    final urls = imageUrls;
+    return [...urls, ...galleryUrls.where((u) => u.isNotEmpty && !urls.contains(u))];
+  }
 }

@@ -33,7 +33,6 @@ class FakeAuthRepository implements AuthRepository {
   final calls = <String>[];
 
   String? signInError;
-  SignInResult signInResult = SignInResult.signedIn;
   String? signUpError;
   String? codeError;
 
@@ -63,11 +62,9 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<SignInResult> signIn({required String email, required String password}) async {
-    calls.add('signIn $email');
+  Future<void> sendSignInCode(String email) async {
+    calls.add('sendSignInCode $email');
     if (signInError != null) throw AuthException(signInError!);
-    if (signInResult == SignInResult.signedIn) _set(testUser);
-    return signInResult;
   }
 
   @override

@@ -2,7 +2,64 @@ import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
 
-/// Purple-gradient primary button (Save, Buy now, Publish…), like the website.
+/// Filled 48px button, shared by [PrimaryButton] and [GiltButton].
+class _FilledAction extends StatelessWidget {
+  const _FilledAction({
+    required this.label,
+    required this.onPressed,
+    required this.background,
+    required this.foreground,
+    this.icon,
+    this.loading = false,
+    this.expand = false,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final Color background, foreground;
+  final IconData? icon;
+  final bool loading, expand;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null && !loading;
+    return Opacity(
+      opacity: enabled ? 1 : 0.5,
+      child: Material(
+        color: background,
+        borderRadius: BorderRadius.circular(Radii.ui),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Radii.ui),
+          onTap: enabled ? onPressed : null,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              child: Row(
+                mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (loading)
+                    SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: foreground))
+                  else if (icon != null)
+                    Icon(icon, size: 18, color: foreground),
+                  if (loading || icon != null) const SizedBox(width: Insets.sm),
+                  Text(
+                    label,
+                    style: OrtistsType.body.copyWith(color: foreground, fontWeight: FontWeight.w500, height: 1.2),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The one primary action on a screen (Continue, Publish, Save): warm
+/// off-white with ink text, like the website's `--buy-bg` buttons.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
@@ -22,51 +79,51 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final enabled = onPressed != null && !loading;
-    final child = Row(
-      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        if (loading)
-          const SizedBox(
-            width: 16,
-            height: 16,
-            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-          )
-        else if (icon != null)
-          Icon(icon, size: 16, color: Colors.white),
-        if (loading || icon != null) const SizedBox(width: Insets.sm),
-        Text(
-          label,
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14),
-        ),
-      ],
-    );
-
-    return Opacity(
-      opacity: enabled ? 1 : 0.5,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: c.primaryGradient,
-          borderRadius: BorderRadius.circular(Radii.button),
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(Radii.button),
-            onTap: enabled ? onPressed : null,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 44),
-              child: Padding(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11), child: child),
-            ),
-          ),
-        ),
-      ),
+    return _FilledAction(
+      label: label,
+      onPressed: onPressed,
+      background: c.buyBg,
+      foreground: c.buyText,
+      icon: icon,
+      loading: loading,
+      expand: expand,
     );
   }
 }
 
-/// Outlined secondary button (Share, Cancel, Upload photo…).
+/// Gilt button, only for acquiring art: Buy now, Hire an artist.
+class GiltButton extends StatelessWidget {
+  const GiltButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.loading = false,
+    this.expand = false,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final bool loading;
+  final bool expand;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return _FilledAction(
+      label: label,
+      onPressed: onPressed,
+      background: c.accent,
+      foreground: c.accentInk,
+      icon: icon,
+      loading: loading,
+      expand: expand,
+    );
+  }
+}
+
+/// Quiet outlined button (Share, Cancel, Upload photo…).
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({super.key, required this.label, required this.onPressed, this.icon});
 
@@ -79,21 +136,23 @@ class SecondaryButton extends StatelessWidget {
     final c = context.colors;
     return OutlinedButton.icon(
       onPressed: onPressed,
-      icon: icon == null ? null : Icon(icon, size: 16),
+      icon: icon == null ? null : Icon(icon, size: 18),
       label: Text(label),
       style: OutlinedButton.styleFrom(
         foregroundColor: c.text1,
-        minimumSize: const Size(44, 44),
-        side: BorderSide(color: c.border),
-        backgroundColor: c.subtle,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.button)),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        minimumSize: const Size(48, 48),
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        side: BorderSide(color: c.borderCard),
+        backgroundColor: c.card,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.ui)),
+        textStyle: OrtistsType.body.copyWith(fontWeight: FontWeight.w500, height: 1.2),
       ),
     );
   }
 }
 
-/// Yellow Follow button used on every page (website `followStyle()`).
+/// Follow button everywhere (website `followStyle()`). Neutral on purpose:
+/// solid ink when not following, a quiet outline once following.
 class FollowButton extends StatelessWidget {
   const FollowButton({super.key, required this.following, required this.onPressed});
 
@@ -103,24 +162,23 @@ class FollowButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final y = c.followYellow;
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
         minimumSize: const Size(44, 36),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        backgroundColor: following ? y.withValues(alpha: 0.12) : y,
-        foregroundColor: following ? y : c.onFollow,
-        side: BorderSide(color: following ? y.withValues(alpha: 0.45) : y),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.button)),
-        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+        backgroundColor: following ? Colors.transparent : c.buyBg,
+        foregroundColor: following ? c.text2 : c.buyText,
+        side: BorderSide(color: following ? c.borderCard : c.buyBg),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.ui)),
+        textStyle: OrtistsType.small.copyWith(fontWeight: FontWeight.w500),
       ),
       child: Text(following ? 'Following' : 'Follow'),
     );
   }
 }
 
-/// Glass card surface (website GLASS pattern without the blur).
+/// Card surface: faint ink fill, hairline border, card corners.
 class GlassCard extends StatelessWidget {
   const GlassCard({super.key, required this.child, this.padding = const EdgeInsets.all(Insets.lg)});
 
@@ -135,9 +193,21 @@ class GlassCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: c.card,
         borderRadius: BorderRadius.circular(Radii.card),
-        border: Border.all(color: c.border),
+        border: Border.all(color: c.borderCard),
       ),
       child: child,
     );
   }
+}
+
+/// Museum wall label: small expanded caps (website `t-label`), e.g. "(Welcome back)".
+class WallLabel extends StatelessWidget {
+  const WallLabel(this.text, {super.key, this.color});
+
+  final String text;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) =>
+      Text(text.toUpperCase(), style: OrtistsType.label.copyWith(color: color ?? context.colors.text4));
 }

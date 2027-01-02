@@ -46,14 +46,34 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     final feed = ref.watch(feedProvider);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ORTISTS', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1.2)),
-        centerTitle: false,
+        titleSpacing: Insets.lg,
+        title: Image.asset('assets/images/ortists-badge.png', width: 32, height: 32, semanticLabel: 'Ortists'),
         actions: [
-          IconButton(
-            key: const Key('open-search'),
-            tooltip: 'Search',
-            icon: const Icon(Icons.search_rounded),
-            onPressed: () => context.push(Routes.search),
+          // Same quiet search field-button as the website header.
+          Padding(
+            padding: const EdgeInsets.only(right: Insets.lg),
+            child: Material(
+              color: c.subtle,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(Radii.ui),
+                side: BorderSide(color: c.border),
+              ),
+              child: InkWell(
+                key: const Key('open-search'),
+                borderRadius: BorderRadius.circular(Radii.ui),
+                onTap: () => context.push(Routes.search),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Insets.md, vertical: Insets.sm),
+                  child: Row(
+                    children: [
+                      Icon(Icons.search_rounded, size: 18, color: c.text4, semanticLabel: 'Search'),
+                      const SizedBox(width: Insets.sm),
+                      Text('Search', style: OrtistsType.small.copyWith(color: c.text4)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -71,7 +91,8 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
               ? state.posts
               : ([...state.posts]..sort((a, b) => b.likesCount.compareTo(a.likesCount)));
           return RefreshIndicator(
-            color: c.accent,
+            color: c.text1,
+            backgroundColor: c.raised,
             onRefresh: () => ref.refresh(feedProvider.future),
             child: CustomScrollView(
               controller: _scroll,
@@ -79,12 +100,14 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
               slivers: [
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.sm, Insets.lg, Insets.md),
+                    padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.lg, Insets.lg, Insets.lg),
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        const Text('Feed', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                        Text('Feed', style: OrtistsType.h3.copyWith(fontSize: 22)),
                         const Spacer(),
                         _tabButton('Latest', _Tab.latest),
+                        const SizedBox(width: Insets.lg),
                         _tabButton('Popular', _Tab.popular),
                       ],
                     ),
@@ -100,7 +123,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   )
                 else
                   SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: Insets.md),
+                    padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
                     sliver: PostGrid(posts: posts),
                   ),
                 SliverToBoxAdapter(child: _footer(state)),
@@ -115,28 +138,42 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
   Widget _tabButton(String label, _Tab tab) {
     final c = context.colors;
     final on = _tab == tab;
-    return TextButton(
-      key: Key('tab-$label'),
-      onPressed: () => setState(() => _tab = tab),
-      style: TextButton.styleFrom(
-        foregroundColor: on ? c.text1 : c.text5,
-        minimumSize: const Size(44, 44),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label),
-          const SizedBox(height: 3),
-          Container(
-            height: 2,
-            width: 28,
-            decoration: BoxDecoration(
-              gradient: on ? c.primaryGradient : null,
-              borderRadius: BorderRadius.circular(2),
+    // Website feed tabs: text in ink when current, with a 2px ink underline.
+    return Semantics(
+      selected: on,
+      button: true,
+      child: InkWell(
+        key: Key('tab-$label'),
+        onTap: () => setState(() => _tab = tab),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: IntrinsicWidth(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: OrtistsType.small.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: on ? c.text1 : c.text5,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                AnimatedOpacity(
+                  opacity: on ? 1 : 0,
+                  duration: const Duration(milliseconds: 150),
+                  child: Container(
+                    height: 2,
+                    decoration: BoxDecoration(color: c.text1, borderRadius: BorderRadius.circular(Radii.pill)),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -148,7 +185,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
         padding: const EdgeInsets.all(Insets.lg),
         child: Column(
           children: [
-            Text(state.loadMoreError!, style: TextStyle(color: c.text4, fontSize: 13)),
+            Text(state.loadMoreError!, style: OrtistsType.small.copyWith(color: c.text4)),
             TextButton(
               onPressed: () => ref.read(feedProvider.notifier).loadMore(),
               child: const Text('Try again'),
@@ -158,10 +195,15 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
       );
     }
     if (state.loadingMore) {
-      return const Padding(
-        padding: EdgeInsets.all(Insets.xl),
-        child: Center(
-          child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2)),
+      return Padding(
+        padding: const EdgeInsets.all(Insets.xl),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+            const SizedBox(width: Insets.sm),
+            Text('Loading more work', style: OrtistsType.small.copyWith(color: c.text5)),
+          ],
         ),
       );
     }
@@ -178,7 +220,7 @@ class PostGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SliverMasonryGrid.count(
     crossAxisCount: 2,
-    mainAxisSpacing: Insets.md,
+    mainAxisSpacing: Insets.xl,
     crossAxisSpacing: Insets.md,
     childCount: posts.length,
     itemBuilder: (context, i) => PostCard(
@@ -205,12 +247,12 @@ class _Message extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 40, color: c.text5),
+            Icon(icon, size: 36, color: c.text5),
             const SizedBox(height: Insets.md),
             Text(
               text,
               textAlign: TextAlign.center,
-              style: TextStyle(color: c.text3),
+              style: OrtistsType.body.copyWith(color: c.text3),
             ),
             if (action != null) ...[const SizedBox(height: Insets.lg), action!],
           ],

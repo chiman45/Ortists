@@ -32,11 +32,12 @@ class PostCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Same corners as the website's feed cards (`rounded-xl`).
             ClipRRect(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(Radii.ui),
               child: Stack(
                 children: [
-                  ArtworkImage(url: post.imageUrl, placeholderHeight: 180),
+                  ArtworkImage(url: post.cover, placeholderHeight: 180),
                   if (post.price != null)
                     Positioned(
                       left: 8,
@@ -44,15 +45,17 @@ class PostCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.65),
+                          color: c.bg.withValues(alpha: 0.78),
                           borderRadius: BorderRadius.circular(Radii.pill),
                         ),
+                        // The price is an "acquire" moment, so it takes the gilt.
                         child: Text(
                           post.price!,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
+                          style: OrtistsType.small.copyWith(
+                            color: c.accent,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            height: 1.2,
                           ),
                         ),
                       ),
@@ -60,22 +63,29 @@ class PostCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: Insets.sm),
             Row(
               children: [
-                Avatar(url: post.authorAvatar, size: 20),
-                const SizedBox(width: 6),
+                Avatar(url: post.authorAvatar, size: 24),
+                const SizedBox(width: Insets.sm),
                 Expanded(
                   child: Text(
                     post.authorName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: c.text2, fontSize: 12, fontWeight: FontWeight.w500),
+                    style: OrtistsType.small.copyWith(color: c.text2, fontSize: 14, height: 1.3),
                   ),
                 ),
-                Icon(Icons.favorite_border_rounded, size: 13, color: c.text5),
-                const SizedBox(width: 3),
-                Text(compactCount(post.likesCount), style: TextStyle(color: c.text5, fontSize: 12)),
+                Icon(Icons.favorite_border_rounded, size: 14, color: c.text5),
+                const SizedBox(width: Insets.xs),
+                Text(
+                  compactCount(post.likesCount),
+                  style: OrtistsType.small.copyWith(
+                    color: c.text5,
+                    fontSize: 12,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
               ],
             ),
           ],

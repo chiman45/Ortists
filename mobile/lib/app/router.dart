@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/auth/session.dart';
+import '../core/theme/nav_icons.dart';
 import '../features/auth/screens/login_screen.dart';
 import '../features/auth/screens/phone_screen.dart';
 import '../features/auth/screens/welcome_screen.dart';
@@ -66,12 +67,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           _branch(Routes.feed, (_, _) => const FeedScreen()),
           _branch(
             Routes.gallery,
-            (_, _) => const PlaceholderScreen(title: 'Gallery', icon: Icons.storefront_rounded),
+            (_, _) => const PlaceholderScreen(title: 'Gallery', glyph: NavGlyph.gallery),
           ),
-          _branch(Routes.create, (_, _) => const PlaceholderScreen(title: 'Create', icon: Icons.add_rounded)),
+          _branch(Routes.create, (_, _) => const PlaceholderScreen(title: 'Create', glyph: NavGlyph.create)),
           _branch(
             Routes.hiring,
-            (_, _) => const PlaceholderScreen(title: 'Hiring', icon: Icons.work_rounded),
+            (_, _) => const PlaceholderScreen(title: 'Hiring', glyph: NavGlyph.hiring),
           ),
           _branch(Routes.profile, (_, _) => const AccountScreen()),
         ],

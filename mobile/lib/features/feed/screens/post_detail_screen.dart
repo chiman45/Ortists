@@ -96,7 +96,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                       ? 'This artwork is no longer available.'
                       : (e is ApiException ? e.message : 'Could not load this artwork.'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: c.text3),
+                  style: OrtistsType.body.copyWith(color: c.text3),
                 ),
                 const SizedBox(height: Insets.lg),
                 SecondaryButton(
@@ -116,120 +116,156 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
     final c = context.colors;
     final post = d.post;
     final saved = _saved ?? d.saved;
-    final meta = [post.displayCategory, post.medium, post.dimensions, post.location].nonNulls.join(' · ');
+    final meta = [post.medium, post.dimensions, post.location].nonNulls.join('  ·  ');
+    final label = [post.displayCategory ?? 'Art', if (post.isForSale) 'Original'].join('  ·  ');
     final related = ref.watch(relatedPostsProvider(post.id));
+    final commentCount = ref.watch(commentsProvider(post.id)).value?.length ?? post.commentsCount;
 
     return CustomScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       slivers: [
         SliverToBoxAdapter(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Pinch to zoom
-              for (final url in post.images)
-                InteractiveViewer(maxScale: 4, child: ArtworkImage(url: url, placeholderHeight: 320)),
-              Padding(
-                padding: const EdgeInsets.all(Insets.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // The work at its own shape, square corners, no mat. Pinch to zoom.
+                for (final url in post.images)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: Insets.sm),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(Radii.art),
+                      child: InteractiveViewer(maxScale: 4, child: ArtworkImage(url: url, placeholderHeight: 320)),
+                    ),
+                  ),
+                // Actions belong to the work, so they sit under it.
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        ReactionButton(postId: post.id, initial: d.reactions),
-                        const SizedBox(width: Insets.sm),
-                        _RoundIcon(
-                          key: const Key('comment-button'),
-                          icon: Icons.mode_comment_outlined,
-                          tooltip: 'Comment',
-                          onTap: _commentFocus.requestFocus,
-                        ),
-                        const SizedBox(width: Insets.sm),
-                        _RoundIcon(
-                          icon: Icons.ios_share_rounded,
-                          tooltip: 'Share',
-                          onTap: () => _share(post),
-                        ),
-                        const Spacer(),
-                        _RoundIcon(
-                          key: const Key('save-button'),
-                          icon: saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-                          tooltip: saved ? 'Saved' : 'Save',
-                          color: saved ? c.accentText : null,
-                          onTap: () => _toggleSave(saved),
-                        ),
-                      ],
+                    ReactionButton(postId: post.id, initial: d.reactions),
+                    const SizedBox(width: Insets.sm),
+                    _QuietAction(
+                      key: const Key('comment-button'),
+                      icon: Icons.mode_comment_outlined,
+                      label: commentCount > 0 ? '$commentCount' : 'Comment',
+                      onTap: _commentFocus.requestFocus,
                     ),
-                    const SizedBox(height: Insets.lg),
-                    Row(
-                      children: [
-                        Avatar(url: post.authorAvatar, size: 40),
-                        const SizedBox(width: Insets.md),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                post.authorName,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontWeight: FontWeight.w600),
-                              ),
-                              if (post.authorUsername.isNotEmpty)
-                                Text(
-                                  '@${post.authorUsername.replaceFirst('@', '')}',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(color: c.text4, fontSize: 12),
-                                ),
-                            ],
+                    const SizedBox(width: Insets.sm),
+                    _QuietAction(icon: Icons.ios_share_rounded, label: 'Share', onTap: () => _share(post)),
+                    const Spacer(),
+                    _QuietAction(
+                      key: const Key('save-button'),
+                      icon: saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                      label: saved ? 'Saved' : 'Save',
+                      outlined: true,
+                      onTap: () => _toggleSave(saved),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: Insets.xxl),
+
+                // The wall label: category, title, artist.
+                WallLabel(label),
+                const SizedBox(height: Insets.md),
+                Text(
+                  post.title,
+                  style: const TextStyle(fontSize: 30, height: 1.05, letterSpacing: -0.75, fontWeight: FontWeight.w400),
+                ),
+                const SizedBox(height: Insets.lg),
+                Row(
+                  children: [
+                    Avatar(url: post.authorAvatar, size: 40),
+                    const SizedBox(width: Insets.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            post.authorName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: OrtistsType.body.copyWith(fontWeight: FontWeight.w500, height: 1.3),
                           ),
-                        ),
-                        FollowChip(userId: post.userId),
-                      ],
-                    ),
-                    const SizedBox(height: Insets.lg),
-                    Text(post.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-                    if (post.descriptionText != null) ...[
-                      const SizedBox(height: Insets.sm),
-                      Text(post.descriptionText!, style: TextStyle(color: c.text3, height: 1.45)),
-                    ],
-                    if (meta.isNotEmpty) ...[
-                      const SizedBox(height: Insets.sm),
-                      Text(
-                        meta,
-                        style: TextStyle(color: c.text4, fontSize: 12, fontWeight: FontWeight.w500),
-                      ),
-                    ],
-                    if (post.price != null) ...[
-                      const SizedBox(height: Insets.lg),
-                      GlassCard(
-                        child: Row(
-                          children: [
+                          if (post.authorUsername.isNotEmpty)
                             Text(
-                              post.price!,
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+                              '@${post.authorUsername.replaceFirst('@', '')}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: OrtistsType.small.copyWith(color: c.text5),
                             ),
-                            const Spacer(),
+                        ],
+                      ),
+                    ),
+                    FollowChip(userId: post.userId),
+                  ],
+                ),
+                if (post.descriptionText != null) ...[
+                  const SizedBox(height: Insets.xl),
+                  Text(post.descriptionText!, style: OrtistsType.body.copyWith(color: c.text2)),
+                ],
+                if (meta.isNotEmpty) ...[
+                  const SizedBox(height: Insets.md),
+                  Text(meta, style: OrtistsType.small.copyWith(color: c.text4)),
+                ],
+
+                // Price: the acquire moment.
+                if (post.price != null) ...[
+                  const SizedBox(height: Insets.xl),
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: Insets.xl),
+                    decoration: BoxDecoration(
+                      border: Border.symmetric(horizontal: BorderSide(color: c.border)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                post.price!,
+                                style: const TextStyle(
+                                  fontSize: 32,
+                                  height: 1,
+                                  letterSpacing: -0.64,
+                                  fontFeatures: [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            ),
                             Text(
-                              'Buying in the app is coming soon',
-                              style: TextStyle(color: c.text4, fontSize: 12),
+                              'Original artwork\nDelivery added at checkout',
+                              textAlign: TextAlign.right,
+                              style: OrtistsType.small.copyWith(color: c.text5),
                             ),
                           ],
                         ),
-                      ),
-                    ],
-                    const SizedBox(height: Insets.xl),
-                    if (post.allowComments)
-                      _comments(post)
-                    else
-                      Text('Comments are off for this post.', style: TextStyle(color: c.text4)),
-                    const SizedBox(height: Insets.xl),
-                    const Text('More like this', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                  ],
-                ),
-              ),
-            ],
+                        const SizedBox(height: Insets.lg),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: Insets.md, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: c.accentSoft,
+                            borderRadius: BorderRadius.circular(Radii.ui),
+                          ),
+                          child: Text(
+                            'Buying in the app is coming soon. You can buy this work on ortist.art.',
+                            style: OrtistsType.small.copyWith(color: c.text2),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                const SizedBox(height: Insets.xxl),
+                if (post.allowComments)
+                  _comments(post)
+                else
+                  Text('Comments are off for this post.', style: OrtistsType.body.copyWith(color: c.text4)),
+                const SizedBox(height: Insets.xxxl),
+                WallLabel(post.displayCategory == null ? 'More like this' : 'More in ${post.displayCategory}'),
+                const SizedBox(height: Insets.lg),
+              ],
+            ),
           ),
         ),
         related.when(
@@ -241,7 +277,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
           ),
           error: (_, _) => const SliverToBoxAdapter(child: SizedBox.shrink()),
           data: (posts) => SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: Insets.md),
+            padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
             sliver: PostGrid(posts: posts),
           ),
         ),
@@ -257,8 +293,18 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Comments ($count)', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-        const SizedBox(height: Insets.md),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Text('Comments', style: OrtistsType.body.copyWith(fontWeight: FontWeight.w500)),
+            if (count > 0) ...[
+              const SizedBox(width: Insets.sm),
+              Text('$count', key: const Key('comments-count'), style: OrtistsType.small.copyWith(color: c.text5)),
+            ],
+          ],
+        ),
+        const SizedBox(height: Insets.lg),
         Row(
           children: [
             Expanded(
@@ -279,9 +325,21 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
               key: const Key('comment-send'),
               tooltip: 'Post comment',
               onPressed: _comment.text.trim().isEmpty || _sending ? null : _sendComment,
+              style: IconButton.styleFrom(
+                backgroundColor: c.buyBg,
+                foregroundColor: c.buyText,
+                disabledBackgroundColor: c.subtle,
+                disabledForegroundColor: c.text6,
+                minimumSize: const Size(48, 48),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.ui)),
+              ),
               icon: _sending
-                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.send_rounded, size: 18),
+                  ? SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2, color: c.buyText),
+                    )
+                  : const Icon(Icons.arrow_upward_rounded, size: 20),
             ),
           ],
         ),
@@ -298,7 +356,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
             child: const Text('Could not load comments. Try again'),
           ),
           data: (list) => list.isEmpty
-              ? Text('No comments yet. Say something nice!', style: TextStyle(color: c.text4, fontSize: 13))
+              ? Text('No comments yet. Say something nice!', style: OrtistsType.small.copyWith(color: c.text4))
               : Column(children: [for (final cm in list) _CommentTile(comment: cm)]),
         ),
       ],
@@ -306,7 +364,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
   }
 }
 
-/// Yellow Follow / Following button for one user. Hidden on your own posts.
+/// Follow / Following button for one user. Hidden on your own posts.
 class FollowChip extends ConsumerWidget {
   const FollowChip({super.key, required this.userId});
 
@@ -351,9 +409,9 @@ class _CommentTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(comment.authorName, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                Text(comment.authorName, style: OrtistsType.small.copyWith(fontWeight: FontWeight.w500)),
                 const SizedBox(height: 2),
-                Text(comment.text, style: TextStyle(color: c.text2, fontSize: 14, height: 1.35)),
+                Text(comment.text, style: OrtistsType.body.copyWith(color: c.text2, height: 1.45)),
               ],
             ),
           ),
@@ -363,25 +421,50 @@ class _CommentTile extends StatelessWidget {
   }
 }
 
-class _RoundIcon extends StatelessWidget {
-  const _RoundIcon({super.key, required this.icon, required this.tooltip, required this.onTap, this.color});
+/// Website artwork-page action: 36px, control corners, faint fill (or a
+/// hairline outline for Save), icon and a short label.
+class _QuietAction extends StatelessWidget {
+  const _QuietAction({super.key, required this.icon, required this.label, required this.onTap, this.outlined = false});
 
   final IconData icon;
-  final String tooltip;
+  final String label;
   final VoidCallback onTap;
-  final Color? color;
+  final bool outlined;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return IconButton(
-      tooltip: tooltip,
-      onPressed: onTap,
-      icon: Icon(icon, size: 20, color: color ?? c.text2),
-      style: IconButton.styleFrom(
-        backgroundColor: c.subtle,
-        minimumSize: const Size(44, 44),
-        side: BorderSide(color: c.border),
+    final fg = outlined ? c.text1 : c.text3;
+    return Material(
+      color: outlined ? Colors.transparent : c.subtle,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.ui),
+        side: outlined ? BorderSide(color: c.borderCard) : BorderSide.none,
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Radii.ui),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 40),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Insets.md),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 16, color: fg),
+                const SizedBox(width: 6),
+                Text(
+                  label,
+                  style: OrtistsType.small.copyWith(
+                    fontSize: 14,
+                    color: fg,
+                    fontWeight: outlined ? FontWeight.w500 : FontWeight.w400,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

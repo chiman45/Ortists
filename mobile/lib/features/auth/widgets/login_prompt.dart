@@ -17,7 +17,6 @@ bool requireLogin(BuildContext context, WidgetRef ref, {String action = 'do that
   showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
-    backgroundColor: const Color(0xFF1C1C1C),
     builder: (_) => LoginPromptSheet(action: action),
   );
   return false;
@@ -44,16 +43,16 @@ class LoginPromptSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Join Ortists',
+            const Text.rich(
+              TextSpan(children: [TextSpan(text: 'Join '), TextSpan(text: 'Ortists', style: OrtistsType.serif)]),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+              style: OrtistsType.h2,
             ),
-            const SizedBox(height: Insets.xs),
+            const SizedBox(height: Insets.sm),
             Text(
               'Log in or create a free account to $action.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: c.text4),
+              style: OrtistsType.body.copyWith(color: c.text3),
             ),
             const SizedBox(height: Insets.xl),
             PrimaryButton(label: 'Log in', expand: true, onPressed: () => open(signUp: false)),

@@ -89,18 +89,13 @@ class ClerkAuthRepository implements AuthRepository {
   });
 
   @override
-  Future<SignInResult> signIn({required String email, required String password}) => _guard((auth) async {
+  Future<void> sendSignInCode(String email) => _guard((auth) async {
     if (auth.signUp != null || auth.signIn != null) await auth.resetClient();
-    await auth.attemptSignIn(strategy: clerk.Strategy.password, identifier: email, password: password);
-    if (auth.isSignedIn) return SignInResult.signedIn;
-
-    // Password accepted but Clerk wants a second step (e.g. first login on a
-    // new device). Ask it to email a code.
-    if (auth.signIn?.status.needsFactor == true) {
-      await auth.attemptSignIn(strategy: clerk.Strategy.emailCode);
-      return SignInResult.needsEmailCode;
+    // Creates the sign-in for this email and asks Clerk to email the code.
+    await auth.attemptSignIn(strategy: clerk.Strategy.emailCode, identifier: email);
+    if (auth.signIn?.status.needsFactor != true) {
+      throw const AuthException('Could not send a code to that email. Please check it and try again.');
     }
-    throw const AuthException('Could not sign you in. Please check your email and password.');
   });
 
   @override
@@ -164,7 +159,7 @@ class UnconfiguredAuthRepository implements AuthRepository {
   @override
   Future<void> verifyEmailCode(String code) => throw _error;
   @override
-  Future<SignInResult> signIn({required String email, required String password}) => throw _error;
+  Future<void> sendSignInCode(String email) => throw _error;
   @override
   Future<void> verifySignInCode(String code) => throw _error;
   @override

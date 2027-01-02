@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/nav_icons.dart';
 import '../../core/theme/tokens.dart';
 
-/// Bottom navigation: Feed · Gallery · Create (+) · Hiring · Profile.
+/// Bottom navigation: Feed · Gallery · Create (+) · Hiring · Profile, with the
+/// website's icons and labels (`src/components/layout/BottomNav.tsx`).
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
 
@@ -22,34 +24,18 @@ class AppShell extends StatelessWidget {
         ),
         child: NavigationBar(
           selectedIndex: shell.currentIndex,
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-          height: 64,
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+          height: 76,
           onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: [
-            const NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded),
-              label: 'Feed',
-            ),
-            const NavigationDestination(
-              icon: Icon(Icons.storefront_outlined),
-              selectedIcon: Icon(Icons.storefront_rounded),
-              label: 'Gallery',
-            ),
+            const NavigationDestination(icon: NavIcon(NavGlyph.feed), label: 'Feed'),
+            const NavigationDestination(icon: NavIcon(NavGlyph.gallery), label: 'Gallery'),
             NavigationDestination(
-              icon: _CreateIcon(colors: c),
-              label: 'Create',
+              icon: _CreateButton(colors: c),
+              label: '',
             ),
-            const NavigationDestination(
-              icon: Icon(Icons.work_outline_rounded),
-              selectedIcon: Icon(Icons.work_rounded),
-              label: 'Hiring',
-            ),
-            const NavigationDestination(
-              icon: Icon(Icons.person_outline_rounded),
-              selectedIcon: Icon(Icons.person_rounded),
-              label: 'Profile',
-            ),
+            const NavigationDestination(icon: NavIcon(NavGlyph.hiring), label: 'Hiring'),
+            const NavigationDestination(icon: NavIcon(NavGlyph.profile), label: 'Profile'),
           ],
         ),
       ),
@@ -57,16 +43,20 @@ class AppShell extends StatelessWidget {
   }
 }
 
-/// The purple-gradient "+" in the middle of the bar, like the website's Create button.
-class _CreateIcon extends StatelessWidget {
-  const _CreateIcon({required this.colors});
+/// The off-white "+" tile in the middle of the bar, like the website's Create button.
+class _CreateButton extends StatelessWidget {
+  const _CreateButton({required this.colors});
   final OrtistsColors colors;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 44,
-    height: 44,
-    decoration: BoxDecoration(gradient: colors.primaryGradient, borderRadius: BorderRadius.circular(14)),
-    child: const Icon(Icons.add_rounded, color: Colors.white),
+  Widget build(BuildContext context) => Semantics(
+    label: 'Create post',
+    child: Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(color: colors.buyBg, borderRadius: BorderRadius.circular(Radii.card)),
+      alignment: Alignment.center,
+      child: NavIcon(NavGlyph.create, color: colors.buyText),
+    ),
   );
 }

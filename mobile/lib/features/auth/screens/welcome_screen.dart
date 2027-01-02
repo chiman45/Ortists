@@ -79,7 +79,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
               children: [
                 Text(
                   e is ApiException ? e.message : 'Could not load the agreements.',
-                  style: TextStyle(color: c.text3),
+                  style: OrtistsType.body.copyWith(color: c.text3),
                 ),
                 const SizedBox(height: Insets.md),
                 SecondaryButton(label: 'Try again', onPressed: () => ref.invalidate(agreementsProvider)),
@@ -94,8 +94,10 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             return ListView(
               padding: const EdgeInsets.all(Insets.xl),
               children: [
-                Text('How will you use Ortists?', style: TextStyle(color: c.text3, fontSize: 14)),
-                const SizedBox(height: Insets.md),
+                const WallLabel('(Step 1)'),
+                const SizedBox(height: Insets.sm),
+                const Text('How will you use Ortists?', style: OrtistsType.h2),
+                const SizedBox(height: Insets.lg),
                 Row(
                   children: [
                     Expanded(child: _roleCard('artist', "I'm an artist", Icons.brush_rounded)),
@@ -105,13 +107,16 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                 ),
                 if (_role != null) ...[
                   const SizedBox(height: Insets.xl),
-                  Text('Please read and accept', style: TextStyle(color: c.text3, fontSize: 14)),
+                  const SizedBox(height: Insets.md),
+                  const WallLabel('(Step 2)'),
+                  const SizedBox(height: Insets.sm),
+                  const Text('Read and accept', style: OrtistsType.h3),
                   const SizedBox(height: Insets.sm),
                   for (final d in docs) _docRow(d),
                 ],
                 if (_error != null) ...[
                   const SizedBox(height: Insets.md),
-                  Text(_error!, style: TextStyle(color: c.danger, fontSize: 13)),
+                  Text(_error!, style: OrtistsType.small.copyWith(color: c.danger)),
                 ],
                 const SizedBox(height: Insets.xl),
                 PrimaryButton(
@@ -146,18 +151,18 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       child: Container(
         padding: const EdgeInsets.all(Insets.lg),
         decoration: BoxDecoration(
-          color: on ? c.accent.withValues(alpha: 0.15) : c.card,
+          color: on ? c.muted : c.card,
           borderRadius: BorderRadius.circular(Radii.card),
-          border: Border.all(color: on ? c.accent : c.border),
+          border: Border.all(color: on ? c.text2 : c.borderCard),
         ),
         child: Column(
           children: [
-            Icon(icon, color: on ? c.accentText : c.text3),
+            Icon(icon, color: on ? c.text1 : c.icon),
             const SizedBox(height: Insets.sm),
             Text(
               label,
               textAlign: TextAlign.center,
-              style: TextStyle(fontWeight: FontWeight.w600, color: on ? c.text1 : c.text2),
+              style: OrtistsType.small.copyWith(fontWeight: FontWeight.w500, color: on ? c.text1 : c.text2),
             ),
           ],
         ),
@@ -174,11 +179,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           value: _accepted.contains(doc.key),
           onChanged: (v) => setState(() => v == true ? _accepted.add(doc.key) : _accepted.remove(doc.key)),
         ),
-        Expanded(child: Text(doc.title, style: const TextStyle(fontSize: 14))),
+        Expanded(child: Text(doc.title, style: OrtistsType.body)),
         TextButton(
           onPressed: () =>
               launchUrl(Uri.parse('${Env.apiBaseUrl}${doc.path}'), mode: LaunchMode.inAppBrowserView),
-          child: Text('Read', style: TextStyle(color: c.accentText)),
+          child: Text('Read', style: TextStyle(color: c.text1, decoration: TextDecoration.underline, decorationColor: c.text5)),
         ),
       ],
     );

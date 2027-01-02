@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ortists/app/app.dart';
-import 'package:ortists/core/auth/auth_repository.dart';
 import 'package:ortists/core/auth/session.dart';
 import 'package:ortists/core/theme/tokens.dart';
 import 'package:ortists/data/models/profile.dart';
@@ -30,14 +29,14 @@ void main() {
           profileRepositoryProvider.overrideWithValue(profiles),
           postRepositoryProvider.overrideWithValue(FakePostRepository()),
         ],
-        child: const OrtistsApp(googleFonts: false),
+        child: const OrtistsApp(),
       ),
     );
     await tester.pumpAndSettle();
   }
 
   Future<void> openLogin(WidgetTester tester) async {
-    await tester.tap(find.byIcon(Icons.person_outline_rounded));
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Profile')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('account-login')));
     await tester.pumpAndSettle();
@@ -54,15 +53,24 @@ void main() {
   }
 
   group('log in', () {
-    testWidgets('guest logs in from the Profile tab and lands back on it, signed in', (tester) async {
+    testWidgets('guest logs in with an emailed code from the Profile tab and lands back on it, signed in', (
+      tester,
+    ) async {
       await pumpApp(tester, profile: _ready);
       await openLogin(tester);
+      expect(find.byKey(const Key('password')), findsNothing);
 
       await tester.enterText(find.byKey(const Key('email')), 'asha@example.com');
-      await tester.enterText(find.byKey(const Key('password')), 'secret123');
       await submit(tester);
+      expect(auth.calls, ['sendSignInCode asha@example.com']);
+      expect(find.text('Check your email'), findsOneWidget);
 
-      expect(auth.calls, ['signIn asha@example.com']);
+      await tester.enterText(find.byKey(const Key('code')), '123456');
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('verify')));
+      await tester.pumpAndSettle();
+
+      expect(auth.calls.last, 'verifySignInCode 123456');
       expect(find.text('Asha Rao'), findsOneWidget);
       expect(find.byKey(const Key('logout')), findsOneWidget);
     });
@@ -75,35 +83,16 @@ void main() {
       expect(errorText(tester), 'Enter your email address.');
       expect(auth.calls, isEmpty);
 
-      auth.signInError = 'Password is incorrect.';
+      auth.signInError = "Couldn't find your account.";
       await tester.enterText(find.byKey(const Key('email')), 'asha@example.com');
-      await tester.enterText(find.byKey(const Key('password')), 'wrong');
       await submit(tester);
-      expect(errorText(tester), 'Password is incorrect.');
-    });
-
-    testWidgets('asks for the emailed code when the login service wants one', (tester) async {
-      await pumpApp(tester, profile: _ready);
-      await openLogin(tester);
-      auth.signInResult = SignInResult.needsEmailCode;
-
-      await tester.enterText(find.byKey(const Key('email')), 'asha@example.com');
-      await tester.enterText(find.byKey(const Key('password')), 'secret123');
-      await submit(tester);
-      expect(find.text('Check your email'), findsOneWidget);
-
-      await tester.enterText(find.byKey(const Key('code')), '123456');
-      await tester.pump();
-      await tester.tap(find.byKey(const Key('verify')));
-      await tester.pumpAndSettle();
-
-      expect(auth.calls.last, 'verifySignInCode 123456');
-      expect(find.byKey(const Key('logout')), findsOneWidget);
+      expect(errorText(tester), "Couldn't find your account.");
+      expect(find.text('Check your email'), findsNothing);
     });
 
     testWidgets('log out returns to the guest view', (tester) async {
       await pumpApp(tester, profile: _ready, signedIn: true);
-      await tester.tap(find.byIcon(Icons.person_outline_rounded));
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Profile')));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('logout')));

@@ -15,8 +15,9 @@ enum _Mode { signIn, signUp }
 
 enum _Step { form, signUpCode, signInCode }
 
-/// Log in / create account with email + password (+ phone on sign-up),
-/// then the emailed code. Same fields and rules as the website's sign-up form.
+/// Log in with email, then the emailed code (how the login service signs
+/// people in, Google accounts included). Create account with email + phone +
+/// password, then the emailed code, like the website's sign-up form.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key, this.startWithSignUp = false});
 
@@ -75,14 +76,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (!email.contains('@')) return _fail('Enter your email address.');
 
     if (_mode == _Mode.signIn) {
-      if (password.isEmpty) return _fail('Enter your password.');
       return _run(() async {
-        final result = await _auth.signIn(email: email, password: password);
-        if (result == SignInResult.needsEmailCode) {
-          if (mounted) setState(() => _step = _Step.signInCode);
-        } else {
-          _finish();
-        }
+        await _auth.sendSignInCode(email);
+        if (mounted) setState(() => _step = _Step.signInCode);
       });
     }
 
@@ -144,7 +140,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Text(
                       _error!,
                       key: const Key('auth-error'),
-                      style: TextStyle(color: c.danger, fontSize: 13),
+                      style: OrtistsType.small.copyWith(color: c.danger),
                     ),
                   ],
                 ],
@@ -159,16 +155,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   List<Widget> _form(OrtistsColors c) {
     final signUp = _mode == _Mode.signUp;
     return [
-      Text(
-        signUp ? 'Create your account' : 'Welcome back',
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+      // Same header as the website's login page.
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Image.asset('assets/images/ortists-badge.png', width: 44, height: 44, semanticLabel: 'Ortists'),
       ),
-      const SizedBox(height: Insets.xs),
+      const SizedBox(height: Insets.xxl),
+      WallLabel(signUp ? '(Join the gallery)' : '(Welcome back)', color: c.text6),
+      const SizedBox(height: Insets.md),
+      Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: signUp ? 'Show your work on ' : 'Log in to '),
+            const TextSpan(text: 'Ortists', style: OrtistsType.serif),
+          ],
+        ),
+        style: OrtistsType.h2,
+      ),
+      const SizedBox(height: Insets.sm),
       Text(
-        signUp ? 'Fill in the details to get started.' : 'Log in to like, follow, post and buy.',
-        textAlign: TextAlign.center,
-        style: TextStyle(color: c.text4, fontSize: 14),
+        signUp
+            ? 'Post your art, sell originals and get hired by people who want work made by hand.'
+            : 'We email you a 6-digit code. No password needed.',
+        style: OrtistsType.body.copyWith(color: c.text3),
       ),
       const SizedBox(height: Insets.xl),
       TextField(
@@ -176,7 +185,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         controller: _email,
         keyboardType: TextInputType.emailAddress,
         autofillHints: const [AutofillHints.email],
-        textInputAction: TextInputAction.next,
+        textInputAction: signUp ? TextInputAction.next : TextInputAction.done,
+        onSubmitted: signUp ? null : (_) => _submitForm(),
         decoration: const InputDecoration(labelText: 'Email address'),
       ),
       if (signUp) ...[
@@ -189,27 +199,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           textInputAction: TextInputAction.next,
           decoration: const InputDecoration(labelText: 'Phone number', hintText: '+91 98765 43210'),
         ),
-      ],
-      const SizedBox(height: Insets.md),
-      TextField(
-        key: const Key('password'),
-        controller: _password,
-        obscureText: !_showPassword,
-        autofillHints: [signUp ? AutofillHints.newPassword : AutofillHints.password],
-        onSubmitted: (_) => _submitForm(),
-        decoration: InputDecoration(
-          labelText: 'Password',
-          suffixIcon: IconButton(
-            tooltip: _showPassword ? 'Hide password' : 'Show password',
-            icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 20),
-            onPressed: () => setState(() => _showPassword = !_showPassword),
+        const SizedBox(height: Insets.md),
+        TextField(
+          key: const Key('password'),
+          controller: _password,
+          obscureText: !_showPassword,
+          autofillHints: const [AutofillHints.newPassword],
+          onSubmitted: (_) => _submitForm(),
+          decoration: InputDecoration(
+            labelText: 'Password',
+            suffixIcon: IconButton(
+              tooltip: _showPassword ? 'Hide password' : 'Show password',
+              icon: Icon(_showPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined, size: 20),
+              onPressed: () => setState(() => _showPassword = !_showPassword),
+            ),
           ),
         ),
-      ),
+      ],
       const SizedBox(height: Insets.xl),
       PrimaryButton(
         key: const Key('submit'),
-        label: signUp ? 'Continue' : 'Log in',
+        label: signUp ? 'Continue' : 'Email me a code',
         loading: _busy,
         expand: true,
         onPressed: _submitForm,
@@ -229,16 +239,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   List<Widget> _codeStep(OrtistsColors c) => [
-    const Text(
-      'Check your email',
-      textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-    ),
-    const SizedBox(height: Insets.xs),
+    WallLabel('(Step 2 of 2)', color: c.text6),
+    const SizedBox(height: Insets.md),
+    const Text('Check your email', style: OrtistsType.h2),
+    const SizedBox(height: Insets.sm),
     Text(
       'We sent a 6-digit code to ${_email.text.trim()}',
-      textAlign: TextAlign.center,
-      style: TextStyle(color: c.text4, fontSize: 14),
+      style: OrtistsType.body.copyWith(color: c.text3),
     ),
     const SizedBox(height: Insets.xl),
     TextField(
@@ -249,7 +256,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       autofillHints: const [AutofillHints.oneTimeCode],
       textAlign: TextAlign.center,
       maxLength: 6,
-      style: const TextStyle(fontSize: 20, letterSpacing: 8),
+      style: OrtistsType.h3.copyWith(letterSpacing: 8),
       onChanged: (_) => setState(() {}),
       onSubmitted: (_) => _submitCode(),
       decoration: const InputDecoration(hintText: '······', counterText: ''),
