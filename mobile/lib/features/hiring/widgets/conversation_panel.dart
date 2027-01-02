@@ -17,6 +17,7 @@ class ConversationPanel extends StatefulWidget {
     required this.myId,
     required this.isArtist,
     required this.canChat,
+    this.status = 'pending',
     required this.loading,
     required this.error,
     required this.sendingFile,
@@ -33,6 +34,9 @@ class ConversationPanel extends StatefulWidget {
 
   /// Messaging opens once the artist has accepted the request.
   final bool canChat;
+
+  /// The project status, so a closed chat says why it is closed.
+  final String status;
   final bool loading;
   final String? error;
   final bool sendingFile;
@@ -74,9 +78,7 @@ class _ConversationPanelState extends State<ConversationPanel> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final lockedText = widget.isArtist
-        ? 'Accept this request to start messaging'
-        : 'Messaging is available once the artist accepts your request';
+    final lockedText = lockedChatText(widget.status, isArtist: widget.isArtist);
 
     return Column(
       children: [
@@ -191,11 +193,7 @@ class _ConversationPanelState extends State<ConversationPanel> {
       return StateMessage(
         icon: Icons.chat_bubble_outline_rounded,
         title: 'No messages yet',
-        body: widget.canChat
-            ? 'Start the conversation about your project'
-            : widget.isArtist
-            ? 'Accept this request to start messaging'
-            : 'Messaging opens once the artist accepts your request',
+        body: widget.canChat ? 'Start the conversation about your project' : lockedChatText(widget.status, isArtist: widget.isArtist),
       );
     }
 
@@ -524,3 +522,11 @@ class _FileBubbleState extends State<_FileBubble> {
     );
   }
 }
+
+/// Why the chat of a project with [status] is closed. Messages sent while it
+/// was open stay visible after it is completed or declined.
+String lockedChatText(String status, {required bool isArtist}) => switch (status) {
+  'completed' => 'This project is completed, so messaging is closed',
+  'declined' => isArtist ? 'You declined this request, so messaging is closed' : 'The artist declined this request',
+  _ => isArtist ? 'Accept this request to start messaging' : 'Messaging is available once the artist accepts your request',
+};

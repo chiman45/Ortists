@@ -75,7 +75,7 @@ class HireRequest {
     artistClerkId: _str(json['artist_clerk_id']),
     artistName: _str(json['artist_name']) ?? 'Artist',
     artistAvatar: _str(json['artist_avatar']),
-    projectTitle: _str(json['project_title']) ?? 'Commission',
+    projectTitle: _str(json['project_title']) ?? 'Custom artwork',
     projectDescription: _str(json['project_description']),
     budget: _num(json['budget']),
     deadline: _str(json['deadline']),

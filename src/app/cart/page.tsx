@@ -4,7 +4,7 @@ import { useUser } from "@clerk/nextjs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Loader2, Plus, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Check, Loader2, Plus, ShieldCheck, Trash2, Truck } from "lucide-react";
 import BottomNav from "@/components/layout/BottomNav";
 import MainHeader from "@/components/layout/MainHeader";
 import Sidebar from "@/components/layout/Sidebar";
@@ -214,9 +214,9 @@ export default function CartPage() {
 
                         <div className="mt-auto pt-3">
                           <button onClick={() => remove(i.post_id)} disabled={removing === i.post_id}
-                            className="inline-flex items-center gap-1.5 text-xs font-medium underline underline-offset-4 py-2 transition-opacity hover:opacity-70 disabled:opacity-50"
-                            style={{ color: "var(--text-4)" }}>
-                            {removing === i.post_id && <Loader2 size={12} className="animate-spin" />}
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-2 rounded-full transition-opacity hover:opacity-80 disabled:opacity-50"
+                            style={{ color: "var(--danger)", background: "color-mix(in srgb, var(--danger) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--danger) 55%, transparent)" }}>
+                            {removing === i.post_id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}
                             Remove
                           </button>
                         </div>

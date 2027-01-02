@@ -180,7 +180,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
           artist_avatar:       artist.avatar,
           artist_location:     artist.location,
           artist_rating:       artist.rating,
-          project_title:       `Commission — ${artist.name}`,
+          project_title:       `Custom artwork — ${artist.name}`,
           project_description: fullDesc || null,
           // Listed size → its fixed price; custom size → the client's budget
           budget:              isCustomSize ? Number(budget) : fixedPrice,
@@ -366,7 +366,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
           <div className="flex flex-col gap-2">
             <p className="text-[10px] font-semibold" style={{ color: "var(--text-1)" }}>Hire request</p>
             <h1 className="text-4xl font-semibold leading-snug" style={{ color: "var(--text-1)" }}>
-              Commission<br />
+              Custom artwork<br />
               <em style={{ color: "var(--text-1)", fontStyle: "italic" }}>{artist.name}</em>
             </h1>
             <p className="text-sm" style={{ color: "var(--text-5)" }}>
@@ -381,8 +381,8 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
               <textarea
                 value={brief}
                 onChange={e => setBrief(e.target.value)}
-                placeholder="e.g. Album cover illustration, dark fantasy style"
-                rows={2}
+                placeholder="e.g. Landscape painting in watercolor, portrait in oil, abstract artwork in acrylic, traditional Indian art in mixed media…"
+                rows={3}
                 className="w-full bg-transparent text-sm outline-none resize-none"
                 style={{ color: "var(--text-2)", caretColor: "var(--text-1)" }}
               />
@@ -391,7 +391,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
               <textarea
                 value={description}
                 onChange={e => setDescription(e.target.value)}
-                placeholder="Describe the style, mood, references, and any specific requirements..."
+                placeholder="e.g. I want a beautiful mountain landscape with a river, trees and a sunset. The artwork should have a peaceful and natural feel."
                 rows={4}
                 className="w-full bg-transparent text-sm outline-none resize-none"
                 style={{ color: "var(--text-2)", caretColor: "var(--text-1)" }}
@@ -475,6 +475,9 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
                   </button>
                 );
               })}
+              <p className="w-full text-[11px] mt-0.5" style={{ color: "var(--text-6)" }}>
+                e.g. Home decoration, office interior, hotel, restaurant, personal gift, commercial use or book cover.
+              </p>
             </div>
           </div>
 
@@ -632,7 +635,7 @@ export default function HireModal({ artist, artistClerkId, onClose }: Props) {
           {/* REFERENCES */}
           <div className="flex flex-col gap-3">
             <SectionLabel label="REFERENCES" />
-            <Field hint="Paste a moodboard, Pinterest or Drive link — or upload images of what you have in mind">
+            <Field hint="e.g. Upload an inspiration image, share a website URL. This will help the artist understand your expectations.">
               <div className="flex items-center gap-3">
                 <input
                   value={refInput}

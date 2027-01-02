@@ -484,7 +484,7 @@ class _ProjectScreenState extends ConsumerState<ProjectScreen> with WidgetsBindi
         );
       }
       return Scaffold(
-        appBar: AppBar(leading: backButton, title: const Text('Commission')),
+        appBar: AppBar(leading: backButton, title: const Text('Custom artwork')),
         body: body,
       );
     }
@@ -569,6 +569,7 @@ class _ProjectScreenState extends ConsumerState<ProjectScreen> with WidgetsBindi
           myId: me ?? '',
           isArtist: isArtist,
           canChat: project.isAccepted && project.conversationId != null,
+          status: project.status,
           loading: _messagesLoading,
           error: _messagesError,
           sendingFile: _sendingFile,
@@ -626,7 +627,7 @@ class _ProjectScreenState extends ConsumerState<ProjectScreen> with WidgetsBindi
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Eyebrow(isArtist ? 'Commission request from' : 'Your request to', color: c.text5),
+                      Eyebrow(isArtist ? 'Custom artwork request from' : 'Your request to', color: c.text5),
                       const SizedBox(height: 2),
                       Text(
                         who,

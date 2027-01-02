@@ -10,6 +10,7 @@ import 'package:ortists/data/repositories/post_repository.dart';
 import 'package:ortists/data/repositories/profile_repository.dart';
 import 'package:ortists/features/feed/screens/post_detail_screen.dart';
 import 'package:ortists/features/feed/wall_preview.dart';
+import 'package:ortists/features/hiring/widgets/conversation_panel.dart';
 
 import '../helpers/fakes.dart';
 
@@ -102,5 +103,12 @@ void main() {
     expect(tester.widget<Text>(find.byKey(const Key('artist-name'))).data, 'Gaurav Chandrakar');
     expect(tester.widget<Text>(find.byKey(const Key('artist-handle'))).data, '@gauravchandrakar');
     expect(find.text('@user_3LrS6bA'), findsNothing);
+  });
+
+  test('a closed chat says why it is closed', () {
+    expect(lockedChatText('completed', isArtist: false), 'This project is completed, so messaging is closed');
+    expect(lockedChatText('declined', isArtist: false), 'The artist declined this request');
+    expect(lockedChatText('pending', isArtist: true), 'Accept this request to start messaging');
+    expect(lockedChatText('pending', isArtist: false), 'Messaging is available once the artist accepts your request');
   });
 }

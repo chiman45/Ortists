@@ -400,33 +400,43 @@ class _ItemRow extends StatelessWidget {
                   button: true,
                   label: 'Remove ${item.title} from cart',
                   excludeSemantics: true,
-                  child: InkWell(
-                    onTap: removing ? null : onRemove,
-                    borderRadius: BorderRadius.circular(8),
-                    child: SizedBox(
-                      height: 44,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (removing) ...[
-                            SizedBox(
-                              width: 12,
-                              height: 12,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: c.text4),
-                            ),
-                            const SizedBox(width: 6),
-                          ],
-                          Text(
-                            'Remove',
-                            style: TextStyle(
-                              color: c.text4,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              decoration: TextDecoration.underline,
-                              decorationColor: c.text4,
+                  // A clear red pill: the plain underlined link was easy to miss
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: Insets.sm),
+                    child: Material(
+                      color: c.danger.withValues(alpha: 0.12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(Radii.pill),
+                        side: BorderSide(color: c.danger.withValues(alpha: 0.55)),
+                      ),
+                      child: InkWell(
+                        key: Key('remove-${item.postId}'),
+                        onTap: removing ? null : onRemove,
+                        customBorder: const StadiumBorder(),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 40),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (removing)
+                                  SizedBox(
+                                    width: 14,
+                                    height: 14,
+                                    child: CircularProgressIndicator(strokeWidth: 2, color: c.danger),
+                                  )
+                                else
+                                  Icon(Icons.delete_outline_rounded, size: 17, color: c.danger),
+                                const SizedBox(width: 6),
+                                Text(
+                                  'Remove',
+                                  style: TextStyle(color: c.danger, fontSize: 13, fontWeight: FontWeight.w600),
+                                ),
+                              ],
                             ),
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),

@@ -657,6 +657,11 @@ function ConversationPanel({
   const typingStopTimer               = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const canChat = project.status === "accepted";
+  // Why a closed chat is closed (messages sent while it was open stay visible)
+  const lockedText =
+    project.status === "completed" ? "This project is completed, so messaging is closed"
+    : project.status === "declined" ? (isArtist ? "You declined this request, so messaging is closed" : "The artist declined this request")
+    : isArtist ? "Accept this request to start messaging" : "Messaging is available once the artist accepts your request";
 
   // Realtime subscription, presence and typing live in the page (useConversationRealtime)
   // so they survive switching tabs; this panel only renders and sends.
@@ -787,11 +792,7 @@ function ConversationPanel({
             </div>
             <p className="text-sm font-medium mb-1" style={{ color: "var(--text-3)" }}>No messages yet</p>
             <p className="text-xs" style={{ color: "var(--text-5)" }}>
-              {canChat
-                ? "Start the conversation about your project"
-                : isArtist
-                  ? "Accept this request to start messaging"
-                  : "Messaging opens once the artist accepts your request"}
+              {canChat ? "Start the conversation about your project" : lockedText}
             </p>
           </div>
         )}
@@ -963,7 +964,7 @@ function ConversationPanel({
           <div className="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs"
             style={{ background: "rgba(245,158,11,0.07)", border: "1px solid rgba(245,158,11,0.2)", color: "rgba(252,211,77,0.8)" }}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            {isArtist ? "Accept this request to start messaging" : "Messaging is available once the artist accepts your request"}
+            {lockedText}
           </div>
         )}
         <input ref={fileRef} type="file" className="hidden" accept="image/*,video/*,.pdf,.doc,.docx,.zip"

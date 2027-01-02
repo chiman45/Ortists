@@ -257,7 +257,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
         'artist_avatar': widget.artist.avatarUrl,
         'artist_location': widget.artist.location ?? 'Remote',
         'artist_rating': ?pricing!.rating,
-        'project_title': 'Commission — $_artistName',
+        'project_title': 'Custom artwork — $_artistName',
         'project_description': description.isEmpty ? null : description,
         // Listed size → its fixed price; custom size → the client's budget
         'budget': _needsQuote ? num.parse(_budget.text.trim()) : _fixedPrice,
@@ -295,8 +295,9 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
         ),
         title: const Text('Hire request'),
       ),
+      // No swipe-to-close keyboard here: on some phones (reported on OnePlus) the
+      // keyboard shut the moment the Details box was tapped. Back closes it.
       body: ListView(
-        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.sm, Insets.lg, Insets.xl),
         children: [
           // Who is being hired
@@ -308,7 +309,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Eyebrow('Commission', color: c.accent),
+                    Eyebrow('Custom artwork', color: c.accent),
                     const SizedBox(height: 2),
                     Text(
                       _artistName,
@@ -334,7 +335,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
           _Field(
             innerLabel: 'Summary',
             hint: 'A short headline for what you need',
-            child: _input(_brief, 'e.g. Album cover illustration, dark fantasy style', lines: 2),
+            child: _input(_brief, 'e.g. Landscape painting in watercolor, portrait in oil, abstract artwork in acrylic, traditional Indian art in mixed media…', lines: 2),
           ),
           const SizedBox(height: Insets.md),
           _Field(
@@ -342,7 +343,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
             hint: 'The more context you give, the better the proposal',
             child: _input(
               _details,
-              'Describe the style, mood, references, and any specific requirements...',
+              'e.g. I want a beautiful mountain landscape with a river, trees and a sunset. The artwork should have a peaceful and natural feel.',
               lines: 4,
             ),
           ),
@@ -402,6 +403,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
 
           const _Label('Intended use'),
           _Field(
+            hint: 'e.g. Home decoration, office interior, hotel, restaurant, personal gift, commercial use or book cover.',
             child: Wrap(
               spacing: Insets.sm,
               runSpacing: Insets.sm,
@@ -511,7 +513,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
       style: TextStyle(color: c.text2, fontSize: 14),
       decoration: InputDecoration(
         hintText: hint,
-        hintMaxLines: 3,
+        hintMaxLines: 4,
         isDense: true,
         filled: false,
         contentPadding: const EdgeInsets.symmetric(vertical: 6),
@@ -789,7 +791,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
     ];
 
     return _Field(
-      hint: 'Paste a moodboard, Pinterest or Drive link — or upload images of what you have in mind',
+      hint: 'e.g. Upload an inspiration image, share a website URL. This will help the artist understand your expectations.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
