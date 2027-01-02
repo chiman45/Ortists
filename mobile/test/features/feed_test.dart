@@ -127,6 +127,9 @@ void main() {
       await tester.tap(find.bySemanticsLabel(RegExp('^$title by ')));
       await tester.pumpAndSettle();
       expect(find.byType(PostDetailScreen), findsOneWidget);
+      // The square picture slider fills the small test screen: scroll to the actions
+      await tester.ensureVisible(find.byKey(const Key('reaction-button')));
+      await tester.pumpAndSettle();
     }
 
     String count(WidgetTester tester) => tester.widget<Text>(find.byKey(const Key('reaction-count'))).data!;

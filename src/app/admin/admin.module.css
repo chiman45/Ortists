@@ -1,0 +1,110 @@
+/* Admin console: dense, full-width, built from the site's theme tokens. */
+
+.shell { color-scheme: dark; }
+/* Light: white working area, warm paper for the sidebar and table heads */
+:global(html.light) .shell {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --bg-raised: #F7F4EE;
+  --bg-input: #FFFFFF;
+  --border: rgba(31,27,22,0.10);
+  --border-card: rgba(31,27,22,0.18);
+  --text-3: rgba(31,27,22,0.72);
+  --text-4: rgba(31,27,22,0.62);
+}
+
+/* Two-way switch */
+.segment { display: flex; gap: 2px; padding: 2px; border-radius: var(--radius-md); background: var(--bg-muted); }
+.segment button {
+  display: flex; flex: 1; align-items: center; justify-content: center; gap: 6px; height: 26px; padding: 0 10px;
+  border-radius: var(--radius-sm); font-size: 12px; font-weight: 500; color: var(--text-3);
+}
+.segment button[aria-pressed="true"] { background: var(--bg); color: var(--text-1); }
+.segment button:focus-visible { outline: 2px solid var(--text-3); outline-offset: -2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 30px; padding: 0 10px; border-radius: var(--radius-md);
+  font-size: 13px; font-weight: 500; white-space: nowrap;
+  color: var(--text-2); background: transparent; border: 1px solid var(--border-card);
+}
+.btn:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-1); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.iconBtn { composes: btn; width: 30px; padding: 0; flex-shrink: 0; }
+.primary { composes: btn; background: var(--buy-bg); color: var(--buy-text); border-color: transparent; }
+.primary:hover:not(:disabled) { background: var(--buy-bg); color: var(--buy-text); opacity: 0.9; }
+.danger { composes: btn; background: var(--danger); color: #fff; border-color: transparent; }
+.danger:hover:not(:disabled) { background: var(--danger); color: #fff; opacity: 0.9; }
+
+.field {
+  height: 30px; padding: 0 10px; border-radius: var(--radius-md); font-size: 13px;
+  color: var(--text-1); background: var(--bg-input); border: 1px solid var(--border);
+}
+.field option { color: var(--text-1); background: var(--bg-raised); }
+.field::placeholder, .field input::placeholder { color: var(--text-4); }
+.field:focus-within { border-color: var(--text-5); }
+
+.btn:focus-visible, .iconBtn:focus-visible, .primary:focus-visible, .danger:focus-visible,
+.nav:focus-visible, .menuItem:focus-visible, .metric:focus-visible, .listRow:focus-visible {
+  outline: 2px solid var(--text-3); outline-offset: -2px;
+}
+
+/* Navigation */
+.nav {
+  display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; flex-shrink: 0;
+  border-radius: var(--radius-md); font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--text-3);
+}
+.nav:hover { background: var(--bg-hover); color: var(--text-1); }
+.nav[aria-current="page"] { background: var(--bg-muted); color: var(--text-1); }
+
+/* Tables */
+.scroller { position: relative; overflow: auto; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; line-height: 1.4; }
+.table th {
+  position: sticky; top: 0; z-index: 2; height: 34px; padding: 0 12px; text-align: left;
+  font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--text-4);
+  background: var(--bg-raised); border-bottom: 1px solid var(--border);
+}
+.table td {
+  height: 48px; padding: 6px 12px; vertical-align: middle; white-space: nowrap;
+  color: var(--text-3); background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.table th:first-child, .table td:first-child { padding-left: 20px; }
+.table th:last-child, .table td:last-child { padding-right: 20px; }
+.table tbody tr:hover td { background: linear-gradient(var(--bg-hover), var(--bg-hover)), var(--bg); }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table .num + :not(.num):not(.menuCell) { padding-left: 32px; }
+/* The row menu stays in reach when a wide table scrolls sideways */
+.table .menuCell { position: sticky; right: 0; width: 1%; }
+.table th.menuCell { z-index: 3; }
+
+/* An artist's orders, opened under their row */
+.table .subRow > td, .table tbody tr.subRow:hover > td { padding: 0 0 0 28px; background: var(--bg-raised); }
+.subRow .table th { position: static; background: transparent; }
+.subRow .table td, .subRow .table tbody tr:hover td { background: transparent; }
+.subRow .table tbody tr:last-child td { border-bottom: 0; }
+
+/* Row menu */
+.menu {
+  position: fixed; z-index: 50; min-width: 190px; padding: 4px; border-radius: var(--radius-lg);
+  background: var(--bg-raised); border: 1px solid var(--border-card); box-shadow: 0 12px 32px var(--shadow);
+}
+.menuItem {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: 32px; padding: 0 10px; text-align: left;
+  border-radius: var(--radius-md); font-size: 13px; white-space: nowrap; color: var(--text-2);
+}
+.menuItem:hover:not(:disabled), .menuItem:focus { background: var(--bg-hover); color: var(--text-1); }
+.menuItem:disabled { opacity: 0.4; }
+.menuDanger { composes: menuItem; color: var(--danger); }
+.menuDanger:hover:not(:disabled), .menuDanger:focus { color: var(--danger); }
+
+/* Overview */
+.metric { text-align: left; padding: 14px 20px 13px; border-bottom: 2px solid transparent; min-width: 0; }
+.metric:hover { background: var(--bg-hover); }
+.metric[aria-pressed="true"] { border-bottom-color: var(--text-1); }
+.listRow {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 36px; padding: 6px 20px;
+  font-size: 13px; text-align: left; color: var(--text-3);
+}
+button.listRow:hover, a.listRow:hover { background: var(--bg-hover); color: var(--text-1); }
+.column:hover { background: var(--bg-hover); }

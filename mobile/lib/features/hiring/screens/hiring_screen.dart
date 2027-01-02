@@ -587,7 +587,7 @@ class _ArtistTile extends ConsumerWidget {
                 style: TextStyle(color: c.text5, fontSize: 12, fontWeight: FontWeight.w600),
               )
             else
-              PrimaryButton(label: 'Hire', onPressed: () => HireFormScreen.open(context, ref, a)),
+              PrimaryButton(label: 'Hire', gilt: true, onPressed: () => HireFormScreen.open(context, ref, a)),
           ],
         ),
       ),

@@ -12,6 +12,7 @@ import 'package:ortists/data/repositories/profile_repository.dart';
 import 'package:ortists/features/gallery/providers/cart_providers.dart';
 import 'package:ortists/features/hiring/canvas_sizes.dart' as hiring;
 import 'package:ortists/features/profile/data/canvas_sizes.dart';
+import 'package:ortists/features/feed/wall_preview.dart';
 import 'package:ortists/features/profile/widgets/response_time_picker.dart';
 
 import '../helpers/fakes.dart';
@@ -46,6 +47,31 @@ class _SlowCommerce extends CommerceRepository {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('view on wall', () {
+    test('reads the sizes artists write', () {
+      expect(parseArtSize('24x36 in'), (w: 24.0, h: 36.0));
+      expect(parseArtSize('24 × 36'), (w: 24.0, h: 36.0));
+      expect(parseArtSize('60 x 90 cm')!.w, closeTo(23.6, 0.1));
+      expect(parseArtSize('2x3 ft'), (w: 24.0, h: 36.0));
+      expect(parseArtSize('A1'), (w: 23.4, h: 33.1));
+      expect(parseArtSize('Large'), isNull);
+      expect(parseArtSize(null), isNull);
+      expect(wallCaption('24x36 in'), 'Shown at its real size, 24 × 36 in');
+      expect(wallCaption(null), startsWith('Size not given'));
+    });
+
+    test('rooms come from assets/rooms/rooms.json', () async {
+      final rooms = await loadRooms();
+      expect(rooms, isNotEmpty);
+      for (final r in rooms) {
+        expect(r.asset, startsWith('assets/rooms/'));
+        expect(r.centerY, inInclusiveRange(0, 1));
+      }
+    });
+  });
+
   group('response time', () {
     test('reads old free text and writes hours or days', () {
       expect(parseResponseTime('Within 24 hours'), (n: 24, unit: ResponseUnit.hours));

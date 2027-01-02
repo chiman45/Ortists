@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin";
 import {
-  AdminError, commentAction, hireAction, orderAction, postAction, storyAction, userAction,
+  AdminError, commentAction, hireAction, orderAction, payoutAction, postAction, storyAction, userAction,
 } from "@/lib/adminData";
 
-// POST /api/admin/{users|posts|comments|stories|hires|orders}/{id}
+// POST /api/admin/{users|posts|comments|stories|hires|orders|payouts}/{id}
 //   { action, value?, reason? }
 // Admins only — everyone else gets a 404. Every action is written to the audit log.
 export async function POST(req: NextRequest, { params }: { params: Promise<{ resource: string; id: string }> }) {
@@ -27,6 +27,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ res
       case "stories":  return NextResponse.json(await storyAction(admin, id, action));
       case "hires":    return NextResponse.json(await hireAction(admin, id, action, value));
       case "orders":   return NextResponse.json(await orderAction(admin, id, action, value));
+      case "payouts":  return NextResponse.json(await payoutAction(admin, id, action, value, reason));
       default:         return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
   } catch (e) {

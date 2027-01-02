@@ -11,6 +11,11 @@ export function withPlatformFee(artistPrice: number): number {
   return Math.round(artistPrice * (1 + PLATFORM_FEE_RATE));
 }
 
+/** The artist's own price (whole rupees) from what the buyer was charged: the reverse of withPlatformFee. */
+export function artistPriceFrom(buyerPrice: number): number {
+  return Math.round(buyerPrice / (1 + PLATFORM_FEE_RATE));
+}
+
 /**
  * Gallery posts store the artist's price as a string like "₹1000" or "$80".
  * Returns the same symbol with the buyer-facing amount, or null if unparseable.

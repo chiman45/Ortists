@@ -42,3 +42,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    # "View on wall" room photos and their settings (rooms.json)
+    - assets/rooms/

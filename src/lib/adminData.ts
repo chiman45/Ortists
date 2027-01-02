@@ -5,6 +5,7 @@ import { adminDb } from "@/utils/supabase/admin";
 import { galleryListing } from "@/lib/pricing";
 import { firstImage } from "@/lib/imageUrl";
 import { shipPaidOrders } from "@/lib/shipping";
+import { PAID_STATUSES, artistSharePaise, revenueByArtist, type Payout, type RevenueOrder } from "@/lib/revenue";
 import { logAdminAction, type AdminIdentity } from "@/lib/admin";
 import { deleteAccount, removePost as removeSharedPost, removeUserContent } from "@/lib/accountDeletion";
 
@@ -37,7 +38,57 @@ function base(table: string) {
 
 // ── Overview ────────────────────────────────────────────────────────────────
 
-export async function overview() {
+export const OVERVIEW_DAYS = [7, 30, 90];
+
+const DAY_MS = 864e5;
+/** Calendar day in India (YYYY-MM-DD): the team reads the charts in IST. */
+const istDay = (ms: number) => new Date(ms + 5.5 * 36e5).toISOString().slice(0, 10);
+
+/** created_at (and amount) of every row since a date, 1000 at a time (Supabase's page limit). */
+async function rowsSince(table: string, sinceIso: string): Promise<{ created_at: string; amount_paise?: number | null }[]> {
+  const out: { created_at: string; amount_paise?: number | null }[] = [];
+  for (let from = 0; from < 50_000; from += 1000) {
+    let q = adminDb.from(table).select(table === "orders" ? "created_at, amount_paise" : "created_at").gte("created_at", sinceIso);
+    if (table === "orders") q = q.in("status", PAID_STATUSES);
+    const { data, error } = await q.order("created_at").order("id").range(from, from + 999);
+    if (error) throw new AdminError(error.message, 500);
+    const rows = (data ?? []) as unknown as { created_at: string; amount_paise?: number | null }[];
+    out.push(...rows);
+    if (rows.length < 1000) break;
+  }
+  return out;
+}
+
+/** Daily totals for the last `days` days (today included), and the same totals for the period before. */
+async function trends(days: number) {
+  const today = istDay(Date.now());
+  const todayStart = new Date(`${today}T00:00:00+05:30`).getTime();
+  const start = todayStart - (days - 1) * DAY_MS;
+  const sinceIso = new Date(start - days * DAY_MS).toISOString();
+
+  const zero = () => ({ users: 0, posts: 0, orders: 0, revenuePaise: 0, hires: 0, messages: 0 });
+  const byDay = new Map<string, ReturnType<typeof zero>>();
+  for (let i = 0; i < days; i++) byDay.set(istDay(start + i * DAY_MS), zero());
+  const previous = zero();
+
+  const [users, posts, orders, hires, messages] = await Promise.all(
+    ["profiles", "posts", "orders", "hire_requests", "messages"].map(t => rowsSince(t, sinceIso)),
+  );
+  const add = (key: "users" | "posts" | "orders" | "hires" | "messages", rows: typeof users) => {
+    for (const r of rows) {
+      const at = new Date(r.created_at).getTime();
+      const bucket = at < start ? previous : byDay.get(istDay(at));
+      if (!bucket) continue;
+      bucket[key] += 1;
+      if (key === "orders") bucket.revenuePaise += r.amount_paise ?? 0;
+    }
+  };
+  add("users", users); add("posts", posts); add("orders", orders); add("hires", hires); add("messages", messages);
+
+  return { days, daily: [...byDay].map(([date, v]) => ({ date, ...v })), previous };
+}
+
+export async function overview(days = 30) {
   const now = Date.now();
   const weekAgo = new Date(now - 7 * 864e5).toISOString();
   const dayAgo = new Date(now - 864e5).toISOString();
@@ -75,10 +126,15 @@ export async function overview() {
 
   // Money actually received (orders past payment)
   const { data: paidRows } = await adminDb.from("orders")
-    .select("amount_paise").in("status", ["paid", "processing", "shipped", "delivered"]).limit(10000);
+    .select("amount_paise").in("status", PAID_STATUSES).limit(10000);
   const revenuePaise = (paidRows ?? []).reduce((s, r) => s + (r.amount_paise ?? 0), 0);
 
+  const [trend, activity] = await Promise.all([
+    trends(OVERVIEW_DAYS.includes(days) ? days : 30), recentActivity(),
+  ]);
+
   return {
+    trend,
     users: { total: users, newThisWeek: newUsers, artists, clients },
     content: { posts, postsThisWeek: postsWeek, galleryListings: galleryPosts, comments, commentsToday: commentsDay, activeStories: stories },
     hires: { pending: hiresPending, accepted: hiresAccepted, completed: hiresCompleted, declined: hiresDeclined },
@@ -87,7 +143,7 @@ export async function overview() {
       delivered: ordersDelivered, unpaid: ordersPending, revenuePaise,
     },
     messaging: { conversations, messagesToday: messagesDay },
-    activity: await recentActivity(),
+    activity,
   };
 }
 
@@ -285,6 +341,172 @@ export async function listLog(page: number) {
   return { total: total ?? 0, page, pageSize: PAGE_SIZE, rows: data ?? [], missing: false };
 }
 
+// ── Activity log ────────────────────────────────────────────────────────────
+
+/** Where each kind of activity is stored, and which column says who did it. */
+const ACTIVITY_SOURCES = [
+  { kind: "signup",  table: "profiles",        person: "clerk_id",       key: "id",           cols: "role" },
+  { kind: "post",    table: "posts",           person: "user_id",        key: "id",           cols: "title, category" },
+  { kind: "comment", table: "comments",        person: "user_id",        key: "id",           cols: "post_id, text" },
+  { kind: "like",    table: "likes",           person: "user_id",        key: "post_id",      cols: "post_id" },
+  { kind: "save",    table: "saves",           person: "user_id",        key: "post_id",      cols: "post_id" },
+  { kind: "follow",  table: "follows",         person: "follower_id",    key: "following_id", cols: "following_id" },
+  { kind: "rating",  table: "artwork_ratings", person: "user_id",        key: "id",           cols: "artwork_id, rating" },
+  { kind: "story",   table: "stories",         person: "user_id",        key: "id",           cols: "image_url" },
+  { kind: "order",   table: "orders",          person: "buyer_clerk_id", key: "id",           cols: "post_id, item_title, amount_paise, status, shipping_name" },
+  { kind: "hire",    table: "hire_requests",   person: "client_id",      key: "id",           cols: "project_title, artist_name, status, client_name" },
+  { kind: "admin",   table: "admin_actions",   person: "admin_id",       key: "id",           cols: "admin_name, summary, action" },
+] as const;
+
+type ActivitySource = (typeof ACTIVITY_SOURCES)[number];
+type RawActivity = Record<string, string | number | null> & { created_at: string };
+
+/** The newest `needed` rows of one source, and how many match in total. */
+async function newestFrom(src: ActivitySource, needed: number, people: string[] | null, since: string | null) {
+  const rows: RawActivity[] = [];
+  let total = 0;
+  const cols = [...new Set(["created_at", src.person, src.key, ...src.cols.split(", ")])].join(", ");
+  while (rows.length < needed) {
+    let q = adminDb.from(src.table).select(cols, { count: "exact" }).not("created_at", "is", null);
+    if (people) q = q.in(src.person, people);
+    if (since) q = q.gte("created_at", since);
+    const size = Math.min(1000, needed - rows.length);
+    const { data, count: n, error } = await q
+      .order("created_at", { ascending: false }).order(src.key).order(src.person)
+      .range(rows.length, rows.length + size - 1);
+    if (error) {
+      // The admin log table is optional until migration 022 has been run
+      if (src.kind === "admin") return { rows: [], total: 0 };
+      throw new AdminError(error.message, 500);
+    }
+    total = n ?? 0;
+    rows.push(...((data ?? []) as unknown as RawActivity[]));
+    if (rows.length >= total || !data?.length) break;
+  }
+  return { rows, total };
+}
+
+const ACTIVITY_PERIODS: Record<string, number> = { day: 1, week: 7, month: 30 };
+
+/** Everything people did on the site, newest first, merged from the tables that record it. */
+export async function listActivity(q: string | null, page: number, kind: string | null, period: string | null) {
+  const empty = { total: 0, page, pageSize: PAGE_SIZE, rows: [] };
+  const periodDays = ACTIVITY_PERIODS[period ?? ""];
+  const since = periodDays ? new Date(Date.now() - periodDays * DAY_MS).toISOString() : null;
+
+  // Search is by person: turn the name into user ids first
+  let people: string[] | null = null;
+  const term = likeTerm(q);
+  if (term) {
+    const { data, error } = await adminDb.from("profiles").select("clerk_id")
+      .or(`username.ilike.${term},display_name.ilike.${term}`).limit(100);
+    if (error) throw new AdminError(error.message, 500);
+    people = (data ?? []).map(p => p.clerk_id);
+    if (!people.length) return empty;
+  }
+
+  const sources = ACTIVITY_SOURCES.filter(s => !kind || s.kind === kind);
+  const needed = (page + 1) * PAGE_SIZE;
+  const found = await Promise.all(sources.map(s => newestFrom(s, needed, people, since)));
+  const items = found
+    .flatMap((f, i) => f.rows.map(row => ({ src: sources[i], row, at: new Date(row.created_at).getTime() })))
+    .sort((a, b) => b.at - a.at)
+    .slice(page * PAGE_SIZE, needed);
+
+  // Names and titles for the rows on this page only
+  const userIds = [...new Set(items.flatMap(({ src, row }) => [row[src.person], row.following_id]).filter(Boolean))] as string[];
+  const postIds = [...new Set(items.flatMap(({ row }) => [row.post_id, row.artwork_id]).filter(Boolean))] as string[];
+  const [profiles, posts] = await Promise.all([
+    userIds.length ? adminDb.from("profiles").select("clerk_id, username, display_name, avatar_url").in("clerk_id", userIds) : null,
+    postIds.length ? adminDb.from("posts").select("id, title").in("id", postIds) : null,
+  ]);
+  const byId = new Map((profiles?.data ?? []).map(p => [p.clerk_id as string, p]));
+  const titles = new Map((posts?.data ?? []).map(p => [p.id as string, p.title as string]));
+  const nameOf = (id: unknown) => { const p = byId.get(String(id)); return p?.display_name || p?.username || null; };
+  const profileLink = (id: unknown) => { const u = byId.get(String(id))?.username?.trim(); return u ? `/u/${encodeURIComponent(u)}` : null; };
+
+  return {
+    total: found.reduce((n, f) => n + f.total, 0), page, pageSize: PAGE_SIZE,
+    rows: items.map(({ src, row }) => {
+      const personId = row[src.person];
+      const postId = row.post_id ?? row.artwork_id;
+      const post = postId ? { target: titles.get(String(postId)) ?? "a removed post", link: titles.has(String(postId)) ? `/feed/${postId}` : null } : { target: null, link: null };
+      const what: { text: string; target: string | null; link: string | null; detail: string | null } = (() => {
+        switch (src.kind) {
+          case "signup":  return { text: "Joined Ortists", target: null, link: null, detail: row.role ? String(row.role) : null };
+          case "post":    return { text: String(row.category ?? "").startsWith("gallery:") ? "Listed for sale" : "Posted", target: String(row.title || "Untitled"), link: `/feed/${row.id}`, detail: null };
+          case "comment": return { text: "Commented on", ...post, detail: String(row.text ?? "").slice(0, 200) };
+          case "like":    return { text: "Liked", ...post, detail: null };
+          case "save":    return { text: "Saved", ...post, detail: null };
+          case "follow":  return { text: "Followed", target: nameOf(row.following_id) ?? "a removed user", link: profileLink(row.following_id), detail: null };
+          case "rating":  return { text: "Rated", ...post, detail: `${row.rating} out of 5` };
+          case "story":   return { text: "Added a story", target: null, link: null, detail: null };
+          case "order": {
+            const text = row.status === "pending" ? "Started checkout for" : row.status === "failed" ? "Payment failed for" : "Bought";
+            return { text, target: String(row.item_title ?? "Artwork"), link: post.link, detail: `₹${Math.round(Number(row.amount_paise ?? 0) / 100).toLocaleString("en-IN")}` };
+          }
+          case "hire":    return { text: `Sent ${row.artist_name ?? "an artist"} a hire request for`, target: String(row.project_title ?? "Project"), link: `/hiring/projects/${row.id}`, detail: row.status ? String(row.status) : null };
+          case "admin":   return { text: String(row.summary ?? row.action ?? "Admin action"), target: null, link: null, detail: null };
+        }
+      })();
+      return {
+        id: `${src.kind}-${personId}-${row[src.key]}`, kind: src.kind, at: row.created_at,
+        who: nameOf(personId) ?? String(row.client_name ?? row.shipping_name ?? row.admin_name ?? "Removed user"),
+        username: byId.get(String(personId))?.username?.trim() || null,
+        avatar: byId.get(String(personId))?.avatar_url ?? null,
+        ...what,
+      };
+    }),
+  };
+}
+
+// ── Revenue and artist payouts ──────────────────────────────────────────────
+
+const PAYOUTS_MISSING = "Run supabase/migrations/023_artist_payouts.sql in the Supabase SQL editor first.";
+/** Postgres / PostgREST codes for "this table doesn't exist". */
+const isMissingTable = (code: string | undefined) => code === "42P01" || code === "PGRST205";
+
+/** Every row of a query, 1000 at a time (Supabase's page limit). */
+async function allRows<T>(get: (from: number, to: number) => PromiseLike<{ data: unknown; error: { message: string; code?: string } | null }>) {
+  const rows: T[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await get(from, from + 999);
+    if (error) return { rows, error };
+    const part = (data ?? []) as T[];
+    rows.push(...part);
+    if (part.length < 1000) return { rows, error: null };
+  }
+}
+
+export async function revenue() {
+  const [orders, payouts] = await Promise.all([
+    allRows<RevenueOrder>((from, to) => adminDb.from("orders")
+      .select("id, seller_clerk_id, item_title, item_image, item_paise, shipping_paise, amount_paise, status, created_at")
+      .in("status", [...PAID_STATUSES, "refunded"]).order("created_at", { ascending: false }).order("id").range(from, to)),
+    allRows<Payout>((from, to) => adminDb.from("artist_payouts")
+      .select("order_id, artist_clerk_id, amount_paise, reference, paid_at").order("id").range(from, to)),
+  ]);
+  if (orders.error) throw new AdminError(orders.error.message, 500);
+  const missing = isMissingTable(payouts.error?.code);
+  // Never show amounts as unpaid because the payout list failed to load
+  if (payouts.error && !missing) throw new AdminError(payouts.error.message, 500);
+
+  const { totals, artists } = revenueByArtist(orders.rows, payouts.rows);
+  const ids = artists.map(a => a.id).filter((id): id is string => !!id);
+  const profiles = new Map<string, { username: string | null; display_name: string | null; avatar_url: string | null }>();
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data } = await adminDb.from("profiles").select("clerk_id, username, display_name, avatar_url").in("clerk_id", ids.slice(i, i + 100));
+    for (const p of data ?? []) profiles.set(p.clerk_id, p);
+  }
+  return {
+    missing, totals,
+    artists: artists.map(a => {
+      const p = a.id ? profiles.get(a.id) : undefined;
+      return { ...a, name: p?.display_name || p?.username || "Removed artist", username: p?.username?.trim() || null, avatar: p?.avatar_url ?? null };
+    }),
+  };
+}
+
 // ── Actions ─────────────────────────────────────────────────────────────────
 
 export const HIRE_STATUSES = ["pending", "accepted", "declined", "completed"];
@@ -448,6 +670,48 @@ export async function userAction(admin: AdminIdentity, clerkId: string, action: 
     }
     await logAdminAction(admin, { action: "delete_user", target_type: "user", target_id: clerkId,
       summary: `Deleted the account of ${label}`, details: { posts, reason } });
+    return { ok: true };
+  }
+  throw new AdminError("Unknown action.");
+}
+
+/** Records (or undoes the record of) money sent to an artist. Never moves money itself. */
+export async function payoutAction(admin: AdminIdentity, artistId: string, action: string, value: string | null, reference: string | null) {
+  const ids = [...new Set((value ?? "").split(",").map(v => v.trim()).filter(Boolean))];
+  if (!ids.length) throw new AdminError("No orders selected.");
+  const { data: profile } = await adminDb.from("profiles").select("display_name, username").eq("clerk_id", artistId).maybeSingle();
+  const name = profile?.display_name || profile?.username || artistId;
+  const fail = (error: { message: string; code?: string }): never => {
+    if (isMissingTable(error.code)) throw new AdminError(PAYOUTS_MISSING);
+    if (error.code === "23505") throw new AdminError("One of these orders was already paid out. Refresh and try again.", 409);
+    throw new AdminError(error.message, 500);
+  };
+  const rupees = (paise: number) => `₹${Math.round(paise / 100).toLocaleString("en-IN")}`;
+
+  if (action === "pay") {
+    if (ids.length > 100) throw new AdminError("Record at most 100 orders at a time.");
+    // The amount always comes from the order itself, never from the browser
+    const { data: orders, error } = await adminDb.from("orders")
+      .select("id, item_paise, shipping_paise, amount_paise").in("id", ids).eq("seller_clerk_id", artistId).eq("status", "delivered");
+    if (error) fail(error);
+    if (orders?.length !== ids.length) throw new AdminError("Some of these orders are no longer due. Refresh and try again.", 409);
+    const rows = orders.map(o => ({ order_id: o.id, artist_clerk_id: artistId, amount_paise: artistSharePaise(o), reference, admin_id: admin.userId }));
+    // One insert: either every order is recorded or none is
+    const { error: insErr } = await adminDb.from("artist_payouts").insert(rows);
+    if (insErr) fail(insErr);
+    const total = rows.reduce((n, r) => n + r.amount_paise, 0);
+    await logAdminAction(admin, { action: "artist_payout", target_type: "user", target_id: artistId,
+      summary: `Recorded ${rupees(total)} paid to ${name}`, details: { orders: ids, amount_paise: total, reference } });
+    return { ok: true };
+  }
+
+  if (action === "undo") {
+    const { data: removed, error } = await adminDb.from("artist_payouts").delete()
+      .eq("order_id", ids[0]).eq("artist_clerk_id", artistId).select("amount_paise, reference, paid_at").maybeSingle();
+    if (error) fail(error);
+    if (!removed) throw new AdminError("This payout was already removed.", 404);
+    await logAdminAction(admin, { action: "undo_payout", target_type: "user", target_id: artistId,
+      summary: `Removed the record of ${rupees(removed.amount_paise)} paid to ${name}`, details: { order: ids[0], ...removed } });
     return { ok: true };
   }
   throw new AdminError("Unknown action.");

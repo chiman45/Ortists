@@ -119,10 +119,12 @@ class _BuyBlockState extends ConsumerState<BuyBlock> {
                 ),
               ),
               const SizedBox(width: Insets.md),
-              Text(
-                'Original artwork\nDelivery added at checkout',
-                textAlign: TextAlign.right,
-                style: TextStyle(color: c.text5, fontSize: 12, height: 1.4),
+              Flexible(
+                child: Text(
+                  'Original artwork\nDelivery added at checkout',
+                  textAlign: TextAlign.right,
+                  style: TextStyle(color: c.text5, fontSize: 12, height: 1.4),
+                ),
               ),
             ],
           ),

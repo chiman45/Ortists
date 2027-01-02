@@ -17,8 +17,11 @@ import '../../../data/models/comment.dart';
 import '../../../data/models/post.dart';
 import '../../../data/repositories/post_repository.dart';
 import '../../auth/widgets/login_prompt.dart';
+import '../../profile/providers/profile_providers.dart';
 import '../providers/feed_providers.dart';
 import '../widgets/post_card.dart';
+import '../widgets/post_slides.dart';
+import '../wall_preview.dart';
 import '../widgets/reaction_button.dart';
 import 'feed_screen.dart';
 
@@ -75,6 +78,28 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
         _snack(e.message);
       }
     }
+  }
+
+  /// The pictures full screen, followed by the artwork on the walls of the
+  /// rooms in `assets/rooms/`. [index] past the pictures opens a room.
+  Future<void> _openViewer(Post post, int index) async {
+    final rooms = await loadRooms();
+    if (!mounted) return;
+    final art = post.images.first;
+    openImageGallery(
+      context,
+      post.images,
+      initialIndex: index,
+      title: post.title,
+      extras: [
+        for (final room in rooms)
+          (
+            title: 'On the wall · ${room.label}',
+            caption: wallCaption(post.dimensions),
+            child: WallPreview(room: room, artUrl: art, dimensions: post.dimensions),
+          ),
+      ],
+    );
   }
 
   void _share(Post post) => SharePlus.instance.share(
@@ -148,18 +173,14 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Tap a picture to see it full screen (pinch or double-tap to zoom there).
-              // Zooming inside the scrolling page fought with the scroll, so it lives in the viewer.
-              for (final (i, url) in post.images.indexed)
-                Semantics(
-                  button: true,
-                  label: 'View picture ${i + 1} full screen',
-                  child: GestureDetector(
-                    key: Key('post-image-$i'),
-                    onTap: () => openImageGallery(context, post.images, initialIndex: i, title: post.title),
-                    child: ArtworkImage(url: url, placeholderHeight: 320),
-                  ),
-                ),
+              // Pictures, then the artwork on real walls, swiped in one place.
+              // Tapping opens the full screen viewer (zoom lives there: inside the scrolling page it fought the scroll).
+              PostSlides(
+                images: post.images,
+                rooms: ref.watch(roomsProvider).value ?? const [],
+                dimensions: post.dimensions,
+                onOpen: (i) => _openViewer(post, i),
+              ),
               Padding(
                 padding: const EdgeInsets.all(Insets.lg),
                 child: Column(
@@ -192,42 +213,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                       ],
                     ),
                     const SizedBox(height: Insets.lg),
-                    Row(
-                      children: [
-                        // Tapping the artist opens their profile
-                        InkWell(
-                          customBorder: const CircleBorder(),
-                          onTap: () => context.push(Routes.user(post.userId)),
-                          child: Avatar(url: post.authorAvatar, size: 40),
-                        ),
-                        const SizedBox(width: Insets.md),
-                        Expanded(
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => context.push(Routes.user(post.userId)),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  post.authorName,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(fontWeight: FontWeight.w600),
-                                ),
-                                if (post.authorUsername.isNotEmpty)
-                                  Text(
-                                    '@${post.authorUsername.replaceFirst('@', '')}',
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(color: c.text4, fontSize: 12),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        FollowChip(userId: post.userId),
-                      ],
-                    ),
+                    _ArtistRow(post: post),
                     const SizedBox(height: Insets.lg),
                     Text(post.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600)),
                     if (post.descriptionText != null) ...[
@@ -324,6 +310,64 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
 }
 
 /// Yellow Follow / Following button for one user. Hidden on your own posts.
+/// The artist under the pictures. Name, handle and photo come from their
+/// profile as it is now; the copy saved on the post (which can be an old
+/// sign-up handle) only shows until the profile loads or if it fails.
+class _ArtistRow extends ConsumerWidget {
+  const _ArtistRow({required this.post});
+
+  final Post post;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.colors;
+    final live = post.userId.isEmpty ? null : ref.watch(profileByHandleProvider(post.userId)).value;
+    String pick(String? fresh, String saved) => (fresh ?? '').trim().isNotEmpty ? fresh!.trim() : saved;
+    final name = pick(live?.displayName, post.authorName);
+    final handle = pick(live?.username, post.authorUsername).replaceFirst('@', '');
+    final avatar = pick(live?.avatarUrl, post.authorAvatar ?? '');
+    void open() => context.push(Routes.user(handle.isNotEmpty ? handle : post.userId));
+    return Row(
+      children: [
+        // Tapping the artist opens their profile
+        InkWell(
+          customBorder: const CircleBorder(),
+          onTap: open,
+          child: Avatar(url: avatar.isEmpty ? null : avatar, size: 40),
+        ),
+        const SizedBox(width: Insets.md),
+        Expanded(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: open,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  key: const Key('artist-name'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                if (handle.isNotEmpty)
+                  Text(
+                    '@$handle',
+                    key: const Key('artist-handle'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: c.text4, fontSize: 12),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        FollowChip(userId: post.userId),
+      ],
+    );
+  }
+}
+
 class FollowChip extends ConsumerWidget {
   const FollowChip({super.key, required this.userId});
 

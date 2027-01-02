@@ -11,6 +11,7 @@ class PrimaryButton extends StatelessWidget {
     this.icon,
     this.loading = false,
     this.expand = false,
+    this.gilt = false,
   });
 
   final String label;
@@ -19,10 +20,14 @@ class PrimaryButton extends StatelessWidget {
   final bool loading;
   final bool expand;
 
+  /// Gilt instead of off-white, for acquiring art (Hire), like the website.
+  final bool gilt;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final enabled = onPressed != null && !loading;
+    final fg = gilt ? c.accentInk : c.onInk;
     final child = Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -31,14 +36,14 @@ class PrimaryButton extends StatelessWidget {
           SizedBox(
             width: 16,
             height: 16,
-            child: CircularProgressIndicator(strokeWidth: 2, color: c.onInk),
+            child: CircularProgressIndicator(strokeWidth: 2, color: fg),
           )
         else if (icon != null)
-          Icon(icon, size: 16, color: c.onInk),
+          Icon(icon, size: 16, color: fg),
         if (loading || icon != null) const SizedBox(width: Insets.sm),
         Text(
           label,
-          style: TextStyle(color: c.onInk, fontWeight: FontWeight.w500, fontSize: 14),
+          style: TextStyle(color: fg, fontWeight: FontWeight.w500, fontSize: 14),
         ),
       ],
     );
@@ -47,7 +52,7 @@ class PrimaryButton extends StatelessWidget {
       opacity: enabled ? 1 : 0.5,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: c.ink,
+          color: gilt ? c.accent : c.ink,
           borderRadius: BorderRadius.circular(Radii.button),
         ),
         child: Material(

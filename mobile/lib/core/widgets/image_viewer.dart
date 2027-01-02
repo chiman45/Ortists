@@ -13,21 +13,29 @@ void openImageViewer(
   VoidCallback? onDownload,
 }) => openImageGallery(context, [url], title: title, onDownload: onDownload);
 
+/// A page after the pictures (e.g. the artwork shown on a wall): its own
+/// title in the bar, an optional caption at the bottom, and any content.
+typedef ViewerPage = ({String title, String? caption, Widget child});
+
 /// Same as [openImageViewer] for several pictures, starting at [initialIndex].
+/// [extras] are swiped to after the pictures.
 void openImageGallery(
   BuildContext context,
   List<String> urls, {
   int initialIndex = 0,
   String? title,
   VoidCallback? onDownload,
+  List<ViewerPage> extras = const [],
 }) {
-  if (urls.isEmpty) return;
+  final count = urls.length + extras.length;
+  if (count == 0) return;
   Navigator.of(context, rootNavigator: true).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
       builder: (_) => ImageGalleryViewer(
         urls: urls,
-        initialIndex: initialIndex.clamp(0, urls.length - 1),
+        extras: extras,
+        initialIndex: initialIndex.clamp(0, count - 1),
         title: title,
         onDownload: onDownload,
       ),
@@ -36,9 +44,17 @@ void openImageGallery(
 }
 
 class ImageGalleryViewer extends StatefulWidget {
-  const ImageGalleryViewer({super.key, required this.urls, this.initialIndex = 0, this.title, this.onDownload});
+  const ImageGalleryViewer({
+    super.key,
+    required this.urls,
+    this.extras = const [],
+    this.initialIndex = 0,
+    this.title,
+    this.onDownload,
+  });
 
   final List<String> urls;
+  final List<ViewerPage> extras;
   final int initialIndex;
   final String? title;
   final VoidCallback? onDownload;
@@ -62,14 +78,17 @@ class _ImageGalleryViewerState extends State<ImageGalleryViewer> {
 
   @override
   Widget build(BuildContext context) {
-    final many = widget.urls.length > 1;
+    final count = widget.urls.length + widget.extras.length;
+    final many = count > 1;
+    final extra = _index >= widget.urls.length ? widget.extras[_index - widget.urls.length] : null;
+    final heading = extra?.title ?? widget.title;
     return Scaffold(
       backgroundColor: Colors.black,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.black.withValues(alpha: 0.4),
         title: Text(
-          [if (widget.title != null) widget.title!, if (many) '${_index + 1} / ${widget.urls.length}'].join('  ·  '),
+          [?heading, if (many) '${_index + 1} / $count'].join('  ·  '),
           style: const TextStyle(fontSize: 14),
         ),
         leading: IconButton(
@@ -82,37 +101,59 @@ class _ImageGalleryViewerState extends State<ImageGalleryViewer> {
             IconButton(tooltip: 'Download', icon: const Icon(Icons.download_rounded), onPressed: widget.onDownload),
         ],
       ),
-      body: PageView.builder(
-        key: const Key('image-viewer'),
-        controller: _pages,
-        physics: _zoomed ? const NeverScrollableScrollPhysics() : const PageScrollPhysics(),
-        itemCount: widget.urls.length,
-        onPageChanged: (i) => setState(() {
-          _index = i;
-          _zoomed = false;
-        }),
-        itemBuilder: (_, i) => _ZoomableImage(
-          url: widget.urls[i],
-          onZoomChanged: (z) {
-            if (z != _zoomed) setState(() => _zoomed = z);
-          },
-        ),
+      body: Stack(
+        children: [
+          PageView.builder(
+            key: const Key('image-viewer'),
+            controller: _pages,
+            physics: _zoomed ? const NeverScrollableScrollPhysics() : const PageScrollPhysics(),
+            itemCount: count,
+            onPageChanged: (i) => setState(() {
+              _index = i;
+              _zoomed = false;
+            }),
+            itemBuilder: (_, i) => _Zoomable(
+              onZoomChanged: (z) {
+                if (z != _zoomed) setState(() => _zoomed = z);
+              },
+              child: i < widget.urls.length ? _NetworkPicture(widget.urls[i]) : widget.extras[i - widget.urls.length].child,
+            ),
+          ),
+          if (extra?.caption != null)
+            Positioned(
+              left: Insets.lg,
+              right: Insets.lg,
+              bottom: MediaQuery.paddingOf(context).bottom + Insets.lg,
+              child: IgnorePointer(
+                child: Center(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.6),
+                      borderRadius: BorderRadius.circular(Radii.pill),
+                    ),
+                    child: Text(extra!.caption!, style: const TextStyle(color: Colors.white, fontSize: 12)),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
 }
 
-class _ZoomableImage extends StatefulWidget {
-  const _ZoomableImage({required this.url, required this.onZoomChanged});
+class _Zoomable extends StatefulWidget {
+  const _Zoomable({required this.child, required this.onZoomChanged});
 
-  final String url;
+  final Widget child;
   final ValueChanged<bool> onZoomChanged;
 
   @override
-  State<_ZoomableImage> createState() => _ZoomableImageState();
+  State<_Zoomable> createState() => _ZoomableState();
 }
 
-class _ZoomableImageState extends State<_ZoomableImage> with SingleTickerProviderStateMixin {
+class _ZoomableState extends State<_Zoomable> with SingleTickerProviderStateMixin {
   static const _doubleTapScale = 2.5;
 
   final _transform = TransformationController();
@@ -150,19 +191,29 @@ class _ZoomableImageState extends State<_ZoomableImage> with SingleTickerProvide
   }
 
   @override
+  Widget build(BuildContext context) => GestureDetector(
+    onDoubleTapDown: (d) => _tapAt = d.localPosition,
+    onDoubleTap: _onDoubleTap,
+    child: InteractiveViewer(
+      transformationController: _transform,
+      maxScale: 5,
+      onInteractionStart: (_) => _anim.stop(),
+      onInteractionEnd: (_) => widget.onZoomChanged(_isZoomed),
+      child: SizedBox.expand(child: widget.child),
+    ),
+  );
+}
+
+class _NetworkPicture extends StatelessWidget {
+  const _NetworkPicture(this.url);
+
+  final String url;
+
+  @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return GestureDetector(
-      onDoubleTapDown: (d) => _tapAt = d.localPosition,
-      onDoubleTap: _onDoubleTap,
-      child: InteractiveViewer(
-        transformationController: _transform,
-        maxScale: 5,
-        onInteractionStart: (_) => _anim.stop(),
-        onInteractionEnd: (_) => widget.onZoomChanged(_isZoomed),
-        child: SizedBox.expand(
-          child: CachedNetworkImage(
-            imageUrl: widget.url,
+    return CachedNetworkImage(
+            imageUrl: url,
             fit: BoxFit.contain,
             placeholder: (_, _) => const Center(child: CircularProgressIndicator(color: Colors.white54)),
             errorWidget: (_, _, _) => Center(
@@ -175,9 +226,6 @@ class _ZoomableImageState extends State<_ZoomableImage> with SingleTickerProvide
                 ),
               ),
             ),
-          ),
-        ),
-      ),
-    );
+          );
   }
 }

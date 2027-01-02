@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const TABS = ["overview", "users", "posts", "comments", "stories", "hires", "orders", "log"] as const;
+const TABS = ["overview", "users", "posts", "comments", "stories", "hires", "orders", "revenue", "activity", "log"] as const;
 type Tab = (typeof TABS)[number];
 
 // Admin console. Signed-out visitors are sent to login by the middleware;

@@ -1,0 +1,32 @@
+{
+  "_help": "Rooms for 'View on wall'. To change a room, replace its photo in this folder (keep the file name) or add a new entry. Positions are fractions of the photo: center_x/center_y = where the middle of the artwork hangs (0 = left/top, 1 = right/bottom). wall_width_inches = how wide the whole photo is in real life at the wall (a 3-seat sofa is about 84-90 inches), used to draw the artwork at its real size. max_width/max_height = the most of the photo the artwork may cover. Rebuild the app after changing anything here.",
+  "rooms": [
+    {
+      "image": "living_room_plants.jpg",
+      "label": "Living room",
+      "center_x": 0.5,
+      "center_y": 0.29,
+      "wall_width_inches": 96,
+      "max_width": 0.62,
+      "max_height": 0.44
+    },
+    {
+      "image": "living_room_grey.jpg",
+      "label": "Living room, light wall",
+      "center_x": 0.5,
+      "center_y": 0.29,
+      "wall_width_inches": 96,
+      "max_width": 0.7,
+      "max_height": 0.44
+    },
+    {
+      "image": "bedroom.jpg",
+      "label": "Bedroom",
+      "center_x": 0.5,
+      "center_y": 0.2,
+      "wall_width_inches": 88,
+      "max_width": 0.55,
+      "max_height": 0.27
+    }
+  ]
+}

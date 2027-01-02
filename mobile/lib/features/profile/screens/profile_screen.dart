@@ -558,7 +558,7 @@ class _ProfileViewState extends ConsumerState<_ProfileView> {
                     const SizedBox(width: Insets.md),
                     Expanded(
                       child: PrimaryButton(
-                        key: const Key('hire-button'),
+                        key: const Key('hire-button'), gilt: true,
                         label: 'Hire',
                         icon: Icons.work_outline_rounded,
                         expand: true,
