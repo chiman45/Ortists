@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ortists/app/app.dart';
 import 'package:ortists/core/auth/auth_repository.dart';
 import 'package:ortists/core/auth/session.dart';
+import 'package:ortists/core/theme/ort_icons.dart';
 import 'package:ortists/core/theme/tokens.dart';
 import 'package:ortists/data/models/profile.dart';
 import 'package:ortists/data/repositories/post_repository.dart';
@@ -41,7 +42,7 @@ void main() {
   }
 
   Future<void> openLogin(WidgetTester tester) async {
-    await tester.tap(find.byIcon(Icons.person_outline_rounded));
+    await tester.tap(find.byKey(const ValueKey(OrtGlyph.profile)));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('account-login')));
     await tester.pumpAndSettle();
@@ -188,7 +189,7 @@ void main() {
 
     testWidgets('log out returns to the guest view', (tester) async {
       await pumpApp(tester, profile: _ready, signedIn: true);
-      await tester.tap(find.byIcon(Icons.person_outline_rounded));
+      await tester.tap(find.byKey(const ValueKey(OrtGlyph.profile)));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('profile-menu')));
@@ -201,7 +202,7 @@ void main() {
     });
 
     Future<void> openSettings(WidgetTester tester) async {
-      await tester.tap(find.byIcon(Icons.person_outline_rounded));
+      await tester.tap(find.byKey(const ValueKey(OrtGlyph.profile)));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('profile-menu')));
       await tester.pumpAndSettle();

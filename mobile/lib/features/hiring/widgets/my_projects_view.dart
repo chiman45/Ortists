@@ -13,6 +13,7 @@ import '../hiring_format.dart';
 import '../providers/hiring_providers.dart';
 import 'hire_brief.dart';
 import 'hiring_common.dart';
+import '../../../core/theme/ort_icons.dart';
 
 /// One commission, seen from the signed-in user's side.
 class _Row {
@@ -583,7 +584,7 @@ class _CommissionTile extends StatelessWidget {
               PopupMenuButton<String>(
                 tooltip: 'More options',
                 color: const Color(0xFF1C1C1C),
-                icon: Icon(Icons.more_horiz_rounded, color: c.text4, size: 20),
+                icon: OrtIcon(OrtGlyph.more, color: c.text4, size: 20),
                 onSelected: (_) => onDelete!(),
                 itemBuilder: (_) => [
                   PopupMenuItem(

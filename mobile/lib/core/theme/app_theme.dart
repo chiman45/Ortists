@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 
+import 'ort_icons.dart';
 import 'tokens.dart';
 
 /// Dark theme only in v1 (matches the website default).
@@ -45,6 +46,11 @@ ThemeData buildAppTheme() {
       titleTextStyle: text.titleMedium?.copyWith(fontWeight: FontWeight.w500, letterSpacing: -0.1),
     ),
     dividerColor: c.border,
+    // Every top bar's Back and Close use the Ortists icons
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => const OrtIcon(OrtGlyph.back),
+      closeButtonIconBuilder: (_) => const OrtIcon(OrtGlyph.close),
+    ),
     // Pages slide in a short way while fading, and the page underneath eases
     // back, so moving between screens reads as one continuous surface.
     pageTransitionsTheme: const PageTransitionsTheme(

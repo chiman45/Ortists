@@ -23,6 +23,7 @@ import '../widgets/conversation_panel.dart';
 import '../widgets/hire_brief.dart';
 import '../widgets/hiring_common.dart';
 import '../widgets/project_tabs.dart';
+import '../../../core/theme/ort_icons.dart';
 
 enum _Tab {
   brief('Brief'),
@@ -441,7 +442,7 @@ class _ProjectScreenState extends ConsumerState<ProjectScreen> with WidgetsBindi
 
     final backButton = IconButton(
       tooltip: 'Back to commissions',
-      icon: const Icon(Icons.arrow_back_rounded),
+      icon: const OrtIcon(OrtGlyph.back),
       onPressed: _back,
     );
 

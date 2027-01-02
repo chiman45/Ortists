@@ -6,6 +6,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../data/models/hiring.dart';
 import '../hiring_format.dart';
 import 'hiring_common.dart';
+import '../../../core/theme/ort_icons.dart';
 
 /// The chat of one commission: bubbles grouped by day, the text box, and the
 /// attach button. It only draws and reports taps — loading, polling and
@@ -138,8 +139,8 @@ class _ConversationPanelState extends State<ConversationPanel> {
                         IconButton(
                           tooltip: 'Send message',
                           constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-                          icon: Icon(
-                            Icons.send_rounded,
+                          icon: OrtIcon(
+                            OrtGlyph.send,
                             size: 20,
                             color: _input.text.trim().isEmpty ? c.text6 : c.text1,
                           ),

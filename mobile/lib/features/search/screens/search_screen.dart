@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
@@ -13,6 +12,8 @@ import '../../../data/repositories/post_repository.dart';
 import '../../feed/screens/feed_screen.dart';
 import '../../feed/screens/post_detail_screen.dart';
 import '../../feed/widgets/post_card.dart';
+import '../../../app/navigation.dart';
+import '../../../core/theme/ort_icons.dart';
 
 /// Results for one query. Kept while the screen is open so going back from a
 /// post doesn't search again.
@@ -66,7 +67,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           onChanged: _onChanged,
           decoration: InputDecoration(
             hintText: 'Search artworks and artists',
-            prefixIcon: const Icon(Icons.search_rounded, size: 20),
+            prefixIcon: const OrtIcon(OrtGlyph.search, size: 20),
             suffixIcon: _input.text.isEmpty
                 ? null
                 : IconButton(
@@ -156,7 +157,7 @@ class _AccountTile extends StatelessWidget {
     return ListTile(
       key: Key('account-${profile.clerkId}'),
       // Opens the artist's profile (the Follow chip on the right still follows)
-      onTap: () => context.push(Routes.user(handle.isNotEmpty ? handle : profile.clerkId)),
+      onTap: () => context.openOnce(Routes.user(handle.isNotEmpty ? handle : profile.clerkId)),
       leading: Avatar(url: profile.avatarUrl, size: 40),
       title: Text(
         profile.displayName ?? handle,

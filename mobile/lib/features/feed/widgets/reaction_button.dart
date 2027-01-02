@@ -10,6 +10,7 @@ import '../../../data/models/reaction.dart';
 import '../../../data/repositories/post_repository.dart';
 import '../../auth/widgets/login_prompt.dart';
 import 'post_card.dart';
+import '../../../core/theme/ort_icons.dart';
 
 /// Like button (same as the website): tap to like, tap again to remove it.
 /// Emoji reactions were removed — a reaction saved earlier counts as a like.
@@ -81,7 +82,7 @@ class _ReactionButtonState extends ConsumerState<ReactionButton> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(liked ? Icons.favorite_rounded : Icons.favorite_border_rounded, size: 18, color: color),
+                  OrtIcon(liked ? OrtGlyph.heartFilled : OrtGlyph.heart, size: 18, color: color),
                   const SizedBox(width: 6),
                   Text(
                     compactCount(_state.count),
