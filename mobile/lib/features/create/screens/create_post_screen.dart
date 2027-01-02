@@ -187,7 +187,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
             statusBarLight: false,
             toolbarWidgetColor: c.text1,
             backgroundColor: c.bg,
-            activeControlsWidgetColor: c.accent,
+            activeControlsWidgetColor: c.ink,
             lockAspectRatio: false,
             aspectRatioPresets: const [
               CropAspectRatioPreset.original,
@@ -580,7 +580,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
             Container(
               width: 48,
               height: 48,
-              decoration: BoxDecoration(color: c.accent.withValues(alpha: 0.15), shape: BoxShape.circle),
+              decoration: BoxDecoration(color: c.muted, shape: BoxShape.circle),
               child: Icon(Icons.add_photo_alternate_outlined, color: c.accentText),
             ),
             const SizedBox(height: Insets.md),
@@ -693,21 +693,21 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                     key: const Key('address-required'),
                     padding: const EdgeInsets.all(Insets.lg),
                     decoration: BoxDecoration(
-                      color: c.followYellow.withValues(alpha: 0.08),
+                      color: c.warn.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(Radii.card),
-                      border: Border.all(color: c.followYellow.withValues(alpha: 0.35)),
+                      border: Border.all(color: c.warn.withValues(alpha: 0.35)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Row(
                           children: [
-                            Icon(Icons.local_shipping_outlined, size: 18, color: c.followYellow),
+                            Icon(Icons.local_shipping_outlined, size: 18, color: c.warn),
                             const SizedBox(width: Insets.sm),
                             const Expanded(
                               child: Text(
                                 'Add your pickup address',
-                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                               ),
                             ),
                           ],
@@ -821,7 +821,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                     value: overall >= 1 ? null : overall, // all uploaded → saving
                     minHeight: 4,
                     backgroundColor: c.subtle,
-                    color: c.accent,
+                    color: c.ink,
                   ),
                 ),
                 const SizedBox(height: Insets.sm),
@@ -880,10 +880,10 @@ class _PhotoTile extends StatelessWidget {
                 bottom: 8,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                  decoration: BoxDecoration(color: c.accent, borderRadius: BorderRadius.circular(Radii.pill)),
-                  child: const Text(
+                  decoration: BoxDecoration(color: c.ink, borderRadius: BorderRadius.circular(Radii.pill)),
+                  child: Text(
                     'Cover',
-                    style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700),
+                    style: TextStyle(color: c.onInk, fontSize: 10, fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
@@ -916,7 +916,7 @@ class _PhotoTile extends StatelessWidget {
                   value: photo.progress,
                   minHeight: 4,
                   backgroundColor: c.bg.withValues(alpha: 0.6),
-                  color: c.accent,
+                  color: c.ink,
                 ),
               ),
             if (onCrop != null)
@@ -1004,7 +1004,7 @@ class _GuestState extends StatelessWidget {
             const Text(
               'Log in to post your work',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: Insets.xs),
             Text(

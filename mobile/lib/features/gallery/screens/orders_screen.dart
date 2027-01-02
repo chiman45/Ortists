@@ -63,7 +63,7 @@ class OrdersScreen extends ConsumerWidget {
       } else {
         body = RefreshIndicator(
           onRefresh: refresh,
-          color: c.accent,
+          color: c.text1,
           child: orders.isEmpty
               ? LayoutBuilder(
                   builder: (_, box) => SingleChildScrollView(
@@ -98,7 +98,7 @@ class OrdersScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: c.bg,
         surfaceTintColor: Colors.transparent,
-        title: const Text('My Orders', style: TextStyle(fontWeight: FontWeight.w700)),
+        title: const Text('My Orders', style: TextStyle(fontWeight: FontWeight.w600)),
       ),
       body: SafeArea(child: body),
     );
@@ -189,7 +189,7 @@ class _OrderRow extends StatelessWidget {
             const SizedBox(width: Insets.md),
             Text(
               rupees(o.amountPaise),
-              style: TextStyle(color: c.text1, fontSize: 15, fontWeight: FontWeight.w700),
+              style: TextStyle(color: c.text1, fontSize: 15, fontWeight: FontWeight.w600),
             ),
             Icon(Icons.chevron_right_rounded, size: 18, color: c.text4),
           ],

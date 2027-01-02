@@ -93,7 +93,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
               ? state.posts
               : ([...state.posts]..sort((a, b) => b.likesCount.compareTo(a.likesCount)));
           return RefreshIndicator(
-            color: c.accent,
+            color: c.text1,
             onRefresh: () => ref.refresh(feedProvider.future),
             child: CustomScrollView(
               controller: _scroll,
@@ -104,7 +104,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                     padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.sm, Insets.lg, Insets.md),
                     child: Row(
                       children: [
-                        const Text('Feed', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                        const Text('Feed', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600)),
                         const Spacer(),
                         _tabButton('Latest', _Tab.latest),
                         _tabButton('Popular', _Tab.popular),
@@ -154,7 +154,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             height: 2,
             width: 28,
             decoration: BoxDecoration(
-              gradient: on ? c.primaryGradient : null,
+              color: on ? c.text1 : null,
               borderRadius: BorderRadius.circular(2),
             ),
           ),

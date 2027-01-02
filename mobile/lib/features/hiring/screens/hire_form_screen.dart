@@ -314,7 +314,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
                       _artistName,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.2),
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600, height: 1.2),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -509,7 +509,6 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
       onChanged: (_) => setState(() {}),
       textCapitalization: keyboardType == null ? TextCapitalization.sentences : TextCapitalization.none,
       style: TextStyle(color: c.text2, fontSize: 14),
-      cursorColor: c.accent,
       decoration: InputDecoration(
         hintText: hint,
         hintMaxLines: 3,
@@ -551,7 +550,10 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
     final cat = categoryById(_sizeCat);
     final w = _sizeW, h = _sizeH;
     final frame = _frame;
-    final isListed = w != null && h != null && cat.sizes.any((s) => s.w == w && s.h == h);
+    final isListed =
+        w != null &&
+        h != null &&
+        [...cat.sizes, ...customSizes(_pricing?.sizePrices ?? const {}, cat)].any((s) => s.w == w && s.h == h);
     final price = _fixedPrice;
 
     return _Field(
@@ -593,7 +595,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
             spacing: Insets.sm,
             runSpacing: Insets.sm,
             children: [
-              for (final s in cat.sizes)
+              for (final s in [...cat.sizes, ...customSizes(pricing.sizePrices, cat)])
                 Builder(
                   builder: (_) {
                     final own = artistSizePrice(pricing.sizePrices, _sizeCat, s.w, s.h);
@@ -709,7 +711,7 @@ class _HireFormScreenState extends ConsumerState<HireFormScreen> {
                   ),
                   Text(
                     inr(price),
-                    style: TextStyle(color: c.success, fontSize: 14, fontWeight: FontWeight.w700),
+                    style: TextStyle(color: c.success, fontSize: 14, fontWeight: FontWeight.w600),
                   ),
                 ],
               )
@@ -962,18 +964,18 @@ class _Choice extends StatelessWidget {
     final fill = !selected
         ? c.card
         : solid
-        ? c.accent
-        : c.accent.withValues(alpha: 0.18);
+        ? c.ink
+        : c.muted;
     final line = !selected
         ? c.muted
         : solid
-        ? c.accent
-        : c.accent.withValues(alpha: 0.5);
+        ? c.ink
+        : c.text4;
     final ink = !selected
         ? c.text3
         : solid
-        ? Colors.white
-        : c.accentText;
+        ? c.onInk
+        : c.text1;
     return Semantics(
       button: true,
       selected: selected,

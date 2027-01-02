@@ -37,7 +37,6 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
   final _commentFocus = FocusNode();
   final _comment = TextEditingController();
   bool? _saved; // null until the user taps (then it overrides the loaded value)
-  bool _sending = false;
 
   @override
   void dispose() {
@@ -62,17 +61,19 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
 
   Future<void> _sendComment() async {
     final text = _comment.text.trim();
-    if (text.isEmpty || _sending) return;
+    if (text.isEmpty) return;
     if (!requireLogin(context, ref, action: 'comment')) return;
-    setState(() => _sending = true);
+    // The comment appears straight away; if it fails the text comes back to the box
+    _comment.clear();
+    _commentFocus.unfocus();
+    setState(() {}); // the send button greys out
     try {
       await ref.read(commentsProvider(widget.postId).notifier).add(text);
-      _comment.clear();
-      _commentFocus.unfocus();
     } on ApiException catch (e) {
-      if (mounted) _snack(e.message);
-    } finally {
-      if (mounted) setState(() => _sending = false);
+      if (mounted) {
+        if (_comment.text.isEmpty) _comment.text = text;
+        _snack(e.message);
+      }
     }
   }
 
@@ -228,7 +229,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                       ],
                     ),
                     const SizedBox(height: Insets.lg),
-                    Text(post.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                    Text(post.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600)),
                     if (post.descriptionText != null) ...[
                       const SizedBox(height: Insets.sm),
                       Text(post.descriptionText!, style: TextStyle(color: c.text3, height: 1.45)),
@@ -250,7 +251,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                     else
                       Text('Comments are off for this post.', style: TextStyle(color: c.text4)),
                     const SizedBox(height: Insets.xl),
-                    const Text('More like this', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    const Text('More like this', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                   ],
                 ),
               ),
@@ -280,7 +281,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Comments ($count)', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        Text('Comments ($count)', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
         const SizedBox(height: Insets.md),
         Row(
           children: [
@@ -301,10 +302,8 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
             IconButton.filled(
               key: const Key('comment-send'),
               tooltip: 'Post comment',
-              onPressed: _comment.text.trim().isEmpty || _sending ? null : _sendComment,
-              icon: _sending
-                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.send_rounded, size: 18),
+              onPressed: _comment.text.trim().isEmpty ? null : _sendComment,
+              icon: const Icon(Icons.send_rounded, size: 18),
             ),
           ],
         ),

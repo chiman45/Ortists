@@ -146,9 +146,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       child: Container(
         padding: const EdgeInsets.all(Insets.lg),
         decoration: BoxDecoration(
-          color: on ? c.accent.withValues(alpha: 0.15) : c.card,
+          color: on ? c.muted : c.card,
           borderRadius: BorderRadius.circular(Radii.card),
-          border: Border.all(color: on ? c.accent : c.border),
+          border: Border.all(color: on ? c.text3 : c.border),
         ),
         child: Column(
           children: [

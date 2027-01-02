@@ -168,7 +168,7 @@ class _GuestProfile extends StatelessWidget {
               const Text(
                 'Log in to see your profile',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: Insets.xs),
               Text(
@@ -446,7 +446,7 @@ class _ProfileViewState extends ConsumerState<_ProfileView> {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [c.accentDeep.withValues(alpha: 0.45), c.accentDeep],
+                      colors: [c.muted, c.subtle],
                     ),
                   ),
                   child: banner == null || banner.isEmpty
@@ -480,7 +480,7 @@ class _ProfileViewState extends ConsumerState<_ProfileView> {
                 runSpacing: 4,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text(_name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                  Text(_name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
                   if (_p.available) _Badge(label: 'Available', color: c.success),
                 ],
               ),
@@ -866,7 +866,7 @@ class _Stat extends StatelessWidget {
               children: [
                 Text(
                   value == null ? '–' : compactCount(value!),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
                 Text(label, style: TextStyle(color: c.text5, fontSize: 11)),
@@ -896,8 +896,8 @@ class _TabPill extends StatelessWidget {
         minimumSize: const Size(44, 44),
         padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
         foregroundColor: selected ? c.accentText : c.text4,
-        backgroundColor: selected ? c.accent.withValues(alpha: 0.15) : Colors.transparent,
-        side: BorderSide(color: selected ? c.accent.withValues(alpha: 0.3) : Colors.transparent),
+        backgroundColor: selected ? c.muted : Colors.transparent,
+        side: BorderSide(color: selected ? c.borderCard : Colors.transparent),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.button)),
         textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
       ),
@@ -940,12 +940,12 @@ class _PostTile extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: c.accent.withValues(alpha: 0.9),
+                          color: c.accent,
                           borderRadius: BorderRadius.circular(Radii.pill),
                         ),
                         child: Text(
                           tag,
-                          style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700),
+                          style: TextStyle(color: c.accentInk, fontSize: 10, fontWeight: FontWeight.w600),
                         ),
                       ),
                     ),

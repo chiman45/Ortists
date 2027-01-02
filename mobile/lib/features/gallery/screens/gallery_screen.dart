@@ -65,7 +65,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
       appBar: AppBar(
         backgroundColor: c.bg,
         surfaceTintColor: Colors.transparent,
-        title: const Text('Gallery', style: TextStyle(fontWeight: FontWeight.w700)),
+        title: const Text('Gallery', style: TextStyle(fontWeight: FontWeight.w600)),
         actions: [
           _CartButton(count: ref.watch(cartCountProvider), onTap: _openCart),
           const SizedBox(width: Insets.xs),
@@ -73,7 +73,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _refresh,
-        color: c.accent,
+        color: c.text1,
         child: posts == null
             ? (async.hasError && !async.isLoading
                   ? _scrollable(
@@ -227,7 +227,7 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen> {
               padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.xxl, Insets.lg, Insets.lg),
               child: Text(
                 'ON VIEW',
-                style: TextStyle(color: c.text5, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 2),
+                style: TextStyle(color: c.text5, fontSize: 10, fontWeight: FontWeight.w600, letterSpacing: 2),
               ),
             ),
           ),
@@ -282,7 +282,7 @@ class _CartButton extends StatelessWidget {
       icon: Badge(
         isLabelVisible: count > 0,
         backgroundColor: c.accent,
-        textColor: Colors.white,
+        textColor: c.accentInk,
         label: Text('$count'),
         child: const Icon(Icons.shopping_cart_outlined),
       ),
@@ -334,13 +334,13 @@ class _FilterRow extends StatelessWidget {
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                               decoration: BoxDecoration(
-                                gradient: cat == active ? c.primaryGradient : null,
+                                color: cat == active ? c.ink : null,
                                 borderRadius: BorderRadius.circular(Radii.pill),
                               ),
                               child: Text(
                                 cat,
                                 style: TextStyle(
-                                  color: cat == active ? Colors.white : c.text4,
+                                  color: cat == active ? c.onInk : c.text4,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -394,7 +394,7 @@ class _PricePill extends StatelessWidget {
     ),
     child: Text(
       label,
-      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
     ),
   );
 }
@@ -478,7 +478,7 @@ class _Hero extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 9,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w600,
                       letterSpacing: 2.5,
                     ),
                   ),
@@ -503,7 +503,7 @@ class _Hero extends StatelessWidget {
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 26,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w600,
                                 height: 1.15,
                               ),
                             ),
@@ -541,7 +541,7 @@ class _Hero extends StatelessWidget {
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 22,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           if (category != null)
@@ -636,7 +636,7 @@ class _FeatureCard extends StatelessWidget {
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontSize: large ? 14 : 12,
-                                  fontWeight: FontWeight.w700,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
@@ -724,7 +724,7 @@ class _ArtCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   price,
-                  style: TextStyle(color: c.text2, fontSize: 13, fontWeight: FontWeight.w700),
+                  style: TextStyle(color: c.text2, fontSize: 13, fontWeight: FontWeight.w600),
                 ),
               ],
             ],

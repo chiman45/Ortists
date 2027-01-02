@@ -459,9 +459,9 @@ class PincodeStatus extends ConsumerWidget {
                   )
                 else
                   _row(
-                    Icon(Icons.warning_amber_rounded, size: 14, color: c.followYellow),
+                    Icon(Icons.warning_amber_rounded, size: 14, color: c.warn),
                     "Couriers don't collect parcels from $pincode yet, so artwork can't be shipped from this address.",
-                    c.followYellow,
+                    c.warn,
                     alert: true,
                   ),
               ],

@@ -13,6 +13,7 @@ import '../../../data/models/profile.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../feed/widgets/post_card.dart';
 import '../data/canvas_sizes.dart';
+import '../widgets/response_time_picker.dart';
 import '../data/profile_api.dart';
 import '../providers/profile_providers.dart';
 import 'address_screen.dart';
@@ -77,7 +78,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
     _username.text = _originalUsername;
     _bio.text = p.bio ?? '';
     _location.text = p.location ?? '';
-    _responseTime.text = p.responseTime ?? 'Within 24 hours';
+    // Picked from Hours / Days now; older free text is read as the nearest value
+    final rt = parseResponseTime(p.responseTime);
+    _responseTime.text = formatResponseTime(rt.n, rt.unit);
     _tag.text = p.tag ?? 'Artist';
     _available = p.available;
     _loadPrices();
@@ -204,7 +207,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         'tag': tag.isEmpty ? 'Artist' : tag,
         'available': _available,
         'response_time': responseTime.isEmpty ? 'Within 24 hours' : responseTime,
-        'size_prices': ?_prices,
+        // Custom sizes left without a price are dropped
+        'size_prices': ?_prices == null ? null : {
+          for (final e in _prices!.entries)
+            if (e.value > 0) e.key: e.value,
+        },
         'avatar_url': ?_newAvatarUrl,
         'banner_url': ?_newBannerUrl,
       });
@@ -500,7 +507,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
             key: const Key('edit-available'),
             contentPadding: EdgeInsets.zero,
             value: _available,
-            activeTrackColor: c.accent,
             onChanged: (v) => setState(() => _available = v),
             title: const Text(
               'Available for projects',
@@ -514,11 +520,10 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         ),
         const SizedBox(height: Insets.xl),
         _label('Response time'),
-        TextField(
+        ResponseTimePicker(
           key: const Key('edit-response-time'),
-          controller: _responseTime,
-          maxLength: 60,
-          decoration: const InputDecoration(hintText: 'e.g. Within 24 hours', counterText: ''),
+          value: _responseTime.text,
+          onChanged: (v) => setState(() => _responseTime.text = v),
         ),
         const SizedBox(height: Insets.lg),
         _label('Tag / Role'),
@@ -536,6 +541,23 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         Text('Comma-separated for multiple tags', style: TextStyle(color: c.text5, fontSize: 11)),
       ],
     );
+  }
+
+  // The custom size just added, so its price box opens ready to type
+  String? _justAdded;
+
+  /// Asks for width × height (inches) and the price, then adds the row.
+  Future<void> _addCustomSize(CanvasCategory category, Map<String, int> prices) async {
+    final added = await showDialog<({int w, int h, int price})>(
+      context: context,
+      builder: (_) => _CustomSizeDialog(category: category),
+    );
+    if (added == null || !mounted) return;
+    final key = '${category.id}:${added.w}x${added.h}';
+    setState(() {
+      prices[key] = added.price;
+      _justAdded = key;
+    });
   }
 
   Widget _pricing() {
@@ -609,7 +631,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                           style: TextStyle(
                             color: c.text5,
                             fontSize: 10,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w600,
                             letterSpacing: 0.6,
                           ),
                         ),
@@ -617,7 +639,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   ],
                 ),
               ),
-              for (final s in category.sizes)
+              for (final s in [...category.sizes, ...customSizes(prices, category, includeUnpriced: true)])
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: Insets.lg, vertical: 6),
                   decoration: BoxDecoration(
@@ -637,6 +659,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       Expanded(
                         child: TextFormField(
                           key: ValueKey('price-${category.keyFor(s)}'),
+                          autofocus: _justAdded == category.keyFor(s),
                           initialValue: prices[category.keyFor(s)]?.toString() ?? '',
                           keyboardType: TextInputType.number,
                           inputFormatters: [
@@ -649,6 +672,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                             setState(() {
                               if (n > 0) {
                                 prices[category.keyFor(s)] = n;
+                              } else if (!category.sizes.contains(s)) {
+                                // A custom size keeps its row until removed with ✕
+                                prices[category.keyFor(s)] = 0;
                               } else {
                                 prices.remove(category.keyFor(s));
                               }
@@ -656,9 +682,36 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                           },
                         ),
                       ),
+                      if (!category.sizes.contains(s))
+                        IconButton(
+                          key: ValueKey('remove-${category.keyFor(s)}'),
+                          tooltip: 'Remove ${s.label}',
+                          icon: Icon(Icons.close_rounded, size: 18, color: c.text4),
+                          onPressed: () => setState(() => prices.remove(category.keyFor(s))),
+                        ),
                     ],
                   ),
                 ),
+              // Artists can offer sizes that aren't on the list
+              InkWell(
+                key: const Key('add-custom-size'),
+                onTap: () => _addCustomSize(category, prices),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: Insets.lg, vertical: Insets.md),
+                  decoration: BoxDecoration(border: Border(top: BorderSide(color: c.border))),
+                  child: Row(
+                    children: [
+                      Icon(Icons.add_rounded, size: 18, color: c.text2),
+                      const SizedBox(width: Insets.sm),
+                      Text(
+                        'Add a custom size',
+                        style: TextStyle(color: c.text2, fontSize: 14, fontWeight: FontWeight.w500),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -692,12 +745,102 @@ class _Pill extends StatelessWidget {
         minimumSize: const Size(44, 44),
         padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
         foregroundColor: selected ? c.accentText : c.text4,
-        backgroundColor: selected ? c.accent.withValues(alpha: 0.15) : Colors.transparent,
-        side: BorderSide(color: selected ? c.accent.withValues(alpha: 0.3) : Colors.transparent),
+        backgroundColor: selected ? c.muted : Colors.transparent,
+        side: BorderSide(color: selected ? c.borderCard : Colors.transparent),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.button)),
         textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
       ),
       child: Text(label),
+    );
+  }
+}
+
+/// "Add a custom size": width and height in inches, and the artist's price.
+class _CustomSizeDialog extends StatefulWidget {
+  const _CustomSizeDialog({required this.category});
+
+  final CanvasCategory category;
+
+  @override
+  State<_CustomSizeDialog> createState() => _CustomSizeDialogState();
+}
+
+class _CustomSizeDialogState extends State<_CustomSizeDialog> {
+  final _w = TextEditingController(), _h = TextEditingController(), _price = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    for (final c in [_w, _h, _price]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _save() {
+    final w = int.tryParse(_w.text.trim()), h = int.tryParse(_h.text.trim());
+    final price = int.tryParse(_price.text.trim());
+    String? error;
+    if (w == null || h == null || w < 4 || h < 4 || w > 120 || h > 120) {
+      error = 'Width and height should be between 4 and 120 inches.';
+    } else if (widget.category.sizes.any((s) => s.w == w && s.h == h)) {
+      error = '$w" × $h" is already on the list. Set its price there.';
+    } else if (price == null || price <= 0) {
+      error = 'Enter your price for this size.';
+    }
+    if (error != null) {
+      setState(() => _error = error);
+      return;
+    }
+    Navigator.of(context).pop((w: w!, h: h!, price: price!));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    Widget box(String label, TextEditingController ctrl, String key, {int max = 3}) => Expanded(
+      child: TextField(
+        key: Key(key),
+        controller: ctrl,
+        keyboardType: TextInputType.number,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(max)],
+        decoration: InputDecoration(labelText: label, isDense: true),
+        onSubmitted: (_) => _save(),
+      ),
+    );
+    return AlertDialog(
+      title: Text('Custom ${widget.category.label.toLowerCase()} size'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              box('Width (in)', _w, 'custom-w'),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Insets.sm),
+                child: Text('×', style: TextStyle(color: c.text4)),
+              ),
+              box('Height (in)', _h, 'custom-h'),
+            ],
+          ),
+          const SizedBox(height: Insets.md),
+          Row(children: [box('Your price (₹)', _price, 'custom-price', max: 8)]),
+          const SizedBox(height: Insets.sm),
+          Text(
+            'Artwork only, without frame. Clients see it with the Ortists fee added.',
+            style: TextStyle(color: c.text5, fontSize: 12, height: 1.4),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: Insets.sm),
+            Text(_error!, style: TextStyle(color: c.danger, fontSize: 12)),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+        TextButton(key: const Key('custom-save'), onPressed: _save, child: const Text('Add size')),
+      ],
     );
   }
 }

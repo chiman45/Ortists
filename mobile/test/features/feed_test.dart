@@ -12,6 +12,7 @@ import 'package:ortists/data/repositories/profile_repository.dart';
 import 'package:ortists/features/feed/providers/feed_providers.dart';
 import 'package:ortists/features/feed/screens/post_detail_screen.dart';
 import 'package:ortists/features/feed/widgets/post_card.dart';
+import 'package:ortists/features/profile/screens/profile_screen.dart';
 
 import '../helpers/fakes.dart';
 
@@ -275,6 +276,12 @@ void main() {
       expect(find.text('Tribhuvan Kumar'), findsOneWidget);
       expect(find.text('@tribhuvanku'), findsOneWidget);
       expect(find.byType(PostCard), findsOneWidget);
+
+      // Tapping an artist opens their profile
+      await tester.tap(find.text('Tribhuvan Kumar'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ProfileScreen), findsOneWidget);
+      expect(tester.widget<ProfileScreen>(find.byType(ProfileScreen)).username, 'tribhuvanku');
     });
   });
 }

@@ -90,14 +90,14 @@ class OptionChips extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                         decoration: BoxDecoration(
-                          color: on ? c.accent : c.card,
+                          color: on ? c.ink : c.card,
                           borderRadius: BorderRadius.circular(Radii.pill),
-                          border: Border.all(color: on ? c.accent : c.border),
+                          border: Border.all(color: on ? c.ink : c.border),
                         ),
                         child: Text(
                           o,
                           style: TextStyle(
-                            color: on ? Colors.white : c.text3,
+                            color: on ? c.onInk : c.text3,
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
@@ -162,9 +162,6 @@ class SwitchRow extends StatelessWidget {
           Switch(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: Colors.white,
-            activeTrackColor: c.accent,
-            inactiveTrackColor: c.subtle,
           ),
         ],
       ),
@@ -238,7 +235,7 @@ class BuyerPriceNote extends StatelessWidget {
           const TextSpan(text: 'Buyers see '),
           TextSpan(
             text: '$symbol$buyerPrice',
-            style: TextStyle(color: c.accentText, fontWeight: FontWeight.w700),
+            style: TextStyle(color: c.accentText, fontWeight: FontWeight.w600),
           ),
           TextSpan(text: ' — your $symbol$artistPrice plus the 30% Ortists platform fee.'),
         ],

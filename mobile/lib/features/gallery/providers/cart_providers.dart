@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_exception.dart';
@@ -27,29 +29,51 @@ class CartNotifier extends AsyncNotifier<Cart> {
     return ref.watch(commerceRepositoryProvider).cart();
   }
 
-  /// Adds an artwork, then reloads the cart for current prices.
+  /// Adds an artwork. With [optimistic] the cart shows it at once (badge,
+  /// "Go to cart") and takes it out again if the server refuses; the real
+  /// prices are fetched in the background afterwards.
   /// Throws [ApiException] with the server's reason when it can't be added.
-  Future<void> add(String postId) async {
-    await ref.read(commerceRepositoryProvider).addToCart(postId);
-    await reload();
+  Future<void> add(String postId, {CheckoutItem? optimistic}) async {
+    final before = state.value;
+    if (optimistic != null && before != null && !before.contains(postId)) {
+      state = AsyncData(_cart([optimistic, ...before.items]));
+    }
+    try {
+      await ref.read(commerceRepositoryProvider).addToCart(postId);
+    } on ApiException {
+      if (before != null) state = AsyncData(before);
+      rethrow;
+    }
+    if (optimistic != null) {
+      unawaited(reload());
+    } else {
+      await reload();
+    }
   }
 
-  /// Throws [ApiException] on failure (the cart stays as it was).
+  /// Takes the artwork out at once and puts it back if the server refuses.
+  /// Throws [ApiException] on failure.
   Future<void> remove(String postId) async {
-    await ref.read(commerceRepositoryProvider).removeFromCart(postId);
-    final cur = state.value;
-    if (cur == null) return reload();
-    final items = [
-      for (final i in cur.items)
-        if (i.postId != postId) i,
-    ];
-    state = AsyncData(
-      Cart(
-        items: items,
-        subtotalPaise: items.where((i) => i.isAvailable).fold(0, (s, i) => s + i.pricePaise),
-      ),
-    );
+    final before = state.value;
+    if (before != null) {
+      state = AsyncData(_cart([
+        for (final i in before.items)
+          if (i.postId != postId) i,
+      ]));
+    }
+    try {
+      await ref.read(commerceRepositoryProvider).removeFromCart(postId);
+    } on ApiException {
+      if (before != null) state = AsyncData(before);
+      rethrow;
+    }
+    if (before == null) await reload();
   }
+
+  static Cart _cart(List<CheckoutItem> items) => Cart(
+    items: items,
+    subtotalPaise: items.where((i) => i.isAvailable).fold(0, (s, i) => s + i.pricePaise),
+  );
 
   /// Fetches the cart again (after a payment, or pull to refresh). Never throws:
   /// if it fails the cart shown stays as it is, or the error shows when there is none.

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'tokens.dart';
 
-/// Purple-gradient primary button (Save, Buy now, Publish…), like the website.
+/// Solid off-white primary button (Save, Publish, Send…), the website's `--buy-bg`.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
@@ -28,17 +28,17 @@ class PrimaryButton extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (loading)
-          const SizedBox(
+          SizedBox(
             width: 16,
             height: 16,
-            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+            child: CircularProgressIndicator(strokeWidth: 2, color: c.onInk),
           )
         else if (icon != null)
-          Icon(icon, size: 16, color: Colors.white),
+          Icon(icon, size: 16, color: c.onInk),
         if (loading || icon != null) const SizedBox(width: Insets.sm),
         Text(
           label,
-          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14),
+          style: TextStyle(color: c.onInk, fontWeight: FontWeight.w500, fontSize: 14),
         ),
       ],
     );
@@ -47,7 +47,7 @@ class PrimaryButton extends StatelessWidget {
       opacity: enabled ? 1 : 0.5,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: c.primaryGradient,
+          color: c.ink,
           borderRadius: BorderRadius.circular(Radii.button),
         ),
         child: Material(
@@ -84,16 +84,17 @@ class SecondaryButton extends StatelessWidget {
       style: OutlinedButton.styleFrom(
         foregroundColor: c.text1,
         minimumSize: const Size(44, 44),
-        side: BorderSide(color: c.border),
-        backgroundColor: c.subtle,
+        side: BorderSide(color: c.borderCard),
+        backgroundColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.button)),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        textStyle: const TextStyle(fontWeight: FontWeight.w500),
       ),
     );
   }
 }
 
-/// Yellow Follow button used on every page (website `followStyle()`).
+/// Follow button used on every page (website `followStyle()`): solid ink to
+/// follow, outlined once following.
 class FollowButton extends StatelessWidget {
   const FollowButton({super.key, required this.following, required this.onPressed});
 
@@ -103,17 +104,16 @@ class FollowButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final y = c.followYellow;
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
         minimumSize: const Size(44, 36),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        backgroundColor: following ? y.withValues(alpha: 0.12) : y,
-        foregroundColor: following ? y : c.onFollow,
-        side: BorderSide(color: following ? y.withValues(alpha: 0.45) : y),
+        backgroundColor: following ? Colors.transparent : c.ink,
+        foregroundColor: following ? c.text2 : c.onInk,
+        side: BorderSide(color: following ? c.borderCard : c.ink),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.button)),
-        textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+        textStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
       ),
       child: Text(following ? 'Following' : 'Follow'),
     );

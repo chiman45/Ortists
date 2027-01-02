@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../brief.dart';
@@ -53,11 +52,7 @@ class HireBriefView extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(vertical: 4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(Radii.pill),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [c.accent, c.accentDeep],
-                  ),
+                  color: c.accent,
                 ),
               ),
               const SizedBox(width: 18),
@@ -70,22 +65,18 @@ class HireBriefView extends StatelessWidget {
                     if (lead != null)
                       Text(
                         lead,
-                        style: GoogleFonts.playfairDisplay(
+                        style: TextStyle(
                           color: c.text1,
                           fontSize: 20,
                           height: 1.35,
-                          fontWeight: FontWeight.w500,
+                          letterSpacing: -0.2,
+                          fontWeight: FontWeight.w400,
                         ),
                       )
                     else
                       Text(
                         'No written description was added.',
-                        style: GoogleFonts.playfairDisplay(
-                          color: c.text4,
-                          fontSize: 18,
-                          fontStyle: FontStyle.italic,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: TextStyle(color: c.text4, fontSize: 17, fontWeight: FontWeight.w400),
                       ),
                     for (final t in rest)
                       Padding(

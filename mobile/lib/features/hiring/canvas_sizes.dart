@@ -167,3 +167,22 @@ const platformFeeRate = 0.30;
 
 /// Client-facing amount for an artist-set price.
 int withPlatformFee(num artistPrice) => (artistPrice * (1 + platformFeeRate)).round();
+
+/// Sizes an artist added themselves to a shape ("Add a custom size"), read
+/// back from the `size_prices` keys ("square:20x28") that aren't in the
+/// standard list. Priced sizes only (unless [includeUnpriced], for the editor
+/// while a price is being retyped); sorted small to large.
+List<CanvasSize> customSizes(Map<String, num> prices, CanvasCategory cat, {bool includeUnpriced = false}) {
+  final prefix = '${cat.id}:';
+  final out = <CanvasSize>[];
+  for (final e in prices.entries) {
+    if (!e.key.startsWith(prefix) || (e.value <= 0 && !includeUnpriced)) continue;
+    final dims = e.key.substring(prefix.length).split('x');
+    final w = dims.length == 2 ? int.tryParse(dims[0]) : null;
+    final h = dims.length == 2 ? int.tryParse(dims[1]) : null;
+    if (w == null || h == null || cat.sizes.any((s) => s.w == w && s.h == h)) continue;
+    out.add(CanvasSize(w, h, null)); // frame price is estimated from the size
+  }
+  out.sort((a, b) => (a.w * a.h).compareTo(b.w * b.h));
+  return out;
+}

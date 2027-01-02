@@ -505,7 +505,7 @@ class _ProjectScreenState extends ConsumerState<ProjectScreen> with WidgetsBindi
               project.projectTitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
             Row(
@@ -632,7 +632,7 @@ class _ProjectScreenState extends ConsumerState<ProjectScreen> with WidgetsBindi
                         who,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, height: 1.2),
+                        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600, height: 1.2),
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -671,7 +671,7 @@ class _ProjectScreenState extends ConsumerState<ProjectScreen> with WidgetsBindi
                       minimumSize: const Size(44, 44),
                       side: BorderSide(color: c.danger.withValues(alpha: 0.3)),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.button)),
-                      textStyle: const TextStyle(fontWeight: FontWeight.w700),
+                      textStyle: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     child: Text(deciding == false ? 'Declining…' : 'Decline'),
                   ),
@@ -714,7 +714,7 @@ class _TabPill extends StatelessWidget {
           borderRadius: BorderRadius.circular(Radii.pill),
           child: Ink(
             decoration: BoxDecoration(
-              gradient: selected ? c.primaryGradient : null,
+              color: selected ? c.ink : null,
               borderRadius: BorderRadius.circular(Radii.pill),
             ),
             child: ConstrainedBox(
@@ -726,7 +726,7 @@ class _TabPill extends StatelessWidget {
                   child: Text(
                     label,
                     style: TextStyle(
-                      color: selected ? Colors.white : c.text4,
+                      color: selected ? c.onInk : c.text4,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),

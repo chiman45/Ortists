@@ -42,9 +42,9 @@ void main() {
     expect(find.widgetWithText(AppBar, 'Profile'), findsOneWidget);
   });
 
-  testWidgets('uses the dark Ortists background', (tester) async {
+  testWidgets('uses the website\'s warm near-black background', (tester) async {
     await pumpApp(tester);
     final theme = Theme.of(tester.element(find.byType(NavigationBar)));
-    expect(theme.scaffoldBackgroundColor, const Color(0xFF151515));
+    expect(theme.scaffoldBackgroundColor, const Color(0xFF161513)); // globals.css --bg
   });
 }

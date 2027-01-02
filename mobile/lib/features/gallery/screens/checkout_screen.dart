@@ -398,9 +398,11 @@ class _CheckoutScreenState extends ConsumerState<CheckoutScreen> {
         'name': ?order.name,
         'contact': ?order.phone,
         if (email != null && email.isNotEmpty) 'email': email,
-        'method': _method,
+        // Not for UPI: since Feb 2026 Android apps can only pay by opening a UPI app
+        // (the typed-UPI-ID "collect" flow is gone), and pre-selecting UPI asked for that old flow.
+        if (_method != 'upi') 'method': _method,
       },
-      'theme': {'color': '#7C5BF5'},
+      'theme': {'color': '#161513'}, // the app's background, so the window doesn't flash a colour
     });
     // _paying stays on until Razorpay calls one of the two handlers below
   }
@@ -1111,7 +1113,7 @@ class _StepsBar extends StatelessWidget {
                       label,
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: i + 1 == step ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight: i + 1 == step ? FontWeight.w600 : FontWeight.w500,
                         color: i + 1 == step
                             ? c.text1
                             : i + 1 < step
@@ -1141,7 +1143,7 @@ class _RadioDot extends StatelessWidget {
     return Icon(
       on ? Icons.radio_button_checked_rounded : Icons.radio_button_unchecked_rounded,
       size: 20,
-      color: on ? c.accent : c.text5,
+      color: on ? c.text1 : c.text5,
     );
   }
 }

@@ -47,7 +47,7 @@ class LoginPromptSheet extends StatelessWidget {
             const Text(
               'Join Ortists',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: Insets.xs),
             Text(

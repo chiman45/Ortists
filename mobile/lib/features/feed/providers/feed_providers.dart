@@ -81,12 +81,32 @@ class CommentsNotifier extends AsyncNotifier<List<Comment>> {
   @override
   Future<List<Comment>> build() => ref.watch(postRepositoryProvider).comments(postId);
 
-  /// Posts a comment as the signed-in user. Throws [ApiException] on failure.
+  /// Posts a comment as the signed-in user. It shows at once and is taken
+  /// out again if the server refuses. Throws [ApiException] on failure.
   Future<void> add(String text) async {
     final user = ref.read(authRepositoryProvider).currentUser;
     if (user == null) return;
-    final created = await ref.read(postRepositoryProvider).addComment(postId, text, user);
-    state = AsyncData([created, ...state.value ?? const []]);
+    final pending = Comment(
+      id: 'pending-${DateTime.now().microsecondsSinceEpoch}',
+      userId: user.id,
+      authorName: user.name,
+      authorAvatar: user.imageUrl,
+      postId: postId,
+      text: text,
+      createdAt: DateTime.now(),
+    );
+    state = AsyncData([pending, ...state.value ?? const []]);
+    List<Comment> without(String id) => [
+      for (final c in state.value ?? const <Comment>[])
+        if (c.id != id) c,
+    ];
+    try {
+      final created = await ref.read(postRepositoryProvider).addComment(postId, text, user);
+      state = AsyncData([for (final c in state.value ?? const <Comment>[]) c.id == pending.id ? created : c]);
+    } on ApiException {
+      state = AsyncData(without(pending.id));
+      rethrow;
+    }
   }
 }
 

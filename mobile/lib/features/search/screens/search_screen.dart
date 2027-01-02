@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/theme/skeleton.dart';
 import '../../../core/theme/tokens.dart';
@@ -138,7 +140,7 @@ class _Heading extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.lg, Insets.lg, Insets.sm),
-    child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+    child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
   );
 }
 
@@ -152,6 +154,9 @@ class _AccountTile extends StatelessWidget {
     final handle = (profile.username ?? '').replaceFirst('@', '');
     final sub = [if (handle.isNotEmpty) '@$handle', profile.tag, profile.location].nonNulls.join(' · ');
     return ListTile(
+      key: Key('account-${profile.clerkId}'),
+      // Opens the artist's profile (the Follow chip on the right still follows)
+      onTap: () => context.push(Routes.user(handle.isNotEmpty ? handle : profile.clerkId)),
       leading: Avatar(url: profile.avatarUrl, size: 40),
       title: Text(
         profile.displayName ?? handle,

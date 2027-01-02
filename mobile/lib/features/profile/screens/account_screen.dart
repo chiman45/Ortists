@@ -38,7 +38,7 @@ class AccountScreen extends ConsumerWidget {
                     const SizedBox(height: Insets.md),
                     const Text(
                       'Your profile lives here',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: Insets.xs),
                     Text(
@@ -81,7 +81,7 @@ class AccountScreen extends ConsumerWidget {
                       children: [
                         Text(
                           s.profile?.displayName ?? user.name,
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                         ),
                         if (user.email != null)
                           Text(user.email!, style: TextStyle(color: c.text4, fontSize: 13)),

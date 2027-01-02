@@ -114,7 +114,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         header: true,
         child: Text(
           text.toUpperCase(),
-          style: TextStyle(color: c.text4, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 0.8),
+          style: TextStyle(color: c.text4, fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.8),
         ),
       ),
     );

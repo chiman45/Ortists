@@ -141,7 +141,7 @@ class _ConversationPanelState extends State<ConversationPanel> {
                           icon: Icon(
                             Icons.send_rounded,
                             size: 20,
-                            color: _input.text.trim().isEmpty ? c.text6 : c.accent,
+                            color: _input.text.trim().isEmpty ? c.text6 : c.text1,
                           ),
                           onPressed: _input.text.trim().isEmpty ? null : _send,
                         ),
@@ -304,8 +304,9 @@ class _MessageRow extends StatelessWidget {
       body = Container(
         padding: const EdgeInsets.symmetric(horizontal: Insets.lg, vertical: 10),
         decoration: BoxDecoration(
-          color: isMe ? c.accent : c.card,
-          border: isMe ? null : Border.all(color: c.border),
+          // Like the website: your messages a shade lighter, both neutral
+          color: isMe ? c.muted : c.card,
+          border: Border.all(color: isMe ? c.borderCard : c.border),
           borderRadius: BorderRadius.only(
             topLeft: const Radius.circular(16),
             topRight: const Radius.circular(16),
@@ -315,7 +316,7 @@ class _MessageRow extends StatelessWidget {
         ),
         child: SelectableText(
           m.text ?? '',
-          style: TextStyle(color: isMe ? Colors.white : c.text2, fontSize: 14, height: 1.45),
+          style: TextStyle(color: isMe ? c.text1 : c.text2, fontSize: 14, height: 1.45),
         ),
       );
     }
@@ -472,12 +473,12 @@ class _FileBubbleState extends State<_FileBubble> {
     }
 
     // Videos and documents open outside the app
-    final ink = isMe ? Colors.white : c.text1;
+    final ink = c.text1;
     return Material(
-      color: isMe ? c.accent : c.subtle,
+      color: isMe ? c.muted : c.subtle,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: isMe ? BorderSide.none : BorderSide(color: c.border),
+        side: BorderSide(color: isMe ? c.borderCard : c.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -492,7 +493,7 @@ class _FileBubbleState extends State<_FileBubble> {
                 Icon(
                   f.isVideo ? Icons.videocam_outlined : Icons.insert_drive_file_outlined,
                   size: 18,
-                  color: isMe ? Colors.white : c.accentText,
+                  color: c.text1,
                 ),
                 const SizedBox(width: Insets.sm),
                 Flexible(
@@ -508,13 +509,13 @@ class _FileBubbleState extends State<_FileBubble> {
                       ),
                       Text(
                         fileSize(f.size),
-                        style: TextStyle(color: isMe ? Colors.white70 : c.text5, fontSize: 10),
+                        style: TextStyle(color: isMe ? c.text3 : c.text5, fontSize: 10),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(width: Insets.sm),
-                Icon(Icons.download_rounded, size: 16, color: isMe ? Colors.white : c.text3),
+                Icon(Icons.download_rounded, size: 16, color: isMe ? c.text1 : c.text3),
               ],
             ),
           ),

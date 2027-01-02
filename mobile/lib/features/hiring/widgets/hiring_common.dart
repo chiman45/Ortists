@@ -57,10 +57,10 @@ class Face extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: c.accent.withValues(alpha: 0.18), shape: BoxShape.circle),
+      decoration: BoxDecoration(color: c.muted, shape: BoxShape.circle),
       child: Text(
         trimmed.isEmpty ? '?' : trimmed.characters.first.toUpperCase(),
-        style: TextStyle(color: c.accentText, fontWeight: FontWeight.w700, fontSize: size * 0.4),
+        style: TextStyle(color: c.accentText, fontWeight: FontWeight.w600, fontSize: size * 0.4),
       ),
     );
     final src = url;
@@ -155,7 +155,7 @@ class SectionTitle extends StatelessWidget {
         textBaseline: TextBaseline.alphabetic,
         children: [
           Flexible(
-            child: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            child: Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
           ),
           if (count != null) ...[
             const SizedBox(width: 10),

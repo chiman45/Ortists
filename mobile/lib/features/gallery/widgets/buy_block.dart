@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../data/models/commerce.dart';
 import '../../../data/models/post.dart';
 import '../../auth/widgets/login_prompt.dart';
 import '../../feed/providers/feed_providers.dart';
@@ -36,16 +37,28 @@ class _BuyBlockState extends ConsumerState<BuyBlock> {
       return;
     }
     if (_busy) return;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
+    setState(() => _error = null);
+    _busy = true;
+    final post = widget.post;
     try {
-      await ref.read(cartProvider.notifier).add(widget.post.id);
+      // Shows as added straight away; taken out again if the server refuses
+      await ref.read(cartProvider.notifier).add(
+        post.id,
+        optimistic: CheckoutItem(
+          postId: post.id,
+          title: post.title,
+          image: coverImage(post),
+          artistName: post.authorName,
+          dimensions: post.dimensions,
+          medium: post.medium,
+          sellerId: post.userId,
+          pricePaise: (buyerPriceAmount(post.price) ?? 0) * 100,
+        ),
+      );
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      _busy = false;
     }
   }
 
@@ -125,7 +138,6 @@ class _BuyBlockState extends ConsumerState<BuyBlock> {
                   child: BuyOutlineButton(
                     label: inCart ? 'Go to Cart' : 'Add to Cart',
                     icon: inCart ? Icons.check_rounded : Icons.shopping_cart_outlined,
-                    loading: _busy,
                     onPressed: () => _addToCart(inCart),
                   ),
                 ),
@@ -135,6 +147,7 @@ class _BuyBlockState extends ConsumerState<BuyBlock> {
                     label: 'Buy Now',
                     icon: Icons.shopping_bag_outlined,
                     pill: false,
+                    gilt: true,
                     onPressed: _buyNow,
                   ),
                 ),

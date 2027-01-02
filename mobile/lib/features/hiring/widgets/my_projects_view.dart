@@ -225,7 +225,7 @@ class _MyProjectsViewState extends ConsumerState<MyProjectsView> {
               const Expanded(
                 child: Text(
                   'Commissions',
-                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, letterSpacing: -0.6),
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w600, letterSpacing: -0.6),
                 ),
               ),
               PrimaryButton(
@@ -274,7 +274,7 @@ class _MyProjectsViewState extends ConsumerState<MyProjectsView> {
                           ),
                         ),
                         const SizedBox(width: Insets.md),
-                        Text(f.value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+                        Text(f.value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600)),
                       ],
                     ),
                   ),
@@ -464,7 +464,7 @@ class _ReplyCard extends StatelessWidget {
                           minimumSize: const Size(44, 44),
                           side: BorderSide(color: c.danger.withValues(alpha: 0.35)),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.button)),
-                          textStyle: const TextStyle(fontWeight: FontWeight.w700),
+                          textStyle: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         child: const Text('Decline'),
                       ),

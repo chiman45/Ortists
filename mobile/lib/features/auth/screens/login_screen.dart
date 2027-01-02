@@ -231,7 +231,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       Text(
         signUp ? 'Create your account' : 'Welcome back',
         textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
       ),
       const SizedBox(height: Insets.xs),
       Text(
@@ -372,7 +372,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     const Text(
       'Log in with an email code',
       textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
     ),
     const SizedBox(height: Insets.xs),
     Text(
@@ -411,7 +411,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     const Text(
       'Reset your password',
       textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
     ),
     const SizedBox(height: Insets.xs),
     Text(
@@ -455,7 +455,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     const Text(
       'Set a new password',
       textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
     ),
     const SizedBox(height: Insets.xs),
     Text(
@@ -517,7 +517,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     const Text(
       'Check your email',
       textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
     ),
     const SizedBox(height: Insets.xs),
     Text(

@@ -113,7 +113,7 @@ class PostGridSkeleton extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Bone(height: _tileHeights[i % _tileHeights.length], radius: 14),
+          Bone(height: _tileHeights[i % _tileHeights.length], radius: Radii.art),
           const SizedBox(height: 8),
           const Row(
             children: [

@@ -41,13 +41,24 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     }
   }
 
-  Future<void> _add(String postId) async {
+  Future<void> _add(CartSuggestion s) async {
     setState(() {
-      _adding = postId;
+      _adding = s.id;
       _error = null;
     });
     try {
-      await ref.read(cartProvider.notifier).add(postId);
+      // The card moves into the cart at once; prices refresh in the background
+      await ref.read(cartProvider.notifier).add(
+        s.id,
+        optimistic: CheckoutItem(
+          postId: s.id,
+          title: s.title,
+          image: s.image,
+          artistName: s.artist,
+          sellerId: s.artistId,
+          pricePaise: s.rupees * 100,
+        ),
+      );
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -89,7 +100,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
             )
           : const _Loading();
     } else {
-      body = RefreshIndicator(onRefresh: _refresh, color: c.accent, child: _list(cart));
+      body = RefreshIndicator(onRefresh: _refresh, color: c.text1, child: _list(cart));
     }
 
     return Scaffold(
@@ -277,7 +288,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                   adding: _adding == s.id,
                   enabled: _adding == null,
                   onOpen: () => context.push(Routes.post(s.id)),
-                  onAdd: () => _add(s.id),
+                  onAdd: () => _add(s),
                 );
               },
             ),
@@ -365,7 +376,7 @@ class _ItemRow extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 6),
                           child: Text(
                             rupees(item.pricePaise),
-                            style: TextStyle(color: c.text1, fontSize: 16, fontWeight: FontWeight.w700),
+                            style: TextStyle(color: c.text1, fontSize: 16, fontWeight: FontWeight.w600),
                           ),
                         ),
                       if (details.isNotEmpty)
@@ -505,7 +516,7 @@ class _SuggestionCard extends StatelessWidget {
                   '₹${groupIndian(s.rupees)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: c.text2, fontSize: 14, fontWeight: FontWeight.w700),
+                  style: TextStyle(color: c.text2, fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ),
               BuyOutlineButton(

@@ -59,7 +59,7 @@ class _FileTile extends StatelessWidget {
               ),
               child: Text(
                 ext.length > 4 ? ext.substring(0, 4) : ext,
-                style: TextStyle(color: tint, fontSize: 10, fontWeight: FontWeight.w700),
+                style: TextStyle(color: tint, fontSize: 10, fontWeight: FontWeight.w600),
               ),
             ),
             const SizedBox(width: Insets.md),
@@ -177,7 +177,7 @@ class DeliverablesTab extends StatelessWidget {
           decoration: BoxDecoration(border: hairline),
           child: Text(
             isArtist ? 'What the client asked for' : 'What you asked for',
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -0.2),
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600, letterSpacing: -0.2),
           ),
         ),
         if (asked.isNotEmpty)

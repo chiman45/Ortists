@@ -1,27 +1,33 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/theme/tokens.dart';
 
 // Look of the buying pages (cart, checkout, price panel), from the website:
-// off-white buy buttons, serif headings, hairline lists.
+// off-white buy buttons, Archivo headings, hairline lists.
 
 /// Website `--buy-bg` / `--buy-text` (dark theme).
-const kBuyBg = Color(0xFFF5F0E6);
-const kBuyText = Color(0xFF151515);
+const kBuyBg = Color(0xFFEFE9DE);
+const kBuyText = Color(0xFF161513);
 
 /// Amber used for "can't be delivered" notes, green for "delivers here".
 const kWarn = Color(0xFFF59E0B);
 const kOk = Color(0xFF10B981);
 
-/// Playfair Display, the serif the website uses on cart and checkout.
+/// Page headings on the buying pages. The website dropped its serif for
+/// Archivo (DESIGN.md), so these are the app font at a light heading weight.
 TextStyle serif(
   BuildContext context, {
   double size = 22,
   FontWeight weight = FontWeight.w600,
   Color? color,
-}) => GoogleFonts.playfairDisplay(fontSize: size, fontWeight: weight, color: color ?? context.colors.text1);
+}) => TextStyle(
+  fontSize: size,
+  // Website headings are 400–500; callers asking for bold get medium
+  fontWeight: weight.value > FontWeight.w500.value ? FontWeight.w500 : weight,
+  letterSpacing: size >= 20 ? -0.02 * size : 0,
+  color: color ?? context.colors.text1,
+);
 
 /// Small spaced-out capitals ("ORDER SUMMARY", "DELIVERING TO").
 class Eyebrow extends StatelessWidget {
@@ -52,6 +58,7 @@ class BuyButton extends StatelessWidget {
     this.trailingIcon,
     this.loading = false,
     this.pill = true,
+    this.gilt = false,
   });
 
   final String label;
@@ -60,16 +67,19 @@ class BuyButton extends StatelessWidget {
   final IconData? trailingIcon;
   final bool loading;
 
-  /// Fully rounded (cart, checkout) or 12px corners (price panel).
+  /// Fully rounded (cart, checkout) or 10px corners (price panel).
   final bool pill;
+
+  /// Gilt instead of off-white: "Buy now" on an artwork, like the website.
+  final bool gilt;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final on = onPressed != null;
-    final fg = on ? kBuyText : c.text4;
+    final fg = !on ? c.text4 : (gilt ? c.accentInk : kBuyText);
     return Material(
-      color: on ? kBuyBg : c.subtle,
+      color: !on ? c.subtle : (gilt ? c.accent : kBuyBg),
       borderRadius: BorderRadius.circular(pill ? Radii.pill : Radii.button),
       child: InkWell(
         borderRadius: BorderRadius.circular(pill ? Radii.pill : Radii.button),
@@ -96,7 +106,7 @@ class BuyButton extends StatelessWidget {
                   child: Text(
                     label,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 14),
+                    style: TextStyle(color: fg, fontWeight: FontWeight.w500, fontSize: 14),
                   ),
                 ),
                 if (trailingIcon != null && !loading) ...[
@@ -177,7 +187,7 @@ class BuyOutlineButton extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: kBuyBg,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                           fontSize: compact ? 12 : 14,
                         ),
                       ),

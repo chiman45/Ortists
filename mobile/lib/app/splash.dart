@@ -98,7 +98,7 @@ class _SplashOverlayState extends State<SplashOverlay> with SingleTickerProvider
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Material(
-        color: const Color(0xFF151515),
+        color: const Color(0xFF161513),
         child: Semantics(
           label: 'Ortists',
           child: Center(
@@ -209,7 +209,7 @@ class _SplashOverlayState extends State<SplashOverlay> with SingleTickerProvider
           softWrap: false,
           overflow: TextOverflow.visible,
           style: TextStyle(
-            color: const Color(0x99FFFFFF),
+            color: const Color(0x99EFE9DE),
             fontSize: 11,
             fontWeight: FontWeight.w600,
             letterSpacing: 4 + (1 - t) * 6,

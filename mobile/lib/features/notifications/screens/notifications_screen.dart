@@ -226,7 +226,7 @@ class _NotificationTile extends StatelessWidget {
       button: true,
       label: n.read ? null : 'Unread',
       child: Material(
-        color: n.read ? Colors.transparent : c.accent.withValues(alpha: 0.06),
+        color: n.read ? Colors.transparent : c.card,
         child: InkWell(
           onTap: onTap,
           child: Container(
@@ -308,7 +308,7 @@ class _NotificationTile extends StatelessWidget {
                     child: Container(
                       width: 8,
                       height: 8,
-                      decoration: BoxDecoration(color: c.accent, shape: BoxShape.circle),
+                      decoration: BoxDecoration(color: c.text1, shape: BoxShape.circle),
                     ),
                   ),
               ],

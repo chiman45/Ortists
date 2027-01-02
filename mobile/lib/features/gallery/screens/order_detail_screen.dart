@@ -57,7 +57,7 @@ class OrderDetailScreen extends ConsumerWidget {
     } else {
       body = RefreshIndicator(
         onRefresh: refresh,
-        color: c.accent,
+        color: c.text1,
         child: _OrderBody(detail: detail),
       );
     }
@@ -144,7 +144,7 @@ class _OrderBody extends StatelessWidget {
                     children: [
                       Text(
                         rupees(o.amountPaise),
-                        style: TextStyle(color: c.accentText, fontSize: 18, fontWeight: FontWeight.w700),
+                        style: TextStyle(color: c.accentText, fontSize: 18, fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(width: Insets.md),
                       StatusChip(o.status),
@@ -380,7 +380,7 @@ class _Line extends StatelessWidget {
           style: TextStyle(
             color: strong ? c.text1 : c.text2,
             fontSize: strong ? 16 : 14,
-            fontWeight: strong ? FontWeight.w700 : FontWeight.w400,
+            fontWeight: strong ? FontWeight.w600 : FontWeight.w400,
           ),
         ),
       ],
@@ -459,7 +459,7 @@ class _TimelineStep extends StatelessWidget {
                         style: TextStyle(
                           color: done ? c.text1 : c.text4,
                           fontSize: 14,
-                          fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight: active ? FontWeight.w600 : FontWeight.w500,
                         ),
                       ),
                       if (note != null)

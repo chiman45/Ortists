@@ -201,7 +201,7 @@ class _HiringScreenState extends ConsumerState<HiringScreen> {
                       ],
                     ),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700, height: 1.2),
+                    style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w600, height: 1.2),
                   ),
                   const SizedBox(height: Insets.sm),
                   Text(
@@ -313,7 +313,7 @@ class _HiringScreenState extends ConsumerState<HiringScreen> {
                             : _category != null
                             ? '$_category Artists'
                             : 'Browse All Artists',
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                       ),
                     ),
                     const SizedBox(width: Insets.sm),
@@ -360,7 +360,7 @@ class _TabPill extends StatelessWidget {
               borderRadius: BorderRadius.circular(Radii.pill),
               child: Ink(
                 decoration: BoxDecoration(
-                  gradient: selected ? c.primaryGradient : null,
+                  color: selected ? c.ink : null,
                   borderRadius: BorderRadius.circular(Radii.pill),
                 ),
                 child: ConstrainedBox(
@@ -372,7 +372,7 @@ class _TabPill extends StatelessWidget {
                       child: Text(
                         label,
                         style: TextStyle(
-                          color: selected ? Colors.white : c.text4,
+                          color: selected ? c.onInk : c.text4,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
@@ -403,7 +403,7 @@ class _TabPill extends StatelessWidget {
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 9,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                       height: 1,
                     ),
                   ),
@@ -449,7 +449,7 @@ class _Chip extends StatelessWidget {
   final String label;
   final bool selected;
 
-  /// Main categories fill with the brand gradient; styles get a soft tint.
+  /// Main categories fill with ink; styles get a soft outline.
   final bool solid;
   final IconData? icon;
   final VoidCallback onTap;
@@ -460,8 +460,8 @@ class _Chip extends StatelessWidget {
     final ink = !selected
         ? c.text3
         : solid
-        ? Colors.white
-        : c.accentText;
+        ? c.onInk
+        : c.text1;
     return Semantics(
       button: true,
       selected: selected,
@@ -472,15 +472,14 @@ class _Chip extends StatelessWidget {
           borderRadius: BorderRadius.circular(Radii.pill),
           child: Ink(
             decoration: BoxDecoration(
-              gradient: selected && solid ? c.primaryGradient : null,
-              color: selected ? (solid ? null : c.accent.withValues(alpha: 0.18)) : c.subtle,
+              color: selected ? (solid ? c.ink : c.muted) : c.subtle,
               borderRadius: BorderRadius.circular(Radii.pill),
               border: Border.all(
                 color: !selected
                     ? c.border
                     : solid
                     ? Colors.transparent
-                    : c.accent.withValues(alpha: 0.5),
+                    : c.text4,
               ),
             ),
             child: ConstrainedBox(
@@ -550,7 +549,7 @@ class _ArtistTile extends ConsumerWidget {
                     name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                   ),
                   if (subtitle.isNotEmpty)
                     Padding(
@@ -574,7 +573,7 @@ class _ArtistTile extends ConsumerWidget {
                       const SizedBox(width: 6),
                       Text(
                         a.available ? 'Available' : 'Busy',
-                        style: TextStyle(color: tint, fontSize: 11, fontWeight: FontWeight.w700),
+                        style: TextStyle(color: tint, fontSize: 11, fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
